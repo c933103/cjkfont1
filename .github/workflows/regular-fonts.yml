@@ -1,0 +1,48 @@
+name: Build Regular development fonts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'work/regular/**'
+      - '.github/workflows/regular-fonts.yml'
+permissions:
+  contents: read
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/regular/
+            /Sans/OTC/NotoSansCJK-Regular.ttc
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Sans/LICENSE
+            /Serif/LICENSE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify fonts
+        run: |
+          python -m pip install -r work/regular/requirements.txt
+          for target in hk kx-sans kx-serif kai; do
+            python work/regular/build.py "$target" build/regular
+          done
+          python work/regular/verify.py build/regular
+          python work/regular/proof.py build/regular build/regular/CJKFont1-Regular-Proofs.pdf
+          cmp work/regular/proofs/CJKFont1-Regular-Proofs.pdf build/regular/CJKFont1-Regular-Proofs.pdf
+          for font in work/regular/studies/*.otf; do
+            cmp "$font" "build/regular/$(basename "$font")"
+          done
+          cp Serif/LICENSE build/regular/OFL.txt
+          cp work/regular/README.md build/regular/README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CJKFont1-Regular-development
+          path: |
+            build/regular/*-Regular.otf
+            build/regular/*-Study.otf
+            build/regular/CJKFont1-Regular-Proofs.pdf
+            build/regular/OFL.txt
+            build/regular/README.md

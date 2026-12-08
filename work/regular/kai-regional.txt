@@ -1,0 +1,22 @@
+# Shared stroke groups followed by positional variants measured from the six
+# source CIDs in Serif/OTC/NotoSerifCJK-Regular.ttc. All coordinates y-up.
+bone-frame|v 277 801 285 502|h 278 767 711 779|v 710 803 704 507|pie 139 553 73 369|h 133 504 897 526|pie 899 540 813 403
+bone-right|v 491 669 493 515|h 487 638 696 651
+bone-left|h 291 629 510 643|v 510 662 505 514
+bone-straight|v 276 431 291 -59
+bone-sweep|pie 290 431 164 -66
+bone-base|h 287 390 724 403|hook 724 433 718 -65
+bone-bars|h 295 269 705 282|h 296 140 704 154
+bone-meat|dot 337 365 648 233|rise 340 91 670 197
+cid45051|bone-frame|bone-right|bone-straight|bone-base|bone-bars
+cid45052|bone-frame|bone-left|bone-straight|bone-base|bone-bars
+cid45053|bone-frame|bone-right|bone-sweep|bone-base|bone-meat
+blue-top|h 159 733 823 756|h 205 616 786 634|v 468 834 491 482|h 58 482 928 511
+blue-base|h 283 373 720 389|hook 726 420 716 -62
+blue-straight|v 265 421 273 -66
+blue-sweep|pie 290 413 144 -64
+blue-bars|h 277 261 710 278|h 278 138 709 154
+blue-divided|v 477 381 490 204|h 275 197 713 215
+cid43531|blue-top|blue-base|blue-straight|blue-divided
+cid43532|blue-top|blue-base|blue-straight|blue-bars
+cid43533|blue-top|blue-base|blue-sweep|blue-bars
