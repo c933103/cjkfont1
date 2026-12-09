@@ -14,7 +14,7 @@ from fontTools.ttLib import TTCollection, TTFont
 import uharfbuzz as hb
 
 from serif import drawings
-from kai_expand import additions
+from kai_expand import additions, insert_regional_additions
 from pixel import grids, make_fonts
 
 HERE = Path(__file__).resolve().parent
@@ -84,6 +84,7 @@ def build_faces(previous, out):
             set_revision(compat)
             compat.save(out / HK_FILE)
         kai = additions(hk)
+        old_kai = additions(hk, repair_confirmed=False)
         for index, region in enumerate(REGIONS):
             filename = f"CJKFont1Kai{region}-Study.otf"
             with TTFont(SOURCE, fontNumber=index, lazy=True) as source, TTFont(
@@ -91,9 +92,7 @@ def build_faces(previous, out):
             ) as prior:
                 local = source.getBestCmap()
                 current = glyphs(prior)
-                for cp, drawing in kai.items():
-                    if cp not in current and local.get(cp) == hk.getBestCmap()[cp]:
-                        current[cp] = drawing
+                insert_regional_additions(current, kai, old_kai, local, hk.getBestCmap())
                 standalone(out / filename, prior["name"].getDebugName(1), current, prior)
                 stamp(out / filename)
     kx_file = "CJKFont1KaiKX-Study.otf"

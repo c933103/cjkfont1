@@ -2,10 +2,15 @@
 
 import csv
 from pathlib import Path
+import math
 import sys
 from fontTools.ttLib import TTFont
 import numpy as np
 import freetype
+import pathops
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
 from scipy.ndimage import label, center_of_mass
 
 HERE = Path(__file__).resolve().parent
@@ -137,7 +142,76 @@ def fit(strokes, bounds, weight):
     return result
 
 
-def additions(font):
+# Only the two contacts already identified as defects. Other fitted overlaps
+# await reference-based review; intersecting bounding boxes alone are not a bug.
+VERIFIED_SEPARATE = {0x548A, 0x65FA}
+MIN_SIDE_BEARING = 22
+MIN_INK_GAP = 20  # units at the 1000-UPM design size
+
+
+def translated_path(recording, offset=0):
+    path = pathops.Path()
+    recording.replay(TransformPen(path.getPen(), (1, 0, 0, 1, offset, 0)))
+    return path
+
+
+def overlap(left, right):
+    return abs(pathops.op(left, right, pathops.PathOp.INTERSECTION).area)
+
+
+def separate_finished_components(left, right):
+    # Same .93 fitting, brush contours and stroke weights as the old build.
+    # Work with actual ink, not just stroke endpoints or the source boxes.
+    a = translated_path(brush_outline(left))
+    b = translated_path(brush_outline(right))
+    if overlap(a, b) == 0:
+        raise ValueError("Documented Kai contact no longer reproduced; re-review recipe")
+    left_room = math.floor(a.bounds[0] - MIN_SIDE_BEARING)
+    right_room = math.floor(1000 - MIN_SIDE_BEARING - b.bounds[2])
+    if min(left_room, right_room) < 0:
+        raise ValueError("Kai component already outside side-bearing guard")
+    # Scan from completely separated (or most separated allowed) backwards.
+    # The result is at least MIN_INK_GAP beyond the last observed contact.
+    maximum = left_room + right_room
+    first_touch = next(
+        (dx for dx in range(maximum, -1, -1)
+         if overlap(a, b.transform(translateX=dx)) > 0),
+        None,
+    )
+    if first_touch is None or first_touch + MIN_INK_GAP + 1 > maximum:
+        raise ValueError("Cannot separate finished Kai ink at existing bearings")
+    shift = first_touch + MIN_INK_GAP + 1
+    rmove = min(right_room, max(shift // 2, shift - left_room))
+    lmove = shift - rmove
+    after_a = a.transform(translateX=-lmove)
+    after_b = b.transform(translateX=rmove)
+    if overlap(after_a, after_b) > 0:
+        raise ValueError("Kai ink still touches after contour separation")
+    result = RecordingPen()
+    after_a.draw(result)
+    after_b.draw(result)
+    return result
+
+
+def charstring_program(outline):
+    pen = T2CharStringPen(1000, None)
+    outline.replay(pen)
+    return pen.getCharString().program
+
+
+def insert_regional_additions(current, proposed, previous_recipes, local_cmap, hk_cmap):
+    """Update only known old compound recordings; preserve independent drawings."""
+    for cp, drawing in proposed.items():
+        if local_cmap.get(cp) != hk_cmap[cp]:
+            continue
+        if cp not in current or (
+            cp in VERIFIED_SEPARATE
+            and charstring_program(current[cp]) == charstring_program(previous_recipes[cp])
+        ):
+            current[cp] = drawing
+
+
+def additions(font, *, repair_confirmed=True):
     lefts = left_masters()
     rights = stroke_designs(font)
     result = {}
@@ -146,7 +220,10 @@ def additions(font):
         assert font.getBestCmap()[cp] == row["hk_cid"]
         left = fit(lefts[row["left"]][1], row["left_box"], 0.76)
         right = fit(rights[row["right"]], row["right_box"], 0.85)
-        result[cp] = brush_outline(left + right)
+        if repair_confirmed and cp in VERIFIED_SEPARATE:
+            result[cp] = separate_finished_components(left, right)
+        else:
+            result[cp] = brush_outline(left + right)
     return result
 
 
