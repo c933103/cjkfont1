@@ -5,7 +5,7 @@ The baseline uses 24-bit ISO Open Font Format, fifth edition (OFF5). Each compat
 | Deployment | Files in this development release |
 | --- | --- |
 | Language-specific static CFF OTF | Named parts for HK Serif, KX Sans and Serif, and the six regional Kai studies. The complete current mappings of each face are preserved across its parts. |
-| Region-specific subset CFF OTF | HK Serif follows the fork’s HK subset plus the HK additions. KX subsets include the reviewed Kangxi selections. The six Kai studies contain their available regional drawings. |
+| Region-specific subset CFF OTF | HK Serif follows the fork’s HK subset plus the HK additions. KX subsets include the reviewed Kangxi selections, ASCII and CJK punctuation. The six Kai studies contain their available regional drawings. |
 | Per-weight OTC and static Super OTC | Static collections group the available regions and parts by design. The all-weight collection for the nine development faces currently has Regular only. The reviewed KX sets also have true multiweight collections. Static Sans Mono includes full Regular and Bold, per-weight collections and a combined Super OTC. |
 | Variable CFF2 OTF and variable TrueType TTF | KX Sans, KX Serif and KX Sans Mono each have full language-specific parts, regional subsets and a collection of full parts for each outline encoding. All fifteen KX selections use glyph IDs from the cloned Noto masters. Other characters retain the underlying regional defaults. |
 | Google Fonts distribution form | Regional weight-variable TrueType files named with the weight axis in brackets. These are downloadable font files. The project has not submitted these families to the Google Fonts catalog. |

@@ -10,10 +10,9 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont, TTCollection
 from fontTools.varLib.instancer import instantiateVariableFont
 
-from multipart import ROOT, RECIPES, collect, names, partition, selection, write
+from multipart import COMMON, ROOT, RECIPES, collect, partition, selection, write
 
 REVIEWED = set(map(ord, RECIPES["kx"]))
-COMMON = set(range(0x20, 0x7F)) | {0x3000, 0x3001, 0x3002}
 WEIGHTS = {
     100: "Thin",
     200: "ExtraLight",
@@ -102,7 +101,7 @@ def build(design, out):
     mono = design == "SansMono"
     base = "Sans" if mono else design
     title = "Sans Mono" if mono else design
-    family = "CJKFont1 " + title + " KX"
+    family = "CJKFont1 " + title + "-KX"
     for flavor, ext in (("OTF", "otf"), ("TTF", "ttf")):
         source = ROOT / base / "Variable" / flavor
         if mono:
@@ -145,7 +144,7 @@ def build(design, out):
                         write(
                             f,
                             out / "android" / design / "parts",
-                            family + " Android",
+                            family,
                             part,
                             ext,
                         )
@@ -170,7 +169,7 @@ def build(design, out):
                     gf = write(
                         f,
                         out / "google-fonts" / design,
-                        family + " GF Subset",
+                        family + " Subset",
                         part,
                         ext,
                         style,
@@ -181,10 +180,10 @@ def build(design, out):
                     with TTFont(small, recalcTimestamp=False) as f:
                         master = hb.Font(hb.Face(small.read_bytes()))
                         master.set_variations({"wght": weight})
-                        origins = {
-                            name: master.get_glyph_v_origin(gid)[1]
-                            for gid, name in enumerate(f.getGlyphOrder())
-                        }
+                        origins = [
+                            master.get_glyph_v_origin(gid)[1]
+                            for gid in range(len(f.getGlyphOrder()))
+                        ]
                         f = instantiateVariableFont(
                             f, {"wght": weight}, inplace=True, downgradeCFF2=True
                         )
@@ -192,7 +191,7 @@ def build(design, out):
                             vorg = f["VORG"]
                             vorg.VOriginRecords = {
                                 name: y
-                                for name, y in origins.items()
+                                for name, y in zip(f.getGlyphOrder(), origins, strict=True)
                                 if y != vorg.defaultVertOriginY
                             }
                         name = WEIGHTS[weight]

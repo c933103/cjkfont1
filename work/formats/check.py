@@ -48,6 +48,14 @@ def static(path, sources):
                         b = new.get_variation_glyph(cp, selector)
                         assert original.getGlyphName(a) == part.getGlyphName(b)
             assert found == set(target), source
+            if source.name == "CJKFont1SerifHK-Regular.otf":
+                local = set()
+                for file in (path / "SubsetOTF/Serif/HK").glob("*.otf"):
+                    with TTFont(file) as part:
+                        local.update(part.getBestCmap())
+                with TTFont(ROOT / "Serif/OTC/NotoSerifCJK-Regular.ttc", fontNumber=4) as upstream:
+                    additions = set(old) - set(upstream.getBestCmap())
+                assert additions <= local and set(map(ord, "ŋɐɔɛɪɵʃʊˆ")) <= local
 
 
 def shape(font, ch, language, direction):

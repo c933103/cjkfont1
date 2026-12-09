@@ -11,6 +11,7 @@ from fontTools.ttLib import TTCollection, TTFont
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RECIPES = json.loads((HERE.parent / "regular/regional.json").read_text())
+COMMON = set(range(0x20, 0x7F)) | {0x3000, 0x3001, 0x3002}
 REGIONS = ("JP", "KR", "SC", "TC", "HK", "KX")
 # Keep previously assigned characters in the same named part in every edition.
 CORE = set()
@@ -129,10 +130,12 @@ def static(source_dir, out):
         if design == "Kai":
             local = set(original)
         elif region == "KX":
-            local = set(map(ord, RECIPES["kx"]))
+            local = COMMON | set(map(ord, RECIPES["kx"]))
         else:
             with TTFont(ROOT / "Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf") as hk:
-                local = set(hk.getBestCmap()) | set(map(ord, RECIPES["hk"]))
+                local = set(hk.getBestCmap())
+            with TTFont(ROOT / "Serif/OTC/NotoSerifCJK-Regular.ttc", fontNumber=4) as upstream:
+                local.update(set(original) - set(upstream.getBestCmap()))
         for label, cps in (
             ("OTF", set(original)),
             ("SubsetOTF", local & set(original)),

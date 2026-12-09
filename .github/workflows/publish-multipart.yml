@@ -2,7 +2,7 @@ name: Publish named multipart fonts
 on:
   push:
     branches: [main]
-    paths: ['work/formats/revision.txt']
+    paths: ['work/formats/revision.txt', 'work/formats/multipart.py', 'work/formats/variable.py']
   workflow_run:
     workflows: ['Publish Regular fonts']
     types: [completed]
@@ -12,7 +12,7 @@ permissions:
   contents: read
 concurrency:
   group: cjkfont1-multipart-publication
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -34,6 +34,7 @@ jobs:
             /Sans/LICENSE
             /Serif/LICENSE
             /Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
             /Sans/Variable/OTF/NotoSansCJKhk-VF.otf
             /Sans/Variable/TTF/NotoSansCJKhk-VF.ttf
             /Sans/Variable/OTF/Mono/NotoSansMonoCJKhk-VF.otf
