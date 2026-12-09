@@ -1,0 +1,111 @@
+name: Publish named multipart fonts
+on:
+  push:
+    branches: [main]
+    paths: ['work/formats/revision.txt']
+  workflow_run:
+    workflows: ['Publish Regular fonts']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cjkfont1-multipart-publication
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [static, Sans, Serif, SansMono, bitmap]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/formats/
+            /work/regular/requirements.txt
+            /work/regular/regional.json
+            /work/regular/release/
+            /Sans/LICENSE
+            /Serif/LICENSE
+            /Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+            /Sans/Variable/OTF/NotoSansCJKhk-VF.otf
+            /Sans/Variable/TTF/NotoSansCJKhk-VF.ttf
+            /Sans/Variable/OTF/Mono/NotoSansMonoCJKhk-VF.otf
+            /Sans/Variable/TTF/Mono/NotoSansMonoCJKhk-VF.ttf
+            /Sans/Mono/NotoSansMonoCJKhk-Regular.otf
+            /Sans/Mono/NotoSansMonoCJKhk-Bold.otf
+            /Serif/Variable/OTF/NotoSerifCJKhk-VF.otf
+            /Serif/Variable/TTF/NotoSerifCJKhk-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify deployment files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          set -eu
+          script=work/formats
+          version=$(cat work/regular/release/version.txt)
+          revision=$(cat "$script/revision.txt")
+          python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 freetype-py==2.5.1
+          case "$KIND" in
+            static)
+              mkdir -p input
+              archive="CJKFont1-Regular-$version-Compatibility-OTF.zip"
+              gh release download "v$version" -p "$archive" -p SHA256SUMS --dir input
+              (cd input && sha256sum -c --ignore-missing SHA256SUMS && unzip -q "$archive")
+              python "$script/multipart.py" static build input
+              python "$script/check.py" static build input
+              ;;
+            bitmap)
+              python "$script/bitmap.py" build
+              python "$script/check.py" bitmap build
+              ;;
+            *)
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq woff2 libwoff-dev
+              g++ -O2 -Wall -Wextra -Werror "$script/decode_collection.cc" -lwoff2dec -o "$RUNNER_TEMP/cjkfont1-decode"
+              export PATH="$RUNNER_TEMP:$PATH"
+              python "$script/variable.py" "$KIND" build
+              python "$script/check.py" "$KIND" build
+              ;;
+          esac
+          python "$script/package.py" "$KIND" build dist "$version" "$revision"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multipart-${{ matrix.kind }}
+          path: dist/*.zip
+          compression-level: 0
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/regular/release/version.txt
+            /work/formats/revision.txt
+            /work/formats/publish.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: multipart-*
+          merge-multiple: true
+          path: dist
+      - name: Attach verified parts to the versioned GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python work/formats/publish.py dist
