@@ -4,6 +4,8 @@ Download the fork’s single-face 24-bit OFF5 fonts and named multipart compatib
 
 See the [coverage report and drawing sources](work/coverage/README.md) for per-face Han counts, historical checks and the remaining gaps in [v0.102](https://github.com/c933103/cjkfont1/releases/tag/v0.102). The [repertoire audit](work/reports/README.md) also measures IICore, radicals, strokes and historical scripts.
 
+The [expanded original regional editions](work/noto-regions/README.md) cover JP, KR, SC, TC and HK across Sans, Serif and Sans Mono. The [v0.103 downloads and per-face coverage](https://github.com/c933103/cjkfont1/releases/tag/v0.103) include the complete static weight sets and variable fonts.
+
 ## Upstream Noto CJK fonts
 
 Download individual fonts from the download guides for [Noto Sans CJK](https://github.com/googlefonts/noto-cjk/tree/main/Sans#downloading-noto-sans-cjk) or [Noto Serif CJK](https://github.com/googlefonts/noto-cjk/tree/main/Serif#downloading-noto-serif-cjk) or look in [Releases](https://github.com/googlefonts/noto-cjk/releases)

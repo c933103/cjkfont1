@@ -58,12 +58,14 @@ def metric_header(old, count, limits):
     return old[:10] + struct.pack(">Hhhh", *limits) + old[18:34] + struct.pack(">I", count)
 
 
-def export(out, base, compat, outlines, original_count, extras, gap):
+def export(out, base, compat, outlines, original_count, extras, gap, *, name_table=None, gsub_table=None):
     count = len(outlines.offsets) - 1 + gap
     if not 0 < count <= 0xFFFFFF:
         raise ValueError(f"Glyph count outside the 24-bit range: {count}")
     tables = {tag: base.reader[tag] for tag in ("BASE", "GDEF", "GPOS", "GSUB", "post") if tag in base}
     tables["OS/2"] = compat.reader["OS/2"]
+    if gsub_table is not None:
+        tables["GSUB"] = gsub_table
     # Existing layout uses the original GIDs. Keep these stable; append new
     # glyphs after them. Only the capacity test inserts empty, unencoded slots.
     names = base.getGlyphOrder().copy()
@@ -101,7 +103,7 @@ def export(out, base, compat, outlines, original_count, extras, gap):
     for rec in list(name.names):
         if rec.nameID in values:
             name.setName(values[rec.nameID], rec.nameID, rec.platformID, rec.platEncID, rec.langID)
-    tables["name"] = name.compile(compiler)
+    tables["name"] = name.compile(compiler) if name_table is None else name_table
     # OFF 5 uses the uppercase tags. MAXP's glyph count is uint24; the
     # extended metric headers store their counts as uint32.
     tables["MAXP"] = (struct.pack(">I", 0x10000) + count.to_bytes(3, "big") +

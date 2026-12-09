@@ -1,0 +1,197 @@
+name: Publish expanded original regional fonts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['work/noto-regions/**', '.github/workflows/publish-noto-regions.yml']
+permissions:
+  contents: read
+concurrency:
+  group: noto-regions-0.103
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+  tag: v0.103
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: work/noto-regions
+      - id: plan
+        run: echo "matrix=$(jq -c . work/noto-regions/matrix.json)" >> "$GITHUB_OUTPUT"
+      - name: Open the prerelease draft
+        run: |
+          title='CJKFont1 0.103 — expanded original Noto regional editions'
+          if gh release view "$tag" --json isDraft > "$RUNNER_TEMP/existing"; then
+            jq -e '.isDraft' "$RUNNER_TEMP/existing"
+            gh release edit "$tag" --target "$GITHUB_SHA" --title "$title" --notes-file work/noto-regions/release-notes.md
+          else
+            gh release create "$tag" --draft --prerelease --target "$GITHUB_SHA" --title "$title" --notes-file work/noto-regions/release-notes.md
+          fi
+  masters:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {style: Sans, base: Sans}
+          - {style: Serif, base: Serif}
+          - {style: SansMono, base: Sans}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/noto-regions/
+            /work/formats/
+            /work/regular/
+            /${{ matrix.base }}/OTC/Noto${{ matrix.base }}CJK-Regular.ttc
+            /${{ matrix.base }}/Variable/TTF/*hk-VF.ttf
+            /${{ matrix.base }}/Variable/TTF/Mono/*hk-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 skia-pathops==0.9.2
+      - run: python work/noto-regions/masters.py "${{ matrix.style }}" masters
+      - uses: actions/upload-artifact@v4
+        with:
+          name: masters-${{ matrix.style }}
+          path: masters/
+          retention-days: 4
+  package:
+    needs: [prepare, masters]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/noto-regions/
+            /work/formats/
+            /work/coverage/
+            /work/regular/
+            /${{ matrix.base }}/LICENSE
+            /${{ matrix.base }}/OTC/Noto${{ matrix.base }}CJK-${{ matrix.weight }}.ttc
+            /${{ matrix.base }}/SubsetOTF/*/*-Regular.otf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 skia-pathops==0.9.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: masters-${{ matrix.style }}
+          path: masters
+      - if: matrix.weight == 'Variable'
+        run: git sparse-checkout add '/${{ matrix.base }}/Variable/'
+      - if: matrix.weight == 'Variable' && matrix.style != 'SansMono'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq woff2 libwoff-dev
+          g++ -O2 -Wall work/formats/decode_collection.cc -lwoff2dec -o "$RUNNER_TEMP/cjkfont1-decode"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - if: matrix.style == 'Serif' && matrix.weight == 'Regular'
+        run: |
+          gh release download v0.102 -p CJKFont1-0.102-Compatibility-OTF.zip -p SHA256SUMS --dir prior
+          (cd prior && sha256sum -c --ignore-missing SHA256SUMS && unzip -q '*.zip' 'CJKFont1SerifHK-Regular.otf')
+      - name: Build and check all five regional editions
+        run: python -u work/noto-regions/release_fonts.py "${{ matrix.style }}" "${{ matrix.weight }}" masters workdir dist --prior prior/CJKFont1SerifHK-Regular.otf
+      - name: Upload the verified fonts to the draft
+        run: |
+          gh release upload "$tag" dist/*.xz --clobber
+          mkdir audit
+          cp dist/*.json audit/
+          (cd dist && sha256sum *.xz) > 'audit/${{ matrix.style }}-${{ matrix.weight }}.sha256'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ matrix.style }}-${{ matrix.weight }}
+          path: audit/
+          retention-days: 4
+  super:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        style: [Sans, Serif]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/noto-regions/
+            /work/formats/
+            /work/regular/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0
+      - name: Assemble shared-table collections
+        run: |
+          gh release download "$tag" -p 'CJKFont1-0.103-${{ matrix.style }}-*.ttc.xz' --dir input
+          if [ '${{ matrix.style }}' = Sans ]; then
+            gh release download "$tag" -p 'CJKFont1-0.103-SansMono-*.ttc.xz' --dir input
+          fi
+          python work/noto-regions/super.py "${{ matrix.style }}" input dist
+          gh release upload "$tag" dist/*.xz --clobber
+          (cd dist && sha256sum *.xz) > '${{ matrix.style }}-Super.sha256'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ matrix.style }}-Super
+          path: '*.sha256'
+          retention-days: 4
+  publish:
+    needs: super
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/noto-regions/
+            /work/formats/
+            /work/regular/
+            /work/coverage/
+            /Sans/OTC/NotoSansCJK-Regular.ttc
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 reportlab==4.4.9
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audit-*
+          merge-multiple: true
+          path: audit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: masters-*
+          path: sources
+      - name: Audit the published matrix and prepare glyph proofs
+        run: |
+          gh release download v0.102 -p CJKFont1-0.102-Compatibility-OTF.zip -p SHA256SUMS --dir prior
+          (cd prior && sha256sum -c --ignore-missing SHA256SUMS && unzip -q '*.zip' '*.otf')
+          python work/noto-regions/audit.py audit prior dist
+          python work/noto-regions/region_proof.py sources dist/Glyph-proofs.pdf
+          (cat audit/*.sha256; cd dist && sha256sum *.csv *.tsv *.pdf) | sort -k2 > dist/SHA256SUMS
+          gh release upload "$tag" dist/* --clobber
+      - name: Verify every remote asset digest and publish
+        run: |
+          rid=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name=="v0.103") | .id')
+          test -n "$rid"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$rid/assets?per_page=100" --jq '.[] | (.digest | sub("^sha256:"; "")) + "  " + .name' | sort -k2 > remote.sha256
+          (cat dist/SHA256SUMS; cd dist && sha256sum SHA256SUMS) | sort -k2 > expected.sha256
+          diff -u expected.sha256 remote.sha256
+          gh release edit "$tag" --draft=false --prerelease

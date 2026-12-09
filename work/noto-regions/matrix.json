@@ -1,0 +1,99 @@
+{
+  "include": [
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Thin"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Light"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "DemiLight"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Regular"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Medium"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Bold"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Black"
+    },
+    {
+      "style": "Sans",
+      "base": "Sans",
+      "weight": "Variable"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "ExtraLight"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "Light"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "Regular"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "Medium"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "SemiBold"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "Bold"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "Black"
+    },
+    {
+      "style": "Serif",
+      "base": "Serif",
+      "weight": "Variable"
+    },
+    {
+      "style": "SansMono",
+      "base": "Sans",
+      "weight": "Regular"
+    },
+    {
+      "style": "SansMono",
+      "base": "Sans",
+      "weight": "Bold"
+    },
+    {
+      "style": "SansMono",
+      "base": "Sans",
+      "weight": "Variable"
+    }
+  ]
+}
