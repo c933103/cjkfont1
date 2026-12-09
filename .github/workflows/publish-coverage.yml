@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: coverage-edition
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
@@ -38,6 +38,8 @@ jobs:
           base=CJKFont1-Regular-0.101-Compatibility-OTF.zip
           gh release download v0.101 -p "$base" -p SHA256SUMS --dir input
           (cd input && sha256sum -c --ignore-missing SHA256SUMS && unzip -q "$base")
+          gh release download v0.101 -p 'CJKFont1-0.101-r1-*-KX-Variable-*.zip' -p Multipart-r1-SHA256SUMS --dir input
+          (cd input && sha256sum -c --ignore-missing Multipart-r1-SHA256SUMS)
           python -u work/coverage/build_release.py input build dist
       - name: Publish the verified files on GitHub Releases
         if: github.ref == 'refs/heads/main'
