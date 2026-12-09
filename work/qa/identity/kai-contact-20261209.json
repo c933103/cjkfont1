@@ -7,934 +7,1476 @@
   "same_outline_recipes": 132,
   "faces": {
     "JP": {
-      "咊": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            0
-          ],
-          "candidate": [
-            6,
-            0
-          ],
-          "noto_reference": [
-            1,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            3,
-            1
-          ],
-          "candidate": [
-            4,
-            0
-          ],
-          "noto_reference": [
-            2,
-            0
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            3,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
+      "咊": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              4,
+              0,
+              4
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              3,
+              1,
+              3
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 44,
+            "raw_extra_ink_islands": 8
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 5
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ],
-      "旺": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            1
-          ],
-          "candidate": [
-            5,
-            0
-          ],
-          "noto_reference": [
-            3,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            2,
-            2
-          ],
-          "candidate": [
-            3,
-            0
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
+      },
+      "旺": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              2,
+              1,
+              4
+            ],
+            "candidate": [
+              3,
+              2,
+              3
+            ],
+            "noto_reference": [
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              2,
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 27,
+            "raw_extra_ink_islands": 1
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ]
+      }
     },
     "KR": {
-      "咊": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            0
-          ],
-          "candidate": [
-            6,
-            0
-          ],
-          "noto_reference": [
-            1,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            3,
-            1
-          ],
-          "candidate": [
-            4,
-            0
-          ],
-          "noto_reference": [
-            2,
-            0
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            3,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
+      "咊": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              4,
+              0,
+              4
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              3,
+              1,
+              3
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 44,
+            "raw_extra_ink_islands": 8
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 5
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ],
-      "旺": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            1
-          ],
-          "candidate": [
-            5,
-            0
-          ],
-          "noto_reference": [
-            3,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            2,
-            2
-          ],
-          "candidate": [
-            3,
-            0
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
+      },
+      "旺": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              2,
+              1,
+              4
+            ],
+            "candidate": [
+              3,
+              2,
+              3
+            ],
+            "noto_reference": [
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              2,
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 27,
+            "raw_extra_ink_islands": 1
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ]
+      }
     },
     "SC": {
-      "咊": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            0
-          ],
-          "candidate": [
-            6,
-            0
-          ],
-          "noto_reference": [
-            1,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            3,
-            1
-          ],
-          "candidate": [
-            4,
-            0
-          ],
-          "noto_reference": [
-            2,
-            0
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            3,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
+      "咊": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              4,
+              0,
+              4
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              3,
+              1,
+              3
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 44,
+            "raw_extra_ink_islands": 8
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 5
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ],
-      "旺": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            1
-          ],
-          "candidate": [
-            5,
-            0
-          ],
-          "noto_reference": [
-            3,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            2,
-            2
-          ],
-          "candidate": [
-            3,
-            0
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
+      },
+      "旺": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              2,
+              1,
+              4
+            ],
+            "candidate": [
+              3,
+              2,
+              3
+            ],
+            "noto_reference": [
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              2,
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 27,
+            "raw_extra_ink_islands": 1
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ]
+      }
     },
     "TC": {
-      "咊": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            0
-          ],
-          "candidate": [
-            6,
-            0
-          ],
-          "noto_reference": [
-            1,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            3,
-            1
-          ],
-          "candidate": [
-            4,
-            0
-          ],
-          "noto_reference": [
-            2,
-            0
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            3,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
+      "咊": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              4,
+              0,
+              4
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              3,
+              1,
+              3
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 44,
+            "raw_extra_ink_islands": 8
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 5
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ],
-      "旺": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            1
-          ],
-          "candidate": [
-            5,
-            0
-          ],
-          "noto_reference": [
-            3,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            2,
-            2
-          ],
-          "candidate": [
-            3,
-            0
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
+      },
+      "旺": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              2,
+              1,
+              4
+            ],
+            "candidate": [
+              3,
+              2,
+              3
+            ],
+            "noto_reference": [
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              2,
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 27,
+            "raw_extra_ink_islands": 1
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ]
+      }
     },
     "HK": {
-      "咊": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            0
-          ],
-          "candidate": [
-            6,
-            0
-          ],
-          "noto_reference": [
-            1,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            3,
-            1
-          ],
-          "candidate": [
-            4,
-            0
-          ],
-          "noto_reference": [
-            2,
-            0
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            3,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            1
-          ],
-          "noto_reference": [
-            2,
-            1
-          ]
+      "咊": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              4,
+              0,
+              4
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              3,
+              1,
+              3
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              1,
+              2
+            ],
+            "noto_reference": [
+              2,
+              1,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 44,
+            "raw_extra_ink_islands": 8
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 5
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ],
-      "旺": [
-        {
-          "ppem": 24,
-          "prior": [
-            4,
-            1
-          ],
-          "candidate": [
-            5,
-            0
-          ],
-          "noto_reference": [
-            3,
-            0
-          ]
-        },
-        {
-          "ppem": 32,
-          "prior": [
-            2,
-            2
-          ],
-          "candidate": [
-            3,
-            0
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 48,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 96,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 192,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
-        },
-        {
-          "ppem": 384,
-          "prior": [
-            1,
-            3
-          ],
-          "candidate": [
-            2,
-            2
-          ],
-          "noto_reference": [
-            2,
-            2
-          ]
+      },
+      "旺": {
+        "base_origin": [
+          {
+            "ppem": 24,
+            "prior": [
+              2,
+              1,
+              4
+            ],
+            "candidate": [
+              3,
+              2,
+              3
+            ],
+            "noto_reference": [
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "ppem": 32,
+            "prior": [
+              2,
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 48,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 96,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 192,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "ppem": 384,
+            "prior": [
+              1,
+              3,
+              1
+            ],
+            "candidate": [
+              2,
+              2,
+              2
+            ],
+            "noto_reference": [
+              2,
+              2,
+              2
+            ]
+          }
+        ],
+        "phases": {
+          "24": {
+            "substantial_shape_pass": 27,
+            "raw_extra_ink_islands": 1
+          },
+          "32": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "36": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "40": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "48": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "64": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          },
+          "96": {
+            "substantial_shape_pass": 64,
+            "raw_extra_ink_islands": 0
+          }
         }
-      ]
+      }
+    }
+  },
+  "off5_roundtrip": {
+    "JP": {
+      "harfbuzz": "15.0.0",
+      "glyphs": 144,
+      "changed_geometry_xor": {
+        "咊": 0.0,
+        "旺": 0.0
+      }
+    },
+    "KR": {
+      "harfbuzz": "15.0.0",
+      "glyphs": 144,
+      "changed_geometry_xor": {
+        "咊": 0.0,
+        "旺": 0.0
+      }
+    },
+    "SC": {
+      "harfbuzz": "15.0.0",
+      "glyphs": 159,
+      "changed_geometry_xor": {
+        "咊": 0.0,
+        "旺": 0.0
+      }
+    },
+    "TC": {
+      "harfbuzz": "15.0.0",
+      "glyphs": 179,
+      "changed_geometry_xor": {
+        "咊": 0.0,
+        "旺": 0.0
+      }
+    },
+    "HK": {
+      "harfbuzz": "15.0.0",
+      "glyphs": 190,
+      "changed_geometry_xor": {
+        "咊": 0.0,
+        "旺": 0.0
+      }
     }
   }
 }

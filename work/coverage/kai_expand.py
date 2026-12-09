@@ -146,7 +146,15 @@ def fit(strokes, bounds, weight):
 # await reference-based review; intersecting bounding boxes alone are not a bug.
 VERIFIED_SEPARATE = {0x548A, 0x65FA}
 MIN_SIDE_BEARING = 22
-MIN_INK_GAP = 20  # units at the 1000-UPM design size
+# Two contextual drawing corrections: reinforce the counter-closing horizontals
+# on the left; retain diagonals except for the identified 禾 join. The .98 fit
+# for 咊 clears the taller gap without reducing the em or the guarded bearings.
+CONTACT_PROFILES = {
+    # (left horizontal strength, right joining strength, x fit, ink gap, right share)
+    0x65FA: (1.60, 1.50, 1.00, 48, .55),
+    0x548A: (1.60, 1.50, .98, 38, .55),
+}
+RIGHT_JOIN_STROKES = {0x65FA: {"h"}, 0x548A: {"na", "h", "needle"}}
 
 
 def translated_path(recording, offset=0):
@@ -159,29 +167,35 @@ def overlap(left, right):
     return abs(pathops.op(left, right, pathops.PathOp.INTERSECTION).area)
 
 
-def separate_finished_components(left, right):
+def scale_component_x(path, factor):
+    center = (path.bounds[0] + path.bounds[2]) / 2
+    return path.transform(scaleX=factor, translateX=center * (1 - factor))
+
+
+def separate_finished_components(left, right, *, x_fit=1.0, gap=20, right_share=.5):
     # Same .93 fitting, brush contours and stroke weights as the old build.
     # Work with actual ink, not just stroke endpoints or the source boxes.
     a = translated_path(brush_outline(left))
     b = translated_path(brush_outline(right))
     if overlap(a, b) == 0:
         raise ValueError("Documented Kai contact no longer reproduced; re-review recipe")
+    a, b = (scale_component_x(part, x_fit) for part in (a, b))
     left_room = math.floor(a.bounds[0] - MIN_SIDE_BEARING)
     right_room = math.floor(1000 - MIN_SIDE_BEARING - b.bounds[2])
     if min(left_room, right_room) < 0:
         raise ValueError("Kai component already outside side-bearing guard")
     # Scan from completely separated (or most separated allowed) backwards.
-    # The result is at least MIN_INK_GAP beyond the last observed contact.
+    # The result is at least the requested gap beyond the last observed contact.
     maximum = left_room + right_room
     first_touch = next(
         (dx for dx in range(maximum, -1, -1)
          if overlap(a, b.transform(translateX=dx)) > 0),
         None,
     )
-    if first_touch is None or first_touch + MIN_INK_GAP + 1 > maximum:
+    if first_touch is None or first_touch + gap + 1 > maximum:
         raise ValueError("Cannot separate finished Kai ink at existing bearings")
-    shift = first_touch + MIN_INK_GAP + 1
-    rmove = min(right_room, max(shift // 2, shift - left_room))
+    shift = first_touch + gap + 1
+    rmove = min(right_room, max(int(shift * right_share), shift - left_room))
     lmove = shift - rmove
     after_a = a.transform(translateX=-lmove)
     after_b = b.transform(translateX=rmove)
@@ -221,7 +235,14 @@ def additions(font, *, repair_confirmed=True):
         left = fit(lefts[row["left"]][1], row["left_box"], 0.76)
         right = fit(rights[row["right"]], row["right_box"], 0.85)
         if repair_confirmed and cp in VERIFIED_SEPARATE:
-            result[cp] = separate_finished_components(left, right)
+            l_str, r_str, x_fit, gap, right_share = CONTACT_PROFILES[cp]
+            left = [(kind, points, width * (l_str if kind == "h" else 1))
+                    for kind, points, width in left]
+            right = [(kind, points, width * (r_str if kind in RIGHT_JOIN_STROKES[cp] else 1))
+                     for kind, points, width in right]
+            result[cp] = separate_finished_components(
+                left, right, x_fit=x_fit, gap=gap, right_share=right_share
+            )
         else:
             result[cp] = brush_outline(left + right)
     return result
