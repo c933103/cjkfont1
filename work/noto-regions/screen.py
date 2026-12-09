@@ -105,7 +105,15 @@ def main():
             m.contours.cache_clear()
         # The Serif reference supplies an independent structure check. Each native
         # face also needs its own geometry and raster result.
-        keep = set.union(*accepted.values()) & accepted["Serif", "HK"]
+        serif = set.union(*(accepted["Serif", r] for r in REGIONS))
+        for (s, r), values in accepted.items():
+            if s != "Serif":
+                accepted[s, r] = {
+                    cp
+                    for cp in values
+                    if cp in serif or (checks[cp, s, r][0] >= 0.94 and checks[cp, s, r][1] >= 0.90)
+                }
+        keep = set.union(*accepted.values())
         with a.out.open("w") as f:
             wr = csv.DictWriter(
                 f, fieldnames=FIELDS + ["faces"], delimiter="\t", lineterminator="\n"

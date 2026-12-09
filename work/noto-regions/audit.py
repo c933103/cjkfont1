@@ -18,6 +18,7 @@ def main(reports, prior, dest):
         previous.update(hb.Face(p.read_bytes()).unicodes)
     rows = []
     additions = {}
+    missing_groups = {}
     for style in STYLES:
         data = collection(style).read_bytes()
         for weight in [*WEIGHTS[style], "Variable"]:
@@ -37,6 +38,8 @@ def main(reports, prior, dest):
                 }
                 new = past | growth
                 released.update(new)
+                key = (style, r, frozenset(allowed - new))
+                missing_groups.setdefault(key, []).append(weight)
                 assert len(new) == e["total_nominal"] and len(new & allowed) == e["released_han"]
                 assert set(int(cp, 16) for cp in e["added_han"]) == (new - orig) & allowed
                 if weight == "Regular":
@@ -78,6 +81,29 @@ def main(reports, prior, dest):
             ]
         )
         writer.writerows(rows)
+    missing_groups["All", "All", frozenset(allowed - new)] = ["union"]
+    with (dest / "MISSING-HAN.csv").open("w") as f:
+        writer = csv.writer(f)
+        writer.writerow(["family", "region", "weights", "first_missing", "last_missing", "count"])
+        for (style, region, missing), weights in missing_groups.items():
+            ordered = sorted(missing)
+            if not ordered:
+                continue
+            first = last = ordered[0]
+            for cp in ordered[1:] + [None]:
+                if cp != last + 1:
+                    writer.writerow(
+                        [
+                            style,
+                            region,
+                            " ".join(weights),
+                            f"U+{first:04X}",
+                            f"U+{last:04X}",
+                            last - first + 1,
+                        ]
+                    )
+                    first = cp
+                last = cp
     with (dest / "ADDED-HAN.tsv").open("w") as f:
         writer = csv.writer(f, delimiter="\t")
         writer.writerow(["codepoint", "already_in_v0.102_union", *STYLES])
