@@ -1,15 +1,21 @@
 {
   "8": {
+    "optical_outlier_glyphs": 0,
+    "insufficient_peer_groups": 48,
     "composed": 372,
     "standalone": 50,
     "total": 422
   },
   "10": {
+    "optical_outlier_glyphs": 1,
+    "insufficient_peer_groups": 48,
     "composed": 372,
     "standalone": 50,
     "total": 422
   },
   "12": {
+    "optical_outlier_glyphs": 1,
+    "insufficient_peer_groups": 48,
     "composed": 372,
     "standalone": 50,
     "total": 422
