@@ -1,6 +1,6 @@
 # CJKFont1 fonts
 
-Download the fork’s single-face 24-bit OFF5 fonts and named multipart compatibility editions from [CJKFont1 Releases](https://github.com/c933103/cjkfont1/releases). The [format guide](work/formats/README.md) lists the static, variable and collection downloads, the 8, 10 and 12 px bitmap editions, and the glyph coverage of each development build. [Project tracker](https://github.com/c933103/cjkfont1/issues/1)
+Download the fork’s single-face 24-bit OFF5 fonts and named multipart compatibility editions from [CJKFont1 Releases](https://github.com/c933103/cjkfont1/releases). The [format guide](work/formats/README.md) lists the static, variable and collection downloads and the glyph coverage of each development build. [CJKFont1 Pixel](work/formats/grids/README.md) is a separate typeface drawn specifically for 8, 10 and 12 px, with native bitmap and outline downloads. [Project tracker](https://github.com/c933103/cjkfont1/issues/1)
 
 ## Upstream Noto CJK fonts
 
