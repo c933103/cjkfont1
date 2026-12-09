@@ -116,14 +116,14 @@ def pixel_outliers(samples, size):
     return findings, insufficient
 
 
-def check(archive, out):
+def check(archive, out, components=ROOT/"work/coverage/pixel-components.txt"):
     with (ROOT / "work/coverage/pixel-hk.tsv").open() as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     result = {}
     all_findings = []
     measured = []
     with ZipFile(archive) as bundle:
-        for size, parts in designs().items():
+        for size, parts in designs(components).items():
             actual = {}
             for n in bundle.namelist():
                 if n.startswith(f"{size}px/HK/") and n.endswith(".bdf"):
@@ -203,7 +203,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--components",type=Path,default=ROOT/"work/coverage/pixel-components.txt",help="Use the component source from the corresponding release tag")
     a = p.parse_args()
-    s = json.dumps(check(a.archive, a.out.parent), indent=2)
+    s = json.dumps(check(a.archive, a.out.parent, a.components), indent=2)
     a.out.write_text(s + "\n")
     print(s)

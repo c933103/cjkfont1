@@ -22,9 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: work/noto-regions
+          sparse-checkout: |
+            work/noto-regions
+            tools
       - id: plan
         run: echo "matrix=$(jq -c . work/noto-regions/matrix.json)" >> "$GITHUB_OUTPUT"
+      - name: Verify target structure and both donor operands
+        run: |
+          python tools/check_glyph_identity.py fetch-sources inputs
+          python tools/check_glyph_identity.py structure inputs/IDS.TXT inputs/cjkvi-ids.txt identity --enforce
       - name: Open the prerelease draft
         run: |
           title='CJKFont1 0.103 — expanded original Noto regional editions'

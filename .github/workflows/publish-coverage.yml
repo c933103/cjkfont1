@@ -2,7 +2,7 @@ name: Publish glyph coverage edition
 on:
   push:
     branches: [main]
-    paths: ['work/coverage/**', '.github/workflows/publish-coverage.yml']
+    paths: ['work/coverage/version.txt']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /tools/
             /work/coverage/
             /work/regular/
             /work/formats/
@@ -41,6 +42,10 @@ jobs:
           gh release download v0.101 -p 'CJKFont1-0.101-r1-*-KX-Variable-*.zip' -p Multipart-r1-SHA256SUMS --dir input
           (cd input && sha256sum -c --ignore-missing Multipart-r1-SHA256SUMS)
           python -u work/coverage/build_release.py input build dist
+      - name: Verify identifying marks in the exported native pixel archive
+        run: |
+          archive="dist/CJKFont1-$(cat work/coverage/version.txt)-Pixel-8-10-12.zip"
+          python tools/check_glyph_identity.py pixel "$archive" identity --enforce
       - name: Publish the verified files on GitHub Releases
         if: github.ref == 'refs/heads/main'
         env:

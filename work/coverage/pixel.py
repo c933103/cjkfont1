@@ -13,9 +13,9 @@ sys.path.insert(0, str(HERE.parent / "formats"))
 from bitmap import main as make_fonts
 
 
-def designs():
+def designs(source=HERE / "pixel-components.txt"):
     result = {n: {} for n in (8, 10, 12)}
-    for line in (HERE / "pixel-components.txt").read_text().splitlines():
+    for line in source.read_text().splitlines():
         if not line or line.startswith("#"):
             continue
         key, *commands = line.split("|")

@@ -82,7 +82,9 @@ jobs:
         run: |
           gh release download v0.102 --pattern CJKFont1-0.102-Pixel-8-10-12.zip --pattern SHA256SUMS --dir pixel
           (cd pixel && sha256sum -c --ignore-missing SHA256SUMS)
-          python tools/check_pixel_fit.py pixel/CJKFont1-0.102-Pixel-8-10-12.zip output/pixel.json
+          git fetch --depth 1 origin tag v0.102
+          git show v0.102:work/coverage/pixel-components.txt > pixel/v0.102-components.txt
+          python tools/check_pixel_fit.py pixel/CJKFont1-0.102-Pixel-8-10-12.zip output/pixel.json --components pixel/v0.102-components.txt
       - uses: actions/upload-artifact@v4
         with:
           name: component-review

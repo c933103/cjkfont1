@@ -1,0 +1,20 @@
+{
+  "8": {
+    "mapped": 422,
+    "with_diagnostic": 144,
+    "feature_checks": 162,
+    "failures": 0
+  },
+  "10": {
+    "mapped": 422,
+    "with_diagnostic": 144,
+    "feature_checks": 162,
+    "failures": 0
+  },
+  "12": {
+    "mapped": 422,
+    "with_diagnostic": 144,
+    "feature_checks": 162,
+    "failures": 0
+  }
+}

@@ -4,6 +4,8 @@ Every assembled glyph gets geometry checks in its final coordinate system. Human
 
 The planning scope has eight modern styles with six regional or historical defaults, three archaic-looking styles with regional applicability still open, nine seal traditions/periods/forms, and separately designed 8, 10 and 12 px pixel fonts with size-dependent regional differences. At the Unicode 18 target of 102,999 Han, even one edition per archaic style and pixel size gives 6,488,937 character/edition combinations. Named weights, packaging formats and shared outlines have their own technical tests.
 
+[Character identity checks](identity/README.md) test the source structure and identifying strokes in the exported glyphs. See the 8 px water-radical correction and the limits of the outline checks.
+
 ## Check every composition
 
 - Compare each part with positional contours from the same regional design at the same weight. Measure effective stroke width (twice the filled area divided by contour perimeter), the balance between the two parts and local contour deformation. Matched control points help detect a damaged internal stroke even when the outer bounds and total ink are unchanged.

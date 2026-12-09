@@ -1,0 +1,78 @@
+name: Verify character identity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/glyph-identity.yml'
+      - 'tools/*glyph_identity.py'
+      - 'tools/check_outline_counters.py'
+      - 'tools/build_pixel_identity_candidate.py'
+      - 'tools/check_pixel_fit.py'
+      - 'work/coverage/pixel*'
+      - 'work/formats/grids/**'
+      - 'work/noto-regions/recipes.tsv'
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /work/regular/
+            /work/coverage/
+            /work/formats/
+            /work/noto-regions/recipes.tsv
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Serif/LICENSE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 Pillow==12.0.0 freetype-py==2.5.1 uharfbuzz==0.57.0
+      - run: python tools/test_glyph_identity.py
+      - run: python tools/check_glyph_identity.py fetch-sources inputs
+      - run: python tools/check_glyph_identity.py structure inputs/IDS.TXT inputs/cjkvi-ids.txt reports/structure --enforce
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.102 -p CJKFont1-0.102-Pixel-8-10-12.zip -p SHA256SUMS --dir released
+          (cd released && sha256sum -c --ignore-missing SHA256SUMS)
+          python tools/check_glyph_identity.py pixel released/CJKFont1-0.102-Pixel-8-10-12.zip reports/published
+      - run: python tools/build_pixel_identity_candidate.py candidate
+      - run: python tools/check_glyph_identity.py pixel candidate/pixel-candidate.zip reports/candidate --enforce
+      - run: python tools/check_pixel_fit.py candidate/pixel-candidate.zip reports/candidate/pixel-fit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glyph-identity-reports
+          path: reports/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-native-pixel-candidate
+          path: candidate/pixel-candidate.zip
+  published-outline-counters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            work/noto-regions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install freetype-py==2.5.1 scipy==1.16.3 numpy==2.3.5
+      - name: Render identifying counters in released Regular parts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.103 -p 'CJKFont1-0.103-*-Regular.tar.xz' -p SHA256SUMS --dir published
+          (cd published && sha256sum -c --ignore-missing SHA256SUMS)
+          python tools/check_outline_counters.py published reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-outline-identity
+          path: reports/
