@@ -1,4 +1,8 @@
-# Noto CJK fonts
+# CJKFont1 fonts
+
+Download the fork’s single-face 24-bit OFF5 fonts and named multipart compatibility editions from [CJKFont1 Releases](https://github.com/c933103/cjkfont1/releases). The [format guide](work/formats/README.md) lists the static, variable and collection downloads, the 8, 10 and 12 px bitmap editions, and the glyph coverage of each development build. [Project tracker](https://github.com/c933103/cjkfont1/issues/1)
+
+## Upstream Noto CJK fonts
 
 Download individual fonts from the download guides for [Noto Sans CJK](https://github.com/googlefonts/noto-cjk/tree/main/Sans#downloading-noto-sans-cjk) or [Noto Serif CJK](https://github.com/googlefonts/noto-cjk/tree/main/Serif#downloading-noto-serif-cjk) or look in [Releases](https://github.com/googlefonts/noto-cjk/releases)
 
