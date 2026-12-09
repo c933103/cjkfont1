@@ -36,28 +36,28 @@ REGIONS = ("JP", "KR", "SC", "TC", "HK")
 HK_FILE = "CJKFont1SerifHK-Regular.otf"
 
 
-def set_revision(font):
+def set_revision(font, version=VERSION):
     head = font["head"]
-    head.fontRevision = float(VERSION)
+    head.fontRevision = float(version)
     head.modified = FONT_DATE
     table = font["name"]
     for record in list(table.names):
         if record.nameID in (3, 5):
             ps = table.getDebugName(6)
-            value = VERSION + ";" + ps if record.nameID == 3 else "Version " + VERSION
+            value = version + ";" + ps if record.nameID == 3 else "Version " + version
             table.setName(value, record.nameID, record.platformID, record.platEncID, record.langID)
 
 
-def stamp(path):
+def stamp(path, version=VERSION):
     tmp = path.with_suffix(".tmp")
     if path.suffix == ".ttc":
         with TTCollection(path, lazy=True, recalcTimestamp=False) as collection:
             for font in collection.fonts:
-                set_revision(font)
+                set_revision(font, version)
             collection.save(tmp)
     else:
         with TTFont(path, lazy=True, recalcTimestamp=False, recalcBBoxes=False) as font:
-            set_revision(font)
+            set_revision(font, version)
             font.save(tmp, reorderTables=False)
     tmp.replace(path)
 

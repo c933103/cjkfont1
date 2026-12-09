@@ -1,0 +1,53 @@
+name: Publish native pixel fonts
+on:
+  push:
+    branches: [main]
+    paths: ['work/coverage/pixel-version.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-native-pixel
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/coverage/
+            /work/formats/
+            /work/regular/
+            /tools/
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Serif/LICENSE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 Pillow==12.0.0 scipy==1.16.3 numpy==2.3.5
+      - name: Build and test the exact download
+        run: |
+          set -eu
+          python tools/build_pixel_identity_candidate.py build --release-dir dist
+          archive="dist/CJKFont1-$(cat work/coverage/pixel-version.txt)-Pixel-8-10-12.zip"
+          python tools/check_glyph_identity.py pixel "$archive" checks --enforce
+          python tools/check_pixel_fit.py "$archive" checks/pixel-fit.json
+          cp checks/pixel-identity.json checks/pixel-fit.json dist/
+          (cd dist && sha256sum *.zip *.json > SHA256SUMS)
+      - name: Publish on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="v$(cat work/coverage/pixel-version.txt)-pixel"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release download "$tag" -p SHA256SUMS --dir previous
+            cmp previous/SHA256SUMS dist/SHA256SUMS
+          else
+            gh release create "$tag" dist/* --prerelease --target "$GITHUB_SHA" --title "CJKFont1 $tag — Hong Kong Pixel" --notes-file work/coverage/pixel-release-notes.md
+          fi
