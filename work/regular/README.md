@@ -2,7 +2,7 @@
 
 These editions use face 4 (Hong Kong) of the Regular Noto CJK Sans and Serif collections in this repository as their starting point. The Kai regional studies also consult the corresponding JP, KR, SC and TC Serif faces. The source revision is `f8d157532fbfaeda587e826d4cd5b21a49186f7c`. The source fonts and drawings carry the SIL Open Font License in `Sans/LICENSE` and `Serif/LICENSE`.
 
-[View the four vector proof sheets](proofs/CJKFont1-Regular-Proofs.pdf) · [Download individual Kai study fonts](studies/)
+[Download the versioned GitHub Release](https://github.com/c933103/cjkfont1/releases/tag/v0.101) · [Choose the 24-bit or compatibility edition](release/README.md) · [View the four vector proof sheets](proofs/CJKFont1-Regular-Proofs.pdf) · [Download individual Kai study fonts](studies/)
 
 ## Hong Kong Serif
 

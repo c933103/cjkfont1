@@ -1,0 +1,102 @@
+name: Publish Regular fonts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['work/regular/release/version.txt']
+permissions:
+  contents: read
+concurrency:
+  group: regular-font-publication
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/regular/
+            /Sans/OTC/NotoSansCJK-Regular.ttc
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Serif/LICENSE
+            /Sans/LICENSE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify the compatibility fonts
+        run: |
+          python -m pip install -r work/regular/requirements.txt
+          for target in hk kx-sans kx-serif kai; do
+            python work/regular/build.py "$target" build/compat
+          done
+          python work/regular/verify.py build/compat
+          python work/regular/proof.py build/compat build/CJKFont1-Regular-Proofs.pdf
+          cmp work/regular/proofs/CJKFont1-Regular-Proofs.pdf build/CJKFont1-Regular-Proofs.pdf
+          for font in work/regular/studies/*.otf; do cmp "$font" "build/compat/$(basename "$font")"; done
+      - name: Build the 24-bit edition and test it with HarfBuzz and FreeType
+        run: |
+          script=work/regular/release
+          src=Serif/OTC/NotoSerifCJK-Regular.ttc
+          python "$script/build_off5.py" "$src" build/compat build/off5 --capacity-probe build/capacity-test.ttf
+          git clone -q --depth 1 --branch VER-2-15-0 https://github.com/freetype/freetype.git build/freetype
+          test "$(git -C build/freetype rev-parse HEAD)" = 37515cf56ba3349656049edbed89ffc6f6466f2d
+          cmake -S build/freetype -B build/ft -DBUILD_SHARED_LIBS=ON -DFT_DISABLE_HARFBUZZ=TRUE -DFT_DISABLE_ZLIB=TRUE -DFT_DISABLE_BZIP2=TRUE -DFT_DISABLE_PNG=TRUE -DFT_DISABLE_BROTLI=TRUE -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/ft --parallel 4
+          gcc -O2 -Wall -Wextra -Werror -Ibuild/freetype/include "$script/check_raster.c" -Lbuild/ft -Wl,-rpath,"$PWD/build/ft" -lfreetype -o build/check-raster
+          python "$script/verify_off5.py" "$src" build/compat build/off5 build/capacity-test.ttf build/check-raster build/OFF5-verification.json
+          python "$script/package.py" build/compat build/off5 build/CJKFont1-Regular-Proofs.pdf build/OFF5-verification.json dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-release-assets
+          path: dist/
+          compression-level: 0
+      - name: Set release version
+        id: version
+        run: |
+          version=$(cat work/regular/release/version.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+$ ]]
+          echo "number=$version" >> "$GITHUB_OUTPUT"
+    outputs:
+      version: ${{ steps.version.outputs.number }}
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release-assets
+          path: dist
+      - name: Publish tested assets on GitHub Releases
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS
+          tag="v$VERSION"
+          notes="$(mktemp)"
+          cat > "$notes" <<'EOF'
+          Two installable editions of the same nine development faces are attached. Choose **OFF5** for renderers supporting ISO Open Font Format, fifth edition. Choose **Compatibility-OTF** for established OpenType applications. The PDF shows the actual drawings. The JSON records the 24-bit shaping and raster checks.
+
+          HK Serif OFF5 contains 65,553 glyph slots, with real characters above the 16-bit boundary. It maps 44,795 Unicode characters. Full Unicode 18 repertoire work and the Kai drawings are ongoing.
+          EOF
+          if gh release view "$tag" --json isDraft > "$RUNNER_TEMP/release.json"; then
+            if jq -e '.isDraft' "$RUNNER_TEMP/release.json" >/dev/null; then
+              test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+              gh release upload "$tag" ./* --clobber
+              gh release edit "$tag" --draft=false --prerelease
+            else
+              mkdir "$RUNNER_TEMP/published"
+              gh release download "$tag" --dir "$RUNNER_TEMP/published"
+              for asset in ./*; do cmp "$asset" "$RUNNER_TEMP/published/${asset#./}"; done
+            fi
+          else
+            gh release create "$tag" ./* --target "$GITHUB_SHA" --prerelease --title "CJKFont1 Regular $VERSION" --notes-file "$notes"
+          fi
