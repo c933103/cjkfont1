@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['work/noto-regions/**', '.github/workflows/publish-noto-regions.yml']
+    paths: ['work/noto-regions/**']
 permissions:
   contents: read
 concurrency:
@@ -50,6 +50,7 @@ jobs:
             /work/noto-regions/
             /work/formats/
             /work/regular/
+            /tools/check_component_fit.py
             /${{ matrix.base }}/OTC/Noto${{ matrix.base }}CJK-Regular.ttc
             /${{ matrix.base }}/Variable/TTF/*hk-VF.ttf
             /${{ matrix.base }}/Variable/TTF/Mono/*hk-VF.ttf
@@ -58,6 +59,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 skia-pathops==0.9.2
       - run: python work/noto-regions/masters.py "${{ matrix.style }}" masters
+      - name: Check the fit of every assembled regional glyph before packaging
+        run: |
+          python -m pip install numpy==2.3.5
+          mkdir qa-input
+          ln -s "$PWD/masters" "qa-input/masters-${{ matrix.style }}"
+          python tools/check_component_fit.py qa-input "${{ matrix.style }}" geometry --enforce
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: component-fit-${{ matrix.style }}
+          path: geometry/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: masters-${{ matrix.style }}

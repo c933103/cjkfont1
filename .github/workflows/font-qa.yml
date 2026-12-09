@@ -1,0 +1,107 @@
+name: Audit font geometry and Unicode repertoire
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/font-qa.yml'
+      - 'tools/check_component_fit.py'
+      - 'tools/check_pixel_fit.py'
+      - 'tools/review_regional_recipes.py'
+      - 'tools/test_component_fit.py'
+      - 'tools/unicode_target_delta.py'
+      - 'work/noto-regions/**'
+      - 'work/qa/unicode-version.txt'
+  schedule:
+    - cron: '19 4 7 * *'
+permissions:
+  contents: read
+jobs:
+  geometry:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {style: Sans, base: Sans}
+          - {style: Serif, base: Serif}
+          - {style: SansMono, base: Sans}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/regular/
+            /work/formats/
+            /work/noto-regions/
+            /tools/check_component_fit.py
+            /tools/test_component_fit.py
+            /${{ matrix.base }}/OTC/Noto${{ matrix.base }}CJK-Regular.ttc
+            /${{ matrix.base }}/Variable/TTF/*hk-VF.ttf
+            /${{ matrix.base }}/Variable/TTF/Mono/*hk-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 numpy==2.3.5 skia-pathops==0.9.2 uharfbuzz==0.57.0
+      - run: python tools/test_component_fit.py
+      - run: python work/noto-regions/masters.py "${{ matrix.style }}" "sources/masters-${{ matrix.style }}"
+      - run: python tools/check_component_fit.py sources "${{ matrix.style }}" output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-masters-${{ matrix.style }}
+          path: sources/
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geometry-${{ matrix.style }}
+          path: output/
+  sample:
+    needs: geometry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            work/noto-regions
+            work/regular
+            work/formats
+            work/coverage
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 reportlab==4.4.9 Pillow==12.0.0 freetype-py==2.5.1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qa-masters-*
+          merge-multiple: true
+          path: sources
+      - run: python tools/review_regional_recipes.py sources output
+      - name: Check all published native pixel compositions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.102 --pattern CJKFont1-0.102-Pixel-8-10-12.zip --pattern SHA256SUMS --dir pixel
+          (cd pixel && sha256sum -c --ignore-missing SHA256SUMS)
+          python tools/check_pixel_fit.py pixel/CJKFont1-0.102-Pixel-8-10-12.zip output/pixel.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: component-review
+          path: output/
+  unicode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            work/qa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.61.1
+      - name: Compare the pinned repertoire with the latest numbered Unicode release
+        run: python tools/unicode_target_delta.py "$(cat work/qa/unicode-version.txt)" latest ucd output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unicode-target-delta
+          path: output/

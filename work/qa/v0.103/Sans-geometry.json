@@ -1,0 +1,36 @@
+{
+  "style": "Sans",
+  "weights": [
+    100.0,
+    200.0,
+    300,
+    325.0,
+    350,
+    375.0,
+    400,
+    450.0,
+    500,
+    600.0,
+    700,
+    800.0,
+    900.0
+  ],
+  "regional_glyph_weight_checks": 44044,
+  "distinct_geometry_weight_checks": 14287,
+  "regional_glyphs": 3388,
+  "flagged_regional_glyphs": 646,
+  "flagged_codepoints": 158,
+  "findings": {
+    "first_height": 481,
+    "first_width": 231,
+    "inter_component_gap": 1426,
+    "intersecting_ink": 70,
+    "optical_balance": 35,
+    "pair_x": 38,
+    "relative_height": 30,
+    "relative_stroke_weight": 254,
+    "relative_width": 8,
+    "second_height": 134,
+    "second_width": 254
+  }
+}

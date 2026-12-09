@@ -1,0 +1,751 @@
+family	target	regions	weight	measure	value
+SansMono	U+200F2	JP KR SC TC HK	400	inter_component_gap	21.0000
+SansMono	U+200F2	JP KR SC TC HK	550	inter_component_gap	21.0000
+SansMono	U+200F2	JP KR SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+201B2	JP KR SC TC HK	400	first_width	38.0000
+SansMono	U+201B2	JP KR SC TC HK	550	first_width	36.2692
+SansMono	U+201B2	JP KR SC TC HK	700	first_width	35.0000
+SansMono	U+202B0	JP KR	400	relative_stroke_weight	0.1673
+SansMono	U+202B0	JP KR	550	relative_stroke_weight	0.1600
+SansMono	U+202B0	JP KR	700	relative_stroke_weight	0.1562
+SansMono	U+20444	JP KR	400	first_width	28.0000
+SansMono	U+206B6	JP KR TC HK	400	first_width	72.0000
+SansMono	U+206B6	JP KR TC HK	400	inter_component_gap	36.0000
+SansMono	U+206B6	JP KR TC HK	550	first_width	71.4231
+SansMono	U+206B6	JP KR TC HK	550	inter_component_gap	35.4231
+SansMono	U+206B6	JP KR TC HK	700	first_width	71.0000
+SansMono	U+206B6	JP KR TC HK	700	inter_component_gap	35.0000
+SansMono	U+206B6	SC	400	first_width	72.0000
+SansMono	U+206B6	SC	400	inter_component_gap	51.0000
+SansMono	U+206B6	SC	550	first_width	71.4231
+SansMono	U+206B6	SC	550	inter_component_gap	49.8461
+SansMono	U+206B6	SC	700	first_width	71.0000
+SansMono	U+206B6	SC	700	inter_component_gap	49.0000
+SansMono	U+206EB	JP KR	400	inter_component_gap	27.0000
+SansMono	U+206EB	JP KR	550	inter_component_gap	24.6922
+SansMono	U+206EB	JP KR	700	inter_component_gap	23.0000
+SansMono	U+206EB	SC HK	400	inter_component_gap	25.0000
+SansMono	U+206EB	SC HK	550	inter_component_gap	22.6922
+SansMono	U+206EB	SC HK	700	inter_component_gap	21.0000
+SansMono	U+206EB	TC	400	inter_component_gap	25.0000
+SansMono	U+206EB	TC	550	inter_component_gap	22.6922
+SansMono	U+206EB	TC	700	inter_component_gap	21.0000
+SansMono	U+20733	JP KR SC TC HK	400	inter_component_gap	29.0000
+SansMono	U+20733	JP KR SC TC HK	550	inter_component_gap	27.8461
+SansMono	U+20733	JP KR SC TC HK	700	inter_component_gap	27.0000
+SansMono	U+20734	JP KR TC HK	400	inter_component_gap	22.0000
+SansMono	U+20734	JP KR TC HK	550	inter_component_gap	21.4231
+SansMono	U+20734	JP KR TC HK	700	inter_component_gap	21.0000
+SansMono	U+20895	JP KR SC TC HK	400	inter_component_gap	28.0000
+SansMono	U+20895	JP KR SC TC HK	550	inter_component_gap	27.4231
+SansMono	U+20895	JP KR SC TC HK	700	inter_component_gap	27.0000
+SansMono	U+20A32	JP KR SC TC HK	400	first_height	44.0000
+SansMono	U+20A32	JP KR SC TC HK	400	inter_component_gap	30.0000
+SansMono	U+20A32	JP KR SC TC HK	550	first_height	44.0000
+SansMono	U+20A32	JP KR SC TC HK	550	inter_component_gap	31.1539
+SansMono	U+20A32	JP KR SC TC HK	700	first_height	44.0000
+SansMono	U+20A32	JP KR SC TC HK	700	inter_component_gap	32.0000
+SansMono	U+20ADD	JP KR	400	first_width	104.0000
+SansMono	U+20ADD	JP KR	550	first_width	103.4231
+SansMono	U+20ADD	JP KR	700	first_width	103.0000
+SansMono	U+20BB4	SC TC HK	400	first_height	62.0000
+SansMono	U+20BB4	SC TC HK	400	second_height	42.0000
+SansMono	U+20BB4	SC TC HK	400	inter_component_gap	52.0000
+SansMono	U+20BB4	SC TC HK	550	first_height	61.4231
+SansMono	U+20BB4	SC TC HK	550	inter_component_gap	52.0000
+SansMono	U+20BB4	SC TC HK	700	first_height	61.0000
+SansMono	U+20BB4	SC TC HK	700	inter_component_gap	52.0000
+SansMono	U+20BC2	SC	400	first_height	38.0000
+SansMono	U+20BC2	SC	400	inter_component_gap	37.0000
+SansMono	U+20BC2	SC	550	first_height	35.6922
+SansMono	U+20BC2	SC	550	inter_component_gap	34.6922
+SansMono	U+20BC2	SC	700	inter_component_gap	33.0000
+SansMono	U+20BC2	TC HK	400	first_height	38.0000
+SansMono	U+20BC2	TC HK	400	inter_component_gap	37.0000
+SansMono	U+20BC2	TC HK	550	first_height	35.6922
+SansMono	U+20BC2	TC HK	550	inter_component_gap	34.6922
+SansMono	U+20BC2	TC HK	700	inter_component_gap	33.0000
+SansMono	U+20BFD	JP KR SC TC HK	400	second_width	74.0000
+SansMono	U+20BFD	JP KR SC TC HK	400	inter_component_gap	50.0000
+SansMono	U+20BFD	JP KR SC TC HK	550	second_width	74.5769
+SansMono	U+20BFD	JP KR SC TC HK	550	inter_component_gap	50.0000
+SansMono	U+20BFD	JP KR SC TC HK	700	second_width	75.0000
+SansMono	U+20BFD	JP KR SC TC HK	700	inter_component_gap	50.0000
+SansMono	U+20C05	JP KR	400	first_height	62.0000
+SansMono	U+20C05	JP KR	400	inter_component_gap	52.0000
+SansMono	U+20C05	JP KR	550	first_height	61.4231
+SansMono	U+20C05	JP KR	550	inter_component_gap	51.4231
+SansMono	U+20C05	JP KR	700	first_height	61.0000
+SansMono	U+20C05	JP KR	700	inter_component_gap	51.0000
+SansMono	U+20C05	SC	400	first_height	62.0000
+SansMono	U+20C05	SC	400	inter_component_gap	52.0000
+SansMono	U+20C05	SC	550	first_height	61.4231
+SansMono	U+20C05	SC	550	inter_component_gap	51.4231
+SansMono	U+20C05	SC	700	first_height	61.0000
+SansMono	U+20C05	SC	700	inter_component_gap	51.0000
+SansMono	U+20C05	TC HK	400	first_height	62.0000
+SansMono	U+20C05	TC HK	400	inter_component_gap	52.0000
+SansMono	U+20C05	TC HK	550	first_height	61.4231
+SansMono	U+20C05	TC HK	550	inter_component_gap	51.4231
+SansMono	U+20C05	TC HK	700	first_height	61.0000
+SansMono	U+20C05	TC HK	700	inter_component_gap	51.0000
+SansMono	U+20D08	JP KR	400	inter_component_gap	22.0000
+SansMono	U+20D08	JP KR	550	inter_component_gap	21.4231
+SansMono	U+20D08	JP KR	700	inter_component_gap	21.0000
+SansMono	U+20D08	SC	400	inter_component_gap	25.0000
+SansMono	U+20D08	SC	550	inter_component_gap	25.0000
+SansMono	U+20D08	SC	700	inter_component_gap	25.0000
+SansMono	U+20D08	TC HK	400	inter_component_gap	28.0000
+SansMono	U+20D08	TC HK	550	inter_component_gap	27.4231
+SansMono	U+20D08	TC HK	700	inter_component_gap	27.0000
+SansMono	U+20DE3	SC TC HK	400	first_width	40.0000
+SansMono	U+20DE3	SC TC HK	400	inter_component_gap	27.0000
+SansMono	U+20DE3	SC TC HK	550	first_width	38.2692
+SansMono	U+20DE3	SC TC HK	550	inter_component_gap	25.8461
+SansMono	U+20DE3	SC TC HK	700	first_width	37.0000
+SansMono	U+20DE3	SC TC HK	700	inter_component_gap	25.0000
+SansMono	U+20E2F	JP KR SC TC HK	400	second_width	80.0000
+SansMono	U+20E2F	JP KR SC TC HK	400	inter_component_gap	48.0000
+SansMono	U+20E2F	JP KR SC TC HK	550	second_width	78.8461
+SansMono	U+20E2F	JP KR SC TC HK	550	inter_component_gap	46.2692
+SansMono	U+20E2F	JP KR SC TC HK	700	second_width	78.0000
+SansMono	U+20E2F	JP KR SC TC HK	700	inter_component_gap	45.0000
+SansMono	U+20FDB	JP KR	400	inter_component_gap	33.0000
+SansMono	U+20FDB	JP KR	550	inter_component_gap	33.0000
+SansMono	U+20FDB	JP KR	700	inter_component_gap	33.0000
+SansMono	U+20FDB	SC TC HK	400	inter_component_gap	33.0000
+SansMono	U+20FDB	SC TC HK	550	inter_component_gap	31.2692
+SansMono	U+20FDB	SC TC HK	700	inter_component_gap	30.0000
+SansMono	U+218EB	JP KR SC TC HK	400	relative_stroke_weight	0.1583
+SansMono	U+218EB	JP KR SC TC HK	550	relative_stroke_weight	0.1598
+SansMono	U+218EB	JP KR SC TC HK	700	relative_stroke_weight	0.1605
+SansMono	U+21D44	JP KR SC TC HK	400	first_height	48.0000
+SansMono	U+21D44	JP KR SC TC HK	400	inter_component_gap	44.0000
+SansMono	U+21D44	JP KR SC TC HK	550	first_height	46.8461
+SansMono	U+21D44	JP KR SC TC HK	550	inter_component_gap	42.8461
+SansMono	U+21D44	JP KR SC TC HK	700	first_height	46.0000
+SansMono	U+21D44	JP KR SC TC HK	700	inter_component_gap	42.0000
+SansMono	U+21D56	JP KR	400	first_height	87.0000
+SansMono	U+21D56	JP KR	400	relative_height	0.0580
+SansMono	U+21D56	JP KR	400	inter_component_gap	44.0000
+SansMono	U+21D56	JP KR	550	first_height	87.0000
+SansMono	U+21D56	JP KR	550	relative_height	0.0576
+SansMono	U+21D56	JP KR	550	inter_component_gap	44.0000
+SansMono	U+21D56	JP KR	700	first_height	87.0000
+SansMono	U+21D56	JP KR	700	relative_height	0.0573
+SansMono	U+21D56	JP KR	700	inter_component_gap	44.0000
+SansMono	U+21D56	SC TC HK	400	first_height	87.0000
+SansMono	U+21D56	SC TC HK	400	relative_height	0.0580
+SansMono	U+21D56	SC TC HK	400	inter_component_gap	44.0000
+SansMono	U+21D56	SC TC HK	550	first_height	87.0000
+SansMono	U+21D56	SC TC HK	550	relative_height	0.0575
+SansMono	U+21D56	SC TC HK	550	inter_component_gap	44.0000
+SansMono	U+21D56	SC TC HK	700	first_height	87.0000
+SansMono	U+21D56	SC TC HK	700	relative_height	0.0571
+SansMono	U+21D56	SC TC HK	700	inter_component_gap	44.0000
+SansMono	U+21D61	JP KR	400	first_height	66.0000
+SansMono	U+21D61	JP KR	400	inter_component_gap	33.0000
+SansMono	U+21D61	JP KR	550	first_height	65.4231
+SansMono	U+21D61	JP KR	550	inter_component_gap	33.0000
+SansMono	U+21D61	JP KR	700	first_height	65.0000
+SansMono	U+21D61	JP KR	700	inter_component_gap	33.0000
+SansMono	U+21D61	SC TC HK	400	inter_component_gap	27.0000
+SansMono	U+21D61	SC TC HK	550	inter_component_gap	27.0000
+SansMono	U+21D61	SC TC HK	700	inter_component_gap	27.0000
+SansMono	U+21D6C	JP KR SC TC HK	400	first_height	66.0000
+SansMono	U+21D6C	JP KR SC TC HK	400	inter_component_gap	33.0000
+SansMono	U+21D6C	JP KR SC TC HK	550	first_height	64.8461
+SansMono	U+21D6C	JP KR SC TC HK	550	inter_component_gap	32.4231
+SansMono	U+21D6C	JP KR SC TC HK	700	first_height	64.0000
+SansMono	U+21D6C	JP KR SC TC HK	700	inter_component_gap	32.0000
+SansMono	U+21E47	JP KR SC	400	first_height	44.0000
+SansMono	U+21E47	JP KR SC	400	inter_component_gap	22.0000
+SansMono	U+21E47	JP KR SC	550	first_height	42.8461
+SansMono	U+21E47	JP KR SC	550	inter_component_gap	24.8847
+SansMono	U+21E47	JP KR SC	700	first_height	42.0000
+SansMono	U+21E47	JP KR SC	700	inter_component_gap	27.0000
+SansMono	U+21E47	TC HK	400	first_height	44.0000
+SansMono	U+21E47	TC HK	400	inter_component_gap	22.0000
+SansMono	U+21E47	TC HK	550	first_height	42.8461
+SansMono	U+21E47	TC HK	550	inter_component_gap	24.8847
+SansMono	U+21E47	TC HK	700	first_height	42.0000
+SansMono	U+21E47	TC HK	700	inter_component_gap	27.0000
+SansMono	U+21E5E	JP KR	400	inter_component_gap	25.0000
+SansMono	U+21E5E	JP KR	550	inter_component_gap	26.1539
+SansMono	U+21E5E	JP KR	700	inter_component_gap	27.0000
+SansMono	U+21E5E	SC TC HK	400	inter_component_gap	26.0000
+SansMono	U+21E5E	SC TC HK	550	inter_component_gap	27.1539
+SansMono	U+21E5E	SC TC HK	700	inter_component_gap	28.0000
+SansMono	U+21EED	JP KR	400	first_height	40.0000
+SansMono	U+21EED	JP KR	550	first_height	39.4231
+SansMono	U+21EED	JP KR	700	first_height	39.0000
+SansMono	U+21EED	SC	400	first_height	32.0000
+SansMono	U+21EED	SC	550	first_height	31.4231
+SansMono	U+21EED	SC	700	first_height	31.0000
+SansMono	U+21EED	TC HK	400	first_height	32.0000
+SansMono	U+21EED	TC HK	550	first_height	31.4231
+SansMono	U+21EED	TC HK	700	first_height	31.0000
+SansMono	U+21F24	SC	400	first_height	42.0000
+SansMono	U+21F24	SC	400	inter_component_gap	21.0000
+SansMono	U+21F24	SC	550	first_height	41.4231
+SansMono	U+21F24	SC	550	inter_component_gap	25.6156
+SansMono	U+21F24	SC	700	first_height	41.0000
+SansMono	U+21F24	SC	700	inter_component_gap	29.0000
+SansMono	U+21F24	TC HK	400	first_height	42.0000
+SansMono	U+21F24	TC HK	400	inter_component_gap	21.0000
+SansMono	U+21F24	TC HK	550	first_height	41.4231
+SansMono	U+21F24	TC HK	550	inter_component_gap	25.6156
+SansMono	U+21F24	TC HK	700	first_height	41.0000
+SansMono	U+21F24	TC HK	700	inter_component_gap	29.0000
+SansMono	U+21F25	JP KR	700	inter_component_gap	21.0000
+SansMono	U+21F25	SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+21F8B	JP KR SC TC HK	400	first_height	46.0000
+SansMono	U+21F8B	JP KR SC TC HK	400	inter_component_gap	41.0000
+SansMono	U+21F8B	JP KR SC TC HK	550	first_height	45.4231
+SansMono	U+21F8B	JP KR SC TC HK	550	inter_component_gap	41.0000
+SansMono	U+21F8B	JP KR SC TC HK	700	first_height	45.0000
+SansMono	U+21F8B	JP KR SC TC HK	700	inter_component_gap	41.0000
+SansMono	U+22035	SC TC HK	400	second_height	52.0000
+SansMono	U+22035	SC TC HK	400	inter_component_gap	26.0000
+SansMono	U+22035	SC TC HK	550	second_height	50.8461
+SansMono	U+22035	SC TC HK	550	inter_component_gap	26.0000
+SansMono	U+22035	SC TC HK	700	second_height	50.0000
+SansMono	U+22035	SC TC HK	700	inter_component_gap	26.0000
+SansMono	U+225AB	JP KR SC TC HK	400	inter_component_gap	28.0000
+SansMono	U+225AB	JP KR SC TC HK	550	inter_component_gap	27.4231
+SansMono	U+225AB	JP KR SC TC HK	700	inter_component_gap	27.0000
+SansMono	U+22692	SC TC HK	700	inter_component_gap	21.5000
+SansMono	U+2269B	JP KR	400	second_width	74.0000
+SansMono	U+2269B	JP KR	400	inter_component_gap	29.0000
+SansMono	U+2269B	JP KR	550	second_width	73.4231
+SansMono	U+2269B	JP KR	550	inter_component_gap	30.1539
+SansMono	U+2269B	JP KR	700	second_width	73.0000
+SansMono	U+2269B	JP KR	700	inter_component_gap	31.0000
+SansMono	U+22AC0	SC	400	relative_stroke_weight	0.1955
+SansMono	U+22AC0	SC	550	relative_stroke_weight	0.1935
+SansMono	U+22AC0	SC	700	relative_stroke_weight	0.1922
+SansMono	U+22AC0	TC	400	relative_stroke_weight	0.2004
+SansMono	U+22AC0	TC	400	inter_component_gap	29.0000
+SansMono	U+22AC0	TC	550	relative_stroke_weight	0.1969
+SansMono	U+22AC0	TC	550	inter_component_gap	24.3844
+SansMono	U+22AC0	TC	700	relative_stroke_weight	0.1949
+SansMono	U+22AC0	TC	700	inter_component_gap	21.0000
+SansMono	U+22AE3	TC HK	400	inter_component_gap	30.0000
+SansMono	U+22AE3	TC HK	550	inter_component_gap	29.4231
+SansMono	U+22AE3	TC HK	700	inter_component_gap	29.0000
+SansMono	U+22C22	JP KR	400	inter_component_gap	30.0000
+SansMono	U+22C22	JP KR	550	inter_component_gap	28.8461
+SansMono	U+22C22	JP KR	700	inter_component_gap	28.0000
+SansMono	U+2314B	JP KR	400	first_height	50.0000
+SansMono	U+2314B	JP KR	400	inter_component_gap	25.0000
+SansMono	U+2314B	JP KR	550	first_height	50.0000
+SansMono	U+2314B	JP KR	550	inter_component_gap	25.0000
+SansMono	U+2314B	JP KR	700	first_height	50.0000
+SansMono	U+2314B	JP KR	700	inter_component_gap	25.0000
+SansMono	U+2314B	SC TC HK	400	first_height	50.0000
+SansMono	U+2314B	SC TC HK	400	inter_component_gap	25.0000
+SansMono	U+2314B	SC TC HK	550	first_height	50.0000
+SansMono	U+2314B	SC TC HK	550	inter_component_gap	25.0000
+SansMono	U+2314B	SC TC HK	700	first_height	50.0000
+SansMono	U+2314B	SC TC HK	700	inter_component_gap	25.0000
+SansMono	U+2318A	JP KR SC TC HK	400	second_height	60.0000
+SansMono	U+2318A	JP KR SC TC HK	400	inter_component_gap	49.0000
+SansMono	U+2318A	JP KR SC TC HK	550	second_height	60.0000
+SansMono	U+2318A	JP KR SC TC HK	550	inter_component_gap	48.4231
+SansMono	U+2318A	JP KR SC TC HK	700	second_height	60.0000
+SansMono	U+2318A	JP KR SC TC HK	700	inter_component_gap	48.0000
+SansMono	U+23190	JP KR SC TC HK	400	inter_component_gap	25.0000
+SansMono	U+23190	JP KR SC TC HK	550	inter_component_gap	24.4231
+SansMono	U+23190	JP KR SC TC HK	700	inter_component_gap	24.0000
+SansMono	U+2323F	JP KR	400	inter_component_gap	24.0000
+SansMono	U+2323F	JP KR	550	inter_component_gap	23.4231
+SansMono	U+2323F	JP KR	700	inter_component_gap	23.0000
+SansMono	U+233B7	JP KR SC TC HK	400	first_width	48.0000
+SansMono	U+233B7	JP KR SC TC HK	400	inter_component_gap	28.0000
+SansMono	U+233B7	JP KR SC TC HK	550	first_width	47.4231
+SansMono	U+233B7	JP KR SC TC HK	550	inter_component_gap	27.4231
+SansMono	U+233B7	JP KR SC TC HK	700	first_width	47.0000
+SansMono	U+233B7	JP KR SC TC HK	700	inter_component_gap	27.0000
+SansMono	U+233C0	JP KR TC HK	400	inter_component_gap	21.0000
+SansMono	U+233C0	SC	400	inter_component_gap	36.0000
+SansMono	U+233C0	SC	550	inter_component_gap	33.6922
+SansMono	U+233C0	SC	700	inter_component_gap	32.0000
+SansMono	U+23419	JP KR	400	inter_component_gap	26.0000
+SansMono	U+23419	JP KR	550	inter_component_gap	27.1539
+SansMono	U+23419	JP KR	700	inter_component_gap	28.0000
+SansMono	U+23496	JP KR	400	second_width	74.0000
+SansMono	U+23496	JP KR	400	inter_component_gap	37.0000
+SansMono	U+23496	JP KR	550	second_width	73.4231
+SansMono	U+23496	JP KR	550	inter_component_gap	37.0000
+SansMono	U+23496	JP KR	700	second_width	73.0000
+SansMono	U+23496	JP KR	700	inter_component_gap	37.0000
+SansMono	U+23A01	JP KR SC	550	intersecting_ink	10.1549
+SansMono	U+23A01	TC HK	550	intersecting_ink	10.1549
+SansMono	U+24385	JP KR SC	400	first_height	88.0000
+SansMono	U+24385	JP KR SC	400	inter_component_gap	44.0000
+SansMono	U+24385	JP KR SC	550	first_height	86.8461
+SansMono	U+24385	JP KR SC	550	inter_component_gap	46.8847
+SansMono	U+24385	JP KR SC	700	first_height	86.0000
+SansMono	U+24385	JP KR SC	700	inter_component_gap	49.0000
+SansMono	U+24385	TC HK	400	first_height	88.0000
+SansMono	U+24385	TC HK	400	inter_component_gap	44.0000
+SansMono	U+24385	TC HK	550	first_height	86.8461
+SansMono	U+24385	TC HK	550	inter_component_gap	46.8847
+SansMono	U+24385	TC HK	700	first_height	86.0000
+SansMono	U+24385	TC HK	700	inter_component_gap	49.0000
+SansMono	U+243A8	JP KR	400	inter_component_gap	25.0000
+SansMono	U+243A8	JP KR	550	inter_component_gap	26.7308
+SansMono	U+243A8	JP KR	700	inter_component_gap	28.0000
+SansMono	U+243A8	SC HK	400	inter_component_gap	25.0000
+SansMono	U+243A8	SC HK	550	inter_component_gap	25.5769
+SansMono	U+243A8	SC HK	700	inter_component_gap	26.0000
+SansMono	U+243A8	TC	400	inter_component_gap	24.0000
+SansMono	U+243A8	TC	550	inter_component_gap	25.7308
+SansMono	U+243A8	TC	700	inter_component_gap	27.0000
+SansMono	U+24757	JP KR SC TC HK	550	inter_component_gap	21.7308
+SansMono	U+24757	JP KR SC TC HK	700	inter_component_gap	23.0000
+SansMono	U+24791	JP KR SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+247B4	JP KR HK	400	inter_component_gap	25.0000
+SansMono	U+247B4	JP KR HK	550	inter_component_gap	25.5769
+SansMono	U+247B4	JP KR HK	700	inter_component_gap	26.0000
+SansMono	U+247F9	SC TC HK	550	inter_component_gap	22.1925
+SansMono	U+247F9	SC TC HK	700	inter_component_gap	26.0000
+SansMono	U+24904	JP KR	400	second_width	70.0000
+SansMono	U+24904	JP KR	400	inter_component_gap	35.0000
+SansMono	U+24904	JP KR	550	second_width	68.8461
+SansMono	U+24904	JP KR	550	inter_component_gap	35.0000
+SansMono	U+24904	JP KR	700	second_width	68.0000
+SansMono	U+24904	JP KR	700	inter_component_gap	35.0000
+SansMono	U+24904	SC TC HK	400	second_width	70.0000
+SansMono	U+24904	SC TC HK	400	inter_component_gap	35.0000
+SansMono	U+24904	SC TC HK	550	second_width	70.4231
+SansMono	U+24904	SC TC HK	550	inter_component_gap	35.5769
+SansMono	U+24904	SC TC HK	700	second_width	70.0000
+SansMono	U+24904	SC TC HK	700	inter_component_gap	36.0000
+SansMono	U+24A55	SC	400	first_width	36.0000
+SansMono	U+24C97	JP KR	400	inter_component_gap	24.0000
+SansMono	U+24C97	JP KR	550	inter_component_gap	23.4231
+SansMono	U+24C97	JP KR	700	inter_component_gap	23.0000
+SansMono	U+24C97	SC HK	400	inter_component_gap	24.0000
+SansMono	U+24C97	SC HK	550	inter_component_gap	23.4231
+SansMono	U+24C97	SC HK	700	inter_component_gap	23.0000
+SansMono	U+24C97	TC	400	inter_component_gap	24.0000
+SansMono	U+24C97	TC	550	inter_component_gap	23.4231
+SansMono	U+24C97	TC	700	inter_component_gap	23.0000
+SansMono	U+250E9	JP KR SC TC HK	400	first_height	83.0000
+SansMono	U+250E9	JP KR SC TC HK	400	relative_stroke_weight	0.1843
+SansMono	U+250E9	JP KR SC TC HK	400	inter_component_gap	42.0000
+SansMono	U+250E9	JP KR SC TC HK	550	first_height	82.4231
+SansMono	U+250E9	JP KR SC TC HK	550	relative_stroke_weight	0.1853
+SansMono	U+250E9	JP KR SC TC HK	550	inter_component_gap	41.4231
+SansMono	U+250E9	JP KR SC TC HK	700	first_height	82.0000
+SansMono	U+250E9	JP KR SC TC HK	700	relative_stroke_weight	0.1857
+SansMono	U+250E9	JP KR SC TC HK	700	inter_component_gap	41.0000
+SansMono	U+251A7	JP KR SC TC HK	700	inter_component_gap	22.0000
+SansMono	U+25214	JP KR SC TC HK	400	second_width	80.0000
+SansMono	U+25214	JP KR SC TC HK	400	inter_component_gap	42.0000
+SansMono	U+25214	JP KR SC TC HK	550	second_width	78.8461
+SansMono	U+25214	JP KR SC TC HK	550	inter_component_gap	41.4231
+SansMono	U+25214	JP KR SC TC HK	700	second_width	78.0000
+SansMono	U+25214	JP KR SC TC HK	700	inter_component_gap	41.0000
+SansMono	U+25278	JP KR	400	first_width	34.0000
+SansMono	U+25278	JP KR	400	inter_component_gap	30.0000
+SansMono	U+25278	JP KR	550	first_width	32.8461
+SansMono	U+25278	JP KR	550	inter_component_gap	29.4231
+SansMono	U+25278	JP KR	700	first_width	32.0000
+SansMono	U+25278	JP KR	700	inter_component_gap	29.0000
+SansMono	U+252DD	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+252DD	JP KR SC TC HK	550	inter_component_gap	22.8461
+SansMono	U+252DD	JP KR SC TC HK	700	inter_component_gap	22.0000
+SansMono	U+2541A	JP KR	400	inter_component_gap	22.0000
+SansMono	U+2541A	JP KR	550	inter_component_gap	21.4231
+SansMono	U+2541A	JP KR	700	inter_component_gap	21.0000
+SansMono	U+2541A	SC TC HK	400	inter_component_gap	23.0000
+SansMono	U+2541A	SC TC HK	550	inter_component_gap	21.2692
+SansMono	U+25464	JP KR SC TC HK	700	pair_x	25.5000
+SansMono	U+25464	JP KR SC TC HK	700	optical_balance	25.4810
+SansMono	U+25464	JP KR SC TC HK	700	inter_component_gap	26.0000
+SansMono	U+25489	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+25489	JP KR SC TC HK	550	inter_component_gap	24.0000
+SansMono	U+25489	JP KR SC TC HK	700	inter_component_gap	24.0000
+SansMono	U+26281	JP KR SC	400	first_height	46.0000
+SansMono	U+26281	JP KR SC	400	inter_component_gap	23.0000
+SansMono	U+26281	JP KR SC	550	first_height	44.8461
+SansMono	U+26281	JP KR SC	550	inter_component_gap	22.4231
+SansMono	U+26281	JP KR SC	700	first_height	44.0000
+SansMono	U+26281	JP KR SC	700	inter_component_gap	22.0000
+SansMono	U+26281	TC HK	400	first_height	46.0000
+SansMono	U+26281	TC HK	400	inter_component_gap	23.0000
+SansMono	U+26281	TC HK	550	first_height	44.8461
+SansMono	U+26281	TC HK	550	inter_component_gap	22.4231
+SansMono	U+26281	TC HK	700	first_height	44.0000
+SansMono	U+26281	TC HK	700	inter_component_gap	22.0000
+SansMono	U+26409	JP KR SC TC HK	400	second_height	72.0000
+SansMono	U+26409	JP KR SC TC HK	400	inter_component_gap	36.0000
+SansMono	U+26409	JP KR SC TC HK	550	second_height	71.4231
+SansMono	U+26409	JP KR SC TC HK	550	inter_component_gap	36.5769
+SansMono	U+26409	JP KR SC TC HK	700	second_height	71.0000
+SansMono	U+26409	JP KR SC TC HK	700	inter_component_gap	37.0000
+SansMono	U+26AF8	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+26AF8	JP KR SC TC HK	550	inter_component_gap	24.5769
+SansMono	U+26AF8	JP KR SC TC HK	700	inter_component_gap	25.0000
+SansMono	U+26B07	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+26B07	JP KR SC TC HK	550	inter_component_gap	25.1539
+SansMono	U+26B07	JP KR SC TC HK	700	inter_component_gap	26.0000
+SansMono	U+2729A	JP KR SC TC HK	700	pair_x	22.0000
+SansMono	U+2729A	JP KR SC TC HK	700	optical_balance	21.9984
+SansMono	U+2729A	JP KR SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+27D28	SC TC HK	400	second_height	96.0000
+SansMono	U+27D28	SC TC HK	400	inter_component_gap	48.0000
+SansMono	U+27D28	SC TC HK	550	second_height	94.8461
+SansMono	U+27D28	SC TC HK	550	inter_component_gap	47.4231
+SansMono	U+27D28	SC TC HK	700	second_height	94.0000
+SansMono	U+27D28	SC TC HK	700	inter_component_gap	47.0000
+SansMono	U+27D8A	JP KR SC TC HK	400	inter_component_gap	21.0000
+SansMono	U+27D8A	JP KR SC TC HK	550	inter_component_gap	21.0000
+SansMono	U+27D8A	JP KR SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+27FBF	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+27FBF	JP KR SC TC HK	550	inter_component_gap	23.4231
+SansMono	U+27FBF	JP KR SC TC HK	700	inter_component_gap	23.0000
+SansMono	U+28795	JP KR	400	second_width	36.0000
+SansMono	U+28795	JP KR	550	second_width	34.2692
+SansMono	U+28795	JP KR	700	second_width	33.0000
+SansMono	U+28795	JP KR	700	pair_x	24.5000
+SansMono	U+28795	JP KR	700	optical_balance	22.0530
+SansMono	U+28C41	JP KR	400	inter_component_gap	29.0000
+SansMono	U+28C41	JP KR	550	inter_component_gap	29.0000
+SansMono	U+28C41	JP KR	700	inter_component_gap	29.0000
+SansMono	U+28C41	SC TC HK	400	inter_component_gap	30.0000
+SansMono	U+28C41	SC TC HK	550	inter_component_gap	30.0000
+SansMono	U+28C41	SC TC HK	700	inter_component_gap	30.0000
+SansMono	U+28E5D	JP KR SC TC HK	400	second_width	76.0000
+SansMono	U+28E5D	JP KR SC TC HK	400	inter_component_gap	38.0000
+SansMono	U+28E5D	JP KR SC TC HK	550	second_width	74.2692
+SansMono	U+28E5D	JP KR SC TC HK	550	inter_component_gap	37.4231
+SansMono	U+28E5D	JP KR SC TC HK	700	second_width	73.0000
+SansMono	U+28E5D	JP KR SC TC HK	700	inter_component_gap	37.0000
+SansMono	U+28F41	SC TC HK	400	relative_stroke_weight	0.1687
+SansMono	U+28F41	SC TC HK	550	relative_stroke_weight	0.1645
+SansMono	U+28F41	SC TC HK	700	relative_stroke_weight	0.1628
+SansMono	U+290A9	JP KR SC	400	first_height	54.0000
+SansMono	U+290A9	JP KR SC	400	inter_component_gap	27.0000
+SansMono	U+290A9	JP KR SC	550	first_height	52.2692
+SansMono	U+290A9	JP KR SC	550	inter_component_gap	26.4231
+SansMono	U+290A9	JP KR SC	700	first_height	51.0000
+SansMono	U+290A9	JP KR SC	700	inter_component_gap	26.0000
+SansMono	U+290A9	TC HK	400	first_height	52.0000
+SansMono	U+290A9	TC HK	400	inter_component_gap	26.0000
+SansMono	U+290A9	TC HK	550	first_height	50.2692
+SansMono	U+290A9	TC HK	550	inter_component_gap	25.4231
+SansMono	U+290A9	TC HK	700	inter_component_gap	25.0000
+SansMono	U+29779	JP KR SC TC HK	700	inter_component_gap	22.0000
+SansMono	U+2986D	JP KR	400	relative_stroke_weight	0.1664
+SansMono	U+2986D	JP KR	550	relative_stroke_weight	0.1594
+SansMono	U+2986D	JP KR	700	relative_stroke_weight	0.1559
+SansMono	U+2986D	SC TC HK	400	relative_stroke_weight	0.1762
+SansMono	U+2986D	SC TC HK	550	relative_stroke_weight	0.1726
+SansMono	U+2986D	SC TC HK	700	relative_stroke_weight	0.1706
+SansMono	U+2997B	TC HK	550	intersecting_ink	130.8203
+SansMono	U+2A715	JP SC TC HK	400	second_width	32.0000
+SansMono	U+2A715	KR	400	second_width	32.0000
+SansMono	U+2A746	JP KR	400	second_width	76.0000
+SansMono	U+2A746	JP KR	400	inter_component_gap	38.0000
+SansMono	U+2A746	JP KR	550	second_width	76.0000
+SansMono	U+2A746	JP KR	550	inter_component_gap	39.1539
+SansMono	U+2A746	JP KR	700	second_width	76.0000
+SansMono	U+2A746	JP KR	700	inter_component_gap	40.0000
+SansMono	U+2A746	SC	400	second_width	82.0000
+SansMono	U+2A746	SC	400	inter_component_gap	39.0000
+SansMono	U+2A746	SC	550	second_width	82.0000
+SansMono	U+2A746	SC	550	inter_component_gap	40.7308
+SansMono	U+2A746	SC	700	second_width	82.0000
+SansMono	U+2A746	SC	700	inter_component_gap	42.0000
+SansMono	U+2A746	TC HK	400	second_width	82.0000
+SansMono	U+2A746	TC HK	400	inter_component_gap	39.0000
+SansMono	U+2A746	TC HK	550	second_width	82.0000
+SansMono	U+2A746	TC HK	550	inter_component_gap	40.7308
+SansMono	U+2A746	TC HK	700	second_width	82.0000
+SansMono	U+2A746	TC HK	700	inter_component_gap	42.0000
+SansMono	U+2A75B	JP KR	400	first_width	38.0000
+SansMono	U+2A75B	JP KR	550	first_width	36.2692
+SansMono	U+2A75B	JP KR	700	first_width	35.0000
+SansMono	U+2A761	JP KR SC TC HK	400	first_width	38.0000
+SansMono	U+2A761	JP KR SC TC HK	550	first_width	36.2692
+SansMono	U+2A761	JP KR SC TC HK	700	first_width	35.0000
+SansMono	U+2AB5F	JP KR SC TC HK	400	first_width	42.0000
+SansMono	U+2AB5F	JP KR SC TC HK	400	inter_component_gap	21.0000
+SansMono	U+2AB5F	JP KR SC TC HK	550	first_width	40.2692
+SansMono	U+2AB5F	JP KR SC TC HK	550	inter_component_gap	21.0000
+SansMono	U+2AB5F	JP KR SC TC HK	700	first_width	39.0000
+SansMono	U+2AB5F	JP KR SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+2AC94	JP KR	400	relative_stroke_weight	0.1515
+SansMono	U+2ACD0	JP KR SC HK	400	first_height	52.0000
+SansMono	U+2ACD0	JP KR SC HK	400	relative_stroke_weight	0.1995
+SansMono	U+2ACD0	JP KR SC HK	550	relative_stroke_weight	0.1964
+SansMono	U+2ACD0	JP KR SC HK	700	relative_stroke_weight	0.1948
+SansMono	U+2ACD0	TC	400	first_height	52.0000
+SansMono	U+2ACD0	TC	400	relative_stroke_weight	0.1722
+SansMono	U+2ACD0	TC	550	relative_stroke_weight	0.1675
+SansMono	U+2ACD0	TC	700	relative_stroke_weight	0.1652
+SansMono	U+2B077	JP KR SC TC HK	400	second_height	70.0000
+SansMono	U+2B077	JP KR SC TC HK	400	inter_component_gap	41.0000
+SansMono	U+2B077	JP KR SC TC HK	550	second_height	68.8461
+SansMono	U+2B077	JP KR SC TC HK	550	inter_component_gap	40.4231
+SansMono	U+2B077	JP KR SC TC HK	700	second_height	68.0000
+SansMono	U+2B077	JP KR SC TC HK	700	inter_component_gap	40.0000
+SansMono	U+2B0DA	JP KR	400	relative_stroke_weight	0.1626
+SansMono	U+2B0DA	JP KR	550	relative_stroke_weight	0.1580
+SansMono	U+2B0DA	JP KR	700	relative_stroke_weight	0.1555
+SansMono	U+2B0DA	SC TC HK	400	relative_stroke_weight	0.1522
+SansMono	U+2B0DA	SC TC HK	550	relative_stroke_weight	0.1543
+SansMono	U+2B0DA	SC TC HK	700	relative_stroke_weight	0.1548
+SansMono	U+2B364	JP KR SC TC HK	400	second_width	74.0000
+SansMono	U+2B364	JP KR SC TC HK	400	inter_component_gap	37.0000
+SansMono	U+2B364	JP KR SC TC HK	550	second_width	72.2692
+SansMono	U+2B364	JP KR SC TC HK	550	inter_component_gap	35.2692
+SansMono	U+2B364	JP KR SC TC HK	700	inter_component_gap	34.0000
+SansMono	U+2B460	JP KR	400	second_width	36.0000
+SansMono	U+2B460	JP KR	550	second_width	34.2692
+SansMono	U+2B460	JP KR	700	second_width	33.0000
+SansMono	U+2B89E	JP KR SC TC	700	inter_component_gap	22.0000
+SansMono	U+2B89E	HK	700	inter_component_gap	22.0000
+SansMono	U+2BD73	SC TC HK	400	first_height	48.0000
+SansMono	U+2BD73	SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+2BD73	SC TC HK	550	first_height	46.8461
+SansMono	U+2BD73	SC TC HK	550	inter_component_gap	22.8461
+SansMono	U+2BD73	SC TC HK	700	first_height	46.0000
+SansMono	U+2BD73	SC TC HK	700	inter_component_gap	22.0000
+SansMono	U+2C33F	JP KR	400	inter_component_gap	26.0000
+SansMono	U+2C33F	JP KR	550	inter_component_gap	26.0000
+SansMono	U+2C33F	JP KR	700	inter_component_gap	26.0000
+SansMono	U+2C33F	TC HK	400	inter_component_gap	32.0000
+SansMono	U+2C33F	TC HK	550	inter_component_gap	32.0000
+SansMono	U+2C33F	TC HK	700	inter_component_gap	32.0000
+SansMono	U+2C463	JP KR SC TC HK	400	first_width	32.0000
+SansMono	U+2C842	SC TC HK	400	relative_stroke_weight	0.1636
+SansMono	U+2C842	SC TC HK	550	relative_stroke_weight	0.1657
+SansMono	U+2C842	SC TC HK	700	relative_stroke_weight	0.1669
+SansMono	U+2C9E0	JP KR SC TC HK	400	first_width	76.0000
+SansMono	U+2C9E0	JP KR SC TC HK	400	inter_component_gap	50.0000
+SansMono	U+2C9E0	JP KR SC TC HK	550	first_width	74.8461
+SansMono	U+2C9E0	JP KR SC TC HK	550	inter_component_gap	48.2692
+SansMono	U+2C9E0	JP KR SC TC HK	700	first_width	74.0000
+SansMono	U+2C9E0	JP KR SC TC HK	700	inter_component_gap	47.0000
+SansMono	U+2CD42	JP KR SC TC HK	400	relative_stroke_weight	0.1597
+SansMono	U+2CD42	JP KR SC TC HK	550	relative_stroke_weight	0.1508
+SansMono	U+2CF85	JP KR	400	second_width	86.0000
+SansMono	U+2CF85	JP KR	400	inter_component_gap	37.0000
+SansMono	U+2CF85	JP KR	550	second_width	84.2692
+SansMono	U+2CF85	JP KR	550	inter_component_gap	37.5769
+SansMono	U+2CF85	JP KR	700	second_width	83.0000
+SansMono	U+2CF85	JP KR	700	inter_component_gap	38.0000
+SansMono	U+2D0D6	SC	400	second_height	40.0000
+SansMono	U+2D0D6	TC HK	400	second_height	40.0000
+SansMono	U+2D0E9	JP KR SC TC HK	400	second_height	62.0000
+SansMono	U+2D0E9	JP KR SC TC HK	400	inter_component_gap	35.0000
+SansMono	U+2D0E9	JP KR SC TC HK	550	second_height	60.8461
+SansMono	U+2D0E9	JP KR SC TC HK	550	inter_component_gap	35.0000
+SansMono	U+2D0E9	JP KR SC TC HK	700	second_height	60.0000
+SansMono	U+2D0E9	JP KR SC TC HK	700	inter_component_gap	35.0000
+SansMono	U+2D873	TC HK	400	first_width	36.0000
+SansMono	U+2D873	TC HK	550	first_width	35.4231
+SansMono	U+2D873	TC HK	700	first_width	35.0000
+SansMono	U+2DD38	JP KR	400	inter_component_gap	27.0000
+SansMono	U+2DD38	JP KR	550	inter_component_gap	25.8461
+SansMono	U+2DD38	JP KR	700	inter_component_gap	25.0000
+SansMono	U+2DD38	SC TC HK	400	inter_component_gap	21.0000
+SansMono	U+2DE44	JP KR	400	second_width	68.0000
+SansMono	U+2DE44	JP KR	400	inter_component_gap	34.0000
+SansMono	U+2DE44	JP KR	550	second_width	67.4231
+SansMono	U+2DE44	JP KR	550	inter_component_gap	34.0000
+SansMono	U+2DE44	JP KR	700	second_width	67.0000
+SansMono	U+2DE44	JP KR	700	inter_component_gap	34.0000
+SansMono	U+2DE44	SC	400	second_width	68.0000
+SansMono	U+2DE44	SC	400	relative_stroke_weight	0.1527
+SansMono	U+2DE44	SC	400	inter_component_gap	34.0000
+SansMono	U+2DE44	SC	550	second_width	67.4231
+SansMono	U+2DE44	SC	550	relative_stroke_weight	0.1551
+SansMono	U+2DE44	SC	550	inter_component_gap	34.0000
+SansMono	U+2DE44	SC	700	second_width	67.0000
+SansMono	U+2DE44	SC	700	relative_stroke_weight	0.1562
+SansMono	U+2DE44	SC	700	inter_component_gap	34.0000
+SansMono	U+2DE44	TC HK	400	second_width	68.0000
+SansMono	U+2DE44	TC HK	400	relative_stroke_weight	0.1527
+SansMono	U+2DE44	TC HK	400	inter_component_gap	34.0000
+SansMono	U+2DE44	TC HK	550	second_width	67.4231
+SansMono	U+2DE44	TC HK	550	relative_stroke_weight	0.1551
+SansMono	U+2DE44	TC HK	550	inter_component_gap	34.0000
+SansMono	U+2DE44	TC HK	700	second_width	67.0000
+SansMono	U+2DE44	TC HK	700	relative_stroke_weight	0.1562
+SansMono	U+2DE44	TC HK	700	inter_component_gap	34.0000
+SansMono	U+2E26C	SC	550	intersecting_ink	7.7913
+SansMono	U+2E537	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+2E537	JP KR SC TC HK	550	inter_component_gap	24.5769
+SansMono	U+2E537	JP KR SC TC HK	700	inter_component_gap	25.0000
+SansMono	U+2E568	JP KR SC TC HK	400	inter_component_gap	21.0000
+SansMono	U+2E7F4	JP KR	400	relative_stroke_weight	0.1543
+SansMono	U+2E7F4	JP KR	550	relative_stroke_weight	0.1560
+SansMono	U+2E7F4	JP KR	700	relative_stroke_weight	0.1571
+SansMono	U+2EA72	JP KR	400	inter_component_gap	24.0000
+SansMono	U+2EA72	JP KR	550	inter_component_gap	24.0000
+SansMono	U+2EA72	JP KR	700	inter_component_gap	24.0000
+SansMono	U+2EA72	SC TC HK	400	first_width	54.0000
+SansMono	U+2EA72	SC TC HK	400	inter_component_gap	27.0000
+SansMono	U+2EA72	SC TC HK	550	first_width	52.8461
+SansMono	U+2EA72	SC TC HK	550	inter_component_gap	27.0000
+SansMono	U+2EA72	SC TC HK	700	first_width	52.0000
+SansMono	U+2EA72	SC TC HK	700	inter_component_gap	27.0000
+SansMono	U+2EAED	JP KR SC TC HK	400	first_height	98.0000
+SansMono	U+2EAED	JP KR SC TC HK	400	inter_component_gap	49.0000
+SansMono	U+2EAED	JP KR SC TC HK	550	first_height	96.2692
+SansMono	U+2EAED	JP KR SC TC HK	550	inter_component_gap	53.0386
+SansMono	U+2EAED	JP KR SC TC HK	700	first_height	95.0000
+SansMono	U+2EAED	JP KR SC TC HK	700	inter_component_gap	56.0000
+SansMono	U+2EBF6	JP KR SC TC HK	400	inter_component_gap	21.0000
+SansMono	U+2EBF6	JP KR SC TC HK	550	inter_component_gap	21.0000
+SansMono	U+2EBF6	JP KR SC TC HK	700	inter_component_gap	21.0000
+SansMono	U+2EBFE	JP KR SC TC HK	400	inter_component_gap	31.0000
+SansMono	U+2EBFE	JP KR SC TC HK	550	inter_component_gap	31.5769
+SansMono	U+2EBFE	JP KR SC TC HK	700	inter_component_gap	32.0000
+SansMono	U+2EC32	JP KR SC TC HK	400	first_height	34.0000
+SansMono	U+2EC89	JP KR SC	400	relative_stroke_weight	0.1754
+SansMono	U+2EC89	JP KR SC	550	relative_stroke_weight	0.1717
+SansMono	U+2EC89	JP KR SC	700	relative_stroke_weight	0.1695
+SansMono	U+2EC89	TC HK	400	relative_stroke_weight	0.1557
+SansMono	U+2EC89	TC HK	550	relative_stroke_weight	0.1532
+SansMono	U+2EC89	TC HK	700	relative_stroke_weight	0.1516
+SansMono	U+2EC9F	JP KR SC TC HK	400	first_width	40.0000
+SansMono	U+2EC9F	JP KR SC TC HK	400	inter_component_gap	51.0000
+SansMono	U+2EC9F	JP KR SC TC HK	550	first_width	38.2692
+SansMono	U+2EC9F	JP KR SC TC HK	550	inter_component_gap	46.9614
+SansMono	U+2EC9F	JP KR SC TC HK	700	first_width	37.0000
+SansMono	U+2EC9F	JP KR SC TC HK	700	inter_component_gap	44.0000
+SansMono	U+2ED21	JP KR SC TC HK	400	second_height	74.0000
+SansMono	U+2ED21	JP KR SC TC HK	400	inter_component_gap	37.0000
+SansMono	U+2ED21	JP KR SC TC HK	550	second_height	71.6922
+SansMono	U+2ED21	JP KR SC TC HK	550	inter_component_gap	36.4231
+SansMono	U+2ED21	JP KR SC TC HK	700	second_height	70.0000
+SansMono	U+2ED21	JP KR SC TC HK	700	inter_component_gap	36.0000
+SansMono	U+2ED58	JP KR	400	inter_component_gap	24.0000
+SansMono	U+2ED58	JP KR	550	inter_component_gap	21.6922
+SansMono	U+2EDEA	JP KR SC TC HK	400	second_width	31.0000
+SansMono	U+3008F	JP KR	400	first_width	28.0000
+SansMono	U+3016D	SC TC HK	400	inter_component_gap	23.0000
+SansMono	U+3016D	SC TC HK	550	inter_component_gap	22.4231
+SansMono	U+3016D	SC TC HK	700	inter_component_gap	22.0000
+SansMono	U+30DB5	JP KR	400	inter_component_gap	22.0000
+SansMono	U+30DB5	JP KR	550	inter_component_gap	21.4231
+SansMono	U+30DB5	JP KR	700	inter_component_gap	21.0000
+SansMono	U+30DB5	SC	400	inter_component_gap	22.0000
+SansMono	U+30DB5	SC	550	inter_component_gap	21.4231
+SansMono	U+30DB5	SC	700	inter_component_gap	21.0000
+SansMono	U+30DB5	TC HK	400	inter_component_gap	22.0000
+SansMono	U+30DB5	TC HK	550	inter_component_gap	21.4231
+SansMono	U+30DB5	TC HK	700	inter_component_gap	21.0000
+SansMono	U+30E71	JP KR SC TC HK	400	second_width	46.0000
+SansMono	U+30E71	JP KR SC TC HK	400	inter_component_gap	23.0000
+SansMono	U+30E71	JP KR SC TC HK	550	inter_component_gap	22.4231
+SansMono	U+30E71	JP KR SC TC HK	700	inter_component_gap	22.0000
+SansMono	U+30F2E	SC TC HK	700	pair_x	21.5000
+SansMono	U+30F2E	SC TC HK	700	optical_balance	21.5568
+SansMono	U+311CE	SC	400	relative_stroke_weight	0.1766
+SansMono	U+311CE	SC	550	relative_stroke_weight	0.1683
+SansMono	U+311CE	SC	700	relative_stroke_weight	0.1642
+SansMono	U+311CE	TC HK	400	relative_stroke_weight	0.1766
+SansMono	U+311CE	TC HK	550	relative_stroke_weight	0.1683
+SansMono	U+311CE	TC HK	700	relative_stroke_weight	0.1642
+SansMono	U+313AF	JP KR SC TC HK	400	first_width	38.0000
+SansMono	U+313AF	JP KR SC TC HK	550	first_width	36.2692
+SansMono	U+313AF	JP KR SC TC HK	700	first_width	35.0000
+SansMono	U+3141F	JP KR	400	first_width	60.0000
+SansMono	U+3141F	JP KR	400	inter_component_gap	30.0000
+SansMono	U+3141F	JP KR	550	first_width	58.9227
+SansMono	U+3141F	JP KR	550	inter_component_gap	29.4997
+SansMono	U+3141F	JP KR	700	inter_component_gap	29.0000
+SansMono	U+3141F	SC TC HK	400	first_width	62.0000
+SansMono	U+3141F	SC TC HK	400	inter_component_gap	31.0000
+SansMono	U+3141F	SC TC HK	550	first_width	61.4231
+SansMono	U+3141F	SC TC HK	550	inter_component_gap	31.0000
+SansMono	U+3141F	SC TC HK	700	first_width	61.0000
+SansMono	U+3141F	SC TC HK	700	inter_component_gap	31.0000
+SansMono	U+31483	JP KR	400	first_height	62.0000
+SansMono	U+31483	JP KR	400	inter_component_gap	31.0000
+SansMono	U+31483	JP KR	550	first_height	60.2692
+SansMono	U+31483	JP KR	550	inter_component_gap	31.0000
+SansMono	U+31483	JP KR	700	first_height	59.0000
+SansMono	U+31483	JP KR	700	inter_component_gap	31.0000
+SansMono	U+31492	JP KR SC TC HK	400	second_height	68.0000
+SansMono	U+31492	JP KR SC TC HK	400	inter_component_gap	44.0000
+SansMono	U+31492	JP KR SC TC HK	550	second_height	66.8461
+SansMono	U+31492	JP KR SC TC HK	550	inter_component_gap	42.2692
+SansMono	U+31492	JP KR SC TC HK	700	second_height	66.0000
+SansMono	U+31492	JP KR SC TC HK	700	inter_component_gap	41.0000
+SansMono	U+315F7	JP KR SC TC HK	400	first_height	60.0000
+SansMono	U+315F7	JP KR SC TC HK	400	inter_component_gap	45.0000
+SansMono	U+315F7	JP KR SC TC HK	550	first_height	60.0000
+SansMono	U+315F7	JP KR SC TC HK	550	inter_component_gap	45.0000
+SansMono	U+315F7	JP KR SC TC HK	700	first_height	60.0000
+SansMono	U+315F7	JP KR SC TC HK	700	inter_component_gap	45.0000
+SansMono	U+316D7	JP KR SC TC HK	400	first_width	44.0000
+SansMono	U+316D7	JP KR SC TC HK	400	inter_component_gap	22.0000
+SansMono	U+316D7	JP KR SC TC HK	550	first_width	41.6922
+SansMono	U+316D7	JP KR SC TC HK	550	inter_component_gap	20.8461
+SansMono	U+316E7	JP KR SC	400	first_height	46.0000
+SansMono	U+316E7	JP KR SC	400	inter_component_gap	42.0000
+SansMono	U+316E7	JP KR SC	550	first_height	44.8461
+SansMono	U+316E7	JP KR SC	550	inter_component_gap	41.4231
+SansMono	U+316E7	JP KR SC	700	first_height	44.0000
+SansMono	U+316E7	JP KR SC	700	inter_component_gap	41.0000
+SansMono	U+316E7	TC HK	400	first_height	46.0000
+SansMono	U+316E7	TC HK	400	inter_component_gap	41.0000
+SansMono	U+316E7	TC HK	550	first_height	44.8461
+SansMono	U+316E7	TC HK	550	inter_component_gap	40.4231
+SansMono	U+316E7	TC HK	700	first_height	44.0000
+SansMono	U+316E7	TC HK	700	inter_component_gap	40.0000
+SansMono	U+31759	JP KR SC TC HK	400	first_width	40.0000
+SansMono	U+31759	JP KR SC TC HK	550	first_width	38.8461
+SansMono	U+31759	JP KR SC TC HK	700	first_width	38.0000
+SansMono	U+31984	JP KR SC TC HK	400	inter_component_gap	30.0000
+SansMono	U+31984	JP KR SC TC HK	550	inter_component_gap	31.1539
+SansMono	U+31984	JP KR SC TC HK	700	inter_component_gap	32.0000
+SansMono	U+31D1C	JP KR	400	inter_component_gap	23.0000
+SansMono	U+31D1C	JP KR	550	inter_component_gap	23.0000
+SansMono	U+31D1C	JP KR	700	inter_component_gap	23.0000
+SansMono	U+31D1C	SC TC HK	400	inter_component_gap	23.0000
+SansMono	U+31D1C	SC TC HK	550	inter_component_gap	23.0000
+SansMono	U+31D1C	SC TC HK	700	inter_component_gap	23.0000
+SansMono	U+31EB9	SC TC HK	400	first_height	29.0000
+SansMono	U+3211C	JP KR SC TC HK	400	first_width	76.0000
+SansMono	U+3211C	JP KR SC TC HK	400	inter_component_gap	38.0000
+SansMono	U+3211C	JP KR SC TC HK	550	first_width	74.8461
+SansMono	U+3211C	JP KR SC TC HK	550	inter_component_gap	37.4231
+SansMono	U+3211C	JP KR SC TC HK	700	first_width	74.0000
+SansMono	U+3211C	JP KR SC TC HK	700	inter_component_gap	37.0000
+SansMono	U+32124	JP KR	400	inter_component_gap	22.0000
+SansMono	U+32124	JP KR	550	inter_component_gap	21.4231
+SansMono	U+32124	JP KR	700	inter_component_gap	21.0000
+SansMono	U+32205	JP KR SC TC HK	400	inter_component_gap	27.0000
+SansMono	U+32205	JP KR SC TC HK	550	inter_component_gap	25.2692
+SansMono	U+32205	JP KR SC TC HK	700	inter_component_gap	24.0000
+SansMono	U+32214	JP KR SC TC HK	400	inter_component_gap	24.0000
+SansMono	U+32214	JP KR SC TC HK	550	inter_component_gap	24.0000
+SansMono	U+32214	JP KR SC TC HK	700	inter_component_gap	24.0000
+SansMono	U+32304	JP KR	400	first_width	66.0000
+SansMono	U+32304	JP KR	400	relative_stroke_weight	0.1573
+SansMono	U+32304	JP KR	400	relative_width	0.0507
+SansMono	U+32304	JP KR	400	inter_component_gap	24.0000
+SansMono	U+32304	JP KR	550	first_width	64.2692
+SansMono	U+32304	JP KR	550	relative_stroke_weight	0.1534
+SansMono	U+32304	JP KR	550	inter_component_gap	24.0000
+SansMono	U+32304	JP KR	700	first_width	63.0000
+SansMono	U+32304	JP KR	700	relative_stroke_weight	0.1514
+SansMono	U+32304	JP KR	700	inter_component_gap	24.0000
+SansMono	U+32304	SC TC HK	400	first_width	66.0000
+SansMono	U+32304	SC TC HK	400	relative_stroke_weight	0.1605
+SansMono	U+32304	SC TC HK	400	inter_component_gap	30.0000
+SansMono	U+32304	SC TC HK	550	first_width	64.2692
+SansMono	U+32304	SC TC HK	550	relative_stroke_weight	0.1588
+SansMono	U+32304	SC TC HK	550	inter_component_gap	31.1539
+SansMono	U+32304	SC TC HK	700	first_width	63.0000
+SansMono	U+32304	SC TC HK	700	relative_stroke_weight	0.1578
+SansMono	U+32304	SC TC HK	700	inter_component_gap	32.0000
