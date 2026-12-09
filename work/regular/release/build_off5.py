@@ -1,5 +1,6 @@
 """Export the Regular faces and a full-capacity HK Serif check in Open Font Format 5."""
 import argparse
+import json
 import struct
 from pathlib import Path
 
@@ -69,7 +70,7 @@ def export(out, base, compat, outlines, original_count, extras, gap):
     names.extend(f"reserved{i}" for i in range(gap))
     extra_names = {cp: f"added{cp:06X}" for cp in extras}
     names.extend(extra_names.values())
-    compiler = TTFont()
+    compiler = TTFont(recalcTimestamp=False)
     compiler.setGlyphOrder(names)
     cmap = base["cmap"]
     if not any(t.format == 12 for t in cmap.tables):
@@ -83,6 +84,13 @@ def export(out, base, compat, outlines, original_count, extras, gap):
             table.cmap.update(extra_names)
     tables["cmap"] = cmap.compile(compiler)
     head = compat["head"]
+    # Preserve the timestamps of the first published OFF5 files. Future
+    # versions inherit the deterministic timestamp of the compatibility face.
+    metadata = Path(__file__).resolve().parent
+    version = (metadata / "version.txt").read_text().strip()
+    times = metadata / f"off5-head-times-{version}.json"
+    if times.exists():
+        head.modified = json.loads(times.read_text()).get(out.name, head.modified)
     head.indexToLocFormat = 1
     head.xMin, head.yMin, head.xMax, head.yMax = outlines.bounds
     tables["head"] = head.compile(compiler)
