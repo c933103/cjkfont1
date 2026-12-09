@@ -103,11 +103,10 @@ def brush_outline(strokes):
     return recording
 
 
-def draw_kai(font):
+def stroke_designs(font):
     source = font.getGlyphSet()
     cmap = font.getBestCmap()
     designs = {}
-    drawings = {}
     for line in Path(__file__).with_name("kai-strokes.txt").read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"):
             continue
@@ -134,5 +133,8 @@ def draw_kai(font):
             else:
                 strokes.append((op, tuple(map(float, args)), 1))
         designs[char] = strokes
-        drawings[ord(char)] = brush_outline(strokes)
-    return drawings
+    return designs
+
+
+def draw_kai(font):
+    return {ord(ch): brush_outline(strokes) for ch, strokes in stroke_designs(font).items()}

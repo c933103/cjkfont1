@@ -1,0 +1,13 @@
+# Unicode 18.0 Unified_Ideograph plus assigned CJK compatibility ideographs.
+3400..4DBF
+4E00..9FFF
+F900..FA6D
+FA70..FAD9
+20000..2A6DF
+2A700..2B81E
+2B820..2CEAD
+2CEB0..2EBE0
+2EBF0..2EE5D
+2F800..2FA1D
+30000..3134A
+31350..33479

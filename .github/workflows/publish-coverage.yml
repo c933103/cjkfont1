@@ -1,0 +1,54 @@
+name: Publish glyph coverage edition
+on:
+  push:
+    branches: [main]
+    paths: ['work/coverage/**', '.github/workflows/publish-coverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: coverage-edition
+  cancel-in-progress: false
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/coverage/
+            /work/regular/
+            /work/formats/
+            /Serif/LICENSE
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install font build dependencies
+        run: python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 Pillow==12.0.0 scipy==1.16.3 numpy==2.3.5
+      - name: Build fonts and audit per-face coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          base=CJKFont1-Regular-0.101-Compatibility-OTF.zip
+          gh release download v0.101 -p "$base" -p SHA256SUMS --dir input
+          (cd input && sha256sum -c --ignore-missing SHA256SUMS && unzip -q "$base")
+          python -u work/coverage/build_release.py input build dist
+      - name: Publish the verified files on GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=v$(cat work/coverage/version.txt)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release download "$tag" -p SHA256SUMS -D existing
+            cmp existing/SHA256SUMS dist/SHA256SUMS
+          else
+            gh release create "$tag" dist/* --prerelease --target "$GITHUB_SHA" --title "CJKFont1 $tag — glyph coverage edition" --notes-file work/coverage/release-notes.md
+          fi

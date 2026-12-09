@@ -1,0 +1,6 @@
+target	components	left_donor	left_cut	left_dx	left_dy	right_donor	right_cut	right_dx	right_dy	score	whole_match	held_out_noto_match
+34CA	冫同	51B2	344	0	-5	6D1E	333	10	0	0.9199	0.8902	0.9183
+39C6	扌巾	62A5	396	21	0	223AD	438	5	0	0.9855	0.9467	0.8380
+46B0	訁匕	8A6F	458	47	0	3832	500	5	5	0.9509	0.8713	0.9492
+4F2F	亻白	3436	427	-5	0	62CD	417	-5	-10	0.9817	0.9475	0.8116
+90A9	火阝	7072	552	0	10	90CD	562	5	5	0.9373	0.8931	0.7865

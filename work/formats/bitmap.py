@@ -211,8 +211,8 @@ def export(size, region, grids, part, folder):
     print(f"{family}: verified BDF and EBDT pixels", flush=True)
 
 
-def main(folder):
-    for path in sorted((HERE / "grids").glob("*.txt")):
+def main(folder, grid_dir=HERE / "grids"):
+    for path in sorted(grid_dir.glob("*.txt")):
         region, number = path.stem.split("-")
         size = int(number)
         grids = {}
