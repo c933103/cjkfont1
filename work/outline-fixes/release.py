@@ -5,6 +5,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2]
 for folder in ('work/coverage','work/regular','work/regular/release','work/formats'):
     sys.path.insert(0,str(ROOT/folder))
+from package import package
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
 from build import select_kx, RECIPES, standalone
@@ -14,7 +15,6 @@ from kai_expand import additions, insert_regional_additions
 from multipart import static
 from verify import shape, DIRECTIONS, LOCALES
 import kx_subsets, check, variable
-from package import package
 
 VERSION='0.105'
 
