@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from legacy_kai import check_transfer
 from kai import brush_outline, draw_kai
 
 REGIONS = ("JP", "KR", "SC", "TC", "HK", "KX")
@@ -38,8 +39,11 @@ def build_studies(output, source, standalone, kx):
             selected = {ord(c): f"cid{kx[c][1]:05}" for c in CONTROLS}
         else:
             drawings = {cp: g for cp, g in original.items() if cmap[cp] == hk.getBestCmap()[cp]}
+            for cp, drawing in drawings.items():
+                check_transfer("base", region, cp, drawing)
             selected = {ord(c): cmap[ord(c)] for c in CONTROLS}
         for cp, cid in selected.items():
+            check_transfer("selected", region, cp, controls[cid])
             drawings[cp] = controls[cid]
         standalone(
             output / f"CJKFont1Kai{region}-Study.otf",

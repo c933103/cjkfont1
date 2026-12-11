@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 from argparse import ArgumentParser
 import csv, sys
+import hashlib
 import uharfbuzz as hb
 from artwork import Master, REGIONS, HERE, mappings
 from fonts import make_growth, save_font, name_base
@@ -29,6 +30,8 @@ def fingerprint(pair):
 
 
 def main(style, out):
+    if hashlib.sha256((HERE / "recipes.tsv").read_bytes()).hexdigest() != "63b834fdbff816d97a8c97c1d1d2b6cbc5028247987498adc77027a38421225e":
+        raise ValueError("The shared-box builder reproduces v0.103. Build new regional assignments with work/local-forms.")
     master = Master(style)
     rows = mappings()
     by_region = {r: {} for r in REGIONS}

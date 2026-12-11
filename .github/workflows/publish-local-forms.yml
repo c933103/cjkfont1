@@ -1,0 +1,98 @@
+name: Publish regionally sourced outline supplements
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['work/local-forms/version.txt', '.github/workflows/publish-local-forms.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        style: [Sans, SansMono, Serif]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /tools/
+            /Serif/LICENSE
+            /Sans/Variable/TTF/NotoSansCJK*-VF.ttf
+            /Sans/Variable/TTF/Mono/NotoSansMonoCJK*-VF.ttf
+            /Serif/Variable/TTF/NotoSerifCJK*-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 scipy==1.17.0 numpy==2.3.5 Pillow==13.0.0 PyMuPDF==1.26.6
+          sudo apt-get update -qq && sudo apt-get install -y -qq woff2 libwoff-dev
+          g++ -O2 -Wall -Wextra -Werror work/formats/decode_collection.cc -lwoff2dec -o "$RUNNER_TEMP/cjkfont1-decode"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          STYLE: ${{ matrix.style }}
+        run: |
+          mkdir -p inputs prior reports dist
+          python tools/check_glyph_identity.py fetch-sources inputs
+          while read -r hash file; do
+            case "$file" in U*.pdf)
+              if ! curl -fLs --retry 3 "https://www.unicode.org/Public/18.0.0/charts/PDF/$file" -o "inputs/$file" || ! (cd inputs && echo "$hash  $file" | sha256sum -c -); then
+                curl -fLs --retry 3 "https://www.unicode.org/charts/PDF/$file" -o "inputs/$file"
+              fi ;;
+            esac
+          done < work/hk-growth/references.sha256
+          python work/local-forms/review.py index inputs inputs/refs.db
+          file="CJKFont1-0.103-${STYLE}-Regular.tar.xz"
+          gh release download v0.103 -p "$file" -p SHA256SUMS -D prior
+          (cd prior && sha256sum -c --ignore-missing SHA256SUMS && tar xJf "$file" --wildcards 'OTF/*')
+          if [ "$STYLE" = Serif ]; then
+            mkdir newer
+            gh release download v0.107-hk-serif -p '*-Regular.tar.xz' -p SHA256SUMS -D newer
+            (cd newer && sha256sum -c --ignore-missing SHA256SUMS && tar xJf CJKFont1-0.107-Serif-HK-Regular.tar.xz --wildcards 'OTF/*')
+          fi
+          for r in JP KR SC TC HK; do
+            f="$STYLE-$r"
+            d="reports/$f"
+            previous="prior/OTF/$r"
+            if [ "$f" = Serif-HK ]; then previous="newer/OTF"; fi
+            python work/local-forms/local_drawing.py "$STYLE" "$r" inputs "$d"
+            python work/local-forms/review.py review "$d" inputs/refs.db "$d/review.tsv" "$STYLE" "$r" --published "$previous"
+            python work/local-forms/check_controls.py "$STYLE" "$r" inputs "$d/control.tsv"
+            python work/local-forms/export.py inputs "$d" "bundle/$f" "$STYLE" "$r" --android
+            cp "$d/"*.tsv "bundle/$f/"
+          done
+          cp Serif/LICENSE bundle/OFL.txt
+          cp work/local-forms/README.md bundle/README.md
+          (cd bundle && zip -q -r "../dist/CJKFont1-0.108-$STYLE-Local-Forms.zip" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-${{ matrix.style }}
+          path: dist/*
+          compression-level: 0
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: work/local-forms
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: local-*
+          merge-multiple: true
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir reports
+          for f in dist/*.zip; do unzip -qo "$f" '*/*.tsv' -d reports; done
+          python work/local-forms/collect_results.py reports dist
+          if ! cmp work/local-forms/EDITION-RESULTS.tsv dist/EDITION-RESULTS.tsv; then exit 1; fi
+          (cd dist && sha256sum *.zip *.tsv > SHA256SUMS)
+          gh release create v0.108-local-forms dist/* --target "$GITHUB_SHA" --prerelease --title 'CJKFont1 0.108 across five regional defaults' --notes-file work/local-forms/release-notes.md

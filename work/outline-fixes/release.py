@@ -50,7 +50,7 @@ def run(kind,prior,out,dist):
             name=f'CJKFont1Kai{region}-Study.otf'
             with TTFont(prior/name) as f,TTFont(SOURCE,fontNumber=i) as local:
                 forms=glyphs(f);before=forms.copy()
-                insert_regional_additions(forms,new,old,local.getBestCmap(),hk.getBestCmap())
+                insert_regional_additions(forms,new,old,local.getBestCmap(),hk.getBestCmap(), region=region)
                 assert {cp for cp in before if before[cp] is not forms[cp]}==set(map(ord,'旺咊'))
                 standalone(compat/name,f['name'].getDebugName(1),forms,f)
     for p in compat.glob('*.otf'):stamp(p,VERSION)

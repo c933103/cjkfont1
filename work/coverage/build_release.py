@@ -24,6 +24,7 @@ sys.path[:0] = [
     str(HERE.parent / "regular/release"),
     str(HERE.parent / "formats"),
 ]
+from legacy_kai import check_transfer
 from build import extend_hk, standalone, FONT_DATE, select_kx, RECIPES
 from build_off5 import convert
 import multipart
@@ -76,6 +77,8 @@ def build_faces(previous, out):
     out.mkdir(parents=True, exist_ok=True)
     with TTFont(SOURCE, fontNumber=4) as hk:
         recipes = HERE / "hk-serif.tsv"
+        if hashlib.sha256(recipes.read_bytes()).hexdigest() != "1b15b26677eb9bfe8c26a33f06b9b092de43c3b6d3ff3a4470457787d5c40d03":
+            raise ValueError("The translated-component inventory reproduces v0.102. Build new regional assignments with work/local-forms.")
         extra = {cp: g for cp, g, _ in drawings(hk, recipes)}
         assert len(extra) == len(recipes.read_text().splitlines()) - 1
         with TTFont(previous / HK_FILE, recalcTimestamp=False) as compat:
@@ -92,7 +95,7 @@ def build_faces(previous, out):
             ) as prior:
                 local = source.getBestCmap()
                 current = glyphs(prior)
-                insert_regional_additions(current, kai, old_kai, local, hk.getBestCmap())
+                insert_regional_additions(current, kai, old_kai, local, hk.getBestCmap(), region=region)
                 standalone(out / filename, prior["name"].getDebugName(1), current, prior)
                 stamp(out / filename)
     kx_file = "CJKFont1KaiKX-Study.otf"
@@ -104,6 +107,7 @@ def build_faces(previous, out):
         for row in csv.DictReader((HERE / "kx-witnesses.tsv").open(), delimiter="\t"):
             cp = ord(row["character"])
             assert source.getBestCmap()[cp] == row["serif_cid"] and cp not in kai
+            check_transfer("kx-legacy", "KX", cp, hk_kai[cp])
             kai[cp] = hk_kai[cp]
         standalone(out / kx_file, prior["name"].getDebugName(1), kai, prior)
         stamp(out / kx_file)

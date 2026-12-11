@@ -1,6 +1,7 @@
 """Package qualifying HK Serif additions from cloned Noto variable outlines."""
 
 import argparse
+import hashlib
 import csv
 from pathlib import Path
 import struct
@@ -116,7 +117,9 @@ def append_off5(original, parts, target):
     return len(added)
 
 
-def build(recipes, folder):
+def build(recipes, folder, *, study=False):
+    if not study and hashlib.sha256(recipes.read_bytes()).hexdigest() != "71768dfe01595763fdab1a76e3b38bb5c4d7f964774cfb4d11aa9d3e7f10bc89":
+        raise ValueError("The reference-fitted builder reproduces v0.107. Use work/local-forms for new regional assignments.")
     with recipes.open() as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     master = Master("Serif")
@@ -162,15 +165,16 @@ def build(recipes, folder):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="mode", required=True)
-    b = sub.add_parser("build")
-    b.add_argument("recipes", type=Path)
-    b.add_argument("out", type=Path)
+    for mode in ("build", "study"):
+        b = sub.add_parser(mode)
+        b.add_argument("recipes", type=Path)
+        b.add_argument("out", type=Path)
     a = sub.add_parser("append")
     a.add_argument("original", type=Path)
     a.add_argument("out", type=Path)
     a.add_argument("parts", type=Path, nargs="+")
     args = p.parse_args()
-    if args.mode == "build":
-        build(args.recipes, args.out)
+    if args.mode in ("build", "study"):
+        build(args.recipes, args.out, study=args.mode == "study")
     else:
         print("OFF5 additions", append_off5(args.original, args.parts, args.out))

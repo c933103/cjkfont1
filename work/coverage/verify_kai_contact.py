@@ -102,19 +102,30 @@ def main(ttc, released, out):
                 # Existing fonts retain all previously released mappings: the
                 # body of this acceptance test sends only the two repairs.
                 requested={cp:corrected[cp] for cp in changes}
-                insert_regional_additions(drawings1,requested,old,src.getBestCmap(),hk_cmap)
+                insert_regional_additions(drawings1,requested,old,src.getBestCmap(),hk_cmap, region=region)
                 assert {cp for cp in drawings0 if drawings0[cp] is not drawings1[cp]}==changes
                 # Different installed contours must not be replaced even when cmap matches.
                 other=dict(drawings0)
                 other[ord("旺")]=drawings0[ord("咊")]
-                insert_regional_additions(other,requested,old,src.getBestCmap(),hk_cmap)
+                insert_regional_additions(other,requested,old,src.getBestCmap(),hk_cmap, region=region)
                 assert other[ord("旺")] is drawings0[ord("咊")]
                 # Different regional CID and already repaired variant are also preserved.
                 clone=dict(drawings1)
                 one=ord("咊")
                 clone[one]=drawings0[one]
-                insert_regional_additions(clone,requested,old,{**src.getBestCmap(),one:"different"},hk_cmap)
+                insert_regional_additions(clone,requested,old,{**src.getBestCmap(),one:"different"},hk_cmap, region=region)
                 assert all(clone[cp] is (drawings0 if cp==one else drawings1)[cp] for cp in changes)
+                # Even identical Serif CIDs cannot introduce an undocumented Kai assignment.
+                unknown=0x30EDD
+                empty={}
+                same_reference={unknown:src_cids["旺"]}
+                try:
+                    insert_regional_additions(empty,{unknown:corrected[ord("旺")]},{},
+                                              same_reference,same_reference,region=region)
+                except ValueError as error:
+                    assert "no recorded Kai treatment" in str(error) and not empty
+                else:
+                    raise AssertionError("Unrecorded cross-region transfer")
                 dest=out/f"{region}-candidate.otf"
                 standalone(dest,f"Kai contact proof {region}",drawings1,released_font)
                 with TTFont(dest) as compiled:

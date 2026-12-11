@@ -16,6 +16,7 @@ from scipy.ndimage import label, center_of_mass
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "regular"))
 from kai import stroke_designs, brush_outline
+from legacy_kai import check_transfer
 from select_serif import bitmap, pairs, agreement, component, SIZE, ASCENT
 
 
@@ -213,7 +214,7 @@ def charstring_program(outline):
     return pen.getCharString().program
 
 
-def insert_regional_additions(current, proposed, previous_recipes, local_cmap, hk_cmap):
+def insert_regional_additions(current, proposed, previous_recipes, local_cmap, hk_cmap, *, region):
     """Update only known old compound recordings; preserve independent drawings."""
     for cp, drawing in proposed.items():
         if local_cmap.get(cp) != hk_cmap[cp]:
@@ -222,6 +223,7 @@ def insert_regional_additions(current, proposed, previous_recipes, local_cmap, h
             cp in VERIFIED_SEPARATE
             and charstring_program(current[cp]) == charstring_program(previous_recipes[cp])
         ):
+            check_transfer("compound", region, cp, drawing)
             current[cp] = drawing
 
 

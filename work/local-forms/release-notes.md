@@ -1,0 +1,5 @@
+The new supplements add **1,512 previously missing family–region mappings** across Sans, Serif and Sans Mono in JP, KR, SC, TC and HK. They represent **409 distinct code points** across the 15 editions. Each accepted drawing uses four named characters from its own regional face and style to establish component shape and placement. The previous installed families provide the rest of the repertoire.
+
+Of the new mappings, **615** also passed comparison with a whole-character Unicode figure from the destination source. **897** are regional inferences from comparable local components, with a separate character-identity comparison. A comparison font or another region's chart figure supplies no contours, sizing or coordinates.
+
+Each style archive contains installable supplements and the four-source evidence for each addition. EDITION-RESULTS.tsv gives the counts and held-out control results for each edition. KX, Kai, the other modern styles and the historical styles are outside these coverage numbers.

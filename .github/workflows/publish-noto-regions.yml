@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['work/noto-regions/**']
+    paths: ['work/noto-regions/recipes.tsv']
 permissions:
   contents: read
 concurrency:

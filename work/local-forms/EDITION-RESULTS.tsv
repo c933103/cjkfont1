@@ -1,0 +1,16 @@
+style	region	targets	native_constructions	held_after_comparison	already_mapped	new_mappings	new_with_local_source	new_by_local_analogy	controls	constructed_controls	matching_controls
+Sans	JP	3782	193	70	39	84	50	34	250	20	19
+Sans	KR	3782	285	118	50	117	10	107	250	39	37
+Sans	SC	3782	688	405	71	212	131	81	250	62	60
+Sans	TC	3782	507	252	74	181	111	70	250	53	46
+Sans	HK	3782	366	142	78	146	0	146	250	40	38
+Serif	JP	3782	67	20	41	6	4	2	250	5	5
+Serif	KR	3782	78	22	44	12	0	12	250	7	7
+Serif	SC	3782	190	85	85	20	10	10	250	9	8
+Serif	TC	3782	134	47	68	19	9	10	250	7	4
+Serif	HK	3782	106	30	74	2	0	2	250	10	10
+SansMono	JP	3782	207	69	56	82	47	35	250	22	21
+SansMono	KR	3782	287	108	66	113	10	103	250	40	39
+SansMono	SC	3782	715	419	98	198	121	77	250	61	61
+SansMono	TC	3782	538	262	95	181	112	69	250	52	49
+SansMono	HK	3782	388	142	107	139	0	139	250	40	40
