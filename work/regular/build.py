@@ -172,18 +172,7 @@ def extend_hk(font, additions, advances):
     set_mappings(font, changes)
 
 
-def build_kx(family, output):
-    font = source(family)
-    column = 0 if family == "Sans" else 1
-    changes = {ord(c): f"cid{row[column]:05}" for c, row in RECIPES["kx"].items()}
-    glyphs = font.getGlyphSet()
-    drawings = {}
-    for cp, name in changes.items():
-        draw = RecordingPen()
-        glyphs[name].draw(draw)
-        drawings[cp] = draw
-    face = f"CJKFont1 {family}-KX"
-    standalone(output / f"CJKFont1{family}KX-Proof.otf", face + " Proof", drawings, font)
+def select_kx(font, changes):
     set_mappings(font, changes)
     # Keep the explicitly selected KX glyph even if an app supplies a modern
     # CJK language. Explicit variation sequences retain their cmap14 mappings.
@@ -196,6 +185,21 @@ def build_kx(family, output):
             if hasattr(subtable, "mapping"):
                 for name in changes.values():
                     subtable.mapping.pop(name, None)
+
+
+def build_kx(family, output):
+    font = source(family)
+    column = 0 if family == "Sans" else 1
+    changes = {ord(c): f"cid{row[column]:05}" for c, row in RECIPES["kx"].items()}
+    glyphs = font.getGlyphSet()
+    drawings = {}
+    for cp, name in changes.items():
+        draw = RecordingPen()
+        glyphs[name].draw(draw)
+        drawings[cp] = draw
+    face = f"CJKFont1 {family}-KX"
+    standalone(output / f"CJKFont1{family}KX-Proof.otf", face + " Proof", drawings, font)
+    select_kx(font, changes)
     rename(font, face)
     font.save(output / f"CJKFont1{family}KX-Regular.otf")
 

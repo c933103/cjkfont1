@@ -24,7 +24,7 @@ sys.path[:0] = [
     str(HERE.parent / "regular/release"),
     str(HERE.parent / "formats"),
 ]
-from build import extend_hk, standalone, FONT_DATE
+from build import extend_hk, standalone, FONT_DATE, select_kx, RECIPES
 from build_off5 import convert
 import multipart
 import check
@@ -108,8 +108,11 @@ def build_faces(previous, out):
         standalone(out / kx_file, prior["name"].getDebugName(1), kai, prior)
         stamp(out / kx_file)
     for filename in ("CJKFont1SansKX-Regular.otf", "CJKFont1SerifKX-Regular.otf"):
-        shutil.copyfile(previous / filename, out / filename)
-        stamp(out / filename)
+        with TTFont(previous / filename, recalcTimestamp=False) as font:
+            column = int('Serif' in filename)
+            select_kx(font, {ord(c): f'cid{v[column]:05}' for c,v in RECIPES['kx'].items()})
+            set_revision(font)
+            font.save(out / filename)
 
 
 def han_target():

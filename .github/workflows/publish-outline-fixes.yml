@@ -1,0 +1,73 @@
+name: Publish corrected KX and Kai outlines
+on:
+  push:
+    branches: [main]
+    paths: ['work/outline-fixes/release.py', '.github/workflows/publish-outline-fixes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [Regular, Sans, Serif, SansMono]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /Serif/LICENSE
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+            /Sans/Variable/*/*hk-VF.*
+            /Sans/Variable/*/Mono/*hk-VF.*
+            /Serif/Variable/*/*hk-VF.*
+            /Sans/Mono/*hk-*.otf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 scipy==1.16.3 numpy==2.3.5 Pillow==12.0.0
+      - if: matrix.kind != 'Regular'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq woff2 libwoff-dev
+          g++ -O2 -Wall -Wextra -Werror work/formats/decode_collection.cc -lwoff2dec -o "$RUNNER_TEMP/cjkfont1-decode"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - if: matrix.kind == 'Regular'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.102 -p 'CJKFont1-0.102-Compatibility-OTF.zip' -p SHA256SUMS -D input
+          (cd input && sha256sum --check --ignore-missing SHA256SUMS && unzip -q '*.zip')
+      - run: python -u work/outline-fixes/release.py "${{ matrix.kind }}" input output dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outline-fixes-${{ matrix.kind }}
+          path: dist/*.zip
+          compression-level: 0
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: outline-fixes-*
+          merge-multiple: true
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd dist
+          sha256sum *.zip > SHA256SUMS
+          if gh release view v0.105-outlines >/dev/null 2>&1; then
+            gh release download v0.105-outlines -p SHA256SUMS -D ../previous
+            cmp SHA256SUMS ../previous/SHA256SUMS
+          else
+            gh release create v0.105-outlines ./* --prerelease --target "$GITHUB_SHA" --title "KX and Regular Kai outline corrections" --notes "KX Sans, Serif and Sans Mono select the Watanabe p. 3134 form of 靛 across modern document languages. The five modern Regular Kai faces restore the open space between components in 旺 and 咊. The downloads include regular OFF5 and compatibility OTF, named parts, collections and KX variable distributions."
+          fi
