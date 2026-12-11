@@ -1,0 +1,90 @@
+name: Publish verified regional outline corrections
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-local-corrections.yml', 'work/local-forms/repairs.tsv']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        style: [Sans, SansMono]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /tools/
+            /Serif/LICENSE
+            /Sans/Variable/TTF/NotoSansCJK*-VF.ttf
+            /Sans/Variable/TTF/Mono/NotoSansMonoCJK*-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 scipy==1.17.0 numpy==2.3.5 Pillow==13.0.0 PyMuPDF==1.26.6
+          sudo apt-get update -qq && sudo apt-get install -y -qq woff2 libwoff-dev
+          g++ -O2 -Wall -Wextra -Werror work/formats/decode_collection.cc -lwoff2dec -o "$RUNNER_TEMP/cjkfont1-decode"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          STYLE: ${{ matrix.style }}
+        run: |
+          mkdir inputs old published build bundle
+          python tools/check_glyph_identity.py fetch-sources inputs
+          for file in U20000.pdf U31350.pdf; do
+            if ! curl -fsSL --retry 3 "https://www.unicode.org/Public/18.0.0/charts/PDF/$file" -o "inputs/$file" || ! (cd inputs && grep "  $file$" ../work/hk-growth/references.sha256 | sha256sum -c -); then
+              curl -fsSL --retry 3 "https://www.unicode.org/charts/PDF/$file" -o "inputs/$file"
+            fi
+          done
+          archive="CJKFont1-0.103-$STYLE-Regular.tar.xz"
+          gh release download v0.103 -p "$archive" -p SHA256SUMS -D old
+          (cd old && sha256sum -c --ignore-missing SHA256SUMS && tar xJf "$archive" --wildcards 'OTF/*')
+          zipname="CJKFont1-0.108-$STYLE-Local-Forms.zip"
+          gh release download v0.108-local-forms -p "$zipname" -p SHA256SUMS -D published
+          (cd published && sha256sum -c --ignore-missing SHA256SUMS && unzip -q "$zipname" '*/*.tsv')
+          for region in JP SC TC; do
+            name="$STYLE-$region"
+            d="build/$name"
+            python work/local-forms/local_drawing.py "$STYLE" "$region" inputs "$d"
+            cmp "$d/$name.tsv" "published/$name/$name.tsv"
+            cp "published/$name/review.tsv" "$d/"
+            python work/local-forms/correct_existing.py inputs "$d" "old/OTF/$region" "bundle/$name" "$STYLE" "$region" --android
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrections-${{ matrix.style }}
+          path: bundle
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /work/local-forms/
+            /Serif/LICENSE
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: corrections-*
+          merge-multiple: true
+          path: bundle
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp work/local-forms/correction-notes.md bundle/README.md
+          cp work/local-forms/repairs.tsv bundle/
+          cp Serif/LICENSE bundle/OFL.txt
+          mkdir dist
+          (cd bundle && zip -qr ../dist/CJKFont1-0.109-Regional-Corrections.zip .)
+          (cd dist && sha256sum *.zip > SHA256SUMS)
+          gh release create v0.109-local-corrections dist/* --prerelease --target "$GITHUB_SHA" --title 'CJKFont1 0.109 regional outline corrections' --notes-file work/local-forms/correction-notes.md

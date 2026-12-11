@@ -35,14 +35,14 @@ from variable import web_collection
 VERSION = "0.108"
 
 
-def stamp(font):
-    font["head"].fontRevision = float(VERSION)
+def stamp(font, version=VERSION):
+    font["head"].fontRevision = float(version)
     names = font["name"]
     ps = names.getDebugName(6)
     for rec in list(names.names):
         if rec.nameID in (3, 5):
             names.setName(
-                f"Version {VERSION}" if rec.nameID == 5 else f"{VERSION};{ps}",
+                f"Version {version}" if rec.nameID == 5 else f"{version};{ps}",
                 rec.nameID,
                 rec.platformID,
                 rec.platEncID,
@@ -72,7 +72,10 @@ def check_trial(path, pairs):
                     raise ValueError(f"Screened outline changed for U+{cp:X}")
 
 
-def export(inputs, folder, out, style, region, android=False):
+def export(inputs, folder, out, style, region, android=False, *, verified_repairs=None):
+    repairing = verified_repairs is not None
+    family_suffix = "Local Corrections" if repairing else "Local Forms"
+    version = "0.109" if repairing else VERSION
     local, forms, secondary = source_structures(inputs)
     native = Native(style, region)
 
@@ -92,9 +95,13 @@ def export(inputs, folder, out, style, region, android=False):
     for review in read(folder / "review.tsv"):
         if (review["style"], review["region"]) != native.edition:
             raise ValueError("Wrong edition")
-        if (
-            review["status"] not in ("regional analogy", "local-source comparison")
-            or review["previous_mapping"] != "missing"
+        if review["status"] not in ("regional analogy", "local-source comparison") or review[
+            "previous_mapping"
+        ] != ("present" if repairing else "missing"):
+            continue
+        if repairing and (
+            review["target"] not in verified_repairs
+            or review["status"] != "local-source comparison"
         ):
             continue
         r = records[review["target"]]
@@ -129,6 +136,8 @@ def export(inputs, folder, out, style, region, android=False):
         output[cp] = native.assemble(p, q)
         assert output[cp]
         receipts.append({**r, **review})
+    if repairing and verified_repairs != {f"U+{cp:X}" for cp in output}:
+        raise ValueError("A verified repair lacks eligible local source records")
     trial_paths = list(folder.glob("*.ttf"))
     verified = set()
     for path in trial_paths:
@@ -161,10 +170,10 @@ def export(inputs, folder, out, style, region, android=False):
                 part,
                 pairs,
                 {},
-                f"CJKFont1 {style} {region} Local Forms",
+                f"CJKFont1 {style} {region} {family_suffix}",
                 flavor,
             )
-            stamp(font)
+            stamp(font, version)
             ps = font["name"].getDebugName(6)
             path = save_font(font, out / group / weight / (ps + "." + suffix))
             rendered = hb.Font(hb.Face(path.read_bytes()))
@@ -202,8 +211,8 @@ def export(inputs, folder, out, style, region, android=False):
             f"CJKFont1 {style} {region} Supplemental OFF5",
             "static",
         )
-        naming(f, f"CJKFont1 {style} {region} Local Forms OFF5", weight)
-        stamp(f)
+        naming(f, f"CJKFont1 {style} {region} {family_suffix} OFF5", weight)
+        stamp(f, version)
         from tempfile import TemporaryDirectory
 
         with TemporaryDirectory() as tmp:
@@ -221,7 +230,7 @@ def export(inputs, folder, out, style, region, android=False):
                 parts.append(save_font(narrowed, Path(tmp) / path.name))
                 narrowed.close()
             web_collection(parts, out / "Android" / f"{style}-{region}-400-900.ttf.ttc")
-    print("Verified additions", style, region, len(output), flush=True)
+    print("Verified", family_suffix, style, region, len(output), flush=True)
 
 
 if __name__ == "__main__":
