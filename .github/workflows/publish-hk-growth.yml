@@ -46,11 +46,12 @@ jobs:
           export PATH="$RUNNER_TEMP:$PATH"
           python work/hk-growth/package.py android supplement android-work
           cp Serif/LICENSE supplement/OFL.txt
-          (cd supplement && zip -qr ../dist/CJKFont1-0.106-Serif-HK-Supplement.zip .)
+          (cd supplement && zip -qr ../dist/CJKFont1-0.107-Serif-HK-Supplement.zip .)
           for f in work/hk-growth/evidence/*.tsv.gz; do
             gzip -dc "$f" > "dist/$(basename "$f" .gz)"
           done
           cp work/hk-growth/recipes.tsv dist/HK-Serif-recipes.tsv
+          cp work/hk-growth/comparison-revisions.tsv dist/HK-comparison-revisions.tsv
       - uses: actions/upload-artifact@v4
         with:
           name: hk-serif-${{ matrix.weight }}
@@ -85,9 +86,9 @@ jobs:
           cd dist
           sha256sum * > ../SHA256SUMS
           mv ../SHA256SUMS .
-          if gh release view v0.106-hk-serif >/dev/null 2>&1; then
-            gh release download v0.106-hk-serif -p SHA256SUMS -D ../previous
+          if gh release view v0.107-hk-serif >/dev/null 2>&1; then
+            gh release download v0.107-hk-serif -p SHA256SUMS -D ../previous
             cmp SHA256SUMS ../previous/SHA256SUMS
           else
-            gh release create v0.106-hk-serif ./* --target "$GITHUB_SHA" --prerelease --title "Hong Kong Serif expansion and glyph evidence" --notes-file ../work/hk-growth/release-notes.md
+            gh release create v0.107-hk-serif ./* --target "$GITHUB_SHA" --prerelease --title "Hong Kong Serif expansion and glyph evidence" --notes-file ../work/hk-growth/release-notes.md
           fi

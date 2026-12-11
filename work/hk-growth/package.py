@@ -1,6 +1,7 @@
 """Build the HK family's integrated static distributions and optional Android collection."""
 
 import argparse
+from itertools import groupby
 import io
 import json
 import re
@@ -96,6 +97,11 @@ def static(weight, old, additions, root, dist):
         covered=len(new_coverage),
         missing=len(target - new_coverage),
     )
+    missing_ranges = []
+    for _, run in groupby(enumerate(sorted(target - new_coverage)), key=lambda i: i[1] - i[0]):
+        group = [cp for _, cp in run]
+        missing_ranges.append(f"{group[0]:X}..{group[-1]:X}")
+    (root / "MISSING-HAN.txt").write_text("\n".join(missing_ranges) + "\n")
     (root / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report, flush=True)
     shutil.copyfile(ROOT / "Serif/LICENSE", root / "OFL.txt")

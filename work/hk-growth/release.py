@@ -19,7 +19,7 @@ from multipart import partition, collect
 from build_off5 import Outlines
 from masters import LANG, shape
 
-VERSION = "0.106"
+VERSION = "0.107"
 
 
 def stamp(font):

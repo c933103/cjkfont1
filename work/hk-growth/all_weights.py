@@ -37,7 +37,7 @@ def build(dist):
             assert len(saved.fonts) == len(parts)
             assert all(f["name"].getDebugName(6) == p.stem for f, p in zip(saved.fonts, parts))
         with raw.open("rb") as f, lzma.open(
-            dist / "CJKFont1-0.106-Serif-HK-SuperOTC.ttc.xz", "wb", preset=2
+            dist / "CJKFont1-0.107-Serif-HK-SuperOTC.ttc.xz", "wb", preset=2
         ) as out:
             shutil.copyfileobj(f, out, 2**20)
 

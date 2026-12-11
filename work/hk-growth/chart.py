@@ -1,10 +1,9 @@
 """Compare completed drawings to source-labelled Unicode 18 multicolumn Han charts."""
 
+import io
 import argparse
-import csv
-import hashlib
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 import numpy as np
 import pymupdf
@@ -21,7 +20,7 @@ def normalized(im):
     return np.pad(np.asarray(image.resize((80, 80), Image.Resampling.BOX)), 4)
 
 
-def source_cells(page):
+def source_cells(page, embedded=False):
     cp = None
     pending = None
     for s in page.get_texttrace():
@@ -32,38 +31,50 @@ def source_cells(page):
             cp = int(text, 16)
             pending = None
         elif cp is not None and 17 < s["size"] < 24 and len(s["chars"]) == 1:
-            pending = (s["chars"][0][2], s["size"])
+            pending = (s["chars"][0][2], s["size"], s["font"], s["chars"][0][1])
         elif (
             pending
             and s["font"] == "UnihanInfo"
             and re.match(r"^[A-Z][A-Za-z0-9]*(?:-|[0-9])", text)
         ):
-            (x, y), em = pending
+            (x, y), em, font_name, gid = pending
             pending = None
             # Associate only the caption beneath this specific printed glyph.
             lx, ly = s["chars"][0][2]
             if abs(lx - x) <= 12 and 2 < ly - y < 16:
-                yield cp, text, (x - 0.03 * em, y - 0.94 * em, x + 1.03 * em, y + 0.19 * em)
+                if embedded:
+                    yield cp, text, font_name, gid
+                else:
+                    yield cp, text, (x - 0.03 * em, y - 0.94 * em, x + 1.03 * em, y + 0.19 * em)
 
 
 def chart_images(folder, wanted):
     result = defaultdict(list)
     for file in sorted(folder.glob("U*.pdf")):
         with pymupdf.open(file) as doc:
+            faces = {}
             for page in doc:
-                cells = [c for c in source_cells(page) if c[0] in wanted]
+                cells = [c for c in source_cells(page, embedded=True) if c[0] in wanted]
                 if not cells:
                     continue
-                for cp, source, box in cells:
-                    pix = page.get_pixmap(
-                        matrix=pymupdf.Matrix(4.5, 4.5),
-                        clip=pymupdf.Rect(*box),
-                        colorspace=pymupdf.csGRAY,
-                        alpha=False,
+                names = defaultdict(list)
+                for resource in page.get_fonts():
+                    names[resource[3].split("+")[-1]].append(resource[0])
+                for cp, source, name, gid in cells:
+                    ids = set(names[name])
+                    assert len(ids) == 1, (file.stem, page.number, name, ids)
+                    xref = ids.pop()
+                    if xref not in faces:
+                        faces[xref] = ft.Face(io.BytesIO(doc.extract_font(xref)[-1]))
+                        faces[xref].set_pixel_sizes(0, 128)
+                    face = faces[xref]
+                    face.load_glyph(
+                        gid, ft.FT_LOAD_RENDER | ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_NO_BITMAP
                     )
-                    im = 255 - np.frombuffer(pix.samples, dtype="uint8").reshape(
-                        pix.height, pix.width
-                    )
+                    bm = face.glyph.bitmap
+                    im = np.frombuffer(bytes(bm.buffer), dtype="uint8").reshape(bm.rows, bm.pitch)[
+                        :, : bm.width
+                    ]
                     image = normalized(im)
                     if image is not None:
                         result[cp].append((file.stem, page.number + 1, source, image))
