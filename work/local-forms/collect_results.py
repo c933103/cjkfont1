@@ -3,7 +3,6 @@
 import argparse
 import csv
 from pathlib import Path
-from collections import Counter
 
 REGIONS = ("JP", "KR", "SC", "TC", "HK")
 STYLES = ("Sans", "Serif", "SansMono")
@@ -14,10 +13,21 @@ def read(p):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def write_table(path, fields, rows):
+    with path.open("w") as f:
+        writer = csv.DictWriter(
+            f, fields, delimiter="\t", lineterminator="\n", extrasaction="ignore"
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def report(root, out):
     out.mkdir(parents=True, exist_ok=True)
     counts = []
     all_new = set()
+    sources = []
+    existing_flags = []
     for style in STYLES:
         for region in REGIONS:
             d = root / f"{style}-{region}"
@@ -30,6 +40,17 @@ def report(root, out):
             if not new:
                 raise ValueError(f"Empty {style} {region}")
             all_new.update(r["target"] for r in new)
+            recipes_by_target = {r["target"]: r for r in recipes}
+            sources.extend({**recipes_by_target[row["target"]], **row} for row in new)
+            # A different counter count in the actual previous OTF is an observable
+            # discrepancy. Raster thresholds and design differences still need review.
+            existing_flags.extend(
+                row
+                for row in passing
+                if row["previous_mapping"] == "present"
+                and row["status"] == "local-source comparison"
+                and row["enclosures"] != row["previous_enclosures"]
+            )
             counts.append(
                 dict(
                     style=style,
@@ -48,10 +69,44 @@ def report(root, out):
                     matching_controls=sum(r["pass_identity_screen"] == "True" for r in controls),
                 )
             )
-    with (out / "EDITION-RESULTS.tsv").open("w") as f:
-        w = csv.DictWriter(f, list(counts[0]), delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        w.writerows(counts)
+    write_table(out / "EDITION-RESULTS.tsv", list(counts[0]), counts)
+    write_table(
+        out / "ADDITION-SOURCES.tsv",
+        [
+            "target",
+            "style",
+            "region",
+            "structure",
+            "first_host",
+            "first_parallel",
+            "second_host",
+            "second_parallel",
+            "status",
+            "comparison",
+            "chart",
+            "page",
+            "ink_distance",
+            "foil",
+            "margin",
+        ],
+        sorted(sources, key=lambda r: (int(r["target"][2:], 16), r["style"], r["region"])),
+    )
+    write_table(
+        out / "EXISTING-DISAGREEMENTS.tsv",
+        [
+            "target",
+            "style",
+            "region",
+            "comparison",
+            "chart",
+            "page",
+            "previous_enclosures",
+            "enclosures",
+            "previous_distance_to_same_source",
+            "ink_distance",
+        ],
+        existing_flags,
+    )
     print(
         "Distinct encoded characters",
         len(all_new),
