@@ -77,6 +77,10 @@ def preserve_hk(data, prior, base):
             v.defaultVertOriginY = 880
             v.VOriginRecords = {}
             f["VORG"] = v
+        # Subset fonts retain the original CIDs, which may be sparse. Allocate a
+        # free CID independently of the sequential glyph index.
+        used_cids = {int(name[3:]) for name in order if name.startswith("cid")}
+        next_cid = 1
         for cp in sorted(set(oldmap) - set(original.unicodes)):
             src = oldmap[cp]
             adv = old["hmtx"][src][0]
@@ -85,8 +89,14 @@ def preserve_hk(data, prior, base):
                 index = f.getGlyphID(n)
             else:
                 index = len(order)
-                n = f"cid{index:05}"
-                assert n not in cs.charStrings
+                cid = index
+                if cid in used_cids:
+                    while next_cid in used_cids:
+                        next_cid += 1
+                    cid = next_cid
+                assert cid <= 65535
+                used_cids.add(cid)
+                n = f"cid{cid:05}"
                 order.append(n)
                 cmap[cp] = n
                 cs.charStrings[n] = index
@@ -107,6 +117,7 @@ def preserve_hk(data, prior, base):
             origin = sorg.get_glyph_v_origin(old.getGlyphID(src))[1]
             if origin != f["VORG"].defaultVertOriginY:
                 f["VORG"].VOriginRecords[n] = origin
+        top.CIDCount = max(top.CIDCount, max(used_cids, default=0) + 1)
         top.charset = order
         f.setGlyphOrder(order)
         f["maxp"].numGlyphs = len(order)

@@ -1,0 +1,93 @@
+name: Publish Hong Kong Serif expansion
+on:
+  push:
+    branches: [main]
+    paths: ['work/hk-growth/**', '.github/workflows/publish-hk-growth.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        weight: [ExtraLight, Light, Regular, Medium, SemiBold, Bold, Black]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /Serif/LICENSE
+            /Serif/OTC/NotoSerifCJK-Regular.ttc
+            /Serif/Variable/TTF/NotoSerifCJKhk-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r work/regular/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          WEIGHT: ${{ matrix.weight }}
+        run: |
+          file="CJKFont1-0.103-Serif-${WEIGHT}.tar.xz"
+          gh release download v0.103 -p "$file" -p SHA256SUMS -D prior
+          (cd prior && sha256sum --check --ignore-missing SHA256SUMS)
+          tar -xJf "prior/$file" -C prior --wildcards 'OTF/HK/*' 'SubsetOTF/HK/*' 'OFF5/*HK*'
+          python work/hk-growth/release.py build work/hk-growth/recipes.tsv supplement
+          python work/hk-growth/package.py static "$WEIGHT" prior supplement integrated dist
+      - if: matrix.weight == 'Regular'
+        run: |
+          python -m pip install freetype-py==2.5.1 scipy==1.16.3 numpy==2.3.5
+          python work/hk-growth/verify_export.py work/hk-growth/outline-digests.tsv integrated/OTF/*.otf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq woff2 libwoff-dev
+          g++ -O2 -Wall -Wextra -Werror work/formats/decode_collection.cc -lwoff2dec -o "$RUNNER_TEMP/cjkfont1-decode"
+          export PATH="$RUNNER_TEMP:$PATH"
+          python work/hk-growth/package.py android supplement android-work
+          cp Serif/LICENSE supplement/OFL.txt
+          (cd supplement && zip -qr ../dist/CJKFont1-0.106-Serif-HK-Supplement.zip .)
+          for f in work/hk-growth/evidence/*.tsv.gz; do
+            gzip -dc "$f" > "dist/$(basename "$f" .gz)"
+          done
+          cp work/hk-growth/recipes.tsv dist/HK-Serif-recipes.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hk-serif-${{ matrix.weight }}
+          path: dist/*
+          compression-level: 0
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            work/hk-growth
+            work/formats
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hk-serif-*
+          merge-multiple: true
+          path: dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install fonttools==4.61.1
+          python work/hk-growth/all_weights.py dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd dist
+          sha256sum * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          if gh release view v0.106-hk-serif >/dev/null 2>&1; then
+            gh release download v0.106-hk-serif -p SHA256SUMS -D ../previous
+            cmp SHA256SUMS ../previous/SHA256SUMS
+          else
+            gh release create v0.106-hk-serif ./* --target "$GITHUB_SHA" --prerelease --title "Hong Kong Serif expansion and glyph evidence" --notes-file ../work/hk-growth/release-notes.md
+          fi
