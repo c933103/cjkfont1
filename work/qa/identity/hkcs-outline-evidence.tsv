@@ -1,0 +1,521 @@
+target	cohort	ids	hkcs_ids	exact_hkcs_ids	drawing_record	drawing_url	svg_sha256	font_enclosures	hkcs_enclosures	distance_px	tested_related_characters	closest	margin_px
+U+201F7	v0.107	⿰亻生	⿰亻生	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m201f7	f666aa7ae529f8ad7c67b27e01210b55aae7479b805d037655178f79e59c5fa2	0	0	0.66	4	U+202D6	1.511
+U+202D6	v0.107	⿰亻柬	⿰亻柬	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m202d6	49c485378a39144e1d06de778780ef0b37719656940673a0597c957aff86dca8	2	2	0.383	4	U+20409	1.269
+U+202EB	v0.107	⿰亻侯	⿰亻侯	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m202eb	5376d7f5c8acb840b51403a5e919f10392c402dade5eeaa99c81e2bbf9c206a2	0	0	0.408	6	U+22735	0.075
+U+20409	v0.107	⿰亻節	⿰亻節	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m20409	0719b6f3e99a2d4d7ff48a868aa7270cf8178d1db9a2ccf4fa6b0cb92b16bca7	2	2	1.085	5	U+258EE	-0.291
+U+2064E	v0.107	⿰朱几			editorial notation	https://glyphwiki.org/wiki/hkcs_m2064e							
+U+20BD0	v0.102	⿰口日	⿰口日	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m20bd0	78fa98dd1d3e28352fdce197876b2abf1453e3d4981bdf3bd990c54c5f3d8fd4	3	3	0.775	3	U+2206F	1.498
+U+20CC1	v0.102	⿰口困			no entry								
+U+20DA4	v0.102	⿰口尚	⿰口尙	False	other composition	https://glyphwiki.org/wiki/hkcs_m20da4							
+U+20EAE	v0.102	⿰口時	⿰口時	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m20eae	c22e712e3d80d5d8a207e380ac8622a0cde1d5458fd56810d3430ea53ec0783b	3	3	0.449	2	U+2BA52	2.02
+U+210E6	v0.102	⿰口閵			no entry								
+U+21265	v0.102	⿰土中			no entry								
+U+212A0	v0.102	⿰土甲			no entry								
+U+212BE	v0.107	⿰土㡯	⿰土㡯	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m212be	e461c3151b549082380e28ebd08da28600d30bfc694f437123973ced3d759839	0	0	0.5	8	U+2133F	0.957
+U+212C4	v0.107	⿰土全			no entry								
+U+21308	v0.107	⿰土那	⿰土那	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m21308	19f0921f2f34b985f72508e565a9fdc18c93f867e898fd88f336b20928995b97	2	2	0.736	8	U+2141B	0.662
+U+2131A	v0.107	⿰土坐			no entry								
+U+2133F	v0.107	⿰土京	⿰土京	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2133f	74bca0588f7815bd12cc7ce72731e9e7e46a5673aa6cee0f72cc4fb13068262b	1	1	0.238	10	U+2A8EC	0.881
+U+2141B	v0.107	⿰土斬			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2141b	92bdfe6bc239e902310e2f1294fee8dc037d2e223952f14b47d236d7901720f2	4	4	0.368	8	U+21308	1.233
+U+21439	v0.107	⿰土景			no entry								
+U+2145F	v0.107	⿰土過			no entry								
+U+214A8	v0.107	⿰土賓			no entry								
+U+216D6	v0.107	⿰女厄	⿰女厄	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m216d6	aec8dc9aa5ab1a40fe43f3dd38a644450fb86daaff0cef8c74f3526fa52c33fe	1	1	0.864	1	U+217D1	0.889
+U+21727	v0.102	⿰女囟			no entry								
+U+21779	v0.107	⿰女孟			no entry								
+U+21787	v0.107	⿰女朋			no entry								
+U+217D1	v0.107	⿰女侯	⿰女侯	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m217d1	04b095ac9fbb681cb10b4f4066452e434f0f40631292bf688171979946759805	1	1	0.358	3	U+22735	0.599
+U+21832	v0.107	⿰女異			placeholder	https://glyphwiki.org/wiki/hkcs_m21832							
+U+21A30	v0.107	⿱宀非			placeholder	https://glyphwiki.org/wiki/hkcs_m21a30							
+U+21B1F	v0.107	⿰禾寸			no entry								
+U+21B2A	v0.107	⿰血寸			no entry								
+U+21DBC	v0.107	⿰山西	⿰山西	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m21dbc	ed0d1fd197ecb5f8fa425ac88e6ad7b32aa15fc82a8229385e3dd77068d9135c	4	4	0.788	1	U+21F31	1.005
+U+21F31	v0.107	⿰山圍	⿰山圍	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m21f31	46654d64915b4596ab95f7b81c80350b90ca9b6643e99cd951cdba2bc0744e0a	4	4	0.623	1	U+21DBC	0.424
+U+22057	v0.107	⿰巾干	⿰巾干	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22057	e39e07ad93fad45f46b01b7d2c99455e5addb3be2702a66e29b1c7d23ca4b4f4	0	0	0.434	6	U+22058	1.818
+U+22058	v0.107	⿰巾彡	⿰巾彡	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22058	9ea10ec3692022ace0ddb77cdcb9422e5ad60c08d1a7b26e2e96f5fadff1880c	0	0	0.547	6	U+22057	1.203
+U+2206A	v0.107	⿰巾夬	⿰巾夬	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2206a	a5f2ef66b407af62cd1cdd8aa8803f867c46106c4add2672dcb8a09b5496444e	1	1	0.568	7	U+22091	0.93
+U+2206F	v0.102	⿰巾日	⿰巾日	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2206f	3c629c231313702bc7b7472d4086fb89e22c0ef933c6f95463b7e450873e68be	2	3	0.335	7	U+20BD0	1.326
+U+22091	v0.107	⿰巾式	⿰巾式	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22091	9991ed1a4e9e7d518c0e42cec08181087dcb62066cd729e769f4729a0c062099	1	1	0.353	6	U+2206A	1.347
+U+220DC	v0.107	⿰巾直	⿰巾直	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m220dc	127ba7a1845cc3edbc1a5a3f0afb27da4d71ea68ad3447665ea341a1f9946fc2	4	4	0.884	6	U+22155	0.458
+U+220ED	v0.107	⿰巾怱	⿰巾怱	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m220ed							
+U+22155	v0.107	⿰巾遂	⿰巾遂	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22155	9e845f9782eca3fa35e5dbf642e71568adef1c3ce323f526f1b62e2715faba4d	0	1	0.67	6	U+220DC	0.518
+U+223B8	v0.107	⿰弓互	⿰弓互	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m223b8	2e7949315f4e9f3c341b93d4dbd632165e570a1b34d4e5899acd141cf2026475	1	1	0.439	0		
+U+223E3	v0.102	⿰弓曲			no entry								
+U+22512	v0.102	⿰彳昌	⿰彳昌	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22512	5af41a89c9311306b13f5e9ce04acc87f9a6e1fb6f10fb4b5ffa774544e6a8cf	4	3	0.314	2	U+22553	1.167
+U+22553	v0.107	⿰彳區	⿰彳區	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22553	53314e8d533ddc187dba9d4de53bb3c1f2a098e13fbcf04bac6ac28f2ec09424	3	3	0.544	2	U+22512	0.923
+U+2256F	v0.107	⿰彳覃	⿰彳覃	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2256f	1327bba4e084a9a24cb5f1a34820da26f0b18c96feeed34e32aa0f7bbc64b134	6	6	0.331	4	U+27753	0.318
+U+225BD	v0.107	⿱土心			no entry								
+U+225DD	v0.107	⿰忄互			editorial notation	https://glyphwiki.org/wiki/hkcs_m225dd							
+U+22671	v0.107	⿰忄弄	⿰忄弄	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22671	0612bb4e2d79b51afab76d8d804657e0ae1ddbd17abca94cf20100a350a6c26a	0	0	0.342	6	U+2BEAC	1.179
+U+2272E	v0.107	⿰忄某			no entry								
+U+22735	v0.107	⿰忄侯	⿰忄侯	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22735	0b1a908f41f034006541605ac7d221beabbb69c7da760a6da320d17f3ddd7215	0	0	0.404	8	U+202EB	0.65
+U+22738	v0.107	⿰忄柔	⿰忄柔	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22738	bc180f0eed69d78026afaa796abee50c0a7983fa0fc1481f2908f46d667ecba0	0	0	0.295	6	U+227CA	0.793
+U+2274C	v0.102	⿰忄冒	⿰忄冒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2274c	3cf8328297aae63cb3f43787d9e11488b86931915b2cc3e4c6363559dbe142f0	3	3	0.597	11	U+22BFE	0.239
+U+2277A	v0.107	⿰忄盾			no entry								
+U+227CA	v0.107	⿰忄乘	⿰忄乘	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m227ca	5e88f2d3b94c9ab0774b6af064b33aaa0660cc60999f03909231281d2afbe870	0	0	0.785	6	U+22738	0.249
+U+22802	v0.107	⿰忄敕			no entry								
+U+2285E	v0.107	⿰忄閏			no entry								
+U+2291B	v0.107	⿰忄罷			no entry								
+U+2292F	v0.107	⿰忄韰			no entry								
+U+229E5	v0.107	⿰兼戈			no entry								
+U+22A71	v0.107	⿰扌才			no entry								
+U+22AB7	v0.102	⿰扌目			no entry								
+U+22AE5	v0.102	⿰扌囟			no entry								
+U+22AED	v0.102	⿰扌肉			no entry								
+U+22AEF	v0.107	⿰扌伏	⿰扌伏	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22aef	5b6215c9cf8e90eff2e203386a8221f14ba3645be891bbdf249bcee2c9d8ba8d	0	0	0.289	6	U+22C5F	1.247
+U+22AF1	v0.107	⿰扌行			no entry								
+U+22B57	v0.107	⿰扌良			no entry								
+U+22B96	v0.107	⿰扌囷			no entry								
+U+22BC6	v0.107	⿰扌戔			no entry								
+U+22BFE	v0.102	⿰扌冒	⿰扌冒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22bfe	c1d3d28263eef765379b66b50c94c0b9f61b08c8fd5810d9c340f4014e0edd53	3	3	0.56	11	U+276D5	0.06
+U+22C33	v0.107	⿰扌要			no entry								
+U+22C4B	v0.107	⿰扌度			no entry								
+U+22C5F	v0.107	⿰扌蚩	⿰扌蚩	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22c5f	d1b7a0566381c99864bf24d4cd09cdd90839417962a8edd602c6df493df2adb3	2	3	0.576	6	U+22BFE	0.481
+U+22CBE	v0.107	⿰扌閉			no entry								
+U+22CC7	v0.107	⿰扌族	⿰扌族	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22cc7	7404edffa887a97a05ca5a8731d8d166d0fde6e2b7efb3857973c7d1f31a4f25	0	0	0.915	6	U+22D85	0.169
+U+22D25	v0.107	⿰扌惠	⿰扌惠	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22d25	d913fbfebd54271e2fa9de75b0120822758d92217ceb03cd0754425dc6b869f4	4	5	0.647	6	U+2ABA4	0.331
+U+22D78	v0.107	⿰扌集			no entry								
+U+22D85	v0.107	⿰扌筮	⿰扌筮	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m22d85	1f7eed547126b81fdd277eff1f0185f527f9dccc564038f15fb3fdec13599326	0	0	0.923	6	U+22D25	0.426
+U+22DAF	v0.107	⿰扌萬			no entry								
+U+22DB6	v0.107	⿰扌意			no entry								
+U+23152	v0.107	⿰日乇			no entry								
+U+23186	v0.102	⿰日白			no entry								
+U+231EB	v0.107	⿰日果			no entry								
+U+23253	v0.107	⿰日𡌥			no entry								
+U+232BA	v0.107	⿰日間			no entry								
+U+2333E	v0.107	⿰申東			no entry								
+U+233D1	v0.107	⿰木巾			no entry								
+U+2340E	v0.107	⿰木瓦	⿰木瓦	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2340e	6f239d1e1588a2ea886150b6b6890007820ef56041d37eda8f4ecb5610cc69aa	0	1	0.385	9	U+234F8	0.888
+U+23412	v0.102	⿰木冋	⿰木冋	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m23412	957c63084a82b597c9e688e6a688d7eab5c250cf422edac9a62bcc6dbfdba7ba	1	1	0.247	9	U+2353A	0.687
+U+2342C	v0.102	⿰木田			no entry								
+U+2346B	v0.107	⿰木朵	⿰木朵	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2346b	ebaf4ab7f1c7352c60f99c53e57a2a6564c959e2150c1edd5daba9f97d039744	0	0	0.537	9	U+234F8	1.019
+U+2347A	v0.107	⿰木虫	⿰木虫	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2347a	937ca5aa517fd3a6b4f4071e6a61ebdaee2968e85caa9fac74fae1baf87d27a2	2	2	0.336	9	U+235FC	1.138
+U+234C9	v0.107	⿰木疌	⿰木疌	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m234c9	bf086867f56c6c0ca5717d8292e6b2b06d3c6f59361e125d6c8900eb6eecd6f4	2	2	0.321	9	U+2353A	1.017
+U+234F6	v0.107	⿰木孟			no entry								
+U+234F8	v0.107	⿰木武	⿰木武	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m234f8	4e890d4bbc3e19c84ecd6fbcd841716e2058edb1fdceb3d247f33b1afb5aeb52	0	0	0.227	10	U+2A8E5	0.677
+U+2353A	v0.107	⿰木冒	⿰木冒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2353a	20b07531a722578d1e94764de06036014f097bc8bfaaef172dcc0bd717319912	3	3	0.645	14	U+276D5	-0.076
+U+23572	v0.102	⿰木恒			no entry								
+U+235AD	v0.107	⿰木𡌥			no entry								
+U+235FC	v0.107	⿰木員	⿰木員	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m235fc	fdca1d735ea226a83e4e058f14e2d167704cde516b2694e2cd2aa43d3adf1f54	4	4	0.594	9	U+2353A	0.504
+U+237AA	v0.107	⿰木墨			no entry								
+U+239C1	v0.107	⿰歹亏			no entry								
+U+239C5	v0.107	⿰歹土			no entry								
+U+239E3	v0.107	⿰歹末			no entry								
+U+23C86	v0.102	⿰氵己			no entry								
+U+23CA9	v0.102	⿰氵巴			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m23ca9	663ec1a6b0e4a5f72970a57cf6209a1d3e8acb983c816be4693ac450ad57c96d	2	2	0.484	5	U+2C84A	0.601
+U+23CD1	v0.102	⿰氵申	⿰氵申	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m23cd1	b8f5ab083c320973acd43fc179d54e93dfe43a321abcf7c3ba35acf007e70d60	4	4	0.399	1	U+23CA9	2.062
+U+24188	v0.107	⿰火乃			no entry								
+U+241CA	v0.107	⿰火平			no entry								
+U+24210	v0.107	⿰火朱			no entry								
+U+245BD	v0.107	⿰片向			no entry								
+U+245F7	v0.107	⿰片粦			no entry								
+U+2471E	v0.107	⿰犭八			no entry								
+U+24723	v0.107	⿰犭也			no entry								
+U+24779	v0.107	⿰犭朱			no entry								
+U+2479A	v0.102	⿰犭肖	⿰犭肖	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2479a	4e9e0be3be86b3da4a0a7c0f4a4ade16df6f296adda2d09ab72ca7f31213d08b	2	2	0.847	7	U+2DE1B	0.641
+U+247A5	v0.107	⿰犭呆			no entry								
+U+247D7	v0.107	⿰犭受			no entry								
+U+2482F	v0.107	⿰犭唐	⿰犭唐	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2482f	5db59157cd69645583c6eda0d1a7110b0c2bc96bc3fd3e0945dadcfeb825805a	3	3	0.33	7	U+2485F	0.602
+U+2483A	v0.107	⿰犭畢			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2483a	dc226825d7e1b9b044cd17104484804febd6b3041a7cd19726a45468173ae0ce	6	6	0.358	7	U+2485F	0.972
+U+24840	v0.107	⿰犭羕	⿰犭羕	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m24840	cdfeb3099bec27c3ee3fd95bfecbf1bf5bd4a2a2d01c76210419903d08b8d9ae	0	0	0.229	7	U+248CE	0.914
+U+2485F	v0.107	⿰犭患	⿰犭患	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2485f	0056418b8fc21d61c8da23d37aff7d3bd01c53eec669ddbdd48e8d6bb2759a90	4	4	0.492	7	U+2482F	0.365
+U+248CE	v0.107	⿰犭嬰	⿰犭嬰	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m248ce	a14ee47dfdbe01a7d8b1cec954e8125c973f8e029df1208cc962dbcc451a2787	7	7	0.408	7	U+2482F	0.898
+U+24B3F	v0.107	⿰圭瓦			no entry								
+U+24B53	v0.107	⿰巠瓦			no entry								
+U+24C1C	v0.107	⿰田厶			no entry								
+U+24C25	v0.107	⿰田寸			no entry								
+U+24C29	v0.107	⿰田予	⿰田予	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m24c29	f5d0827aaba630721137e7d70138a94aa1cb3ab3f76dacbf2550d02aefe37f81	4	4	0.324	1	U+2AF58	2.009
+U+24C2E	v0.107	⿰田夬			editorial notation	https://glyphwiki.org/wiki/hkcs_m24c2e							
+U+24C98	v0.107	⿰田長			no entry								
+U+24F88	v0.107	⿰白軍			no entry								
+U+25043	v0.107	⿱亡皿	⿱亡皿	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25043	bec91f08f438f2d81e788245ecf639d4f52261f971d750151432c049053de03b	3	3	0.762	2	U+25079	1.396
+U+2506E	v0.107	⿱攸皿	⿱攸皿	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2506e	f6daaa334ff433c8e27a299d8c277136a573e1c7cabfd59032db8219679e587b	3	4	0.589	2	U+25079	1.084
+U+25079	v0.107	⿱林皿	⿱林皿	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25079	0e2d134f9e659a743cb712b3d47434240cc09227059521a477aa1df025988b88	3	3	0.562	2	U+2506E	1.302
+U+25121	v0.102	⿰目中			placeholder	https://glyphwiki.org/wiki/hkcs_m25121							
+U+2512F	v0.107	⿰目今	⿰目今	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2512f	56a07f0bd194ae5fe00c4e7c1f46d80012395dcd2348e7ba12d074e8e8173902	3	3	0.361	6	U+2AFBE	2.547
+U+25206	v0.102	⿰目冒	⿰目冒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25206	061c0804ecaf8dfe569504fb8bcbacfe4bade7855eed4f7a2b2a456c6b67c8e3	6	6	0.436	11	U+25270	0.794
+U+2524A	v0.107	⿰目馬	⿰目馬	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2524a	850a08dd9a3f91c27d50e983aba89b417e89464acbb3c283d99aafa4ad6be003	6	6	0.519	7	U+252BA	0.49
+U+25270	v0.102	⿰目舀	⿰目舀	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25270	acf46a3ebd74f5ccfd66b10a02b38e7b82129176308b7102053c6f9f53652ba4	3	3	0.606	6	U+2C44B	0.635
+U+252BA	v0.107	⿰目閑	⿰目閑	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m252ba	7f46cae002c706b1ca221ea000f305dac7f1b09230b6771e52fe202a01b2e7ba	7	7	0.309	8	U+28F1D	0.418
+U+2544D	v0.107	⿰石半	⿰石半	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2544d	6d7835b4f675488fe86700b252efa6b6eeac1c1c42bae4fab0acad617c19b6ca	1	1	0.852	5	U+25450	0.526
+U+25450	v0.102	⿰石甲	⿰石甲	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25450	9db10c844bc95b6d8da366b2e94cc1ee6dcd6c769c430982b93a9b371e19c53a	5	5	0.313	5	U+2544D	0.936
+U+2548C	v0.107	⿰石血	⿰石血	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2548c	8fa0af6498eb5efd3da667c49306fbc878ed2bf4e6c3e4f8136b051628863b7b	4	4	0.585	5	U+255EB	0.769
+U+254E1	v0.107	⿰石尚			placeholder	https://glyphwiki.org/wiki/hkcs_m254e1							
+U+2558E	v0.107	⿱棥石			editorial notation	https://glyphwiki.org/wiki/hkcs_m2558e							
+U+255EB	v0.107	⿰石瞿	⿰石瞿	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m255eb	0959b5925053ebdeec8d3d8c1156d6ced7e9ccd8c516886fc4f0570c3b0055f6	10	10	0.362	5	U+255F4	0.596
+U+255EE	v0.107	⿰石闕	⿰石闕	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m255ee	ebfbb4cd9a89012c021828537cf6c8f89f94df58acc652c973da046fe31cb39c	6	5	0.509	5	U+255EB	0.303
+U+255F4	v0.107	⿰石羅	⿰石羅	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m255f4	e2efdd017758ccf24b83d4eaa98abd5877481a9b8ead561851847868534bba4c	7	7	0.391	5	U+255EE	0.439
+U+25617	v0.102	⿰礻日			placeholder	https://glyphwiki.org/wiki/hkcs_m25617							
+U+2561B	v0.107	⿰礻王			placeholder	https://glyphwiki.org/wiki/hkcs_m2561b							
+U+2561D	v0.102	⿰礻冈			placeholder	https://glyphwiki.org/wiki/hkcs_m2561d							
+U+2562D	v0.107	⿰礻主	⿰示主	False	other composition	https://glyphwiki.org/wiki/hkcs_m2562d							
+U+2563B	v0.107	⿰礻丕			placeholder	https://glyphwiki.org/wiki/hkcs_m2563b							
+U+25680	v0.107	⿰礻孚	⿰示孚	False	other composition	https://glyphwiki.org/wiki/hkcs_m25680							
+U+256B7	v0.102	⿰礻胃			placeholder	https://glyphwiki.org/wiki/hkcs_m256b7							
+U+256D9	v0.107	⿰礻𬀷	⿰示𬀷	False	other composition	https://glyphwiki.org/wiki/hkcs_m256d9							
+U+25752	v0.102	⿰禾卜	⿰禾卜	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25752	071e1474d513419062b6b070c92cf785b740fa952b588501631b4aae0e68110b	0	0	0.618	11	U+2986D	1.518
+U+25753	v0.102	⿰禾匕	⿰禾匕	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25753	3ff59e6aaac2383c1345b01dd02db388b749984a3399923d63ef594e3704bf15	0	0	0.424	11	U+2893D	1.123
+U+2575E	v0.107	⿰禾彡			other composition	https://glyphwiki.org/wiki/hkcs_m2575e							
+U+25767	v0.102	⿰禾巴	⿰禾巴	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25767	4588f5e646c5be5e8cabc9bee1b1f364469bf1ff151251c49dccf5a349b4fbe5	2	2	0.341	14	U+2C84A	0.584
+U+2576D	v0.107	⿰禾夬	⿰禾夬	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2576d	8d13754c0951b029c77fb3066895259614bfbb751d43d1a842d9e85c0af9a14d	1	1	0.74	11	U+2206A	0.496
+U+2577B	v0.107	⿰禾殳	⿰禾殳	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2577b	43dc4f0a6a6e952453791fea42820ecee9e50db0005f7fa0b48d662ee808a233	1	1	0.438	10	U+25863	1.28
+U+257A1	v0.107	⿰禾吊			placeholder	https://glyphwiki.org/wiki/hkcs_m257a1							
+U+25809	v0.107	⿰禾則			no entry								
+U+25835	v0.107	⿰禾尃	⿰禾尃	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25835	63a17e2958818e2fa830075570965273c75fc61175c09877dd9b7bad69b3b5db	4	4	0.507	10	U+2588F	0.709
+U+2585C	v0.107	⿰禾累	⿰禾累	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2585c	16fa8629270c27144d2a84842c9c34dd933bac6d3d7aca850d034b564e5f0c51	4	4	0.532	10	U+2588F	0.411
+U+25863	v0.107	⿰禾堇	⿰禾堇	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25863	672ad585d41e4c2e83a3b86aa3052a7ad05a40e5ee575caf008ab8e2b4c9e37f	3	3	0.366	10	U+2585C	0.799
+U+2588F	v0.107	⿰禾覃	⿰禾覃	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2588f	9daced6226f7248270978a1a0039431349c72e79b92b1913e92b9f4f9bac145c	6	7	0.271	12	U+27753	0.61
+U+258ED	v0.107	⿰禾厲	⿰禾厲	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m258ed	b8bb3c8d71df7b532c519b0910a9f72a6a11a9435c5fae8c17076cd9c210b1b7	4	5	0.41	10	U+2585C	0.697
+U+258EE	v0.107	⿰禾節	⿰禾節	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m258ee	8eba72a6cc90338efbeffffc1ad9342f1dfacac600b2eafa216673b0029f228e	2	2	0.484	11	U+25863	0.554
+U+25900	v0.107	⿰禾歷			no entry								
+U+25E52	v0.107	⿰米平			no entry								
+U+25E5C	v0.107	⿰米交			no entry								
+U+25E98	v0.107	⿰米非	⿰米非	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25e98	94fe4e8f0b7a493efff1530455a63eb967a6fb7d46652dcdfcb891bada355bc3	0	0	0.781	7	U+25EC8	0.737
+U+25EAC	v0.107	⿰米孟			no entry								
+U+25EC4	v0.107	⿰米皆			no entry								
+U+25EC8	v0.107	⿰米枼	⿰米枼	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m25ec8	e4594fea0d67fd8f3cfcdb152c4a34133fe37ee8e726157d946b9a95a903cb62	1	1	0.955	7	U+30AC6	0.148
+U+25EDF	v0.107	⿰米耎			no entry								
+U+25EE1	v0.107	⿰米眉			no entry								
+U+25F29	v0.107	⿰米貴			no entry								
+U+25FD5	v0.102	⿰糹占			no entry								
+U+25FF3	v0.102	⿰糹囟			other composition	https://glyphwiki.org/wiki/hkcs_m25ff3							
+U+2620C	v0.107	⿰纟束	⿰纟束	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2620c							
+U+2623F	v0.107	⿰缶帛			no entry								
+U+26252	v0.107	⿰缶區			no entry								
+U+26355	v0.107	⿰犭羊	⿰犭羊	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m26355	fdf602dcfcf4288d0e0dda7da71bbc06a1babac764cab329101a0c2346dfc6d5	0	0	0.478	7	U+2483A	1.362
+U+2635E	v0.107	⿰羊互	⿰羊互	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2635e							
+U+2645C	v0.107	⿰革羽			no entry								
+U+26463	v0.107	⿰羽臿			no entry								
+U+2649C	v0.107	⿰亶羽	⿰亶羽	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2649c	5ce3bf434d8051444de6925329bf51aa7c6c178ee9a93d1205492d29c77bedaf	4	4	0.602	0		
+U+264F0	v0.107	⿰耒全			no entry								
+U+264F5	v0.107	⿰耒里	⿰耒里	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m264f5	48cac63e577eafd39dd1d5c66272a08a8fc75a67d8598925aedb01359356c73c	4	4	0.469	2	U+26509	0.204
+U+264FE	v0.107	⿰耒囷	⿰耒囷	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m264fe	efa59892ad00223e8c3a89cfb9b486e1e84330a34930b65ad0f8d6d20f553fee	1	1	0.344	2	U+26509	0.513
+U+26509	v0.107	⿰耒重	⿰耒重	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m26509	3ee6496b3fd161ea7dc14437c8b5f70e5225994e9abda6115374bf72874a8cb8	4	4	0.586	2	U+264FE	0.344
+U+2650F	v0.107	⿰耒盍			no entry								
+U+26657	v0.107	⿰月五	⿰月五	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m26657	95d6e96312d17a138ccf828cc3269857f79b8257d6f0dbc2254ea2f12526daf1	3	3	0.477	2	U+2AC67	1.218
+U+26664	v0.107	⿰月毛			no entry								
+U+26A0E	v0.107	⿰舟乇			no entry								
+U+26A1C	v0.107	⿰舟戈			no entry								
+U+26A5E	v0.107	⿰舟俞			no entry								
+U+2723F	v0.107	⿰虫冈			other composition	https://glyphwiki.org/wiki/hkcs_m2723f							
+U+2729A	v0.102	⿰虫同			no entry								
+U+272AD	v0.107	⿰虫因			no entry								
+U+272D5	v0.107	⿰虫困			no entry								
+U+272E2	v0.107	⿰虫孛	⿰虫孛	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m272e2	434335cb631b476c0af1daca7db5a3e550634aa671a73d703fbf1e46f18672f6	2	2	0.499	3	U+2732C	0.866
+U+2732C	v0.107	⿰虫京			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2732c	bf1ed966bad285c75a74ab8a402abc657c9fee6d6ba5e178492b19f4c8dc8e45	3	3	0.559	5	U+2E1EA	0.261
+U+27354	v0.107	⿰虫要			no entry								
+U+27431	v0.107	⿱從虫			no entry								
+U+274C1	v0.107	⿰虫愛			no entry								
+U+275A9	v0.107	⿰血力			no entry								
+U+27680	v0.107	⿰衤每			no entry								
+U+276D5	v0.102	⿰衤冒	⿰衤冒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m276d5	68df928a691a97987bfde3428e152210b71924b7d2ddd5ec3a49f32b033c7de3	3	3	0.528	7	U+22BFE	0.229
+U+27707	v0.107	⿰衤邕			no entry								
+U+27740	v0.107	⿰衤異			placeholder	https://glyphwiki.org/wiki/hkcs_m27740							
+U+27753	v0.107	⿰衤覃	⿰衤覃	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m27753	b76068deb5a91edc494612c95c7c03943e1a8fded9c1556908e3ac84594b47ff	6	7	0.378	4	U+2256F	0.456
+U+27836	v0.107	⿰有見			no entry								
+U+27848	v0.107	⿰呈見	⿰呈見	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m27848	f2e2a3f2c75b3934d21c8730b20ae534f4a398855da4aa19bbcff9d19a07fffb	4	4	0.627	0		
+U+278B3	v0.107	⿰角乚			no entry								
+U+278B9	v0.107	⿰角巾			no entry								
+U+278C3	v0.107	⿰角巴			no entry								
+U+278FA	v0.107	⿰角卓			no entry								
+U+27910	v0.107	⿰角咼	⿰角咼	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m27910	c0fe3fb5d3968b77884672636234606aec9a7adf4d9cb7380be599fea01bd991	8	8	0.214	0		
+U+279B5	v0.102	⿰訁田			no entry								
+U+27CC6	v0.107	⿰豸同			no entry								
+U+27CD2	v0.107	⿰豸貝			no entry								
+U+27CD3	v0.107	⿰豸良			no entry								
+U+27CDA	v0.107	⿰豸卒			no entry								
+U+27CE9	v0.107	⿰豸彖			no entry								
+U+27CEA	v0.107	⿰豸胃			no entry								
+U+27D14	v0.107	⿰豸黑	⿰豸黑	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m27d14	791fdec4594016e190c7d0bffcf7bd427e471ed1b912f3d34e32f03ed955eb19	2	2	0.608	0		
+U+27D38	v0.107	⿰貝冘			no entry								
+U+27D45	v0.102	⿰貝巴			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m27d45	487e904ed5f17fa5041e0b6df20e2ee6fd03f59cba891b460bf3d7520e313fe1	5	5	0.396	4	U+25767	1.022
+U+27D9E	v0.107	⿰貝囷			no entry								
+U+27FD2	v0.107	⿰𧾷冘			no entry								
+U+2808C	v0.107	⿰𧾷定			placeholder	https://glyphwiki.org/wiki/hkcs_m2808c							
+U+280E4	v0.107	⿰𧾷高	⿰𧾷高	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m280e4	4733450663ccbcb1aff0b78c47d166f4fddadc744993f4d2379700dd61f21e5f	3	3	0.595	2	U+28119	0.132
+U+28119	v0.107	⿰𧾷鳥	⿰𧾷鳥	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m28119	fcb20165e1e368735ba813a4ba2e9885eb5ad2296c678fef8b1a6766eadd3864	3	3	0.491	2	U+280E4	0.714
+U+28180	v0.107	⿰𧾷閒			no entry								
+U+28263	v0.102	⿰身叚			no entry								
+U+282BE	v0.107	⿰車冈			no entry								
+U+282E9	v0.107	⿰車伏			no entry								
+U+28309	v0.102	⿰車肙	⿰車肙	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m28309	8e7d434c14621de7da4b52dabd7dfc1c41389fa800bd9fc520cba58b27bf34fc	7	7	0.454	1	U+2E746	1.537
+U+28329	v0.107	⿰車尚			no entry								
+U+28387	v0.107	⿰車馬			no entry								
+U+283E2	v0.107	⿰車羲			no entry								
+U+2866D	v0.102	⿰土阝			no entry								
+U+28693	v0.107	⿰弗阝			no entry								
+U+2876B	v0.107	⿰翕阝			no entry								
+U+287DA	v0.107	⿰襄阝	⿰襄阝	True	other composition	https://glyphwiki.org/wiki/hkcs_m287da							
+U+2887E	v0.107	⿰酉思			no entry								
+U+2893D	v0.102	⿰釒匕	⿰金匕	False	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2893d	ff5597adc5df7240fc3ee54b042763f7f1d30e8ce46779ef7c8318b45b5005de	0	0	0.366	1	U+25753	0.978
+U+28C48	v0.107	⿰钅束	⿰钅束	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m28c48							
+U+28EA2	v0.107	⿰阝風	⿰阝風	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m28ea2	135b87f686def767e3531791e1c2d6a050e5a97003d85e35d928d1e5e16df88f	2	2	0.321	3	U+28F4F	0.711
+U+28F1D	v0.107	⿰阝閑	⿰阝閑	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m28f1d	8ad5cba776bfd86914c5b0d911fc5cdbe4b23ad64e43decae273cd87874011df	4	4	0.924	5	U+252BA	-0.273
+U+28F4F	v0.107	⿰阝廣	⿰阝廣	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m28f4f	030bf4a37c2d2f0ed3199cabbb0f9250b8a9e322f86e2e5ac08f3166f10f85f1	5	5	0.531	3	U+28EA2	0.294
+U+28FA4	v0.107	⿰失隹	⿰失隹	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m28fa4	badf77ff5b7b2648ea841e809c85bd465fc95fc5092f9fb494616faaf586552b	3	3	0.685	0		
+U+2926E	v0.107	⿰革止			no entry								
+U+2927A	v0.107	⿰革它			no entry								
+U+29291	v0.107	⿰革羊			no entry								
+U+29294	v0.107	⿰革交			no entry								
+U+29297	v0.107	⿰革同			no entry								
+U+292B0	v0.107	⿰革坒	⿰革坒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m292b0	2fbfbfb782fae7bc9d650ebde0cd5801320ed98c8572d7d97c69968e4e0691a1	3	3	0.408	0		
+U+292C2	v0.107	⿰革非			no entry								
+U+292F4	v0.107	⿰革侯			no entry								
+U+2986D	v0.102	⿰馬卜	⿰馬卜	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2986d	80a1eb5cb69736351387557600580aafa22449996db940a6ec54eccf3ad4e645	3	3	1.174	3	U+25752	1.286
+U+298B1	v0.107	⿰馬回	⿰馬回	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m298b1	7a278ce94a3d99c29f8db77470104de9ac058ffc6b383653fcc10d8f321225a1	5	5	0.346	2	U+2B606	1.476
+U+298C0	v0.107	⿰馬肉			no entry								
+U+29901	v0.107	⿰馬囷			no entry								
+U+29908	v0.107	⿰馬昔			no entry								
+U+29D54	v0.107	⿰魚也			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m29d54	7a45884255304d9f08564b7cc07c5aa42a161d91218dab1f56a7f2e2725081af	5	5	0.437	9	U+29DD3	0.736
+U+29D56	v0.107	⿰魚小			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m29d56	9a55b880e47f98a5518a0503c6b32e9fe51810e5182313014b901fba471edac3	5	5	0.723	9	U+29D71	0.617
+U+29D71	v0.107	⿰魚午	⿰魚午	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m29d71	94b421c3f25aa9355e3ecf6c8c24e8f1a7430971b1c545891a54f0eabed0afd9	5	5	0.672	9	U+29D56	0.775
+U+29D90	v0.107	⿰魚半			no entry								
+U+29DA9	v0.107	⿰魚肉			no entry								
+U+29DAB	v0.107	⿰魚血			no entry								
+U+29DBE	v0.107	⿰魚因	⿰魚因	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m29dbe	aeb564f56b86c592404d2d5e637fcf18ed5339fe8dc44466cdfb2608c5f72cc1	6	6	0.26	10	U+2CD6C	0.585
+U+29DCF	v0.107	⿰魚巠			no entry								
+U+29DD3	v0.107	⿰魚志	⿰魚志	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m29dd3	89139ba4fd32bef0728fe439f7c1ff39a241326d86e1f855df93f103131aa653	5	5	0.399	9	U+29D54	0.735
+U+29DF9	v0.107	⿰魚卓			no entry								
+U+29E0A	v0.107	⿰魚帛			no entry								
+U+29E12	v0.107	⿰魚岡			no entry								
+U+29E9F	v0.107	⿰魚候			no entry								
+U+29EB1	v0.107	⿰魚匿			no entry								
+U+29EE4	v0.107	⿰魚黑			no entry								
+U+29F52	v0.107	⿰魚燕			no entry								
+U+29FF1	v0.107	⿰玉鳥			no entry								
+U+2A426	v0.107	⿰黑亢			no entry								
+U+2A494	v0.107	⿰黑离			no entry								
+U+2A4A4	v0.107	⿰黑覃			no entry								
+U+2A692	v0.107	⿰干龍			no entry								
+U+2A729	v0.107	⿰亻勾			no entry								
+U+2A736	v0.102	⿰亻因	⿰亻因	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2a736	ee2ed73684d8c5a7a28fe9f95b9ec76a1e89cb9b8c409a42608c5653bfa64919	1	1	0.651	5	U+202D6	0.926
+U+2A79B	v0.102	⿰冫田			no entry								
+U+2A79C	v0.102	⿰冫白			no entry								
+U+2A83C	v0.102	⿰口肉			no entry								
+U+2A88C	v0.102	⿰口阑	⿰口阑	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2a88c							
+U+2A8C0	v0.102	⿰土巴	⿰土巴	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2a8c0	5d32ba631e662d13b439a75eae0ef81a7944e61dea09eac647c96d4d6ef81eb0	2	2	0.551	12	U+2C84A	0.69
+U+2A8E5	v0.107	⿰土武	⿰土武	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2a8e5	1fa9c2e398378e2ebad2b154c211221b94b34dc0ea5e67b6ccfb11c3958c1762	0	0	0.41	9	U+234F8	0.782
+U+2A8EC	v0.107	⿰土官	⿰土官	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2a8ec	f839ae2fa2db75a2b2f2b4bb45adbd00274e5f3f6b6859c8be0e3db84dc3c759	2	2	0.334	8	U+2133F	0.795
+U+2A8F5	v0.107	⿰土背			no entry								
+U+2A9BA	v0.107	⿰子白			no entry								
+U+2AA2C	v0.107	⿰山玄			no entry								
+U+2AAE6	v0.107	⿰忄左			no entry								
+U+2ABA4	v0.107	⿰扌崩	⿰扌崩	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2aba4	e5ac5b4eaae1d73d90990259d8cb36bf771610a2d436965dc399537495b6f6d4	4	2	0.798	6	U+22C5F	0.174
+U+2ABAC	v0.107	⿰扌喜			no entry								
+U+2ABBA	v0.107	⿰扌盡			no entry								
+U+2AC38	v0.107	⿰日素			no entry								
+U+2AC63	v0.102	⿰月罔			no entry								
+U+2AC67	v0.107	⿰月亮	⿰月亮	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2ac67	ba3bf78d8d997fd1c3e9b3ff136ee318dbacdcb21b7d2cd69176a533cda15d35	3	3	0.389	1	U+26657	1.371
+U+2AC73	v0.102	⿰木口			no entry								
+U+2AC87	v0.107	⿰木曲			no entry								
+U+2AC96	v0.107	⿰木呆			no entry								
+U+2ACAA	v0.107	⿱㐭木			no entry								
+U+2AD1C	v0.107	⿰木霜	⿰木霜	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2ad1c	8c954752e3bda79885ed823bac36825611c3b3fba07c376119cf86f814ce5b82	3	3	0.727	9	U+2353A	0.406
+U+2AD29	v0.107	⿰方欠			no entry								
+U+2ADA5	v0.102	⿰氵恒			no entry								
+U+2AE14	v0.107	⿰火止			no entry								
+U+2AE2A	v0.107	⿰火羽			no entry								
+U+2AE41	v0.107	⿰火孟			no entry								
+U+2AF58	v0.107	⿰田坴	⿰田坴	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2af58	9f2107bbfc114fbbe2a21bb309f69b4f5edca124b10fc3d47f8b34405fff132a	4	4	0.36	1	U+24C29	1.991
+U+2AFBE	v0.107	⿰目答	⿰目答	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2afbe	e12f92407c217c82d18715d3d6f051bb0b57ccc36a6acda493ba78950ffe851f	4	4	0.537	6	U+25206	0.714
+U+2AFDF	v0.107	⿰石辰			no entry								
+U+2B027	v0.107	⿱禾工			no entry								
+U+2B0DE	v0.102	⿰糹中			no entry								
+U+2B121	v0.102	⿰纟同	⿰纟同	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2b121							
+U+2B130	v0.107	⿰纟旁	⿰纟旁	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2b130							
+U+2B14F	v0.107	⿱𦍌正			no entry								
+U+2B182	v0.107	⿰耳全			no entry								
+U+2B19A	v0.107	⿰月由			no entry								
+U+2B2A4	v0.102	⿰虫匕			no entry								
+U+2B2A7	v0.107	⿰虫切			no entry								
+U+2B39D	v0.107	⿰貝皆			no entry								
+U+2B53E	v0.107	⿰阝耳	⿰阝耳	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2b53e	18f4e025b093b2e7944cfc5a50107604aa6b8f1f3fad5e9e99f683eff04bbea7	3	3	0.895	3	U+28EA2	1.589
+U+2B606	v0.107	⿰馬夫	⿰馬夫	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2b606	0ec193fca7dd5947ddf6c82ac78cb84dcc1f3bd071f0a8c3855b212c9b094cac	3	3	0.364	3	U+2C590	0.791
+U+2B797	v0.102	⿰氵闵	⿰氵闵	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2b797							
+U+2B7F3	v0.102	⿰钅巳	⿰钅巳	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2b7f3							
+U+2B880	v0.107	⿱㐭虫			no entry								
+U+2B94B	v0.102	⿰冫艮			no entry								
+U+2BA52	v0.102	⿰口巾	⿰口巾	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2ba52	da3dbadca72d98f4eafbbd6834148e1be8caa4b270cc21e0c7a449648fb4a0fb	1	1	0.197	3	U+2E6C6	1.675
+U+2BC46	v0.107	⿰女畐			no entry								
+U+2BE61	v0.107	⿰彳堇			no entry								
+U+2BE92	v0.102	⿰忄间	⿰忄间	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2be92							
+U+2BEAC	v0.107	⿰忄屏	⿰忄屏	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2beac	b3ab25e7a46bce6bd12aa979cc4d31c765f84751766f4de7827ecaffcef2e2cf	2	2	0.326	6	U+2D7D3	0.893
+U+2BEFB	v0.107	⿰兒戈			no entry								
+U+2BFA5	v0.107	⿰支翟			no entry								
+U+2BFB4	v0.107	⿰見攵			no entry								
+U+2C047	v0.107	⿰日重			no entry								
+U+2C0A1	v0.107	⿰木五	⿰木五	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c0a1	9a2715930a0189d1db54dff7a3b84f7d02b24fcac3a39c0a5a6a65f1b6a8e1c1	1	1	0.55	10	U+2340E	0.862
+U+2C33A	v0.107	⿰犭昜			no entry								
+U+2C448	v0.107	⿰目平			no entry								
+U+2C44B	v0.102	⿰目囚	⿰目囚	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c44b	13b6291e57b671e33973e0722ae0a32bd8936e18235ace9a2d65fdafc1324271	4	4	0.51	6	U+2524A	0.543
+U+2C4E0	v0.107	⿰禾几			no entry								
+U+2C4F2	v0.107	⿰禾貞			no entry								
+U+2C58D	v0.107	⿰米八	⿰米八	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c58d	bb7cfe4ac16065ecb3b0d6a8820f57b27abf4ef1fc78a8083a116aeb6d14e0f1	0	0	0.949	7	U+2E1C3	0.495
+U+2C590	v0.107	⿰米夫	⿰米夫	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c590	6a279d2aaa329b2f090c873029f9287755f9f8b113d6793ac52eb4872692cf29	0	0	0.953	8	U+2B606	0.637
+U+2C5A2	v0.107	⿰米固	⿰米固	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c5a2	058015613308526406e57d1431c3a8ec8c8eec80b89965a0c530fd15446dd975	2	2	0.443	7	U+30AC6	0.662
+U+2C624	v0.102	⿰纟吕	⿰纟呂	False	editorial notation	https://glyphwiki.org/wiki/hkcs_m2c624							
+U+2C625	v0.107	⿰纟全			no entry								
+U+2C693	v0.107	⿰耳大			no entry								
+U+2C800	v0.107	⿰虫白	⿰虫白	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c800	5bf9f8adcee9b0b619aa7168ecb48f4fc9bb9e4be5623fda4020a2f1671c8c8c	4	4	0.221	3	U+2732C	1.03
+U+2C812	v0.107	⿰虫帛	⿰虫帛	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c812	880e682d3fdc42d230cd0cf6f2ed7d32eb83d6b1a0b5157f3a7efa07dfe632a3	4	4	0.375	3	U+2732C	0.682
+U+2C84A	v0.102	⿰衤巴	⿰衤巴	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2c84a	a603bfd81cca04171b60f9c7f25a26db61d125ef643e4b5f74fa37ed836cfc6b	2	2	0.308	6	U+25767	0.68
+U+2C9F7	v0.107	⿰車孟			no entry								
+U+2CB2A	v0.102	⿰钅口	⿰钅口	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2cb2a							
+U+2CB51	v0.107	⿰钅事	⿰钅事	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2cb51							
+U+2CD52	v0.107	⿰魚車	⿰魚車	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2cd52	dddc44df409d0ee7b90117750bfbff638589450bfc3c0c6083858b5e2726360f	9	9	0.197	9	U+29D54	0.967
+U+2CD54	v0.107	⿰魚足	⿰魚足	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2cd54	2e41d6ecdfb289d75b463d392a01e5ea3269bb43d02c8495f0de2507a13a7eaf	6	6	0.315	9	U+2CD52	0.948
+U+2CD68	v0.107	⿰魚密	⿰魚密	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2cd68	c4fdb2120787e8c0ef5395b4faa9879f1a1520d84bcdec7293472259cf7d23de	5	5	0.352	9	U+29DBE	0.584
+U+2CD6A	v0.107	⿰魚惠			no entry								
+U+2CD6C	v0.107	⿰魚閑	⿰魚閑	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2cd6c	69dea291dc103f5635b3bfbbff1991ab270d774f97d92245236f14b98b1be5c4	9	9	0.297	11	U+29DBE	0.309
+U+2CF62	v0.102	⿰亻㔾			no entry								
+U+2CF6A	v0.102	⿰亻日			no entry								
+U+2CFE8	v0.107	⿰亻歮			no entry								
+U+2D0A1	v0.102	⿰冫曾			no entry								
+U+2D394	v0.107	⿰土此	⿰土此	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2d394	094eccfda819fa93d6e23598d40ba9343c531b1fd27ee26304992955500dd735	0	0	0.408	8	U+2A8E5	0.672
+U+2D3B8	v0.107	⿰土頁			no entry								
+U+2D3D2	v0.107	⿰土候			no entry								
+U+2D4BA	v0.107	⿰子凡			no entry								
+U+2D4BD	v0.107	⿰子且			no entry								
+U+2D620	v0.107	⿰巾見			no entry								
+U+2D621	v0.107	⿰巾呈	⿰巾呈	True	other composition	https://glyphwiki.org/wiki/hkcs_m2d621							
+U+2D6A9	v0.107	⿰弓甘			no entry								
+U+2D6F8	v0.107	⿰彳契			no entry								
+U+2D6FC	v0.107	⿰彳首			no entry								
+U+2D706	v0.107	⿰彳葉			no entry								
+U+2D71B	v0.107	⿰忄皿			no entry								
+U+2D7D3	v0.107	⿰忄墨	⿰忄墨	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2d7d3	3cfa0b6ddab59d92dd637af68ec8f8602100c9bbffb71da109125d9fa222f226	3	3	0.571	6	U+227CA	0.726
+U+2D825	v0.107	⿰扌有			no entry								
+U+2D82C	v0.107	⿰扌名			no entry								
+U+2D837	v0.107	⿰扌坒			no entry								
+U+2D893	v0.107	⿰扌章			no entry								
+U+2D8CB	v0.107	⿰扌親			no entry								
+U+2D982	v0.102	⿰日艮			no entry								
+U+2D9BD	v0.107	⿰日帝			no entry								
+U+2DA2A	v0.107	⿰月止			no entry								
+U+2DA5A	v0.107	⿰木义	⿰木义	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2da5a							
+U+2DD08	v0.107	⿰火云	⿰火云	True	other composition	https://glyphwiki.org/wiki/hkcs_m2dd08							
+U+2DE1B	v0.102	⿰犭冒	⿰犭冒	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2de1b	f5610467886cd400a9b673a3737c635e05403998e1bbbb10312e8e20d208ad1d	3	3	0.694	12	U+276D5	0.316
+U+2DE56	v0.107	⿱知王			no entry								
+U+2DEC0	v0.107	⿰田戈	⿰田戈	True	other composition	https://glyphwiki.org/wiki/hkcs_m2dec0							
+U+2DED5	v0.107	⿰田里			no entry								
+U+2DF00	v0.107	⿰𤴔皮			no entry								
+U+2DFC2	v0.107	⿰目𧈧			no entry								
+U+2DFD4	v0.107	⿰目羔			no entry								
+U+2E062	v0.107	⿰礻生			no entry								
+U+2E06F	v0.107	⿰礻夸			no entry								
+U+2E0BD	v0.107	⿰禾冬			no entry								
+U+2E0BF	v0.107	⿰禾主			no entry								
+U+2E1C3	v0.107	⿰米九	⿰米九	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2e1c3	07ea1a8c3f288115ecd259e28631cc6da773d4a30c4ebf10610ed8857dd3185b	0	0	0.819	7	U+2C58D	0.609
+U+2E1EA	v0.107	⿰米京	⿰米京	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2e1ea	159d2c95d0b5e677048471bd7668f56b1802986f58574c214f191ba95fc8d880	1	1	0.49	9	U+2732C	0.584
+U+2E201	v0.102	⿰糹山	⿰糸山	False	other composition	https://glyphwiki.org/wiki/hkcs_m2e201							
+U+2E264	v0.107	⿰纟圭	⿰纟圭	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2e264							
+U+2E268	v0.102	⿰纟呙	⿰纟呙	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m2e268							
+U+2E271	v0.107	⿰缶夫			editorial notation	https://glyphwiki.org/wiki/hkcs_m2e271							
+U+2E2ED	v0.107	⿰耳也			no entry								
+U+2E2F0	v0.107	⿰耳夋			no entry								
+U+2E38B	v0.107	⿰舟百			no entry								
+U+2E4F7	v0.102	⿰虫巳			no entry								
+U+2E501	v0.107	⿰虫考			no entry								
+U+2E504	v0.107	⿰虫休			no entry								
+U+2E533	v0.107	⿱敕虫			no entry								
+U+2E57C	v0.102	⿰衤自			no entry								
+U+2E5E2	v0.107	⿰角彡			no entry								
+U+2E653	v0.107	⿰豆克	⿰豆克	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2e653	5916e660fce2d7e95f707cc038c9cc2b5eb3b529dece87a51805dc956cb4fabe	2	2	0.399	0		
+U+2E663	v0.107	⿰豕眉	⿰豕眉	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2e663	2919d185fb393fcdc66c73a8e55d3ed9763ef3f473bce7c084df94437b810bae	5	5	0.794	0		
+U+2E68E	v0.107	⿰貝奈			no entry								
+U+2E6AB	v0.107	⿰貝寧			no entry								
+U+2E6C6	v0.102	⿰𧾷巾	⿰𧾷巾	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2e6c6	1dcdca758d53be73d65d8f50c3567b452eb9c684bcb76c6611a6022bf9f2ae0b	1	1	0.496	3	U+2BA52	1.186
+U+2E6C8	v0.107	⿰𧾷阝			no entry								
+U+2E6D0	v0.107	⿰𧾷正	⿰𧾷正	True	other composition	https://glyphwiki.org/wiki/hkcs_m2e6d0							
+U+2E6F4	v0.107	⿰𧾷昷			no entry								
+U+2E746	v0.107	⿰車正	⿰車正	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2e746	667031263edeb70ca9b6ac1eb208faa206f0232d8776ccb10dfe01c8ec936331	4	4	0.597	1	U+28309	1.202
+U+2E836	v0.107	⿰酉咼			no entry								
+U+2E9C4	v0.107	⿱非云			no entry								
+U+2EA7A	v0.107	⿰馬丙			no entry								
+U+2EA7F	v0.107	⿰馬虫			no entry								
+U+2EA8B	v0.107	⿰馬炎			no entry								
+U+2EAF7	v0.107	⿰魚艮	⿰魚艮	True	other composition	https://glyphwiki.org/wiki/hkcs_m2eaf7							
+U+2EAFD	v0.107	⿰魚兵	⿰魚兵	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m2eafd	6c0c861fa19dc54d1ef7c1eef031d1649ae3da2a820ce00eb1c9e8ca2936046a	6	6	0.308	9	U+2CD54	1.207
+U+2EB2A	v0.107	⿰子鳥			no entry								
+U+2EB31	v0.107	⿰申鳥			no entry								
+U+2EC7A	v0.107	⿰彳㐌			no entry								
+U+2ED64	v0.107	⿰禾甚			no entry								
+U+2ED90	v0.107	⿰耳由			no entry								
+U+2ED92	v0.107	⿰耳圭			no entry								
+U+3027E	v0.107	⿰土夜	⿰土夜	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m3027e	3a2a32381606d718033d3430576ab3da2c95583c54d02e629a7909f6ae8cdf98	1	2	0.685	8	U+2141B	0.637
+U+30298	v0.107	⿰土孫			no entry								
+U+302D1	v0.107	⿰多共	⿰多共	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m302d1	05c10b79306b98ef731e0c39c49ea313cd09e3681c0bfbe1988af9e91c4798ad	1	2	0.807	0		
+U+30328	v0.107	⿰子肖			no entry								
+U+3032B	v0.107	⿰子奈			no entry								
+U+303C5	v0.107	⿰巠孚	⿰巠孚	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m303c5	ac4811ac5b59da04dd47df24ff1d8ead5f238587dec6a2ad09590063e85357db	0	0	0.924	0		
+U+30419	v0.107	⿰弓武			no entry								
+U+3042D	v0.102	⿰彳白			no entry								
+U+3042F	v0.107	⿰彳呆			no entry								
+U+30576	v0.107	⿰日殳			no entry								
+U+3057C	v0.102	⿰日申			no entry								
+U+30589	v0.107	⿰日豆	⿰日豆	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m30589	13b12d5944e911c2a4cb1592088433c8984f29115d064fef6d9b5d3952ffb62f	3	3	0.477	1	U+305BB	2.111
+U+305BB	v0.102	⿰日闌	⿰日闌	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m305bb	3e65d849bcbabe393c233465277d4df34026612b766c652384b6505af65ea836	9	8	0.535	1	U+30589	1.929
+U+305FC	v0.107	⿰木星			no entry								
+U+30A21	v0.102	⿰禾甲			no entry								
+U+30ABE	v0.107	⿰米奉			no entry								
+U+30AC6	v0.107	⿰米馬			two named operands match in order	https://glyphwiki.org/wiki/hkcs_m30ac6	7f6df4fe01707aeea5913897493a5f6fe47a7c7d4bf070958b08f7ab288b8ae1	3	3	0.571	8	U+2C5A2	0.577
+U+30AE0	v0.102	⿰糹甲	⿰糸甲	False	other composition	https://glyphwiki.org/wiki/hkcs_m30ae0							
+U+30AFF	v0.102	⿰纟中			no entry								
+U+30B00	v0.107	⿰纟介			no entry								
+U+30B06	v0.107	⿰纟句	⿰纟句	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30b06							
+U+30B24	v0.107	⿰纟卑	⿰纟卑	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30b24							
+U+30B27	v0.107	⿰纟炎	⿰纟炎	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30b27							
+U+30B28	v0.107	⿰纟孟	⿰纟孟	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30b28							
+U+30B30	v0.107	⿰纟怱	⿰纟怱	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30b30							
+U+30B47	v0.107	⿰缶畾	⿰缶畾	True	two named operands match in order	https://glyphwiki.org/wiki/hkcs_m30b47	317298e39b19c49478f3a5bec26d987ea7cb3d9a45652fc46ef0108ccccfe843	12	12	0.847	0		
+U+30BB4	v0.107	⿰弓背			no entry								
+U+30CAD	v0.107	⿱日虫			no entry								
+U+30CB8	v0.107	⿱亚虫			no entry								
+U+30CF0	v0.102	⿰衤匕			no entry								
+U+30D10	v0.107	⿰失見			no entry								
+U+30E11	v0.107	⿰𧾷克			no entry								
+U+30F60	v0.107	⿰钅止			no entry								
+U+30F63	v0.107	⿰钅引			no entry								
+U+30F67	v0.107	⿰钅丕			no entry								
+U+30F6F	v0.107	⿰钅主	⿰钅主	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30f6f							
+U+30F74	v0.107	⿰钅夸	⿰钅夸	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30f74							
+U+30F83	v0.107	⿰钅足	⿰钅足	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30f83							
+U+30F90	v0.107	⿰钅非	⿰钅非	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30f90							
+U+30F92	v0.107	⿰钅官	⿰钅官	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30f92							
+U+30F9C	v0.107	⿰钅耑	⿰钅耑	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30f9c							
+U+30FAF	v0.107	⿰钅唐			no entry								
+U+30FC4	v0.107	⿰钅畾	⿰钅畾	True	editorial notation	https://glyphwiki.org/wiki/hkcs_m30fc4							
+U+3109A	v0.107	⿰鬲頁			no entry								
+U+313FF	v0.102	⿰冫口			no entry								
+U+314FB	v0.102	⿰口師			no entry								
+U+3159F	v0.107	⿰土匡			no entry								
+U+315B9	v0.107	⿰土來			no entry								
+U+315C2	v0.107	⿰土舍			no entry								
+U+315CB	v0.107	⿰土革			no entry								
+U+315E2	v0.107	⿰土晃			no entry								
+U+31618	v0.107	⿰土闌			no entry								
+U+3169F	v0.107	⿰皮寸			no entry								
+U+3172A	v0.107	⿰巾帛			no entry								
+U+31759	v0.102	⿰弓中			no entry								
+U+317F1	v0.107	⿰扌田			no entry								
+U+3181C	v0.107	⿰扌亮			no entry								
+U+3189A	v0.102	⿰日閃			no entry								
+U+318D1	v0.107	⿰木肉			no entry								
+U+31C7A	v0.107	⿰白卜			no entry								
+U+31CAB	v0.102	⿰目巴			no entry								
+U+31CB9	v0.107	⿰目足			no entry								
+U+31E4F	v0.107	⿰米星			no entry								
+U+31E92	v0.102	⿰纟巾			no entry								
+U+31EAA	v0.107	⿰纟堂			no entry								
+U+31F0D	v0.107	⿰月查			no entry								
+U+31FE5	v0.107	⿱你虫			no entry								
+U+31FEB	v0.107	⿰虫尚			no entry								
+U+31FFA	v0.107	⿰虫音			no entry								
+U+32001	v0.107	⿰虫戛			no entry								
+U+32032	v0.102	⿰衤邑			no entry								
+U+3208B	v0.102	⿰讠困			no entry								
+U+320A6	v0.107	⿰豸孟			no entry								
+U+3211B	v0.102	⿰身巴			no entry								
+U+32219	v0.107	⿰钅粟			no entry								
+U+32303	v0.107	⿰馬義			no entry								
+U+32332	v0.107	⿰魚六			no entry								
