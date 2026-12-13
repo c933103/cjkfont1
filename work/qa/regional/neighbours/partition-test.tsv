@@ -1,0 +1,17 @@
+edition	before	before_pass	after	after_pass	lost	lost_pass	new	new_pass	paired	improved	regressed
+Sans-HK	84	54	51	38	35	17	2	2	49	0	1
+Sans-JP	120	81	74	59	46	22	0	0	74	2	2
+Sans-KR	112	70	84	60	29	12	1	1	83	1	0
+Sans-SC	42	24	13	10	29	14	0	0	13	0	0
+Sans-TC	67	33	39	22	30	15	2	2	37	2	0
+SansMono-HK	90	57	54	40	37	17	1	1	53	0	1
+SansMono-JP	122	84	75	62	47	22	0	0	75	2	2
+SansMono-KR	116	76	86	63	31	15	1	1	85	1	0
+SansMono-SC	47	30	18	16	29	14	0	0	18	0	0
+SansMono-TC	63	31	33	16	30	16	0	0	33	1	0
+Serif-HK	81	47	45	35	36	16	0	0	45	4	0
+Serif-JP	84	63	53	44	31	20	0	0	53	1	0
+Serif-KR	87	58	62	43	27	15	2	0	60	0	0
+Serif-SC	39	20	16	9	23	11	0	0	16	0	0
+Serif-TC	55	27	26	16	29	11	0	0	26	0	0
+TOTAL	1209	755	729	533	489	237	9	7	720	14	6

@@ -1,0 +1,5 @@
+method	cases	changes	closer	farther	equal	unavailable	local	other	pass	alternatives
+never	618	0	0	0	0	0	192	162	498	0
+always	618	618	371	187	1	59	268	102	500	5480
+all_peers	618	88	65	13	1	9	206	148	502	825
+nearest	618	184	137	31	0	16	217	142	498	1507
