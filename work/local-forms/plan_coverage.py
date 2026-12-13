@@ -15,6 +15,8 @@ from local_drawing import (
     choose,
 )
 from component_index import indexed
+from paired import localized_roles
+from masters import fingerprint
 
 
 def repertoire(ranges):
@@ -44,6 +46,9 @@ def scan(native, out, cache, ranges, structures):
     local, forms, secondary = structures
     pool = indexed(cache, native, local[region], secondary)
     bank = corroborated(pool)
+    sensitive = localized_roles(native, pool, local, bank.keys(), set())
+    preferred = {role: sensitive.get(role) or choices for role, choices in bank.items()}
+    candidates = []
     prior = read_targets()
     summary = Counter()
     missing = defaultdict(list)
@@ -88,8 +93,46 @@ def scan(native, out, cache, ranges, structures):
                     if drawing:
                         status = "awaits character comparison"
                         hosts = [f"U+{p.cp:X}" for p in drawing[:4]]
+                        roles = role_names(form)
+                        evidence = [bool(sensitive.get(k)) for k in roles]
+                        second_hosts = []
+                        if any(evidence):
+                            reason, second = choose(native, form, preferred, cp)
+                            if second:
+                                second_hosts = [f"U+{p.cp:X}" for p in second[:4]]
+                                if fingerprint(drawing[4]) == fingerprint(second[4]):
+                                    reason = "same outlines"
+                                else:
+                                    reason = "different outlines"
+                        else:
+                            reason = "no contrasting pair"
+                        candidates.append(
+                            [
+                                f"U+{cp:X}",
+                                form,
+                                " ".join(hosts),
+                                " ".join(second_hosts),
+                                int(evidence[0]),
+                                int(evidence[1]),
+                                reason,
+                            ]
+                        )
             summary[status] += 1
             writer.writerow([f"U+{cp:X}", form, status, *hosts, *([""] * (4 - len(hosts)))])
+    with (out / "candidates.tsv").open("w") as f:
+        writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+        writer.writerow(
+            [
+                "target",
+                "structure",
+                "context_hosts",
+                "contrast_hosts",
+                "first_contrast",
+                "second_contrast",
+                "result",
+            ]
+        )
+        writer.writerows(candidates)
     with (out / "priorities.tsv").open("w") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(
