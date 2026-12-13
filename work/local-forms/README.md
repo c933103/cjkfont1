@@ -1,5 +1,7 @@
 # Regional outline construction
 
+[Regional component choices, hidden originals and comparison fonts](../qa/regional/treatment/README.md)
+
 [Adaptive fitting, compiled fonts and measurements](../qa/regional/fitting/README.md)
 
 [Earlier nested builder and family corrections](../qa/regional/nested/README.md)
