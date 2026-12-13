@@ -1,0 +1,19 @@
+area	inventory	unit to preserve	initial evidence
+Libraries	CCCII	edition, layer and three bytes including variant forms	Encode-HanExtra mapping audited
+Libraries	EACC, ANSI/NISO Z39.64 and MARC-8	edition, three bytes and extensions including Version J	LoC-derived mapping audited
+Libraries	Hong Kong HKIUG CJK table	table version, local ID, alternatives and preference flag	1.0.5 mirror audited
+Libraries	JAPAN/MARC and NDL authority records	applicable cataloguing rules, source characters and documented substitutions	pending
+Taiwan	CNS 11643 and 全字庫	CNS plane, row, cell and dated mapping	Unicode Plane 15 slice audited
+Taiwan	Big5, ETen, Big5-2003 and CP950	version, byte position and vendor extensions	pending
+Taiwan	教育部異體字字典	dictionary entry and variant identifier	pending
+Hong Kong	GCCS, Big5-HKSCS and HKSCS by edition	code position, historical PUA, updated sequence and reference glyph	legacy crosswalk pending
+Macao	澳門資訊系統字集, MSCS and MSARG	MSCS ID, registered IVS and reference glyph	pending
+Mainland China	GB 2312, GB 12345, GB 7589, GB 7590, GBK and GB 18030 by edition	code position, historical PUA and current mapping	pending
+South Korea	KS X 1001, KS X 1002, KS X 1027 series and KRName	Hanja position, compatibility glyph and registered IVS	pending
+North Korea	KPS 9566 and KPS 10721	edition and Hanja position including historic KP references	pending
+Vietnam	TCVN 5773, TCVN 6056, VHN 01, VHN 02 and Kho Chữ Hán Nôm Mã Hoá	Hán-Nôm source ID and exemplar	pending
+Japan	JIS, legacy vendor sets, MJ+, 住基ネット and 戸籍	see dedicated targets and legacy checks	separate audit
+Japan	Adobe-Japan1, Hanyo-Denshi and Moji_Joho	collection, glyph identifier and any registered IVS	partial MJ comparison
+Buddhist texts	CBETA gaiji	CB identifier, source image, composition, PUA and later encoding	PUA column audited
+Buddhist texts	SAT Daizōkyō	SAT identifier, source image and IRG disposition	pending
+Collision checks	CBETA Sanskrit and DWPI	profile, source ID and PUA	PUA overlap audited separately from Han

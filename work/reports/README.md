@@ -1,5 +1,7 @@
 # Repertoire audit
 
+The [regional and library audit](regional-ideographs.md) tracks source positions that share Unicode mappings, competing interpretations of the same bytes and overlapping private-use assignments. See the [target inventories](regional-targets.tsv) and [mapping counts](regional-mappings.tsv).
+
 The [Japanese administrative coverage report](japanese-admin.md) separates the modern MJ+ target from 住基ネット and 戸籍 compatibility. It includes the [target inventories](japanese-admin-targets.tsv) and [original JP Regular measurements](japanese-admin-regular.tsv).
 
 The direct character totals below cannot establish coverage of a variation sequence or a private mapping. See [PUA and IVS support](../PUA-and-IVS.md) for per-region sequence counts in the original Regular collections, the MJ comparison and experimental PUA assignments.

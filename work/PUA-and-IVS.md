@@ -6,6 +6,7 @@ Choose a font by the text you need to preserve. A Han character count alone cann
 | --- | --- | --- |
 | Existing base + variation selector pairs | Available for specific pairs, with different inventories by region | Check the [Regular source counts](#regular-source-counts) and the exact face you use. The [expanded regional builds](noto-regions/README.md) include preservation checks. |
 | Chinese proper name and wavy book title marks | Experimental, eight private-use characters | Use [CJKFont1 Marks v1](#cjkfont1-marks-v1) in HK, TC or SC Sans or Serif Regular. The ordinary releases do not implement this convention. |
+| Regional and library records | Initial mapping audit, glyph checks pending | Identify the encoding, edition and source ID before choosing a font. See [regional and library targets](reports/regional-ideographs.md). |
 | Current municipal text · 行政事務標準文字 (MJ+) | Full set targeted, incomplete | Check the [administrative coverage report](reports/japanese-admin.md) for MJ, 変体仮名, GJ and non-kanji requirements. |
 | Existing records · 住基ネット統一文字 and 戸籍統一文字 | Separate full compatibility targets, incomplete | Retain the source system, version and identifier. Check the legacy glyph independently of its modern correspondence. |
 
@@ -26,6 +27,10 @@ These are **per-face** measurements of the original [Sans and Sans Mono](../Sans
 For example, in all three JP faces, 辻 with `U+8FBB U+E0100` selects an alternate glyph. `U+8FBB U+E0101` explicitly selects the default. A renderer that drops an unsupported selector can also show the default, so visual inspection alone cannot confirm support. Check the [OpenType cmap format 14 records](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap#format-14-unicode-variation-sequences), then shape the pair and compare the selected glyph with the intended form.
 
 The [HK Serif Regular build](regular/README.md) preserved all 30 original pairs and checked shaping under six language settings. For the expanded regional editions, the [OFF5 build](noto-regions/off5.py) checks the original variation glyph IDs. The [compatibility build](noto-regions/fonts.py) checks the retained pairs in each part. Keep a base and selector together in one face and part. Regional defaults, language substitution (`locl`) and historical JIS feature selection are separate from explicit IVS support. Check subsets, other weights, KX, Kai and Pixel independently before relying on a particular pair.
+
+## Regional and library variants
+
+Preserve the source code before conversion. For example, EACC positions `216324` and `456324` both convert to 齡. A Unicode-only record cannot tell a reader which position was used. A private code can also identify different records in two collections. Preserve a versioned source ID alongside the text and select an explicit compatibility font if needed. The [regional guide](reports/regional-ideographs.md) describes how to handle unmapped forms and conflicting codes.
 
 ## Japanese administrative characters
 
