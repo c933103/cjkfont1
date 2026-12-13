@@ -1,0 +1,4 @@
+sample	previous	current	common	fixed	regressed	kept_pass	kept_flag	new_pass	lost_pass
+region	1600	1630	1423	45	15	1105	258	173	122
+identity	2526	2628	2240	34	12	1810	384	329	194
+hidden	467	471	420	1	4	341	74	45	45

@@ -1,6 +1,8 @@
 # Regional outline construction
 
-[New contextual builder, compiled studies and comparison proofs](../qa/regional/construction/README.md)
+[Current nested builder, family corrections and 15-edition results](../qa/regional/nested/README.md)
+
+[Previous two-part builder, compiled studies and comparison proofs](../qa/regional/construction/README.md)
 
 [Regional checks, benchmark and component review queues](../qa/regional/README.md)
 
