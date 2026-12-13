@@ -5,7 +5,11 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/context-studies.yml'
-      - 'work/local-forms/build_context.py'
+      - 'work/nested-forms/*.py'
+      - 'work/local-forms/plan_coverage.py'
+      - 'work/local-forms/contrast.py'
+      - 'work/local-forms/paired.py'
+      - 'work/local-forms/export.py'
       - 'work/local-forms/segments.py'
       - 'work/local-forms/compose.py'
       - 'work/local-forms/component_index.py'
@@ -56,18 +60,21 @@ jobs:
         env:
           REGION: ${{ matrix.region }}
         run: |
+          python work/nested-forms/test_nesting.py
           version=$(cut -d. -f1 work/qa/unicode-version.txt)
           jobs=()
           for style in Sans Serif SansMono; do
-            python work/local-forms/build_context.py "$style" inputs studies component-cache --regions "$REGION" --ranges "work/coverage/han-$version-ranges.txt" &
+            python work/nested-forms/build.py "$style" "$REGION" inputs component-cache studies --ranges "work/coverage/han-$version-ranges.txt" &
             jobs+=("$!")
           done
-          for job in "${jobs[@]}"; do wait "$job"; done
+          status=0
+          for job in "${jobs[@]}"; do wait "$job" || status=1; done
+          test "$status" = 0
           cp Sans/LICENSE studies/Sans-LICENSE
           cp Serif/LICENSE studies/Serif-LICENSE
           echo 'Experimental outlines only. Identity and regional review pending. Keep separate from installed releases.' > studies/README.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Context-Study-${{ matrix.region }}
+          name: Nested-Study-${{ matrix.region }}
           path: studies/
           if-no-files-found: error
