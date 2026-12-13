@@ -11,7 +11,8 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import label, maximum_filter
 
-from local_drawing import Piece, bounds, seams
+from local_drawing import Piece, bounds, seams, LANG, shape
+from functools import lru_cache
 from segments import paint, partition
 from plan_coverage import generic
 
@@ -49,7 +50,51 @@ class Descriptions:
                 yield i, child, other
 
 
-def subdivide(native, host, inner):
+def signature(view):
+    # Only the comparison mask is normalized. No outline is scaled.
+    y, x = np.nonzero(view >= 128)
+    if not len(y):
+        return
+    crop = view[y.min() : y.max() + 1, x.min() : x.max() + 1]
+    small = np.asarray(Image.fromarray(crop).resize((32, 32), Image.Resampling.BOX)) >= 112
+    ink = int.from_bytes(np.packbits(small).tobytes(), "little")
+    halo = int.from_bytes(np.packbits(maximum_filter(small, 3)).tobytes(), "little")
+    if ink:
+        return ink, halo
+
+
+def loss(a, b):
+    if not a or not b:
+        return 1.0
+    return 1 - min(
+        (a[0] & b[1]).bit_count() / a[0].bit_count(), (b[0] & a[1]).bit_count() / b[0].bit_count()
+    )
+
+
+def alternate_groups(host, subset, spans, vertical, base):
+    # A horizontal belonging to the lower part can sit closer to the upper
+    # part. Try the other nearby separations, keeping nested counters intact.
+    centers = []
+    for x, y, u, v in subset:
+        outer = max(
+            (i for i, (a, b, c, d) in enumerate(subset) if a <= x and b <= y and c >= u and d >= v),
+            key=lambda i: spans[i][1] - spans[i][0],
+        )
+        centers.append(sum(spans[outer]) // 2)
+    values = sorted(set(centers))
+    for low, high in zip(values, values[1:]):
+        left = tuple(i for i, t in enumerate(centers) if t <= low)
+        if left == base or abs(len(base) - len(left)) > 2:
+            continue
+        right = tuple(i for i, t in enumerate(centers) if t >= high)
+        end = max(spans[i][1] for i in left)
+        start = min(spans[i][0] for i in right)
+        middle = (start + end) // 2 + (880 if vertical else 0)
+        if start - end >= -160 and 190 <= middle <= 810:
+            yield [tuple(host.contours[i] for i in group) for group in (left, right)]
+
+
+def subdivide(native, host, inner, references):
     _, boxes, spans = seams(native.ft, host.gid, inner)
     if len(host.contours) < 2:
         return ()
@@ -73,6 +118,25 @@ def subdivide(native, host, inner):
     native.ft.set_pixel_sizes(0, 96)
     native.ft.load_glyph(host.gid, ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_NO_BITMAP)
     views = [paint(native.ft.glyph.outline._FT_Outline, g) for g in parts]
+
+    def error(images):
+        if np.any((images[0] >= 128) & (images[1] >= 128)):
+            return 3.0
+        return sum(loss(signature(im), ref) for im, ref in zip(images, references) if ref)
+
+    if all(references):
+        best = error(views)
+        if best > 0.14:
+            for proposal in alternate_groups(host, subset, scaled, inner[0] == "⿱", result[0]):
+                proposed_ext = [bounds([boxes[j] for j in group]) for group in proposal]
+                if any(b[2] - b[0] < 65 or b[3] - b[1] < 65 for b in proposed_ext):
+                    continue
+                images = [paint(native.ft.glyph.outline._FT_Outline, g) for g in proposal]
+                new = error(images)
+                if new + 0.09 < best:
+                    best, views, parts, ext = new, images, proposal, proposed_ext
+        if best > 0.65:
+            return ()
     if np.any((views[0] >= 128) & (views[1] >= 128)):
         return ()
     children = []
@@ -106,16 +170,30 @@ def subdivide(native, host, inner):
     return children
 
 
-def collect(native, pool, descriptions):
+def collect(native, pool, descriptions, excluded_ids):
+    @lru_cache(None)
+    def reference(c):
+        if ord(c) not in native.cmap:
+            return
+        gid = shape(native.hb, ord(c), LANG[native.edition[1]])
+        if not gid or gid in excluded_ids:
+            return
+        native.ft.set_pixel_sizes(0, 96)
+        native.ft.load_glyph(gid, ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_NO_BITMAP)
+        outline = native.ft.glyph.outline._FT_Outline
+        if outline.n_contours:
+            return signature(paint(outline, tuple(range(outline.n_contours))))
+
     result = defaultdict(list)
     for (axis, side, c), hosts in pool.items():
         inner = descriptions.read(ord(c))
         if not binary(inner) or c in inner[1:]:
             continue
+        references = [reference(ch) for ch in inner[1:]]
         for host in hosts:
             if chr(host.cp) in inner[1:]:
                 continue
-            for piece in subdivide(native, host, inner):
+            for piece in subdivide(native, host, inner, references):
                 result[axis, side, inner[0], piece.side, inner[1 + piece.side]].append(piece)
     return result
 

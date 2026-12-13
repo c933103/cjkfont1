@@ -82,7 +82,7 @@ def record(cp, d, mode, drawing):
     return row
 
 
-def test(native, d, pool, out):
+def selection(native, d):
     # Freeze the sample by descriptions and code point, before evaluating fit.
     candidates = {"regional": [], "nested": []}
     for cp in sorted(native.cmap):
@@ -101,6 +101,10 @@ def test(native, d, pool, out):
         for cp in ranked[: 1200 if mode == "nested" else 250]:
             cases[cp] = mode
     ids = {shape(native.hb, c, LANG[native.edition[1]]) for c in cases}
+    return cases, ids
+
+
+def test(native, d, pool, out, cases, ids):
     exclude = set(cases) | {p.cp for ps in pool.values() for p in ps if p.gid in ids}
     roles = set()
     for cp, mode in cases.items():
@@ -205,8 +209,9 @@ def run(native, inputs, cache, studies, ranges):
     )
     original = indexed(cache, native, local, structs[2], interlocking=True)
     pool = {key: [p for p in pieces if d.read(p.cp) == p.ids] for key, pieces in original.items()}
-    pool.update(collect(native, pool, d))
-    test(native, d, pool, out)
+    cases, ids = selection(native, d)
+    pool.update(collect(native, pool, d, ids))
+    test(native, d, pool, out, cases, ids)
     engine = Recursive(native, representatives(native, pool, set()))
     prior = read_targets()
     rows = []
