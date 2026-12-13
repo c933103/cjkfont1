@@ -51,6 +51,35 @@ class SourceTests(TestCase):
                 [(0, 0)],
             )
 
+    def test_repeated_tail(self):
+        from families import MOUSE, anchors, apply
+        from local_drawing import Native, LANG, shape, seams
+        from segments import segment
+
+        for style in ("Sans", "SansMono", "Serif"):
+            native = Native(style, "SC")
+            try:
+                for char, other in (("䶆", "隹"), ("䶅", "各"), ("鼫", "石")):
+                    cp = ord(char)
+                    gid = shape(native.hb, cp, LANG["SC"])
+                    form = "⿰鼠" + other
+                    first, second = segment(native.ft, cp, gid, form, native.edition)
+                    _, boxes, _ = seams(native.ft, gid, form)
+                    landmarks = anchors(boxes, MOUSE)
+                    self.assertEqual(len(landmarks), 3)
+                    self.assertIsNone(anchors(boxes + [boxes[min(landmarks)]], MOUSE))
+                    pool = {("⿰", 0, "鼠"): [first], ("⿰", 1, other): [second]}
+                    apply(native, pool)
+                    a, b = (set(items[0].contours) for items in pool.values())
+                    self.assertTrue(landmarks <= a)
+                    self.assertFalse(a & b)
+                    self.assertEqual(a | b, set(range(len(boxes))))
+                    self.assertEqual(
+                        pool["⿰", 0, "鼠"][0].neighbour, pool["⿰", 1, other][0].box
+                    )
+            finally:
+                native.font.close()
+
     def test_axes(self):
         self.assertEqual(displacement("⿰", 5), (5, 0))
         self.assertEqual(displacement("⿱", 5), (0, -5))

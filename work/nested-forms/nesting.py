@@ -18,7 +18,9 @@ from plan_coverage import generic
 
 
 def binary(f):
-    return generic(f) and all(c not in "㇯{}[]&" and not 0xE000 <= ord(c) <= 0xF8FF for c in f[1:])
+    return generic(f) and all(
+        c not in "㇯{}[]&" and not 0xE000 <= ord(c) <= 0xF8FF for c in f[1:]
+    )
 
 
 class Descriptions:
@@ -77,7 +79,11 @@ def alternate_groups(host, subset, spans, vertical, base):
     centers = []
     for x, y, u, v in subset:
         outer = max(
-            (i for i, (a, b, c, d) in enumerate(subset) if a <= x and b <= y and c >= u and d >= v),
+            (
+                i
+                for i, (a, b, c, d) in enumerate(subset)
+                if a <= x and b <= y and c >= u and d >= v
+            ),
             key=lambda i: spans[i][1] - spans[i][0],
         )
         centers.append(sum(spans[outer]) // 2)
@@ -139,6 +145,10 @@ def subdivide(native, host, inner, references):
             return ()
     if np.any((views[0] >= 128) & (views[1] >= 128)):
         return ()
+    return measure(host, inner, result[-1], parts, ext, views, nested=True)
+
+
+def measure(host, inner, cut, parts, ext, views, *, nested):
     children = []
     for side, view in enumerate(views):
         bg, _ = label(np.pad(view < 128, 1, constant_values=True))
@@ -156,7 +166,7 @@ def subdivide(native, host, inner, references):
             host.gid,
             inner,
             side,
-            result[-1],
+            cut,
             parts[side],
             ext[side],
             ext[1 - side],
@@ -165,7 +175,8 @@ def subdivide(native, host, inner, references):
             holes,
             islands,
         )
-        piece.parent = host
+        if nested:
+            piece.parent = host
         children.append(piece)
     return children
 

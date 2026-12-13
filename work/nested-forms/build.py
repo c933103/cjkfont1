@@ -10,6 +10,7 @@ import freetype as ft
 from fontTools.ttLib import TTFont
 from nesting import Descriptions, binary, collect, regional_secondary
 from assembly import Recursive, displacement
+from families import apply
 from component_index import indexed
 from local_drawing import (
     Native,
@@ -209,6 +210,7 @@ def run(native, inputs, cache, studies, ranges):
     )
     original = indexed(cache, native, local, structs[2], interlocking=True)
     pool = {key: [p for p in pieces if d.read(p.cp) == p.ids] for key, pieces in original.items()}
+    apply(native, pool)
     cases, ids = selection(native, d)
     pool.update(collect(native, pool, d, ids))
     test(native, d, pool, out, cases, ids)
