@@ -1,0 +1,83 @@
+name: Build additional regional forms by neighbour
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/neighbours.yml'
+      - 'work/qa/regional/neighbours/*.py'
+permissions:
+  actions: read
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [JP, KR, SC, TC, HK]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /tools/
+            /Sans/LICENSE
+            /Serif/LICENSE
+            /Sans/Variable/TTF/NotoSansCJK*-VF.ttf
+            /Sans/Variable/TTF/Mono/NotoSansMonoCJK*-VF.ttf
+            /Serif/Variable/TTF/NotoSerifCJK*-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: work/regular/requirements.txt
+      - run: |
+          python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 scipy==1.17.0 numpy==2.3.5 Pillow==13.0.0 PyMuPDF==1.26.6
+          python tools/check_glyph_identity.py fetch-sources inputs
+      - uses: actions/cache@v4
+        with:
+          path: component-cache
+          key: context-${{ runner.os }}-${{ matrix.region }}-${{ hashFiles('**/*-VF.ttf', 'work/local-forms/segments.py', 'work/local-forms/component_index.py', 'work/local-forms/local_drawing.py', 'work/noto-regions/masters.py', 'tools/check_glyph_identity.py', 'inputs/*') }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49088563430
+          name: Nested-Study-${{ matrix.region }}
+          path: fit
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49088563430
+          name: Treatment-Study-${{ matrix.region }}
+          path: choice
+      - name: Build additional variable outlines and check the compiled fonts
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          d=work/qa/regional/neighbours
+          python "$d/test_guard.py"
+          jobs=()
+          for style in Sans Serif SansMono; do
+            (
+              ed=$style-$REGION
+              python "$d/expand.py" "choice/$ed" fit inputs component-cache result
+              python "$d/neighbours.py" "choice/$ed" fit inputs component-cache result
+            ) &
+            jobs+=("$!")
+          done
+          status=0
+          for job in "${jobs[@]}"; do wait "$job" || status=1; done
+          test "$status" = 0
+          cp Sans/LICENSE result/Sans-LICENSE
+          cp Serif/LICENSE result/Serif-LICENSE
+          echo 'Experimental additions to Fit Study. See work/qa/regional/neighbours. Regional and identity errors remain. The votes at top level concern earlier alternatives only.' > result/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neighbour-Study-${{ matrix.region }}
+          path: result/
+          if-no-files-found: error
