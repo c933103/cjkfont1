@@ -12,7 +12,7 @@ The [component-fit audit](work/qa/README.md) records per-glyph geometry findings
 
 The [private-use area (PUA) and ideographic variation sequence (IVS) guide](work/PUA-and-IVS.md) reports variation sequence counts by regional face, explains how to check a specific variant and gives the experimental character assignments.
 
-- **Regional and library characters.** The [source repertoire targets](work/reports/regional-ideographs.md) cover unencoded characters and distinct forms that share a Unicode mapping. They include CCCII, EACC, the Hong Kong HKIUG table, regional standards and Buddhist text collections. The initial audit measures mapping conflicts. Full glyph support remains incomplete.
+- **Regional and library characters.** The [source repertoire targets](work/reports/regional-ideographs.md) cover unencoded characters and distinct forms that share a Unicode mapping. They include CCCII, EACC, the Hong Kong HKIUG table, regional standards and Buddhist text collections. Core Big5 Han and HKSCS already have Unicode representations. MSCS also uses registered variation sequences. These repertoires require [font and conversion checks](work/reports/regional-ideographs.md#repertoires-already-represented-in-unicode).
 - **Japanese administrative text.** The [coverage target](work/reports/japanese-admin.md) is the full 行政事務標準文字 (MJ+) repertoire, including 文字情報基盤 (MJ), 変体仮名, GJ additions and non-kanji. Older documents also require independent 住基ネット明朝互換 and 戸籍統一文字 support. Coverage is incomplete, including IVS and private-use mappings.
 - **Chinese name and title marks.** The separate experimental CJKFont1 Marks v1 faces use U+103D68–U+103D6F for 專名號 and 書名號甲式 in horizontal and vertical text. Use these codes only with the Marks v1 mapping.
 

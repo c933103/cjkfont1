@@ -4,6 +4,42 @@ The project targets documented ideographs and required glyph variants in the [so
 
 This is an initial mapping audit. It adds no glyphs or private assignments. A source position can represent an alias, an obsolete mapping, a character, a component or a required glyph distinction. Confirm the source drawing before deciding that an extra drawing is needed.
 
+## Repertoires already represented in Unicode
+
+Core Big5 Han, HKSCS and MSCS belong in the Unicode coverage and compatibility checks. They contribute **zero presumed unencoded characters**. Verify the exact edition, registered sequences and glyphs before declaring a font complete. Keep historical private codes only for documents that use those mappings.
+
+| Inventory | Unicode representation | Font and conversion checks |
+| --- | --- | --- |
+| [Big5 core Han](https://www.cns11643.gov.tw/pageView.jsp?ID=9&la=1) | All 13,053 historical positions in the two Han ranges map in the tested codec. | All six original HK and TC Regular faces map the decoded values. Preserve the source bytes for duplicate positions. Treat vendor extensions and user-defined areas separately. |
+| [HKSCS-2016 §3.2](https://www.ccli.gov.hk/doc/e_hkscs_2016.pdf) | All 5,033 entries have standard representations. The [2021 and 2025 additions](https://www.ccli.gov.hk/en/hkscs/what_is_hkscs.html) also have assigned values. | [HK Serif](../regular/README.md) covers the 5,033-entry snapshot and documents the additions and glyph change. Check other faces independently. Keep older GCCS and PUA input profiles separate. |
+| [MSCS](https://www.unicode.org/irg/docs/n2938-MacaoSARActivityReport.pdf) | All 443 entries are covered by Unicode 15.0 or the Ideographic Variation Database. | [MSCS-2020 includes 79 variants](https://unicode.org/ivd/pri/pri418/). The [MSARG collection](https://www.unicode.org/ivd/msarg/) has 154 sequences including base forms. Test the exact pairs. The [original HK and TC Regular faces](../PUA-and-IVS.md#regular-source-counts) expose no VS17–256 pairs. |
+
+The Big5 check below uses Python 3.12’s `big5` codec and fontTools from the repository root. It checks nominal access only. NFC merges `C94A` (U+FA0C) with `A461` (U+5140) and `DDFC` (U+FA0D) with `DCD1` (U+55C0). The resulting 13,051 distinct values cannot uniquely identify all source positions.
+
+<details>
+<summary>Reproduce the Big5 check</summary>
+
+```python
+from fontTools.ttLib import TTCollection
+from unicodedata import normalize
+
+positions = [n.to_bytes(2, "big") for lo, hi in ((0xA440, 0xC67E), (0xC940, 0xF9D5))
+             for n in range(lo, hi + 1) if 0x40 <= n % 256 <= 0x7E or 0xA1 <= n % 256 <= 0xFE]
+chars = [p.decode("big5") for p in positions]
+assert len(positions) == len(set(chars)) == 13053
+assert len({normalize("NFC", c) for c in chars}) == 13051
+codes = set(map(ord, chars))
+for style in ("Sans", "Serif"):
+    with TTCollection(f"{style}/OTC/Noto{style}CJK-Regular.ttc", lazy=True) as fonts:
+        for face in fonts:
+            name = face["name"].getDebugName(1)
+            if name.endswith((" HK", " TC")):
+                assert codes <= face.getBestCmap().keys()
+                print(name, len(codes))
+```
+
+</details>
+
 ## Library records
 
 [CCCII](https://www.cns11643.gov.tw/pageView.jsp?ID=9&SN=&la=0&lang=tw) uses the arrangement of code positions to express relationships between forms. The [Library of Congress EACC tables](https://www.loc.gov/marc/specifications/specchareacc.html) include MARC-specific revisions and extensions. The [HKIUG table](https://doi.org/10.14711/dataset/0XCSAH) adds library-specific preferences and mappings. Preserve each table independently.
