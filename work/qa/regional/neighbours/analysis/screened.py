@@ -59,7 +59,7 @@ def plan(folder, audit):
         yield row, ",".join(reasons) or "study"
 
 
-def subset_font(src, dst, cps):
+def subset_font(src, dst, cps, *, family="Neighbour"):
     with TTFont(src, recalcTimestamp=False) as f:
         wanted = cps & f.getBestCmap().keys()
         if not wanted:
@@ -78,11 +78,11 @@ def subset_font(src, dst, cps):
             if n.nameID in (1, 3, 4, 6, 16, 25):
                 n.string = (
                     n.toUnicode()
-                    .replace("Neighbour Study", "Neighbour Screen")
-                    .replace("NeighbourStudy", "NeighbourScreen")
+                    .replace(family + " Study", family + " Screen")
+                    .replace(family + "Study", family + "Screen")
                     .encode(n.getEncoding())
                 )
-        file = dst / src.name.replace("NeighbourStudy", "NeighbourScreen")
+        file = dst / src.name.replace(family + "Study", family + "Screen")
         f.save(file)
     with TTFont(file) as f:
         if (

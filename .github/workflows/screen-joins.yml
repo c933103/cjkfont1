@@ -1,0 +1,52 @@
+name: Package screened regional contact changes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/screen-joins.yml'
+      - 'work/qa/regional/neighbours/analysis/screened.py'
+      - 'work/qa/regional/joins/analysis/choose.py'
+      - 'work/qa/regional/joins/audit-*.tsv'
+      - 'work/qa/regional/joins/coverage.tsv'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  subset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/qa/regional/treatment/
+            /work/qa/regional/neighbours/
+            /work/qa/regional/joins/
+            /work/regular/requirements.txt
+            /Sans/LICENSE
+            /Serif/LICENSE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r work/regular/requirements.txt
+      # Pair these frozen measurements only with their original study run.
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49103226548
+          pattern: Contact-Study-*
+          merge-multiple: true
+          path: comparison
+      - run: |
+          d=work/qa/regional/joins
+          python "$d/analysis/choose.py" comparison screen "$d"
+          cp Sans/LICENSE screen/Sans-LICENSE
+          cp Serif/LICENSE screen/Serif-LICENSE
+          cp "$d"/coverage.tsv screen/
+          echo 'Experimental replacements only. Pair with the Fit and Neighbour studies. See work/qa/regional/joins for the chart comparisons and unresolved risks.' > screen/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Regional-Contact-Screen
+          path: screen/
+          if-no-files-found: error
