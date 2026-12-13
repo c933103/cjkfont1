@@ -40,7 +40,7 @@ jobs:
           path: comparison
       - run: |
           d=work/qa/regional/joins
-          python "$d/analysis/choose.py" comparison screen "$d"
+          python "$d/analysis/choose.py" comparison "$d" screen
           cp Sans/LICENSE screen/Sans-LICENSE
           cp Serif/LICENSE screen/Serif-LICENSE
           cp "$d"/coverage.tsv screen/
