@@ -1,5 +1,7 @@
 # Regional outline construction
 
+[Regional checks, benchmark and component review queues](../qa/regional/README.md)
+
 [Download the regional supplements](https://github.com/c933103/cjkfont1/releases/tag/v0.108-local-forms). Each archive contains JP, KR, SC, TC and HK directories. Select the required region explicitly. The supplement families cover additions to the earlier editions. Install the existing family first and list the Local Forms parts after it in the application's fallback list. Use one outline format per installation. The downloads include named static OTF parts at each native weight, variable CFF2 and TrueType parts, per-weight collections, a regional all-weight collection and a single-face OFF5 supplement per weight. Sans and Serif include the Android 400–900 collection and WOFF2.
 
 ## How a drawing gets its form
