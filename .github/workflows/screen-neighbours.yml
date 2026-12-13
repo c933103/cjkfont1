@@ -1,0 +1,49 @@
+name: Package screened neighbour additions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/screen-neighbours.yml'
+      - 'work/qa/regional/neighbours/analysis/screened.py'
+      - 'work/qa/regional/neighbours/audit-*.tsv'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  subset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/qa/regional/treatment/
+            /work/qa/regional/neighbours/
+            /work/regular/requirements.txt
+            /Sans/LICENSE
+            /Serif/LICENSE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r work/regular/requirements.txt
+      # Pair these frozen measurements only with their original study run.
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49091483947
+          pattern: Neighbour-Study-*
+          merge-multiple: true
+          path: comparison
+      - run: |
+          d=work/qa/regional/neighbours
+          python "$d/analysis/screened.py" comparison screen "$d"
+          cp Sans/LICENSE screen/Sans-LICENSE
+          cp Serif/LICENSE screen/Serif-LICENSE
+          cp "$d"/coverage.tsv screen/
+          echo 'Experimental additions to Fit Study. Only destination-chart matches with no flagged balance or donor conflict. Identity and region still require confirmation.' > screen/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Regional-Neighbour-Screen
+          path: screen/
+          if-no-files-found: error
