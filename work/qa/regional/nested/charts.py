@@ -56,7 +56,7 @@ def index(inputs, db, targets):
             print("Retrieved", len(seen), "of", len(remaining), flush=True)
 
 
-def compare(studies, db, out):
+def compare(studies, db, out, *, include=None):
     refs = defaultdict(list)
     with sqlite3.connect(db) as con:
         for cp, label, chart, page, pixels in con.execute(
@@ -86,7 +86,7 @@ def compare(studies, db, out):
             rows = {
                 int(r["target"][2:], 16): r
                 for r in tsv(folder / "recipes.tsv")
-                if r["method"] != "direct"
+                if (include(r) if include else r["method"] != "direct")
             }
             images = features(folder.glob("*.ttf"), True, rows.keys())
             assert rows.keys() == images.keys()

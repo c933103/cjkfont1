@@ -1,0 +1,17 @@
+edition	mappings	straight	whitespace	shorter_edges	edges
+Sans-HK	35	37	0	208	3495
+Sans-JP	26	29	0	152	2229
+Sans-KR	34	35	0	212	3330
+Sans-SC	54	56	0	320	5451
+Sans-TC	43	47	0	236	4312
+SansMono-HK	65	72	0	436	7372
+SansMono-JP	64	67	0	440	6817
+SansMono-KR	58	64	0	384	6220
+SansMono-SC	74	82	0	478	8113
+SansMono-TC	58	59	0	352	6390
+Serif-HK	47	49	0	300	6458
+Serif-JP	35	36	0	194	4174
+Serif-KR	29	30	0	186	3745
+Serif-SC	47	52	0	280	6520
+Serif-TC	36	41	0	186	5140
+TOTAL	705	756	0	4364	79766

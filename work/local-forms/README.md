@@ -1,6 +1,8 @@
 # Regional outline construction
 
-[Current nested builder, family corrections and 15-edition results](../qa/regional/nested/README.md)
+[Adaptive fitting, compiled fonts and measurements](../qa/regional/fitting/README.md)
+
+[Earlier nested builder and family corrections](../qa/regional/nested/README.md)
 
 [Previous two-part builder, compiled studies and comparison proofs](../qa/regional/construction/README.md)
 
