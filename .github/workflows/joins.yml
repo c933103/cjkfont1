@@ -1,0 +1,85 @@
+name: Reconstruct regional stroke contacts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/joins.yml'
+      - 'work/qa/regional/joins/*.py'
+permissions:
+  actions: read
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [JP, KR, SC, TC, HK]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /tools/
+            /Sans/LICENSE
+            /Serif/LICENSE
+            /Sans/Variable/TTF/NotoSansCJK*-VF.ttf
+            /Sans/Variable/TTF/Mono/NotoSansMonoCJK*-VF.ttf
+            /Serif/Variable/TTF/NotoSerifCJK*-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: work/regular/requirements.txt
+      - run: |
+          python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 scipy==1.17.0 numpy==2.3.5 Pillow==13.0.0 PyMuPDF==1.26.6
+          python tools/check_glyph_identity.py fetch-sources inputs
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49088563430
+          name: Nested-Study-${{ matrix.region }}
+          path: fit
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49088563430
+          name: Treatment-Study-${{ matrix.region }}
+          path: choice
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49091483947
+          name: Neighbour-Study-${{ matrix.region }}
+          path: extra
+      - name: Compare internal joins, refit both masters and run paired tests
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          d=work/qa/regional/joins
+          python "$d/test_draw.py"
+          mkdir bank
+          jobs=()
+          for style in Sans Serif SansMono; do
+            (
+              ed=$style-$REGION
+              python "$d/joins.py" "choice/$ed" inputs bank
+              python "$d/draw.py" "$ed" bank choice fit extra results
+            ) &
+            jobs+=("$!")
+          done
+          status=0
+          for job in "${jobs[@]}"; do wait "$job" || status=1; done
+          test "$status" = 0
+          cp Sans/LICENSE results/Sans-LICENSE
+          cp Serif/LICENSE results/Serif-LICENSE
+          echo 'Experimental replacement study. Use with the corresponding Fit and Neighbour Study only. See work/qa/regional/joins for known regressions.' > results/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Contact-Study-${{ matrix.region }}
+          path: results/
+          if-no-files-found: error
