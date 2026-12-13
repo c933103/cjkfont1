@@ -45,10 +45,18 @@ def key_for(native):
     return digest.hexdigest()
 
 
-def indexed(cache, native, local, secondary):
+def indexed(cache, native, local, secondary, *, interlocking=False):
     """Keep the complete pool per face. Apply exclusions before finding witnesses."""
     cache.mkdir(parents=True, exist_ok=True)
     key = key_for(native)
+    options = {}
+    if interlocking:
+        from segments import segment
+
+        options["splitter"] = segment
+        key += (
+            "-" + hashlib.sha256(Path(__file__).with_name("segments.py").read_bytes()).hexdigest()
+        )
     file = cache / ("-".join(native.edition) + "-" + key + ".z")
     if file.exists():
         try:
@@ -67,7 +75,7 @@ def indexed(cache, native, local, secondary):
             return result
         except (ValueError, KeyError, IndexError, TypeError, zlib.error):
             pass
-    bank = build_bank(native, local, secondary)
+    bank = build_bank(native, local, secondary, **options)
     body = json.dumps(
         [astuple(piece) for pieces in bank.values() for piece in pieces], separators=(",", ":")
     ).encode()

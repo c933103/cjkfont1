@@ -1,0 +1,73 @@
+name: Build contextual outline studies
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/context-studies.yml'
+      - 'work/local-forms/build_context.py'
+      - 'work/local-forms/segments.py'
+      - 'work/local-forms/compose.py'
+      - 'work/local-forms/component_index.py'
+      - 'work/local-forms/local_drawing.py'
+      - 'work/coverage/han-*-ranges.txt'
+      - 'work/qa/unicode-version.txt'
+      - 'work/local-forms/targets.tsv'
+      - 'work/noto-regions/*.py'
+      - 'tools/check_glyph_identity.py'
+      - 'Sans/Variable/TTF/**'
+      - 'Serif/Variable/TTF/**'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [JP, KR, SC, TC, HK]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/
+            /tools/
+            /Sans/LICENSE
+            /Serif/LICENSE
+            /Sans/Variable/TTF/NotoSansCJK*-VF.ttf
+            /Sans/Variable/TTF/Mono/NotoSansMonoCJK*-VF.ttf
+            /Serif/Variable/TTF/NotoSerifCJK*-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: work/regular/requirements.txt
+      - run: |
+          python -m pip install -r work/regular/requirements.txt freetype-py==2.5.1 scipy==1.17.0 numpy==2.3.5 Pillow==13.0.0 PyMuPDF==1.26.6
+          python tools/check_glyph_identity.py fetch-sources inputs
+      - uses: actions/cache@v4
+        with:
+          path: component-cache
+          key: context-${{ runner.os }}-${{ matrix.region }}-${{ hashFiles('**/*-VF.ttf', 'work/local-forms/segments.py', 'work/local-forms/component_index.py', 'work/local-forms/local_drawing.py', 'work/noto-regions/masters.py', 'tools/check_glyph_identity.py', 'inputs/*') }}
+      - name: Construct regional variable fonts and test hidden originals
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          version=$(cut -d. -f1 work/qa/unicode-version.txt)
+          jobs=()
+          for style in Sans Serif SansMono; do
+            python work/local-forms/build_context.py "$style" inputs studies component-cache --regions "$REGION" --ranges "work/coverage/han-$version-ranges.txt" &
+            jobs+=("$!")
+          done
+          for job in "${jobs[@]}"; do wait "$job"; done
+          cp Sans/LICENSE studies/Sans-LICENSE
+          cp Serif/LICENSE studies/Serif-LICENSE
+          echo 'Experimental outlines only. Identity and regional review pending. Keep separate from installed releases.' > studies/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Context-Study-${{ matrix.region }}
+          path: studies/
+          if-no-files-found: error

@@ -116,7 +116,7 @@ class Piece:
         )
 
 
-def split(face, cp, gid, form, edition):
+def seams(face, gid, form):
     face.load_glyph(gid, ft.FT_LOAD_NO_SCALE | ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_NO_BITMAP)
     outline = face.glyph.outline
     points = outline.points
@@ -130,7 +130,7 @@ def split(face, cp, gid, form, edition):
     vertical = form[0] == "⿱"
     spans = [(-b[3], -b[1]) if vertical else (b[0], b[2]) for b in boxes]
     if len(spans) < 2:
-        return ()
+        return (), boxes, spans
     spans_sorted = sorted(spans)
     edge = spans_sorted[0][1]
     cuts = []
@@ -140,10 +140,15 @@ def split(face, cp, gid, form, edition):
         if lo - edge >= 12 and 165 <= centre <= 835:
             cuts.append(cut)
         edge = max(edge, hi)
-    # A second possible seam can isolate a stroke inside an operand.
+    return cuts, boxes, spans
+
+
+def split(face, cp, gid, form, edition):
+    cuts, boxes, spans = seams(face, gid, form)
     if len(cuts) != 1:
         return ()
     cut = cuts[0]
+    vertical = form[0] == "⿱"
     indices = [
         tuple(i for i, b in enumerate(spans) if b[1] <= cut),
         tuple(i for i, b in enumerate(spans) if b[0] >= cut),
@@ -223,7 +228,7 @@ class Native:
         xy, ends, flags = glyph.getCoordinates(self.font["glyf"])
         return [(otRound(x + offset), otRound(y)) for x, y in xy], ends, flags
 
-    def assemble(self, first, second):
+    def assemble(self, first, second, *, interlocking=False):
         if any(p.edition != self.edition or p.side != i for i, p in enumerate((first, second))):
             raise ValueError("Component comes from another edition or position")
         for piece in (first, second):
@@ -252,7 +257,7 @@ class Native:
                 ext.append((min(xs), min(ys), max(xs), max(ys)))
             a, b = ext
             gap = a[1] - b[3] if first.ids[0] == "⿱" else b[0] - a[2]
-            if gap < 8 or gap > 115:
+            if gap < (-180 if interlocking else 8) or gap > 115:
                 return None
             g = Glyph()
             g.coordinates = GlyphCoordinates(pts)
@@ -271,7 +276,7 @@ class Native:
         return tuple(glyphs)
 
 
-def build_bank(native, local, secondary, wanted=None):
+def build_bank(native, local, secondary, wanted=None, *, splitter=split):
     bank = defaultdict(list)
     for cp, forms in sorted(local.items()):
         if len(forms) != 1 or cp not in native.cmap:
@@ -287,7 +292,7 @@ def build_bank(native, local, secondary, wanted=None):
         gid = shape(native.hb, cp, LANG[native.edition[1]])
         if not gid:
             continue
-        for p in split(native.ft, cp, gid, form, native.edition):
+        for p in splitter(native.ft, cp, gid, form, native.edition):
             key = (form[0], p.side, form[p.side + 1])
             if wanted is None or key in wanted:
                 bank[key].append(p)
