@@ -4,6 +4,8 @@ The project targets documented ideographs and required glyph variants in the [so
 
 This is an initial mapping audit. It adds no glyphs or private assignments. A source position can represent an alias, an obsolete mapping, a character, a component or a required glyph distinction. Confirm the source drawing before deciding that an extra drawing is needed.
 
+See [Unicode and TRON Code](unicode-and-tron.md) for the other national standards, registered variants, GT書体 and dictionary indexes. The [Unicode 18 counts](unihan-counts.tsv) separate published references from codec measurements.
+
 ## Repertoires already represented in Unicode
 
 Core Big5 Han, HKSCS and MSCS belong in the Unicode coverage and compatibility checks. They contribute **zero presumed unencoded characters**. Verify the exact edition, registered sequences and glyphs before declaring a font complete. Keep historical private codes only for documents that use those mappings.

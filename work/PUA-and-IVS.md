@@ -30,6 +30,8 @@ The [HK Serif Regular build](regular/README.md) preserved all 30 original pairs 
 
 ## Regional and library variants
 
+For [TRON Code](reports/unicode-and-tron.md#tron-code), retain the implementation version, plane and code within the plane. Never map a whole plane to private use by arithmetic. The [registered sequence totals](reports/unicode-and-tron.md#registered-sequences) are versioned separately from the MJ workbook. The August 2026 IVD contains 11,392 Moji_Joho pairs.
+
 Preserve the source code before conversion. For example, EACC positions `216324` and `456324` both convert to 齡. A Unicode-only record cannot tell a reader which position was used. A private code can also identify different records in two collections. Preserve a versioned source ID alongside the text and select an explicit compatibility font if needed. The [regional guide](reports/regional-ideographs.md) describes how to handle unmapped forms and conflicting codes.
 
 ## Japanese administrative characters

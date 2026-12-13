@@ -1,0 +1,79 @@
+inventory	measure	count
+kCCCII	distinct position references	19696
+kEACC	distinct position references	13254
+kGB0	distinct position references	6763
+kGB1	distinct position references	6866
+kGB3	distinct position references	7236
+kGB5	distinct position references	7020
+kGB8	distinct position references	635
+kIRG_KPSource	KP0 references	4653
+kIRG_KPSource	KP1 references	19477
+kIRG_KPSource	KPU references	3
+kIRG_KSource	K0 references	4888
+kIRG_KSource	K1 references	2856
+kIRG_KSource	K2 references	7911
+kIRG_KSource	K3 references	1834
+kIRG_KSource	K4 references	172
+kIRG_KSource	K5 references	404
+kIRG_KSource	K6 references	599
+kIRG_KSource	KC references	2962
+kIRG_KSource	KU references	4
+kIRG_SSource	SAT references	3714
+kIRG_SSource	SATM references	1
+kIRG_TSource	T1 references	5413
+kIRG_TSource	T11 references	1
+kIRG_TSource	T12 references	7
+kIRG_TSource	T13 references	1044
+kIRG_TSource	T2 references	7651
+kIRG_TSource	T3 references	6399
+kIRG_TSource	T4 references	7288
+kIRG_TSource	T5 references	8605
+kIRG_TSource	T6 references	6386
+kIRG_TSource	T7 references	6542
+kIRG_TSource	T9 references	62
+kIRG_TSource	TA references	13
+kIRG_TSource	TB references	130
+kIRG_TSource	TC references	1209
+kIRG_TSource	TD references	1658
+kIRG_TSource	TE references	1103
+kIRG_TSource	TF references	6726
+kIRG_TSource	TU references	33
+kIRG_VSource	V0 references	2345
+kIRG_VSource	V1 references	3309
+kIRG_VSource	V2 references	3198
+kIRG_VSource	V3 references	533
+kIRG_VSource	V4 references	2008
+kIRG_VSource	VN references	2883
+kJIS0213	distinct position references	3695
+kJis0	distinct position references	6356
+kJis1	distinct position references	5801
+kMorohashi	distinct identifiers	50883
+kMorohashi	identifiers with selector references	5354
+CJKVI	dictionary identifiers	51284
+CJKVI	identifier matches in kMorohashi	50882
+CJKVI	unmatched IDs with explicit UCS before comments	171
+CJKVI	unmatched dictionary identifiers	402
+Unihan	unmatched dictionary identifiers	1
+CNS15	position matches in T sources	1531
+EACC-ideographs	unassigned, private or surrogate outputs	0
+CCCII	unassigned, private or surrogate outputs	0
+HKIUG	unassigned, private or surrogate outputs	0
+EACC-ideographs	source positions in snapshot	13479
+EACC-ideographs	same positions in Unihan	13254
+EACC-ideographs	position and scalar agree	13254
+CCCII	source positions in snapshot	46089
+CCCII	same positions in Unihan	19389
+CCCII	position and scalar agree	19366
+gb2312	two-byte Han positions	6763
+gb2312	distinct two-byte Han outputs	6763
+gbk	two-byte Han positions	20923
+gbk	distinct two-byte Han outputs	20923
+gb18030	two-byte Han positions	20975
+gb18030	distinct two-byte Han outputs	20975
+cp950	two-byte Han positions	13072
+cp950	distinct two-byte Han outputs	13070
+cp932	two-byte Han positions	7076
+cp932	distinct two-byte Han outputs	6716
+euc_kr	two-byte Han positions	4888
+euc_kr	distinct two-byte Han outputs	4888
+CBETA	blank unicode field	15058

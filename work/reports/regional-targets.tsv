@@ -3,20 +3,27 @@ Libraries	CCCII	edition, layer and three bytes including variant forms	Encode-Ha
 Libraries	EACC, ANSI/NISO Z39.64 and MARC-8	edition, three bytes and extensions including Version J	LoC-derived mapping audited
 Libraries	Hong Kong HKIUG CJK table	table version, local ID, alternatives and preference flag	1.0.5 mirror audited
 Libraries	JAPAN/MARC and NDL authority records	applicable cataloguing rules, source characters and documented substitutions	pending
-Taiwan	CNS 11643 and 全字庫	CNS plane, row, cell and dated mapping	Unicode Plane 15 slice audited
+Taiwan	CNS 11643 and 全字庫	CNS plane, row, cell and dated mapping	1531 candidate T-source matches in 20644 PUA records, compare editions
 Taiwan	Big5 core Han	original byte position and Unicode compatibility mapping	Unicode represented, 13053 positions verified in six original HK and TC Regular faces
-Taiwan	ETen, Big5-2003, CP950 and user-defined profiles	version, byte position and vendor extensions	separate mapping checks pending
+Taiwan	ETen, Big5-2003, CP950 and user-defined profiles	version, byte position and vendor extensions	CP950 two-byte Han checked, other profiles pending
 Taiwan	教育部異體字字典	dictionary entry and variant identifier	pending
 Hong Kong	HKSCS-2016 and additions	standard Unicode mapping and reference glyph	Unicode represented, HK Serif snapshot verified, check other faces
 Hong Kong	GCCS and historical Big5-HKSCS	byte position, historical PUA and modern mapping	legacy crosswalk pending
 Macao	MSCS and MSARG	MSCS ID, Unicode character or registered IVS and reference glyph	443 entries represented in Unicode or IVD, exact glyph audit pending
 Macao	澳門資訊系統字集 legacy sources	edition and original identifier	separate historical crosswalk pending
-Mainland China	GB 2312, GB 12345, GB 7589, GB 7590, GBK and GB 18030 by edition	code position, historical PUA and current mapping	pending
-South Korea	KS X 1001, KS X 1002, KS X 1027 series and KRName	Hanja position, compatibility glyph and registered IVS	pending
-North Korea	KPS 9566 and KPS 10721	edition and Hanja position including historic KP references	pending
-Vietnam	TCVN 5773, TCVN 6056, VHN 01, VHN 02 and Kho Chữ Hán Nôm Mã Hoá	Hán-Nôm source ID and exemplar	pending
+Mainland China	GB 2312, GB 12345, GB 7589, GB 7590, GBK and GB 18030 by edition	code position, historical PUA and current mapping	GB 2312 and GBK codec checks, GB 7589 and 7590 simplified charts pending
+South Korea	KS X 1001, KS X 1002, KS X 1027 series and KRName	Hanja position, compatibility glyph and registered IVS	K0–K6 counted, KRName pairs registered, shapes pending
+North Korea	KPS 9566 and KPS 10721	edition and Hanja position including historic KP references	KP0 and KP1 counted, check historical references
+Vietnam	TCVN 5773, TCVN 6056, VHN 01, VHN 02 and Kho Chữ Hán Nôm Mã Hoá	Hán-Nôm source ID and exemplar	V0–V4 counted, independent charts pending
 Japan	JIS, legacy vendor sets, MJ+, 住基ネット and 戸籍	see dedicated targets and legacy checks	separate audit
-Japan	Adobe-Japan1, Hanyo-Denshi and Moji_Joho	collection, glyph identifier and any registered IVS	partial MJ comparison
-Buddhist texts	CBETA gaiji	CB identifier, source image, composition, PUA and later encoding	PUA column audited
-Buddhist texts	SAT Daizōkyō	SAT identifier, source image and IRG disposition	pending
+Japan	Adobe-Japan1, Hanyo-Denshi and Moji_Joho	collection, glyph identifier and any registered IVS	registered sequences covered by IVD, glyph selection pending
+Buddhist texts	CBETA gaiji	CB identifier, source image, composition, PUA and later encoding	15058 blank Unicode fields require reconciliation
+Buddhist texts	SAT Daizōkyō	SAT identifier, source image and IRG disposition	SAT and SATM counted, reconcile working sets
 Collision checks	CBETA Sanskrit and DWPI	profile, source ID and PUA	PUA overlap audited separately from Han
+TRON	National sets in TRON Code	implementation, plane, position and original JIS, GB, KS or CNS ID	preserve distinctions across sets
+TRON	超漢字V GT書体	GT release, plane 2–4, slot and GT ID	78675 published entries, direct crosswalk pending
+TRON	超漢字V 大漢和辞典	plane 8 or 9A, position, volume, number and primes	51053 published entries, independent dictionary indexes compared, slot audit pending
+Archives	今昔文字鏡	product version, repertoire, source identifier and glyph	separate historical inventory pending
+Archives	T-Font 宋明異体字 and 金文釈文	collection and source drawing	separate inventory pending
+Taiwan	Academia Sinica CDP	source ID and standalone or component status	pending
+Mainland China	CAAPH	registered sequence and reference form	198 registered pairs, rendering pending

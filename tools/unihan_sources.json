@@ -1,0 +1,121 @@
+[
+  {
+    "id": "kCCCII",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kCCCII.txt",
+    "blob": "98f973104c1a5148fc1f705a54ed22bb4fb14542"
+  },
+  {
+    "id": "kEACC",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kEACC.txt",
+    "blob": "d63365a0571165dae69eeef7f8796d20d59e5b5f"
+  },
+  {
+    "id": "kGB0",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kGB0.txt",
+    "blob": "a9d5a0489c6d4731f81a85b981a735a5b39873bf"
+  },
+  {
+    "id": "kGB1",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kGB1.txt",
+    "blob": "40b8062674b08c26d7bc388ad18c738f33ce283e"
+  },
+  {
+    "id": "kGB3",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kGB3.txt",
+    "blob": "e3a2b98385811c35f1a1466063a788698d7da891"
+  },
+  {
+    "id": "kGB5",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kGB5.txt",
+    "blob": "c37085c4840fcfb24adf8d1c045c203dec5ef62f"
+  },
+  {
+    "id": "kGB8",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kGB8.txt",
+    "blob": "a5e2de2872c99f411e79ec2f74391dd1738e4cec"
+  },
+  {
+    "id": "kIRG_KPSource",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kIRG_KPSource.txt",
+    "blob": "63aa1a560e05e8bb8a2839e8cf6ac2f0709bc50e"
+  },
+  {
+    "id": "kIRG_KSource",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kIRG_KSource.txt",
+    "blob": "7e1244453405a3118a485b0a7d626d5eeece99db"
+  },
+  {
+    "id": "kIRG_SSource",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kIRG_SSource.txt",
+    "blob": "7a16cb6723820875fc6095888bf145ed64d9fdae"
+  },
+  {
+    "id": "kIRG_TSource",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kIRG_TSource.txt",
+    "blob": "293e55c6179d2d0c041019addf5ead9d63a1ed7e"
+  },
+  {
+    "id": "kIRG_VSource",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kIRG_VSource.txt",
+    "blob": "4907047d3c14cc9c485c79d3551a10a251ca0e33"
+  },
+  {
+    "id": "kJIS0213",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kJIS0213.txt",
+    "blob": "f96e8c9894b43b8af25b3251abf8645240e7dc94"
+  },
+  {
+    "id": "kJis0",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kJis0.txt",
+    "blob": "d8b44e453dd99b7a0cdb67fb1fc679e2edb9add4"
+  },
+  {
+    "id": "kJis1",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kJis1.txt",
+    "blob": "1040e1b9ffa57e9235ee73b5f532ea01b1d9f56f"
+  },
+  {
+    "id": "kMorohashi",
+    "repo": "unicode-org/unicodetools",
+    "ref": "dab2709cbea876ec702b6cb150921e8e611e4891",
+    "path": "unicodetools/data/ucd/18.0.0/Unihan/kMorohashi.txt",
+    "blob": "b197b508b401c0923cd0d320d709688557655c0f"
+  },
+  {
+    "id": "DaiKanwa",
+    "repo": "cjkvi/cjkvi-dict",
+    "ref": "b8bf691420ebeb49e1f43f3f46a6f42828bdbeee",
+    "path": "dkw2ucs.txt",
+    "blob": "33765cbbfd24bac6186d06749d62784224d55ea8"
+  }
+]
