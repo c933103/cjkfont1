@@ -57,6 +57,8 @@ Add `--enforce` to the geometry command to return failure on open findings. A do
 
 ## Annual Unicode changes
 
+The [versioned target generator](../reports/unicode-targets.md#reproduce-the-inventories) compares the Unicode 18 baseline with a separate 19 development snapshot and pins the IVD independently. Use its source and pair lists for the review queue, including chart changes on existing characters.
+
 The workflow compares the pinned version with the latest final UCD monthly. The [delta tool](../../tools/unicode_target_delta.py) records input hashes, Han additions/removals, changes in related script/block/property repertoires, standardized variation sequences, and changes to Unihan IRG-source records. The [17.0.0 to 18.0.0 check](v0.103/unicode-17-to-18.json) added U+2B81E to this Han target (102,998 → 102,999). Changes in regional source evidence can require a new review of an existing code point. IVD registrations have a separate version history and are outside this UCD comparison.
 
 Keep each released denominator pinned. On adopting a new version, regenerate targets per edition and exercise additions and changed dependencies. Retain prior evidence for unchanged drawings. New characters without a trustworthy decomposition, applicable regional rule or historical source remain explicit gaps. [Unicode versioned data](https://www.unicode.org/versions/) · [Unicode Character Database](https://www.unicode.org/reports/tr44/)

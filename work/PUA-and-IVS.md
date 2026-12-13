@@ -1,5 +1,7 @@
 # Private-use characters (PUA) and ideographic variation sequences (IVS)
 
+The [coverage target](reports/unicode-targets.md) includes all 29,642 distinct registered IVS across six collections. The [exact pair inventory](reports/ivd-targets.tsv) groups base ranges by collection and selector. Check the [legacy text assessment](reports/legacy-text.md) before importing private characters. The counts below describe specific fonts and editions.
+
 Choose a font by the text you need to preserve. A Han character count alone cannot tell you whether a particular name or historical spelling will display correctly.
 
 | Text or requirement | Support | What to use |
