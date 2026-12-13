@@ -31,13 +31,13 @@ def groups(row):
     return ranges
 
 
-def check(folder):
+def check(folder, *, all_rows=False):
     style = folder.name.split("-")[0]
     with (folder / "recipes.tsv").open() as f:
         rows = {
             int(r["target"][2:], 16): groups(r)
             for r in csv.DictReader(f, delimiter="\t")
-            if r["fitting"] != "baseline"
+            if all_rows or r["fitting"] != "baseline"
         }
     remaining = set(rows)
     failed = {}

@@ -196,13 +196,17 @@ def test(native, d, pool, out, cases, ids):
     )
 
 
-def compile_parts(native, out, drawings):
+def compile_parts(native, out, drawings, *, treatment=False):
     seen = set()
     for part, cps in partition(drawings):
         shapes = {cp: drawings[cp] for cp in cps}
-        family = "CJKFont1 " + " ".join(native.edition) + " Fit Study"
+        family = (
+            "CJKFont1 "
+            + " ".join(native.edition)
+            + (" Treatment Study" if treatment else " Fit Study")
+        )
         font = make_growth(native, *native.edition, "Regular", part, shapes, {}, family, "TTF")
-        stamp(font, "0.112")
+        stamp(font, "0.113" if treatment else "0.112")
         path = save_font(font, out / (font["name"].getDebugName(6) + ".ttf"))
         check_trial(path, shapes)
         with TTFont(path) as check:
@@ -289,5 +293,23 @@ if __name__ == "__main__":
     for name in ("inputs", "cache", "studies"):
         p.add_argument(name, type=Path)
     p.add_argument("--ranges", type=Path, default=WORK / "coverage/han-18-ranges.txt")
+    p.add_argument(
+        "--treatment-from", type=Path, help="Rebuild selected pairs from an existing Fit Study"
+    )
     args = p.parse_args()
+    if args.treatment_from:
+        from study import run_study
+
+        run_study(
+            Native(args.style, args.region),
+            args.inputs,
+            args.cache,
+            args.treatment_from,
+            args.studies,
+            direct,
+            record,
+            table,
+            compile_parts,
+        )
+        raise SystemExit
     run(Native(args.style, args.region), args.inputs, args.cache, args.studies, args.ranges)

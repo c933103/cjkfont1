@@ -62,6 +62,7 @@ jobs:
         run: |
           python work/nested-forms/test_nesting.py
           python work/nested-forms/test_fit.py
+          python work/nested-forms/test_treatment.py
           version=$(cut -d. -f1 work/qa/unicode-version.txt)
           jobs=()
           for style in Sans Serif SansMono; do
@@ -78,4 +79,23 @@ jobs:
         with:
           name: Nested-Study-${{ matrix.region }}
           path: studies/
+          if-no-files-found: error
+      - name: Learn regional component differences and build paired comparisons
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          jobs=()
+          for style in Sans Serif SansMono; do
+            python work/nested-forms/build.py "$style" "$REGION" inputs component-cache treatment --treatment-from studies &
+            jobs+=("$!")
+          done
+          status=0
+          for job in "${jobs[@]}"; do wait "$job" || status=1; done
+          test "$status" = 0
+          cp studies/{Sans-LICENSE,Serif-LICENSE} treatment/
+          echo 'Experimental replacements for the matching Fit Study only. No increase in coverage. See choices.tsv and controls.tsv for evidence.' > treatment/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Treatment-Study-${{ matrix.region }}
+          path: treatment/
           if-no-files-found: error
