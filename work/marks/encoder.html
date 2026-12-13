@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CJKFont1 Marks · PUA 1</title>
+<style>
+body{background:#f8f7f2;color:#18323a;font:16px/1.5 system-ui,sans-serif;margin:4vh auto;max-width:760px;padding:0 20px}
+h1{font:normal clamp(26px,5vw,40px) Georgia,serif;margin:0}p{margin:12px 0}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea,select,button{border:1px solid #879b9d;border-radius:5px;background:white;padding:10px;color:inherit;font:inherit}
+textarea{width:100%;box-sizing:border-box;resize:vertical;font-size:20px}
+button{cursor:pointer;background:#155a55;color:white;border-color:#155a55;margin:6px 3px 6px 0}
+#view{border-block:1px solid #b5c8c5;margin:12px 0;overflow:auto;padding:20px 12px;background:#fff}
+#proof{font:clamp(26px,6vw,50px)/1.7 serif;white-space:pre;letter-spacing:0}
+.vertical{writing-mode:vertical-rl;text-orientation:upright}
+small{display:block;overflow-wrap:anywhere}#status{color:#963b20}
+</style>
+<h1>CJKFont1 Marks</h1>
+<p>Put each name in [square brackets] and each title in {braces}. Use full-width Han characters inside the marks. Text outside them stays unchanged.</p>
+<label for="source">Source text</label>
+<textarea id="source" rows="2" spellcheck="false">[李白][杜甫]{史記}{漢書}</textarea>
+<label for="face">Preview font</label>
+<select id="face"></select>
+<select id="axis" aria-label="Writing direction"><option>Horizontal</option><option>Vertical</option></select>
+<div id="view"><div id="proof" lang="zh-HK"></div></div>
+<small id="status" role="status"></small>
+<label for="res">Encoded text</label>
+<textarea id="res" rows="2" readonly></textarea>
+<button id="copy">Copy encoded text</button>
+<button id="save">Save UTF-8 text</button>
+<small id="codes"></small>
+<p>Use the same CJKFont1 Marks face when pasting. Keep the original text for editing. Other fonts may show boxes or unrelated symbols. Some editors allow line breaks before a mark.</p>
+<script>
+const $=id=>document.getElementById(id);
+const first=0x103d68;
+function encode(s){
+ if (/[\u{103d68}-\u{103d6f}]/u.test(s)) throw Error("Already encoded or conflicting private characters.");
+ let out=s.replace(/\[([^\[\]{}]*)\]|\{([^\[\]{}]*)\}/gu,(_,name,title)=>{
+  const input=name??title;
+  const chars=input.match(/[\p{Unified_Ideograph}〇々\uF900-\uFAFF\u{2F800}-\u{2FA1F}][\uFE00-\uFE0F\u{E0100}-\u{E01EF}]?/gu);
+  if(!chars||chars.join('')!==input) throw Error("Enter one or more Han characters inside each pair.");
+  return chars.map((c,i)=>c+String.fromCodePoint(first+(title===undefined?0:4)+(chars.length===1?3:i===0?0:i===chars.length-1?2:1))).join('');
+ });
+ if(/[\[\]{}]/u.test(out)) throw Error("Check for unpaired brackets or braces.");
+ return out;
+}
+for(let style of ['Sans','Serif']) for(let region of ['HK','TC','SC']){
+ const family='CJKFont1 Marks '+style+' '+region;
+ const file='CJKFont1Marks'+style+region+'-Regular.otf';
+ $('face').add(new Option(family,family));
+ const face=new FontFace(family,'local("'+family+'"), url("'+file+'")');
+ document.fonts.add(face);
+}
+let token=0;
+async function refresh(){
+ const n=++token, family=$('face').value;
+ const output=$('res'), view=$('proof');
+ $('status').textContent=''; $('codes').textContent=''; view.textContent=''; output.value='';
+ $('copy').disabled=$('save').disabled=true;
+ try {output.value=encode($('source').value)} catch(e){$('status').textContent=e.message;return}
+ $('copy').disabled=$('save').disabled=!output.value;
+ view.style.fontFamily=output.style.fontFamily='"'+family+'"';
+ view.lang={'HK':'zh-HK','TC':'zh-Hant','SC':'zh-Hans'}[family.slice(-2)];
+ view.className=$('axis').selectedIndex?'vertical':'';
+ view.textContent=output.value;
+ $('codes').textContent=Array.from(output.value,c=>'U+'+c.codePointAt(0).toString(16).toUpperCase()).join(' ');
+ try {await document.fonts.load('40px "'+family+'"')}catch{if(n===token)$('status').textContent='Preview unavailable. Extract all fonts beside this file or install the selected font.'}
+}
+$('source').oninput=$('face').onchange=$('axis').onchange=refresh;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('res').value);$('status').textContent='Copied.'}catch{$('res').select();$('status').textContent='Use your device’s Copy command.'}};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('res').value],{type:'text/plain;charset=utf-8'}));a.download='CJKFont1-Marks-v1.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+refresh();
+</script>
+</html>
