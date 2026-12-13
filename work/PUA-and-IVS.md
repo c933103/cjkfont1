@@ -1,0 +1,91 @@
+# Private-use characters (PUA) and ideographic variation sequences (IVS)
+
+Choose a font by the text you need to preserve. A Han character count alone cannot tell you whether a particular name or historical spelling will display correctly.
+
+| Text or requirement | Support | What to use |
+| --- | --- | --- |
+| Existing base + variation selector pairs | Available for specific pairs, with different inventories by region | Check the [Regular source counts](#regular-source-counts) and the exact face you use. The [expanded regional builds](noto-regions/README.md) include preservation checks. |
+| Chinese proper name and wavy book title marks | Experimental, eight private-use characters | Use [CJKFont1 Marks v1](#cjkfont1-marks-v1) in HK, TC or SC Sans or Serif Regular. The ordinary releases do not implement this convention. |
+| 住基ネット明朝 compatibility | Full repertoire targeted, incomplete | Check the original 住基ネット identifier and its documented mapping. Legacy codes can conflict with Unicode. |
+| 行政事務標準文字 including MJ and GJ forms | Full repertoire targeted, incomplete | Check the exact glyph identifier, mapping version and required sequence or PUA character. No complete administrative compatibility edition is available. |
+
+## Regular source counts
+
+An IVS consists of an ideograph followed by a variation selector from VS17–VS256. Check the exact pair against the [Ideographic Variation Database](https://www.unicode.org/ivd/) for its registered collection and meaning. Standardized variation sequences (SVS) use VS1–VS16. The table groups font entries by selector range. It counts distinct pairs, including those that explicitly select the default glyph. It does not certify complete coverage of any registry.
+
+These are **per-face** measurements of the original [Sans and Sans Mono](../Sans/OTC/NotoSansCJK-Regular.ttc) and [Serif](../Serif/OTC/NotoSerifCJK-Regular.ttc) collections. The three Regular designs give the same counts for each regional default.
+
+| Region | VS1–16 (U+FE00–FE0F) | VS17–256 (U+E0100–E01EF) | All pairs | Direct PUA mappings |
+| --- | ---: | ---: | ---: | ---: |
+| JP | 105 | 14,682 | 14,787 | 0 |
+| KR | 286 | 36 | 322 | 0 |
+| SC | 25 | 0 | 25 | 0 |
+| TC | 18 | 0 | 18 | 0 |
+| HK | 30 | 0 | 30 | 0 |
+
+For example, in all three JP faces, 辻 with `U+8FBB U+E0100` selects an alternate glyph. `U+8FBB U+E0101` explicitly selects the default. A renderer that drops an unsupported selector can also show the default, so visual inspection alone cannot confirm support. Check the [OpenType cmap format 14 records](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap#format-14-unicode-variation-sequences), then shape the pair and compare the selected glyph with the intended form.
+
+The [HK Serif Regular build](regular/README.md) preserved all 30 original pairs and checked shaping under six language settings. For the expanded regional editions, the [OFF5 build](noto-regions/off5.py) checks the original variation glyph IDs. The [compatibility build](noto-regions/fonts.py) checks the retained pairs in each part. Keep a base and selector together in one face and part. Regional defaults, language substitution (`locl`) and historical JIS feature selection are separate from explicit IVS support. Check subsets, other weights, KX, Kai and Pixel independently before relying on a particular pair.
+
+## Japanese administrative characters
+
+The project targets the full glyph repertoires of **住基ネット明朝互換** and **行政事務標準文字**, including forms that require IVS or PUA. The coverage test is whether the correct glyph can be selected for each source record. Several records can share one base ideograph.
+
+The [MJ文字情報一覧表 Ver.006.02](https://moji.or.jp/mojikiban/mjlist/) provides a useful check. Each original JP Regular face above maps **0 of 11,384** distinct Moji_Joho IVS pairs in column F and **89 of 89** SVS pairs in column G. Of the IVS pairs, 8,106 appear on rows with a 住基ネット code in column I. These results measure exact pair matches. A corresponding drawing might be accessible through another mapping.
+
+For example, [MJ001588](https://moji.or.jp/mojikibansearch/info?MJ%E6%96%87%E5%AD%97%E5%9B%B3%E5%BD%A2%E5%90%8D=MJ001588) has legacy code `J+B290` and IVS `U+3AE0 U+E0100`. The legacy value belongs to the 住基ネット code system. Ordinary Unicode `U+B290` remains the Hangul syllable 느. Converting the prefix alone would corrupt the name.
+
+### Compatibility requirements
+
+- Reconcile 住基ネット and the [Digital Agency’s administrative repertoire](https://www.digital.go.jp/policies/local_governments/character-specification) separately. Record the source version, checksum, stable glyph ID, input codes and expected form. Flag ambiguous matches.
+- Support the documented Unicode characters, compatibility ideographs, SVS and registered IVS including Moji_Joho. Preserve existing Adobe-Japan1 selections. Test the glyph selected for each sequence, including default entries.
+- Retain documented private mappings for both systems, including the GJ provisional Plane 16 assignments in the applicable table. Preserve older documents when a standard encoding becomes available. Use explicitly named compatibility fonts or source-aware conversion for conflicting mappings. Keep the ordinary Unicode character map intact.
+- Report direct characters, SVS, IVS, PUA, legacy codes and verified glyph shapes separately by face and version. A missing selector, fallback glyph or approximate regional substitute fails the exact-form check.
+
+## CJKFont1 Marks v1
+
+The [experimental source, encoder and tests](https://github.com/c933103/cjkfont1/tree/806b9245e2828e16c6d4d8382d32e4e69dc42616/work/marks) define a private agreement for the two marks. These six static faces use the original Regular collections and retain their variation pairs. They do not inherit the expanded regional repertoire.
+
+| Mark | Initial | Medial | Final | Isolated |
+| --- | --- | --- | --- | --- |
+| 專名號 · straight | U+103D68 | U+103D69 | U+103D6A | U+103D6B |
+| 書名號甲式 · wavy | U+103D6C | U+103D6D | U+103D6E | U+103D6F |
+
+Enter `[李白][杜甫]{史記}{漢書}` in the encoder for two adjacent names followed by two adjacent titles. Keep the delimited source for editing. The brackets and braces are input instructions. Each span starts over, so the two names stay visibly separate without inserting a space.
+
+Use one zero-advance mark per full-em Han character. The order is **base → optional variation selector → mark**. Use isolated for one character, initial and final for two, and medial for every interior character of longer spans. For example, `{三國志}` encodes as `三 U+103D6C 國 U+103D6D 志 U+103D6E` with no spaces in the output.
+
+The same codes draw below horizontal text and to the left of upright vertical text when the application applies `vert` or `vrt2`. Each outer end is inset 0.07 em by default, leaving 0.14 em between adjacent spans. Interior segments meet. Enable `ss01` only when the whole run shapes together to extend exposed ends while retaining the gaps.
+
+[Unicode private-use characters](https://www.unicode.org/faq/private_use.html) have category `Co`. Zero advance does not give them combining or line-breaking behavior. Keep the base, optional selector and mark together. Check wrapping, fallback, copy and paste, and deletion in the target application. Tracking and distributed justification can break continuous lines.
+
+### Collision and interchange policy
+
+The eight values are in Supplementary Private Use Area-B, Plane 16. They are independent of the GJ mappings. The [11 pinned inputs](https://github.com/c933103/cjkfont1/blob/806b9245e2828e16c6d4d8382d32e4e69dc42616/work/marks/sources.json) cover Taiwan CNS Plane 15, DWPI 4.10, DWPIex 1.20, CBETA gaiji and Sanskrit, and six Adobe CMaps. No conflicts appeared in those snapshots or the source faces. **Other East Asian private mappings may still collide.**
+
+Refresh the mapping tables and check local gaiji before wider deployment. Block a conflicting build. If a reassignment is necessary, version it and migrate only documents identified as using the old profile. Never strip or reinterpret this range in arbitrary text. Use font or language selection for historical styles and seal traditions. Private-use language tags do not allocate PUA characters.
+
+## Reproduce the counts
+
+Run this Python snippet from the repository root with fontTools installed. The audited Git blob IDs are `a2033d0e4e53f568c3f418a7d5d8c951af3f76c1` for Sans and `e72653a3a41fc9a8930e0cb40af310c4472a753b` for Serif. The output columns follow the table above.
+
+```python
+from fontTools.ttLib import TTCollection
+
+for style in ("Sans", "Serif"):
+    path = f"{style}/OTC/Noto{style}CJK-Regular.ttc"
+    for face in TTCollection(path, lazy=True):
+        tables = face["cmap"].tables
+        pairs = {(base, vs) for t in tables if t.format == 14
+                 for vs, records in t.uvsDict.items() for base, _ in records}
+        codes = {cp for t in tables if t.isUnicode() and t.format != 14
+                 for cp in t.cmap}
+        pua = {cp for cp in codes if 0xE000 <= cp <= 0xF8FF
+               or 0xF0000 <= cp <= 0xFFFFD or 0x100000 <= cp <= 0x10FFFD}
+        print(face["name"].getDebugName(1),
+              sum(0xFE00 <= vs <= 0xFE0F for _, vs in pairs),
+              sum(0xE0100 <= vs <= 0xE01EF for _, vs in pairs),
+              len(pairs), len(pua))
+```
+
+For the MJ comparison, split each column F or G cell on `;`, parse each `base_selector` as two hexadecimal numbers and deduplicate within each column. Intersect each set with `pairs` for the JP face. For the 住基ネット subset, first restrict the rows to those carrying a `J+` code in column I. The measured workbook has SHA-256 `f79075bf006b66c5e57a6df60503c5a01679cabbcea2f124eb3758593cf6fd3f`.

@@ -8,6 +8,13 @@ The [expanded original regional editions](work/noto-regions/README.md) cover JP,
 
 The [component-fit audit](work/qa/README.md) records per-glyph geometry findings in the released regional editions and the checks applied to future builds.
 
+## PUA and IVS support
+
+The [private-use area (PUA) and ideographic variation sequence (IVS) guide](work/PUA-and-IVS.md) reports variation sequence counts by regional face, explains how to check a specific variant and gives the experimental character assignments.
+
+- **IVS and Japanese administrative characters.** Existing variation sequences differ by region. Full 住基ネット明朝互換 and 行政事務標準文字 support, including the required IVS and private-use mappings, remains incomplete.
+- **Chinese name and title marks.** The separate experimental CJKFont1 Marks v1 faces use U+103D68–U+103D6F for 專名號 and 書名號甲式 in horizontal and vertical text. Use these codes only with the Marks v1 mapping.
+
 ## Upstream Noto CJK fonts
 
 Download individual fonts from the download guides for [Noto Sans CJK](https://github.com/googlefonts/noto-cjk/tree/main/Sans#downloading-noto-sans-cjk) or [Noto Serif CJK](https://github.com/googlefonts/noto-cjk/tree/main/Serif#downloading-noto-serif-cjk) or look in [Releases](https://github.com/googlefonts/noto-cjk/releases)

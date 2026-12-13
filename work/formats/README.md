@@ -1,5 +1,7 @@
 # CJKFont1 release formats
 
+For names that require a particular glyph, check [PUA and IVS support](../PUA-and-IVS.md) before choosing a download. Keep a base and its variation selector in the same font part. The experimental Chinese name and title marks require the separate CJKFont1 Marks v1 family.
+
 The baseline uses 24-bit ISO Open Font Format, fifth edition (OFF5). Each compatibility edition distributes independently named parts. Use the same style and region throughout a font cascade, in ascending part order. Installing a TTC registers the faces it contains. An application may require an explicit fallback list. Install one outline encoding or packaging of a family at a time.
 
 | Deployment | Files in this development release |
