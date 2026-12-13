@@ -27,6 +27,10 @@ def representatives(native, pool, excluded, roles=None):
     answer = {}
     for key, pairs in bank.items():
         counts = Counter((p.holes, p.islands) for p, q in pairs)
+        # If several independent examples overwhelmingly use localized glyphs,
+        # give an entirely shared pair a small penalty (0.008 em of context fit).
+        localized = {p.cp for p, q in pairs if specificity(p.cp)}
+        strong = len(localized) >= 4 and 3 * len(localized) >= 2 * len(pairs)
         seen = Counter()
         options = []
         for p, q in pairs:
@@ -34,6 +38,8 @@ def representatives(native, pool, excluded, roles=None):
             cost = round(12 * p.distance(q) + difference(p.box, q.box) / 10)
             cost += round(10 * (1 - family / len(pairs)))
             cost -= 2 * specificity(p.cp) + specificity(q.cp)
+            if strong and not specificity(p.cp) and not specificity(q.cp):
+                cost += 8
             options.append((cost, p.cp, p, q))
         keep = []
         for cost, cp, p, q in sorted(options, key=lambda r: r[:2]):
