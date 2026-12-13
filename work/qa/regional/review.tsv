@@ -1,0 +1,189 @@
+edition	target	structure	evidence	source	font_counts	reference_counts	shared_donor_controls	topology
+SansMono-HK	U+2285E	⿰忄閏	regional analogy	TF-4822	4/4	4/4	second U+648B U+6F64	matches
+SansMono-HK	U+25755	⿰禾亡	regional analogy	KP1-61B8	0/0	0/0	first U+4132 U+7A26	matches
+SansMono-HK	U+26664	⿰月毛	regional analogy	JMJ-045498	2/2	2/2	second U+8EDE U+7C8D	matches
+SansMono-HK	U+2763B	⿰衤斤	regional analogy	TF-2D49	0/0	0/0	first U+8974 U+88EE | second U+65A8 U+4F12	matches
+SansMono-HK	U+27680	⿰衤每	regional analogy	JMJ-048263	2/2	2/2	first U+8974 U+88EE	matches
+SansMono-HK	U+2A5EA	⿰齒司	regional analogy	JMJ-056616	3/2	2/2		size sensitive
+SansMono-HK	U+2C490	⿰石每	regional analogy	TD-2E48	3/3	3/3	first U+7921 U+7891 U+78CD	matches
+SansMono-HK	U+2C858	⿰衤羊	regional analogy	TC-6030	0/0	0/0	first U+8974 U+88EE	matches
+SansMono-HK	U+2D09E	⿰冫啇	regional analogy	KC-04845	2/2	1/1		disagrees
+SansMono-HK	U+2D9D6	⿰日婁	regional analogy	SAT-04295	9/9	9/9	second U+779C U+560D	matches
+SansMono-HK	U+2DD0E	⿰火毛	regional analogy	SAT-01329	0/0	0/0	second U+8EDE U+7C8D	matches
+SansMono-HK	U+32032	⿰衤邑	regional analogy	UK-10305	3/3	3/3	first U+8974 U+88EE	matches
+Sans-SC	U+202D6	⿰亻柬	local-source comparison	GHZ-10188.01	2/2	2/2	first U+4F54 U+4F12 U+500D	matches
+Sans-SC	U+20401	⿰亻蒙	local-source comparison	GHZ-80009.08	0/0	0/0	first U+4F54 U+4F12 U+500D | second U+4913 U+8813	matches
+Sans-SC	U+20C04	⿰口予	local-source comparison	GHZ-10597.05	1/1	1/1	first U+35AC U+54E8	matches
+Sans-SC	U+20C33	⿰口丙	local-source comparison	GHZ-10599.02	1/1	1/1	first U+35AC U+54E8	matches
+Sans-SC	U+21780	⿰女尚	regional analogy	TF-3375	2/2	2/2	first U+59AF U+5A93	matches
+Sans-SC	U+22555	⿰彳參	local-source comparison	GKX-0370.29	0/0	0/0	second U+3E91 U+647B	matches
+Sans-SC	U+241CA	⿰火平	regional analogy	TF-2B71	0/0	0/0	first U+7111 U+70D4	matches
+Sans-SC	U+25755	⿰禾亡	local-source comparison	GKX-0849.12	0/0	0/0	first U+415D U+7A5C	matches
+Sans-SC	U+27608	⿰衤了	local-source comparison	GKX-1111.02	0/0	0/0	first U+4625 U+88EE	matches
+Sans-SC	U+2763B	⿰衤斤	regional analogy	TF-2D49	0/0	0/0	second U+65A8 U+4F12	matches
+Sans-SC	U+27FCC	⿰𧾷乇	local-source comparison	GHZ-63688.07	1/1	1/1	first U+4809 U+8E3D	matches
+Sans-SC	U+2ACC0	⿰木音	local-source comparison	GZ-1472307	2/2	2/2	first U+676E U+6A20	matches
+Sans-SC	U+2B11F	⿰纟㐌	local-source comparison	GCH-3299.03	0/0	0/0	second U+4468 U+9641	matches
+Sans-SC	U+2B629	⿰马皇	local-source comparison	GCH-3246.15	2/2	2/2	second U+824E U+5A93	matches
+Sans-SC	U+2B8B7	⿰亻享	regional analogy	TC-4344	1/1	1/1	first U+4FCF U+4F89 U+4F92 U+5090	matches
+Sans-SC	U+2BA54	⿰口亡	local-source comparison	GCYY-00157	1/1	1/1	first U+35AC U+54E8	matches
+Sans-SC	U+2BC46	⿰女畐	local-source comparison	GCYY-00504	6/6	6/6	first U+59DB U+5A1F	matches
+Sans-SC	U+2C812	⿰虫帛	regional analogy	JK-65681	4/4	4/4	first U+8786 U+87AD U+87CE U+8813	matches
+Sans-SC	U+2D09E	⿰冫啇	regional analogy	KC-04845	2/2	1/1		disagrees
+Sans-SC	U+31156	⿰马肙	regional analogy	UK-02364	3/3	3/3	second U+414C U+5A1F	matches
+SansMono-SC	U+202D6	⿰亻柬	local-source comparison	GHZ-10188.01	2/2	2/2	first U+4F54 U+4F12 U+4F89 U+500D	matches
+SansMono-SC	U+20401	⿰亻蒙	local-source comparison	GHZ-80009.08	0/0	0/0	first U+4F54 U+4F12 U+4F89 U+500D | second U+4913 U+8813	matches
+SansMono-SC	U+20C04	⿰口予	local-source comparison	GHZ-10597.05	1/1	1/1	first U+35AC U+54E8	matches
+SansMono-SC	U+20C33	⿰口丙	local-source comparison	GHZ-10599.02	1/1	1/1	first U+35AC U+54E8	matches
+SansMono-SC	U+22555	⿰彳參	local-source comparison	GKX-0370.29	0/0	0/0	second U+3E91 U+647B	matches
+SansMono-SC	U+25755	⿰禾亡	local-source comparison	GKX-0849.12	0/0	0/0	first U+415D U+7A5C | second U+6767 U+867B	matches
+SansMono-SC	U+2763B	⿰衤斤	regional analogy	TF-2D49	0/0	0/0	second U+65A8 U+4F12	matches
+SansMono-SC	U+27FCC	⿰𧾷乇	local-source comparison	GHZ-63688.07	1/1	1/1	first U+4809 U+8E3D	matches
+SansMono-SC	U+2A012	⿰鳥至	local-source comparison	GKX-1487.16	2/2	2/2	second U+81F8 U+80F5	matches
+SansMono-SC	U+2A8C3	⿰土丙	local-source comparison	GCYY-00230	0/0	1/1		disagrees
+SansMono-SC	U+2B11F	⿰纟㐌	local-source comparison	GCH-3299.03	0/0	0/0	second U+4468 U+9641	matches
+SansMono-SC	U+2B620	⿰马至	local-source comparison	GCH-3240.06	0/0	0/0	second U+81F8 U+80F5	matches
+SansMono-SC	U+2B629	⿰马皇	local-source comparison	GCH-3246.15	2/2	2/2	second U+824E U+5A93	matches
+SansMono-SC	U+2B8B7	⿰亻享	regional analogy	TC-4344	1/1	1/1	first U+4FCF U+4F92 U+5090	matches
+SansMono-SC	U+2BA54	⿰口亡	local-source comparison	GCYY-00157	1/1	1/1	first U+35AC U+54E8	matches
+SansMono-SC	U+2D9D6	⿰日婁	regional analogy	SAT-04295	9/9	9/9	second U+779C U+5D81	matches
+SansMono-SC	U+2EC87	⿰忄国	local-source comparison	GIDC23-152	1/1	1/1	first U+61E6 U+60C3	matches
+SansMono-SC	U+310F8	⿰饣至	regional analogy	UK-02302	0/0	0/0	second U+81F8 U+80F5	matches
+SansMono-SC	U+31156	⿰马肙	regional analogy	UK-02364	3/3	3/3	second U+414C U+5A1F	matches
+SansMono-SC	U+32348	⿰鱼亡	regional analogy	UK-10498	5/5	5/5	second U+6767 U+867B	matches
+SansMono-KR	U+20C7E	⿰口寺	regional analogy	TF-2959	1/1	1/1	first U+5412 U+54E0	matches
+SansMono-KR	U+20CE8	⿰口每	regional analogy	TF-2E52	3/3	3/3	first U+56C6 U+548D U+54B3 U+54E8 U+560D	matches
+SansMono-KR	U+22B96	⿰扌囷	regional analogy	JMJ-036842	1/1	1/1	first U+62BC U+628E	matches
+SansMono-KR	U+23152	⿰日乇	regional analogy	TF-244A	2/2	2/2	first U+66CE U+66D8	matches
+SansMono-KR	U+2317F	⿰日台	regional analogy	G4K-09109	3/3	3/3	second U+7719 U+548D	matches
+SansMono-KR	U+23543	⿰木禺	regional analogy	V0-3A41	4/4	5/5	first U+6777 U+693B	disagrees
+SansMono-KR	U+241CA	⿰火平	regional analogy	TF-2B71	0/0	0/0	first U+712A U+715F U+71A0 U+71C2	matches
+SansMono-KR	U+242FE	⿰火音	regional analogy	JMJ-039987	2/2	2/2	first U+716A U+70B3	matches
+SansMono-KR	U+24755	⿰犭母	regional analogy	JMJ-040652	2/2	2/2	second U+80DF U+62C7	matches
+SansMono-KR	U+2475B	⿰犭它	regional analogy	JMJ-040658	0/0	0/0	second U+67C1 U+8235	matches
+SansMono-KR	U+24799	⿰犭寽	regional analogy	JMJ-040702	0/0	0/0	second U+811F U+634B	matches
+SansMono-KR	U+24850	⿰犭曹	regional analogy	JMJ-040829	9/9	9/9	second U+442C U+825A	matches
+SansMono-KR	U+25206	⿰目冒	regional analogy	KP1-5E82	6/6	7/7	first U+76F1 U+7736	disagrees
+SansMono-KR	U+2588F	⿰禾覃	local-source comparison	K6-10FA	6/6	6/6	second U+78F9 U+71C2	matches
+SansMono-KR	U+2735E	⿰虫咢	regional analogy	JMJ-047674	4/4	4/4	first U+87C8 U+87AC	matches
+SansMono-KR	U+2763B	⿰衤斤	regional analogy	TF-2D49	0/0	0/0	first U+4637 U+88EE	matches
+SansMono-KR	U+27705	⿰衤害	regional analogy	JMJ-058705	1/1	1/1	first U+4637 U+88EE	matches
+SansMono-KR	U+27753	⿰衤覃	regional analogy	JMJ-058708	6/6	6/6	first U+88BB U+8974 | second U+78F9 U+71C2	matches
+SansMono-KR	U+2927A	⿰革它	regional analogy	JMJ-053076	3/3	3/3	second U+67C1 U+8235	matches
+SansMono-KR	U+2A99E	⿰女習	regional analogy	TD-4A48	3/3	3/3	second U+4432 U+71A0	matches
+SansMono-KR	U+2AC19	⿰日吉	local-source comparison	K5-0013	3/3	3/3	first U+66CE U+66D8	matches
+SansMono-KR	U+2AFD8	⿰石台	regional analogy	TC-4D74	2/2	2/2	second U+7719 U+548D	matches
+SansMono-KR	U+2C858	⿰衤羊	regional analogy	TC-6030	0/0	0/0	first U+4637 U+88EE	matches
+SansMono-KR	U+2D9D6	⿰日婁	regional analogy	SAT-04295	9/9	9/9	first U+6632 U+66AA | second U+779C U+560D	matches
+SansMono-KR	U+2E580	⿰衤亥	regional analogy	GZ-2411503	0/0	0/0	first U+4637 U+88EE	matches
+SansMono-KR	U+2EC39	⿰女屯	regional analogy	TC-2A43	1/1	1/1	first U+372D U+5A62	matches
+SansMono-KR	U+2ECDA	⿰火于	regional analogy	TC-2C65	0/0	0/0	first U+712A U+715F U+71A0 U+71C2	matches
+SansMono-KR	U+31006	⿰阝古	local-source comparison	KC-07707	1/1	1/1	first U+963D U+9681	matches
+SansMono-KR	U+3187F	⿰日百	regional analogy	UTC-03004	4/4	4/4	first U+66CE U+66D8	matches
+SansMono-KR	U+31CAB	⿰目巴	regional analogy	GZ-0162101	5/5	5/5	first U+76F1 U+7736	matches
+SansMono-TC	U+216BF	⿰女心	local-source comparison	TF-2364	1/1	1/1	first U+59D1 U+36E5	matches
+SansMono-TC	U+21732	⿰女告	local-source comparison	T5-2C75	2/2	2/2	second U+8241 U+8055	matches
+SansMono-TC	U+21775	⿰女卒	local-source comparison	TF-3368	1/1	1/1	first U+59D1 U+36E5	matches
+SansMono-TC	U+21DE8	⿰山巠	local-source comparison	T4-2C56	0/0	0/0	first U+5D65 U+5CBB	matches
+SansMono-TC	U+22555	⿰彳參	local-source comparison	T4-4341	0/0	0/0	second U+3E91 U+647B	matches
+SansMono-TC	U+22A8B	⿰扌丰	local-source comparison	T4-2435	0/0	0/0	first U+62EC U+6365	matches
+SansMono-TC	U+2322D	⿰日禹	regional analogy	G4K-26000	4/4	4/4	second U+7AEC U+8E3D	matches
+SansMono-TC	U+245B2	⿰片古	local-source comparison	T6-3255	1/1	1/1	second U+8EF2 U+9AB7	matches
+SansMono-TC	U+24759	⿰犭巨	local-source comparison	T5-2725	1/1	1/1	second U+42CC U+4F62 U+59D6	matches
+SansMono-TC	U+24850	⿰犭曹	local-source comparison	TF-496F	9/9	9/9	second U+411A U+825A	matches
+SansMono-TC	U+24862	⿰犭离	local-source comparison	T5-4732	0/0	0/0	second U+411C U+87AD U+8935	matches
+SansMono-TC	U+25168	⿰目亘	local-source comparison	T5-3375	5/5	5/5	first U+76F1 U+7720	matches
+SansMono-TC	U+25680	⿰礻孚	regional analogy	GHZ-42399.13	0/0	0/0	second U+812C U+8240	matches
+SansMono-TC	U+25835	⿰禾尃	local-source comparison	T7-2630	4/4	4/4	first U+79F2 U+7A26	matches
+SansMono-TC	U+2604E	⿰糹昔	local-source comparison	T4-457A	3/3	3/3	first U+7DF2 U+7E37	matches
+SansMono-TC	U+26A0E	⿰舟乇	local-source comparison	T4-2B31	1/1	1/1	first U+4471 U+8240	matches
+SansMono-TC	U+2763B	⿰衤斤	local-source comparison	TF-2D49	0/0	0/0	second U+65A8 U+4F12	matches
+SansMono-TC	U+27680	⿰衤每	local-source comparison	T5-426A	2/2	2/2	first U+897D U+8935	matches
+SansMono-TC	U+27705	⿰衤害	local-source comparison	T4-534E	1/1	1/1	first U+897D U+8935 | second U+3BAB U+6433	matches
+SansMono-TC	U+292FE	⿰革韋	local-source comparison	T5-657A	6/6	6/6	second U+5E43 U+7A26	matches
+SansMono-TC	U+296A9	⿰飠古	local-source comparison	T6-5A39	3/3	3/3	second U+8EF2 U+9AB7	matches
+SansMono-TC	U+2991B	⿰馬禺	local-source comparison	T7-4C31	7/7	7/7	first U+4B9B U+99DA	matches
+SansMono-TC	U+2A426	⿰黑亢	local-source comparison	T5-5A68	2/2	2/2	second U+4849 U+9AAF	matches
+SansMono-TC	U+2A7A6	⿰冫胃	local-source comparison	TC-5254	4/4	5/5		disagrees
+SansMono-TC	U+2AA2C	⿰山玄	regional analogy	JK-65145	0/0	0/0	first U+5D65 U+5CBB	matches
+SansMono-TC	U+2B8B7	⿰亻享	local-source comparison	TC-4344	1/1	1/1	first U+4F54 U+4F12 U+4F89 U+500D	matches
+SansMono-TC	U+2BF68	⿰扌𡿺	regional analogy	GZFY-00608	1/1	1/1	first U+62EC U+6365	matches
+SansMono-TC	U+2C812	⿰虫帛	regional analogy	JK-65681	4/4	4/4	first U+45C1 U+45DA U+868C U+87CE	matches
+SansMono-TC	U+2C858	⿰衤羊	local-source comparison	TC-6030	0/0	0/0	first U+897D U+8935	matches
+SansMono-TC	U+2ED7D	⿰米章	local-source comparison	TE-2677	2/2	3/3		disagrees
+SansMono-TC	U+31006	⿰阝古	regional analogy	SAT-09018	1/1	1/1	second U+8EF2 U+9AB7	matches
+SansMono-TC	U+310E1	⿰飠于	regional analogy	UK-02771	2/2	2/2	first U+4B3C U+9907	matches
+Sans-HK	U+251CA	⿰目昆	regional analogy	T6-555E	5/5	5/5	first U+76F1 U+7720	matches
+Sans-HK	U+2544D	⿰石半	regional analogy	K6-10A7	1/1	1/1	first U+7921 U+7891 U+78CD	matches
+Sans-HK	U+25767	⿰禾巴	regional analogy	JMJ-043138	2/2	2/2	first U+79F1 U+7A26	matches
+Sans-HK	U+26664	⿰月毛	regional analogy	JMJ-045498	2/2	2/2	second U+8EDE U+7C8D	matches
+Sans-HK	U+2763B	⿰衤斤	regional analogy	TF-2D49	0/0	0/0	first U+8974 U+88EE | second U+65A8 U+4F12	matches
+Sans-HK	U+2A5EA	⿰齒司	regional analogy	JMJ-056616	3/2	2/2		size sensitive
+Sans-HK	U+2AFD6	⿰石玄	regional analogy	TC-4D72	1/1	1/1	first U+7921 U+7891 U+78CD	matches
+Sans-HK	U+2AFD8	⿰石台	regional analogy	TC-4D74	2/2	2/2	first U+7921 U+7891 U+78CD	matches
+Sans-HK	U+2C858	⿰衤羊	regional analogy	TC-6030	0/0	0/0	first U+8974 U+88EE	matches
+Sans-HK	U+2D09E	⿰冫啇	regional analogy	KC-04845	2/2	1/1		disagrees
+Sans-HK	U+2D9D6	⿰日婁	regional analogy	SAT-04295	9/9	9/9	second U+779C U+560D	matches
+Sans-HK	U+2E8F2	⿰钅工	regional analogy	UTC-01117	0/0	0/0	second U+809B U+8221	matches
+Sans-HK	U+32032	⿰衤邑	regional analogy	UK-10305	3/3	3/3	first U+8974 U+88EE	matches
+Sans-KR	U+20CE8	⿰口每	regional analogy	TF-2E52	3/3	3/3	first U+56C6 U+548D U+54B3 U+560D	matches
+Sans-KR	U+216BF	⿰女心	regional analogy	TF-2364	1/1	1/1	first U+59DB U+5AD7	matches
+Sans-KR	U+2317F	⿰日台	regional analogy	G4K-09109	3/3	3/3	second U+7719 U+548D	matches
+Sans-KR	U+23543	⿰木禺	regional analogy	V0-3A41	4/4	5/5		disagrees
+Sans-KR	U+241CA	⿰火平	regional analogy	TF-2B71	0/0	0/0	first U+712A U+71C2	matches
+Sans-KR	U+2475B	⿰犭它	regional analogy	JMJ-040658	0/0	0/0	second U+67C1 U+8235	matches
+Sans-KR	U+24799	⿰犭寽	regional analogy	JMJ-040702	0/0	0/0	second U+811F U+634B	matches
+Sans-KR	U+24850	⿰犭曹	regional analogy	JMJ-040829	9/9	9/9	second U+442C U+825A	matches
+Sans-KR	U+25206	⿰目冒	regional analogy	KP1-5E82	6/6	7/7	first U+76F1 U+7736	disagrees
+Sans-KR	U+2588F	⿰禾覃	local-source comparison	K6-10FA	6/6	6/6	second U+78F9 U+71C2	matches
+Sans-KR	U+2729A	⿰虫同	regional analogy	JMJ-047539	3/3	3/3	first U+87C8 U+87AC	matches
+Sans-KR	U+272AD	⿰虫因	regional analogy	JMJ-047558	3/3	3/3	first U+8720 U+86BF	matches
+Sans-KR	U+2735E	⿰虫咢	regional analogy	JMJ-047674	4/4	4/4	first U+87C8 U+87AC	matches
+Sans-KR	U+2763B	⿰衤斤	regional analogy	TF-2D49	0/0	0/0	first U+4654 U+8875 U+8974	matches
+Sans-KR	U+27705	⿰衤害	regional analogy	JMJ-058705	1/1	1/1	first U+4637 U+88EE	matches
+Sans-KR	U+27FCC	⿰𧾷乇	regional analogy	GHZ-63688.07	1/1	1/1	first U+4809 U+8E3D	matches
+Sans-KR	U+2927A	⿰革它	regional analogy	JMJ-053076	3/3	3/3	second U+67C1 U+8235	matches
+Sans-KR	U+2BC46	⿰女畐	regional analogy	GCYY-00504	6/6	6/6	first U+5ADF U+5ACD	matches
+Sans-KR	U+2C858	⿰衤羊	regional analogy	TC-6030	0/0	0/0	first U+4637 U+88EE	matches
+Sans-KR	U+2D9D6	⿰日婁	regional analogy	SAT-04295	9/9	9/9	first U+3AFE U+66AA | second U+779C U+560D	matches
+Sans-KR	U+2E580	⿰衤亥	regional analogy	GZ-2411503	0/0	0/0	first U+4654 U+8875 U+8974	matches
+Sans-KR	U+2EC39	⿰女屯	regional analogy	TC-2A43	1/1	1/1	first U+372D U+5A62	matches
+Sans-KR	U+2ECDA	⿰火于	regional analogy	TC-2C65	0/0	0/0	first U+712A U+71C2	matches
+Sans-KR	U+3203E	⿰衤舀	regional analogy	UK-10304	0/0	0/0	first U+4637 U+88EE | second U+5E4D U+5ACD	matches
+Sans-TC	U+216BF	⿰女心	local-source comparison	TF-2364	1/1	1/1	first U+59D1 U+36E5	matches
+Sans-TC	U+21732	⿰女告	local-source comparison	T5-2C75	2/2	2/2	second U+8241 U+8055	matches
+Sans-TC	U+21775	⿰女卒	local-source comparison	TF-3368	1/1	1/1	first U+59D1 U+36E5	matches
+Sans-TC	U+22555	⿰彳參	local-source comparison	T4-4341	0/0	0/0	second U+3E91 U+647B	matches
+Sans-TC	U+22790	⿰忄害	local-source comparison	T5-3F35	1/1	1/1	second U+3BAB U+6433	matches
+Sans-TC	U+22A8B	⿰扌丰	local-source comparison	T4-2435	0/0	0/0	first U+632C U+6365 U+6433	matches
+Sans-TC	U+2322D	⿰日禹	regional analogy	G4K-26000	4/4	4/4	second U+7AEC U+8E3D	matches
+Sans-TC	U+2342C	⿰木田	regional analogy	JMJ-037982	4/4	4/4	first U+6855 U+688B	matches
+Sans-TC	U+24759	⿰犭巨	local-source comparison	T5-2725	1/1	1/1	second U+42CC U+4F62 U+59D6	matches
+Sans-TC	U+24862	⿰犭离	local-source comparison	T5-4732	0/0	0/0	second U+411C U+8935	matches
+Sans-TC	U+25168	⿰目亘	local-source comparison	T5-3375	5/5	5/5	first U+76F1 U+7720	matches
+Sans-TC	U+25680	⿰礻孚	regional analogy	GHZ-42399.13	0/0	0/0	second U+812C U+8240	matches
+Sans-TC	U+2569B	⿰礻昆	regional analogy	VN-2569B	2/2	2/2	first U+25695 U+79A2	matches
+Sans-TC	U+267C8	⿰月害	regional analogy	GHZ-80027.16	3/3	3/3	second U+3BAB U+6433	matches
+Sans-TC	U+2725F	⿰虫台	local-source comparison	T4-347D	3/3	3/3	first U+27484 U+87BB	matches
+Sans-TC	U+2763B	⿰衤斤	local-source comparison	TF-2D49	0/0	0/0	second U+65A8 U+4F12	matches
+Sans-TC	U+27705	⿰衤害	local-source comparison	T4-534E	1/1	1/1	first U+897D U+8935 | second U+3BAB U+6433	matches
+Sans-TC	U+27D46	⿰貝斤	regional analogy	V0-443F	3/3	3/3	second U+65A8 U+4F12	matches
+Sans-TC	U+292FE	⿰革韋	local-source comparison	T5-657A	6/6	6/6	second U+5E43 U+7A26	matches
+Sans-TC	U+296A9	⿰飠古	local-source comparison	T6-5A39	3/3	3/3	second U+8EF2 U+9AB7	matches
+Sans-TC	U+29D53	⿰魚力	local-source comparison	TF-463B	5/5	5/5	first U+9B80 U+9BA8 U+9BB9	matches
+Sans-TC	U+29DF9	⿰魚卓	local-source comparison	T4-625E	7/7	7/7	first U+9C66 U+9BE4	matches
+Sans-TC	U+29E0A	⿰魚帛	local-source comparison	T7-4C59	7/7	7/7	first U+9C66 U+9BE4	matches
+Sans-TC	U+2A426	⿰黑亢	local-source comparison	T5-5A68	2/2	2/2	second U+4849 U+9AAF	matches
+Sans-TC	U+2AC87	⿰木曲	local-source comparison	TC-4A32	6/6	6/6	first U+3BC1 U+699C	matches
+Sans-TC	U+2B8B7	⿰亻享	local-source comparison	TC-4344	1/1	1/1	first U+4ED9 U+50E7	matches
+Sans-TC	U+2BF68	⿰扌𡿺	regional analogy	GZFY-00608	1/1	1/1	first U+62EC U+638A	matches
+Sans-TC	U+2C858	⿰衤羊	local-source comparison	TC-6030	0/0	0/0	first U+897D U+8935	matches
+Sans-TC	U+2D09E	⿰冫啇	regional analogy	KC-04845	2/2	1/1		disagrees
+Sans-TC	U+31006	⿰阝古	regional analogy	SAT-09018	1/1	1/1	second U+8EF2 U+9AB7	matches
+Sans-JP	U+2AAF2	⿰忄安	regional analogy	TC-3B4F	1/1	1/1	first U+61E6 U+6096	matches
+SansMono-JP	U+22553	⿰彳區	local-source comparison	JMJ-035903	3/3	3/3	second U+8C99 U+5F44	matches
+Serif-SC	U+2479A	⿰犭肖	local-source comparison	GKX-0711.18	2/2	2/2	second U+43F4 U+9BB9	matches
+Serif-JP	U+29DBE	⿰魚因	local-source comparison	JMJ-055153	6/6	6/6	first U+9C15 U+9BA8	matches
+Serif-KR	U+23412	⿰木冋	regional analogy	JMJ-037979	1/1	1/1	first U+6836 U+693B	matches
+Serif-KR	U+2342C	⿰木田	regional analogy	JMJ-037982	4/4	4/4	first U+6836 U+693B	matches
+Serif-KR	U+25206	⿰目冒	regional analogy	KP1-5E82	6/6	7/7		disagrees

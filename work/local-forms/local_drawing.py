@@ -1,8 +1,9 @@
 """Construct two-part outline candidates from exemplars in the specified regional face."""
 
 import argparse
-from collections import defaultdict, Counter
+from collections import defaultdict
 import csv
+import ctypes
 from dataclasses import dataclass
 from functools import lru_cache
 import hashlib
@@ -13,6 +14,7 @@ import sys
 import freetype as ft
 import numpy as np
 from scipy.ndimage import maximum_filter, label
+from scipy.spatial import cKDTree
 from PIL import Image
 from fontTools.misc.roundTools import otRound
 from fontTools.ttLib import TTFont
@@ -156,7 +158,8 @@ def split(face, cp, gid, form, edition):
     bm = face.glyph.bitmap
     # Compare forms at their native scale and location on the em.
     im = Image.new("L", (96, 96))
-    pix = Image.frombytes("L", (bm.width, bm.rows), bytes(bm.buffer), "raw", "L", bm.pitch)
+    raw = ctypes.string_at(bm._FT_Bitmap.buffer, bm.pitch * bm.rows)
+    pix = Image.frombytes("L", (bm.width, bm.rows), raw, "raw", "L", bm.pitch)
     im.paste(pix, (face.glyph.bitmap_left, 85 - face.glyph.bitmap_top))
     native = np.asarray(im)
     line = round(85 + cut * 96 / 1000 if vertical else cut * 96 / 1000)
@@ -190,8 +193,8 @@ def split(face, cp, gid, form, edition):
                 boxes[1 - i],
                 ink,
                 halo,
-                holes,
-                islands,
+                int(holes),
+                int(islands),
             )
         )
     return result
@@ -207,6 +210,7 @@ class Native:
         self.ft = ft.Face(str(path))
         self.ft.set_var_design_coords([400])
         self.cmap = self.font.getBestCmap()
+        self.verified_gids = {}
         self.layers = {
             w: self.font.getGlyphSet(location={"wght": w})
             for w in (self.axis.minValue, self.axis.maxValue)
@@ -222,6 +226,11 @@ class Native:
     def assemble(self, first, second):
         if any(p.edition != self.edition or p.side != i for i, p in enumerate((first, second))):
             raise ValueError("Component comes from another edition or position")
+        for piece in (first, second):
+            if piece.cp not in self.verified_gids:
+                self.verified_gids[piece.cp] = shape(self.hb, piece.cp, LANG[self.edition[1]])
+            if not piece.gid or self.verified_gids[piece.cp] != piece.gid:
+                raise ValueError("Donor glyph does not match destination shaping")
         if first.ids[0] != second.ids[0]:
             raise ValueError("Different layout")
         glyphs = []
@@ -262,7 +271,7 @@ class Native:
         return tuple(glyphs)
 
 
-def build_bank(native, local, secondary, wanted):
+def build_bank(native, local, secondary, wanted=None):
     bank = defaultdict(list)
     for cp, forms in sorted(local.items()):
         if len(forms) != 1 or cp not in native.cmap:
@@ -270,7 +279,9 @@ def build_bank(native, local, secondary, wanted):
         form = next(iter(forms))
         if len(form) != 3 or form[0] not in "⿰⿱" or form not in secondary.get(cp, ()):
             continue
-        if not any((form[0], i, c) in wanted for i, c in enumerate(form[1:])):
+        if wanted is not None and not any(
+            (form[0], i, c) in wanted for i, c in enumerate(form[1:])
+        ):
             continue
         # Shaping the source character catches localized substitutions even within a named face.
         gid = shape(native.hb, cp, LANG[native.edition[1]])
@@ -278,19 +289,28 @@ def build_bank(native, local, secondary, wanted):
             continue
         for p in split(native.ft, cp, gid, form, native.edition):
             key = (form[0], p.side, form[p.side + 1])
-            if key in wanted:
+            if wanted is None or key in wanted:
                 bank[key].append(p)
     return bank
 
 
-def corroborated(bank):
+def corroborated(bank, excluded=frozenset(), wanted=None):
     results = {}
     for role, pieces in bank.items():
+        if wanted is not None and role not in wanted:
+            continue
+        pieces = [p for p in pieces if p.cp not in excluded]
+        if len(pieces) < 2:
+            continue
+        # The supremum norm is exactly the previous four-edge tolerance.
+        boxes = [p.box for p in pieces]
+        nearby = cKDTree(boxes).query_ball_point(boxes, BOX_TOL, p=np.inf)
         matches = []
-        for p in pieces:
+        for p, neighbours in zip(pieces, nearby):
             alt = []
-            for q in pieces:
-                if p.gid == q.gid or q.ids == p.ids or difference(p.box, q.box) > BOX_TOL:
+            for index in neighbours:
+                q = pieces[index]
+                if p.gid == q.gid or q.ids == p.ids:
                     continue
                 d = p.distance(q)
                 if d <= 1 - MIN_MATCH:
@@ -315,30 +335,35 @@ def corroborated(bank):
     return results
 
 
+def compatible(a, b):
+    # Skip the Cartesian product for common components such as the water radical.
+    if len(a) * len(b) < 64:
+        for p, p2 in a:
+            for q, q2 in b:
+                error = max(difference(p.neighbour, q.box), difference(q.neighbour, p.box))
+                if error <= CONTEXT_TOL:
+                    yield error, p, p2, q, q2
+        return
+    index = cKDTree([q.box + q.neighbour for q, _ in b])
+    matches = index.query_ball_point([p.neighbour + p.box for p, _ in a], CONTEXT_TOL, p=np.inf)
+    for (p, p2), indices in zip(a, matches):
+        for i in indices:
+            q, q2 = b[i]
+            yield max(difference(p.neighbour, q.box), difference(q.neighbour, p.box)), p, p2, q, q2
+
+
 def choose(native, form, roles, cp):
     a, b = (roles.get((form[0], i, c), []) for i, c in enumerate(form[1:]))
     if not a or not b:
         return "no corroborating local pair", None
     opts = []
-    for p, p2 in a:
-        for q, q2 in b:
-            hosts = (p, p2, q, q2)
-            if len({x.cp for x in hosts}) != 4 or any(x.cp == cp or x.ids == form for x in hosts):
-                continue
-            error = max(difference(p.neighbour, q.box), difference(q.neighbour, p.box))
-            if error <= CONTEXT_TOL:
-                opts.append(
-                    (
-                        error,
-                        difference(p.box, p2.box) + difference(q.box, q2.box),
-                        p.cp,
-                        q.cp,
-                        p,
-                        p2,
-                        q,
-                        q2,
-                    )
-                )
+    for error, p, p2, q, q2 in compatible(a, b):
+        hosts = (p, p2, q, q2)
+        if len({x.cp for x in hosts}) != 4 or any(x.cp == cp or x.ids == form for x in hosts):
+            continue
+        opts.append(
+            (error, difference(p.box, p2.box) + difference(q.box, q2.box), p.cp, q.cp, p, p2, q, q2)
+        )
     if not opts:
         return "local contexts or variable fit disagree", None
     best = min(x[0] for x in opts)
@@ -376,12 +401,21 @@ def read_targets():
     return result
 
 
-def run(style, region, inputs, out):
-    local, all_forms, secondary = source_structures(inputs)
-    native = Native(style, region)
+def run(style, region, inputs, out, cache=None, *, prepared=None):
+    if prepared is None:
+        local, all_forms, secondary = source_structures(inputs)
+        native = Native(style, region)
+    else:
+        native, (local, all_forms, secondary) = prepared
     targets = read_targets()
     wanted = {(form[0], i, c) for form in targets.values() for i, c in enumerate(form[1:])}
-    bank = corroborated(build_bank(native, local[region], secondary, wanted))
+    if cache is None:
+        pieces = build_bank(native, local[region], secondary, wanted)
+    else:
+        from component_index import indexed
+
+        pieces = indexed(cache, native, local[region], secondary)
+    bank = corroborated(pieces, wanted=wanted)
     accepted = {}
     out.mkdir(exist_ok=True, parents=True)
     with (out / f"{style}-{region}.tsv").open("w") as f:
@@ -447,4 +481,5 @@ if __name__ == "__main__":
     p.add_argument("region", choices=REGIONS)
     for name in ("inputs", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--cache", type=Path)
     run(**vars(p.parse_args()))
