@@ -44,6 +44,8 @@ for style in ("Sans", "Serif"):
 
 ## Library records
 
+**Archival warning.** The [conversion and rendering tests](roundtrips.md) found 72 CCCII positions that lose their original bytes after NFC. The source table is only partially corroborated by independent references.
+
 [CCCII](https://www.cns11643.gov.tw/pageView.jsp?ID=9&SN=&la=0&lang=tw) uses the arrangement of code positions to express relationships between forms. The [Library of Congress EACC tables](https://www.loc.gov/marc/specifications/specchareacc.html) include MARC-specific revisions and extensions. The [HKIUG table](https://doi.org/10.14711/dataset/0XCSAH) adds library-specific preferences and mappings. Preserve each table independently.
 
 | Input | Observed mapping | Consequence |

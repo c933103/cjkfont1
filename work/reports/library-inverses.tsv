@@ -1,0 +1,7 @@
+profile	rows	distinct_sources	distinct_outputs	ambiguous_sources	shared_outputs	rows_unique_both_ways
+CCCII	46089	46089	46089	0	0	46089
+EACC-ideographs	13479	13479	13255	0	214	13041
+HKIUG	22785	22776	22566	9	209	22339
+CNS15	20644	20644	20644	0	0	20644
+CBETA	31667	31667	31667	0	0	31667
+DWPI	9175	9175	9175	0	0	9175

@@ -27,6 +27,8 @@ The [CJKVI index](https://kanji-database.sourceforge.net/dict/daikanwa/) contain
 
 ## Other inventories
 
+See the [byte, normalization and variant checks](roundtrips.md) for measured losses. Assigned Unicode values alone cannot certify round trips.
+
 The [measured counts](unihan-counts.tsv) use Unicode 18.0 [Unihan properties](https://www.unicode.org/reports/tr38/), the [IRG source definitions](https://www.unicode.org/irg/prefixes.html), the earlier [regional audit](regional-ideographs.md) and the codec probes below. Counts are source positions or index references, never additional glyph totals.
 
 | Source | Evidence and remaining scope |

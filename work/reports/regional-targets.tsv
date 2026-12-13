@@ -1,7 +1,7 @@
 area	inventory	unit to preserve	initial evidence
-Libraries	CCCII	edition, layer and three bytes including variant forms	Encode-HanExtra mapping audited
-Libraries	EACC, ANSI/NISO Z39.64 and MARC-8	edition, three bytes and extensions including Version J	LoC-derived mapping audited
-Libraries	Hong Kong HKIUG CJK table	table version, local ID, alternatives and preference flag	1.0.5 mirror audited
+Libraries	CCCII	edition, layer and three bytes including variant forms	46089 raw positions reversible within this table, 72 NFC failures, incomplete glyph distinctions
+Libraries	EACC, ANSI/NISO Z39.64 and MARC-8	edition, three bytes and extensions including Version J	438 positions share outputs in the ideograph mapping
+Libraries	Hong Kong HKIUG CJK table	table version, local ID, alternatives and preference flag	1.0.5 mirror has nine ambiguous inputs and 209 shared outputs
 Libraries	JAPAN/MARC and NDL authority records	applicable cataloguing rules, source characters and documented substitutions	pending
 Taiwan	CNS 11643 and 全字庫	CNS plane, row, cell and dated mapping	1531 candidate T-source matches in 20644 PUA records, compare editions
 Taiwan	Big5 core Han	original byte position and Unicode compatibility mapping	Unicode represented, 13053 positions verified in six original HK and TC Regular faces
