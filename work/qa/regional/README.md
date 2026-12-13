@@ -4,6 +4,8 @@ The [GitHub workflow](../../../.github/workflows/regional-preflight.yml) runs on
 
 The [neighbour study](neighbours/README.md) adds 11,065 experimental mappings across the 15 existing editions. Its smaller download retains 2,091 with a destination chart pass and no flagged balance or donor conflict. The study includes source traces, counterexamples and per-edition audits.
 
+The [regional stroke contact study](joins/README.md) measures 3,476 proposed replacements for Fit and Neighbour. It keeps 330 in a separate comparison subset. Applying all replacements reduced the pass count on destination charts.
+
 ## Where to spend review time
 
 1. Inspect the [published review queue](review.tsv) first. Among 1,512 v0.108 Regular additions, 12 have a stable difference in enclosed spaces at 192 and 384 ppem. Only three of those have a destination-region reference (Sans Mono SC U+2A8C3 and TC U+2A7A6 and U+2ED7D). Two more vary with size. The other 174 have matching counts but share a donor with a flagged reconstruction. These 188 entries cover 107 characters. A flag calls for diagnosis. A clear result leaves other possible errors untested.
