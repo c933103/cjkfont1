@@ -1,0 +1,10 @@
+scope	inventory	unit	reference_count	source	status
+primary	行政事務標準文字	published repertoire		Digital Agency list 2026-03-24 and subsequent revisions	reconcile official IDs before release
+primary	文字情報基盤 漢字	MJ records	58862	MJ 006.02	inventory measured, 19 without implementation retained for review
+primary	変体仮名	entries including sequences	463	MJ+ 1.0, MJ kana 002.01 and voiced kana chart	verify against current list
+primary	文字情報基盤外文字	GJ records	9175	MJ+ 1.0, DWPI 4.10 and DWPIex 1.20	candidate mappings measured, reconcile with official GJ table
+primary	非漢字	positions including sequences	1339	MJ+ 1.0, JIS X 0213 Annexes 4 and 5	verify against current list, includes 25 combining positions
+compatibility	住基ネット統一文字・住基ネット明朝互換	legacy codes and glyphs		versioned source repertoire required	independent audit pending
+compatibility	戸籍統一文字	registry identifiers and glyphs		versioned source repertoire required	independent audit pending
+crosswalk	住基ネット統一文字コード	linked MJ rows	19563	MJ 006.02 column I	measured subset
+crosswalk	戸籍統一文字番号	linked MJ rows	55270	MJ 006.02 column H	measured subset

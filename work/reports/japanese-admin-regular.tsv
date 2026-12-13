@@ -1,0 +1,16 @@
+face	source	ids	scalar_targets	scalar_hits	ivs_targets	ivs_hits	svs_targets	svs_hits
+Noto Sans CJK JP	MJ	58862	52607	25125	11384	0	89	89
+Noto Sans CJK JP	MJ-with-koseki	55270	50921	24401	9098	0	80	80
+Noto Sans CJK JP	MJ-with-juki	19563	15980	14701	8106	0	89	89
+Noto Sans CJK JP	GJ-DWPI-4.10	9175	9175	0	-	-	-	-
+Noto Sans CJK JP	GJ-DWPIex-1.20	9175	9175	0	-	-	-	-
+Noto Sans Mono CJK JP	MJ	58862	52607	25125	11384	0	89	89
+Noto Sans Mono CJK JP	MJ-with-koseki	55270	50921	24401	9098	0	80	80
+Noto Sans Mono CJK JP	MJ-with-juki	19563	15980	14701	8106	0	89	89
+Noto Sans Mono CJK JP	GJ-DWPI-4.10	9175	9175	0	-	-	-	-
+Noto Sans Mono CJK JP	GJ-DWPIex-1.20	9175	9175	0	-	-	-	-
+Noto Serif CJK JP	MJ	58862	52607	25078	11384	0	89	89
+Noto Serif CJK JP	MJ-with-koseki	55270	50921	24356	9098	0	80	80
+Noto Serif CJK JP	MJ-with-juki	19563	15980	14698	8106	0	89	89
+Noto Serif CJK JP	GJ-DWPI-4.10	9175	9175	0	-	-	-	-
+Noto Serif CJK JP	GJ-DWPIex-1.20	9175	9175	0	-	-	-	-

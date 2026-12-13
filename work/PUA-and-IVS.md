@@ -6,8 +6,8 @@ Choose a font by the text you need to preserve. A Han character count alone cann
 | --- | --- | --- |
 | Existing base + variation selector pairs | Available for specific pairs, with different inventories by region | Check the [Regular source counts](#regular-source-counts) and the exact face you use. The [expanded regional builds](noto-regions/README.md) include preservation checks. |
 | Chinese proper name and wavy book title marks | Experimental, eight private-use characters | Use [CJKFont1 Marks v1](#cjkfont1-marks-v1) in HK, TC or SC Sans or Serif Regular. The ordinary releases do not implement this convention. |
-| 住基ネット明朝 compatibility | Full repertoire targeted, incomplete | Check the original 住基ネット identifier and its documented mapping. Legacy codes can conflict with Unicode. |
-| 行政事務標準文字 including MJ and GJ forms | Full repertoire targeted, incomplete | Check the exact glyph identifier, mapping version and required sequence or PUA character. No complete administrative compatibility edition is available. |
+| Current municipal text · 行政事務標準文字 (MJ+) | Full set targeted, incomplete | Check the [administrative coverage report](reports/japanese-admin.md) for MJ, 変体仮名, GJ and non-kanji requirements. |
+| Existing records · 住基ネット統一文字 and 戸籍統一文字 | Separate full compatibility targets, incomplete | Retain the source system, version and identifier. Check the legacy glyph independently of its modern correspondence. |
 
 ## Regular source counts
 
@@ -29,17 +29,17 @@ The [HK Serif Regular build](regular/README.md) preserved all 30 original pairs 
 
 ## Japanese administrative characters
 
-The project targets the full glyph repertoires of **住基ネット明朝互換** and **行政事務標準文字**, including forms that require IVS or PUA. The coverage test is whether the correct glyph can be selected for each source record. Several records can share one base ideograph.
+The primary target is **行政事務標準文字 (MJ+)**. It builds on **文字情報基盤 (MJ)**. A legacy record may map to a modern form that differs in detail. The project therefore also targets **住基ネット明朝互換** and **戸籍統一文字** in full. The [target list and audit](reports/japanese-admin.md) distinguish character access, exact glyph selection and migration between systems.
 
 The [MJ文字情報一覧表 Ver.006.02](https://moji.or.jp/mojikiban/mjlist/) provides a useful check. Each original JP Regular face above maps **0 of 11,384** distinct Moji_Joho IVS pairs in column F and **89 of 89** SVS pairs in column G. Of the IVS pairs, 8,106 appear on rows with a 住基ネット code in column I. These results measure exact pair matches. A corresponding drawing might be accessible through another mapping.
 
-For example, [MJ001588](https://moji.or.jp/mojikibansearch/info?MJ%E6%96%87%E5%AD%97%E5%9B%B3%E5%BD%A2%E5%90%8D=MJ001588) has legacy code `J+B290` and IVS `U+3AE0 U+E0100`. The legacy value belongs to the 住基ネット code system. Ordinary Unicode `U+B290` remains the Hangul syllable 느. Converting the prefix alone would corrupt the name.
+For example, [MJ001588](https://moji.or.jp/mojikibansearch/info?MJ%E6%96%87%E5%AD%97%E5%9B%B3%E5%BD%A2%E5%90%8D=MJ001588) links 戸籍統一文字番号 `155960`, 住基ネット code `J+B290` and IVS `U+3AE0 U+E0100`. `J+B290` belongs to the 住基ネット code system. Ordinary Unicode `U+B290` remains the Hangul syllable 느. Converting the prefix alone would corrupt the name.
 
 ### Compatibility requirements
 
-- Reconcile 住基ネット and the [Digital Agency’s administrative repertoire](https://www.digital.go.jp/policies/local_governments/character-specification) separately. Record the source version, checksum, stable glyph ID, input codes and expected form. Flag ambiguous matches.
+- Reconcile 住基ネット, 戸籍統一文字, MJ and the [Digital Agency’s administrative repertoire](https://www.digital.go.jp/policies/local_governments/character-specification) separately. Record the source version, checksum, stable glyph ID, input codes and expected form. Flag ambiguous matches.
 - Support the documented Unicode characters, compatibility ideographs, SVS and registered IVS including Moji_Joho. Preserve existing Adobe-Japan1 selections. Test the glyph selected for each sequence, including default entries.
-- Retain documented private mappings for both systems, including the GJ provisional Plane 16 assignments in the applicable table. Preserve older documents when a standard encoding becomes available. Use explicitly named compatibility fonts or source-aware conversion for conflicting mappings. Keep the ordinary Unicode character map intact.
+- Retain documented private mappings for each source, including the GJ provisional Plane 16 assignments in the applicable table. Preserve older documents when a standard encoding becomes available. Use explicitly named compatibility fonts or source-aware conversion for conflicting mappings. Keep the ordinary Unicode character map intact.
 - Report direct characters, SVS, IVS, PUA, legacy codes and verified glyph shapes separately by face and version. A missing selector, fallback glyph or approximate regional substitute fails the exact-form check.
 
 ## CJKFont1 Marks v1

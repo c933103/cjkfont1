@@ -1,5 +1,7 @@
 # Repertoire audit
 
+The [Japanese administrative coverage report](japanese-admin.md) separates the modern MJ+ target from 住基ネット and 戸籍 compatibility. It includes the [target inventories](japanese-admin-targets.tsv) and [original JP Regular measurements](japanese-admin-regular.tsv).
+
 The direct character totals below cannot establish coverage of a variation sequence or a private mapping. See [PUA and IVS support](../PUA-and-IVS.md) for per-region sequence counts in the original Regular collections, the MJ comparison and experimental PUA assignments.
 
 [Unicode 18 coverage by face and repertoire](v0.102-repertoires.tsv) counts direct character mappings in the [v0.102 downloads](https://github.com/c933103/cjkfont1/releases/tag/v0.102). The union covers 30,408 of 102,999 Han characters. The subset intended for basic East Asian use gives a different measure of how much ordinary text a face can support.
