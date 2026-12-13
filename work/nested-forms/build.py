@@ -9,8 +9,10 @@ from tempfile import TemporaryDirectory
 import freetype as ft
 from fontTools.ttLib import TTFont
 from nesting import Descriptions, binary, collect, regional_secondary
-from assembly import Recursive, displacement
+from assembly import displacement
 from families import apply
+from fit import Adaptive
+from clearance import check
 from component_index import indexed
 from local_drawing import (
     Native,
@@ -63,11 +65,13 @@ def draw(engine, d, cp, mode):
 
 
 def record(cp, d, mode, drawing):
-    hosts, deltas, pair, branch = drawing
+    hosts, deltas, pair, branch = drawing[:4]
+    cuts = drawing[4] if len(drawing) > 4 else []
     row = dict(
         target=f"U+{cp:X}",
         method=mode,
         structure=d.read(cp),
+        fitting=("shorten" if any(cuts) else "reposition") if cuts else "baseline",
         primary="local" if cp in d.local else "unique",
         branch=branch[0] if branch else "-",
         inside=branch[1] if branch else "-",
@@ -79,6 +83,7 @@ def record(cp, d, mode, drawing):
             row[prefix] = f"U+{h.cp:X}" if h else "-"
             row[prefix + "_gid"] = h.gid if h else "-"
             row[prefix + "_indices"] = ",".join(map(str, h.contours)) if h else "-"
+        row[f"strip{i+1}"] = ",".join(map(str, cuts[i])) if i < len(cuts) and cuts[i] else "-"
         row[f"move{i+1}"] = ",".join(map(str, deltas[i])) if i < len(deltas) else "-"
     return row
 
@@ -116,15 +121,23 @@ def test(native, d, pool, out, cases, ids):
             for i, inner, other in d.branches(cp):
                 roles.add((f[0], 1 - i, other))
                 roles.update((f[0], i, inner[0], j, c) for j, c in enumerate(inner[1:]))
-    engine = Recursive(native, representatives(native, pool, exclude, roles))
+    engine = Adaptive(native, representatives(native, pool, exclude, roles))
     built = {}
     for cp, mode in cases.items():
         result = draw(engine, d, cp, mode)
+        if not result:
+            f = d.read(cp)
+            result = (
+                engine.fit_direct(cp, f)
+                if mode == "regional"
+                else engine.fit_nested(cp, f, d.branches(cp))
+            )
         if result:
             if any(h.cp in exclude or h.gid in ids for h in result[0]):
                 raise ValueError("Leaked hidden original")
             built[cp] = result
     engine.close()
+    table(out / "control-recipes.tsv", [record(cp, d, cases[cp], v) for cp, v in built.items()])
     rows = []
     scores = []
     if built:
@@ -136,7 +149,9 @@ def test(native, d, pool, out, cases, ids):
             for cp in built:
                 gid = shape(native.hb, cp, LANG[native.edition[1]])
                 ok = score(bitmap(face, cp), bitmap(native.ft, gid, True))
-                rows.append(dict(target=f"U+{cp:X}", structure=d.read(cp), pass_identity_screen=ok))
+                rows.append(
+                    dict(target=f"U+{cp:X}", structure=d.read(cp), pass_identity_screen=ok)
+                )
             scores = compare(rows, {cp: v[0] for cp, v in built.items()}, face, native)
     detail = {int(s["target"][2:], 16): s for s in scores}
     data = [
@@ -173,7 +188,9 @@ def test(native, d, pool, out, cases, ids):
         Counter(cases.values()),
         Counter(cases[cp] for cp in built),
         Counter(
-            cases[cp] for cp, r in detail.items() if r["legacy_pass"] and r["topology"] == "matches"
+            cases[cp]
+            for cp, r in detail.items()
+            if r["legacy_pass"] and r["topology"] == "matches"
         ),
         flush=True,
     )
@@ -183,9 +200,9 @@ def compile_parts(native, out, drawings):
     seen = set()
     for part, cps in partition(drawings):
         shapes = {cp: drawings[cp] for cp in cps}
-        family = "CJKFont1 " + " ".join(native.edition) + " Nested Study"
+        family = "CJKFont1 " + " ".join(native.edition) + " Fit Study"
         font = make_growth(native, *native.edition, "Regular", part, shapes, {}, family, "TTF")
-        stamp(font, "0.111")
+        stamp(font, "0.112")
         path = save_font(font, out / (font["name"].getDebugName(6) + ".ttf"))
         check_trial(path, shapes)
         with TTFont(path) as check:
@@ -214,7 +231,7 @@ def run(native, inputs, cache, studies, ranges):
     cases, ids = selection(native, d)
     pool.update(collect(native, pool, d, ids))
     test(native, d, pool, out, cases, ids)
-    engine = Recursive(native, representatives(native, pool, set()))
+    engine = Adaptive(native, representatives(native, pool, set()))
     prior = read_targets()
     rows = []
     drawings = {}
@@ -231,6 +248,12 @@ def run(native, inputs, cache, studies, ranges):
         if not result:
             mode = "nested"
             result = draw(engine, d, cp, mode)
+        if not result and binary(f):
+            mode = "regional" if len(d.forms[cp]) > 1 else "direct"
+            result = engine.fit_direct(cp, f)
+        if not result:
+            mode = "nested"
+            result = engine.fit_nested(cp, f, d.branches(cp))
         if result:
             if any(d.read(h.cp) != getattr(h, "parent", h).ids for h in result[0]):
                 raise ValueError("Donor structure is not supported in this region")
@@ -239,6 +262,23 @@ def run(native, inputs, cache, studies, ranges):
     engine.close()
     table(out / "recipes.tsv", rows)
     compile_parts(native, out, drawings)
+    failed = check(out)
+    rejected = [
+        dict(**r, contact_weights=",".join(map(str, failed[int(r["target"][2:], 16)])))
+        for r in rows
+        if int(r["target"][2:], 16) in failed
+    ]
+    table(out / "contact-rejections.tsv", rejected, [*rows[0], "contact_weights"])
+    if failed:
+        rows = [r for r in rows if int(r["target"][2:], 16) not in failed]
+        for cp in failed:
+            del drawings[cp]
+        for file in out.glob("*.ttf"):
+            file.unlink()
+        table(out / "recipes.tsv", rows)
+        compile_parts(native, out, drawings)
+        if check(out):
+            raise ValueError("Contact after recompilation")
     print(native.edition, "compiled", len(rows), Counter(r["method"] for r in rows), flush=True)
 
 

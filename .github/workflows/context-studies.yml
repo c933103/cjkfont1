@@ -61,6 +61,7 @@ jobs:
           REGION: ${{ matrix.region }}
         run: |
           python work/nested-forms/test_nesting.py
+          python work/nested-forms/test_fit.py
           version=$(cut -d. -f1 work/qa/unicode-version.txt)
           jobs=()
           for style in Sans Serif SansMono; do
