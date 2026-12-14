@@ -23,8 +23,33 @@ The draft adds no new candidate scalar in this particular comparison. Some sourc
 3. **Existing PUA.** Read the document with its known profile. For unchanged text offer an explicitly selected compatibility face per conflicting mapping. For mixed sources bind profiles per span or convert with retained originals. Never infer the profile from a private scalar alone. Keep the [Marks v1 assignments](../PUA-and-IVS.md) isolated.
 4. **Unencoded or unresolved identity.** Preserve the edition, raw bytes or ID, original character string, reference image and mapping decision. For TRON also preserve the implementation and plane, for dictionaries retain volume, entry and primes. Use an identified glyph or image in archival rendering until a mapping is verified. Consider a new private assignment only if standard selection and source-specific import cannot express a verified distinction. Check all known profiles for collisions, document scope and migration, and leave ambiguous imports unresolved.
 
-The audit found **2,470 distinct conflicting private values**. CNS15 and CBETA overlap at 2,156 values, including U+F0001 for CNS 19-2122 and CB00001. CBETA Sanskrit and DWPI overlap at 314, including U+10504D for SD-B04D and GJ001180. A single global cmap cannot implement both meanings. These comparisons cannot prove a private value is free in every circulated font. No new private codes are assigned here.
+The earlier pinned audit found **2,470 distinct conflicting private values**. CNS15 and CBETA overlap at 2,156 values, including U+F0001 for CNS 19-2122 and CB00001. CBETA Sanskrit and DWPI overlap at 314, including U+10504D for SD-B04D and GJ001180. A single global cmap cannot implement both meanings. These comparisons cannot prove a private value is free in every circulated font. No new private codes are assigned here.
 
 For each conversion test raw bytes → text → original bytes, then repeat after NFC and NFKC. Compare against the source glyph independently in both directions of writing. Record whether recovery works from text alone, needs the source record, or remains unverified. Preserve unmapped input and error locations. Report disagreement instead of choosing the first reverse mapping.
 
 Run the [inventory commands](unicode-targets.md#reproduce-the-inventories) to generate `legacy-review.tsv` and `private-conflicts.tsv` locally. In the summary, private and ambiguous flags overlap other columns. The last four columns partition input rows by candidate scalar membership. The test uses the catalogue Unicode field for CBETA, a position match for CNS and the substitute base for DWPI. It does not search for a substitute for every unresolved record.
+
+## Overlapping private values
+
+**Preserve a source and edition for every ambiguous span.** For unmodified documents, select the matching compatibility font. For conversion, prefer an exact Unicode character, SVS or registered IVS after checking the original form. Keep the original ID for reverse conversion. If the source is unknown, show an unresolved character and retain the input. A selector cannot recover a missing source.
+
+The [updated comparison](future/collisions.tsv) uses four source tables and checks the eight Marks v1 codes separately. It finds 2,079 overlapping values. The October 2026 CNS table and CBETA share 1,763. The official August 2026 GJ font and CBETA Sanskrit share 316, including GJ009244 and SD-DA42 at U+107A42 and GJ009249 and SD-E2EA at U+1082EA. Marks v1 has no overlap in these tables. Preserve the earlier 2,470-value snapshot for older editions. These are conflicting assignments to check, even if two drawings later prove equivalent.
+
+### Can a private selector distinguish two sources?
+
+[Unicode 18 §3.6.2, D57a–D57g](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) and [§23.4–5](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-23/) distinguish assigned variation sequences from private characters. A PUA code has no standard variation-selector behavior. A standard selector after a private base creates no assigned pair. Using an unassigned pair to switch meanings conflicts with Unicode conformance. [IVD registration](https://www.unicode.org/reports/tr37/) requires an eligible ideograph and a variant of that ideograph. It cannot resolve unrelated meanings of a reused code.
+
+An opt-in converter could instead emit **original PUA value followed by a private source marker**. A dedicated font could select the corresponding drawing with an OpenType [required ligature](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#rlig). The marker identifies the source edition and has ordinary private-character semantics. Use a visible unresolved glyph for an ambiguous base and a visible warning for a detached marker. Keep the pair in the same font, part and shaping run. Keep independent source metadata.
+
+The [in-memory probe](../../tools/probe_private_markers.py) uses synthetic boxes and distinct output glyph IDs. On HarfBuzz 15.0.0 with uharfbuzz 0.57.0, all 4,158 source assignments selected the expected IDs in both directions. NFC and NFKC preserved these pairs. Adjacent conflicting uses were distinct. With ligatures disabled, the wrong profile marker, or the pair split across runs, the warning glyphs remained separate. With the marker stripped, the ambiguous base remained unresolved. A deliberately unassigned U+F0001 U+E0100 control worked mechanically in [cmap format 14](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap#format-14-unicode-variation-sequences). An unsupported real selector was ignored. A PUA value used as a format 14 selector remained a separate glyph.
+
+**Experimental only.** No real marker assignments, default conversion, new registered sequences or release font changes. Before adoption, check marker collisions and literal escaping, mixed profiles, missing and unknown markers, grapheme navigation, editing, line wrapping, font fallback, copy and paste, PDF extraction, and lossless export on each target platform. Keep profiles selectable without modifying legacy text. Never apply this protocol automatically to arbitrary PUA input.
+
+### Reproduce the checks
+
+From the repository root run the following with Python, fontTools and uharfbuzz. The first command is offline. The second compares the committed list with the [pinned inputs](future/sources.tsv) named gj.zip, ivd.txt, MapingTables.zip, cbeta.csv and sanskrit.csv in the supplied directory. Preserve old editions when source URLs change.
+
+```sh
+python tools/probe_private_markers.py
+python tools/future_conflicts.py INPUT_DIRECTORY
+```

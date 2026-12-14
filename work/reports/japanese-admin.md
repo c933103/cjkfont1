@@ -8,16 +8,24 @@ The [Digital Agency](https://www.digital.go.jp/policies/local_governments/charac
 
 Use the [published glyph list and change history](https://www.digital.go.jp/policies/local_governments/character-specification) as the authority for each release. The current project reference is the list published on 2026-03-24. Record additions, retirements and changed mappings when adopting a revision. Preserve prior mappings for old documents.
 
-The [machine-readable targets](japanese-admin-targets.tsv) use the [MJ+ 1.0 breakdown, pages 28–29](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/bf0a720a-54b1-4dd0-bd46-9334449a1b52/31fb0ee4/20240402_meeting_local-governments-character-operation_outline_01.pdf#page=28) as a versioned reference. The counts below describe source entries. They overlap with Unicode, JIS and legacy repertoires and cannot be added to the project's Han count.
+The [machine-readable targets](japanese-admin-targets.tsv) distinguish current coverage from earlier measurements. The table below retains the [MJ+ 1.0 breakdown, pages 28–29](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/bf0a720a-54b1-4dd0-bd46-9334449a1b52/31fb0ee4/20240402_meeting_local-governments-character-operation_outline_01.pdf#page=28) as a versioned reference. The counts below describe source entries. They overlap with Unicode, JIS and legacy repertoires and cannot be added to the project's Han count.
 
 | Inventory | Reference entries | Required checks |
 | --- | ---: | --- |
 | 文字情報基盤 · 漢字 | 58,862 | Preserve all MJ records. Verify implemented UCS, compatibility ideographs, Moji_Joho IVS and SVS separately for each ID. Resolve records without an implementation explicitly. |
 | 変体仮名 | 463 | Check the [MJ kana table Ver.002.01](https://moji.or.jp/mojikiban/mjlist/) and [voiced kana chart](https://moji.or.jp/wp-content/mojikiban/2019/05/f0216ed4b3bf8599632bf32259275e18.html). Respect documented mergers and test prescribed sequences with U+3099 and U+309A. |
-| Additional GJ forms | 9,175 | Resolve each GJ ID against the applicable official mapping and reference drawing. Check the provisional Plane 16 code and subsequent standard mappings where available. |
+| Initial GJ cohort | 9,175 | Resolve each GJ ID against the applicable official mapping and reference drawing. Check the provisional Plane 16 code and subsequent standard mappings where available. |
 | 非漢字 | 1,339 | Include JIS X 0213 Annexes 4 and 5. Test the [25 combining positions](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/4748d2a4-45c7-45de-a55f-dfac4cb04a70/1d9e2ee1/20250327_policies_local_governments_specification_outline_01.pdf#page=6) as sequences, including positioning in both directions. |
 
-The initial audit builds **68,037 candidate records** from the MJ kanji workbook and two matching GJ ID lists. The kana and non-kanji inventories still need a row-by-row comparison, as does the full current agency list. The additional Mincho font alone covers only the additions. A usage-based subset or a vendor font cannot establish complete coverage.
+The initial audit builds **68,037 candidate records** from the MJ kanji workbook and two matching GJ ID lists. Keep that audit as a historical measurement. The current kana, combinations, non-kanji and reference drawings still need individual verification. The additional Mincho font alone covers only the additions. A usage-based subset or a vendor font cannot establish complete coverage.
+
+## Current official GJ coverage target
+
+Cover all **9,420** entries in the [GJ manifest](future/gj.tsv). The Digital Agency's 24 March 2026 list and change history include the original 9,175 entries for 1 April 2026 and 245 additional 登記統一文字 entries (GJ009176–GJ009420) targeted for fiscal 2027. The [18 August 2026 package](https://www.digital.go.jp/policies/local_governments/character-specification) provides all 9,420 provisional codes. The first 9,175 agree with DWPI 4.10. A dash in the manifest means no link recorded in this comparison.
+
+Of the 245 additions, 75 registry numbers have exact, unsuffixed TK identifiers in the August 2026 Hanyo-Denshi registry. For instance, GJ009176 is U+1007BE in this profile and TK01000070 has the registered pair U+2000B U+E0102. Inspect both drawings before converting. Preserve source IDs, including when an older sequence is deprecated for new text.
+
+The published chart lists 58,843 MJ kanji entries and 286 hentaigana entries. Retain the [19 additional MJ workbook IDs](future/mj-legacy.tsv) without an implementation for legacy documents. Counting kana entries separately from voiced sequences avoids losing the earlier coverage requirements. Track the [wider family-register inventories](future/README.md) independently of MJ+.
 
 ## Legacy documents and migration
 
@@ -45,7 +53,7 @@ For example, 戸籍 `155960` and 住基ネット `J+B290` both link to `MJ001588
 
 A record can have several access paths. **19 MJ rows** have no implemented UCS, IVS or SVS field. Retain them for review of documented duplicates and other exceptions. The associated UCS column alone cannot establish an implementation.
 
-The two DWPI-derived tables agree on all GJ identifiers but differ on **GJ006762**. DWPI 4.10 gives `U+10C27F` and DWPIex 1.20 gives `U+ECCF`. Keep these observations separate pending comparison with the official table. Neither the shared substitute 荵 nor a code found in a vendor table proves that the correct form will render.
+The two DWPI-derived tables agree on all GJ identifiers but differ on **GJ006762**. DWPI 4.10 gives `U+10C27F` and DWPIex 1.20 gives `U+ECCF`. The August 2026 official font confirms U+10C27F. Retain U+ECCF only in the DWPIex profile. Neither the shared substitute 荵 nor a code found in a vendor table proves that the correct form will render.
 
 ## Reproduce the audit
 

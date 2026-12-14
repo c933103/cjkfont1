@@ -2,7 +2,13 @@ scope	inventory	unit	reference_count	source	status
 primary	行政事務標準文字	published repertoire		Digital Agency list 2026-03-24 and subsequent revisions	reconcile official IDs before release
 primary	文字情報基盤 漢字	MJ records	58862	MJ 006.02	inventory measured, 19 without implementation retained for review
 primary	変体仮名	entries including sequences	463	MJ+ 1.0, MJ kana 002.01 and voiced kana chart	verify against current list
-primary	文字情報基盤外文字	GJ records	9175	MJ+ 1.0, DWPI 4.10 and DWPIex 1.20	candidate mappings measured, reconcile with official GJ table
+primary	文字情報基盤外文字	GJ records	9420	Digital Agency 2026-03-24 chart, 2026-08-18 font	see future/gj.tsv, mappings verified, shapes pending
+cohort	GJ000001–GJ009175	original GJ IDs	9175	2026-04-01, DWPI 4.10 and DWPIex 1.20	DWPI 4.10 agrees with official PUA
+cohort	GJ009176–GJ009420	登記統一文字 additions	245	FY2027 target	75 Hanyo-Denshi TK links, verify exact forms
+chart	文字情報基盤 漢字	listed MJ entries	58843	Digital Agency 2026-03-24	keep 19 other workbook IDs for legacy review
+chart	変体仮名	listed kana entries	286	Digital Agency 2026-03-24	check voiced sequences separately
+archive	戸籍情報連携システム文字セット	approximate non-MJ groups	50000	Digital Agency diagram	includes original GJ cohort, source evidence needed
+archive	戸籍情報システム	approximate non-MJ entries before grouping	150000	Digital Agency diagram	alternative to grouped count, original exemplars needed
 primary	非漢字	positions including sequences	1339	MJ+ 1.0, JIS X 0213 Annexes 4 and 5	verify against current list, includes 25 combining positions
 compatibility	住基ネット統一文字・住基ネット明朝互換	legacy codes and glyphs		versioned source repertoire required	independent audit pending
 compatibility	戸籍統一文字	registry identifiers and glyphs		versioned source repertoire required	independent audit pending

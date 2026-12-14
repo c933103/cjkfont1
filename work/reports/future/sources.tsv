@@ -1,0 +1,17 @@
+input	URL	SHA256
+gj.zip	https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/f3a1de20-1f15-44fd-ade8-4e0e9eb52e8b/b5f08c73/20260818_policies_local_govarnments_outline_01.zip	b016e08a994158adfe5a89cd7a3e893986fb10e24b1239a0e971ceaf74583ee2
+full.pdf	https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/f3a1de20-1f15-44fd-ade8-4e0e9eb52e8b/40a53989/20260324_policies_local-governments_character-specification_list_02.pdf	a164903c805d6d34c36c33c0c2dcdf2806a5ea7587b9f0c7e32672ef04c9f427
+full.xlsx	https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/f3a1de20-1f15-44fd-ade8-4e0e9eb52e8b/4f4cde3c/20260324_policies_local-governments_character-specification_list_01.xlsx	803aff24cc297d940540464942fdc15399cba56841fe9c1d232d0533c5bd7ca0
+MapingTables.zip	https://data.cns11643.gov.tw/opendata/MapingTables.zip	605cadc2074cb5399bf03a268ab1f66a52384f08acb27021178c13d041cb87d2
+Properties.zip	https://data.cns11643.gov.tw/opendata/Properties.zip	dd5275cbb7a75a4f3211623f47c2e5f90c0bc9f312d0513711a8cc00bdfc62bb
+devT.txt	https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/Unihan/kIRG_TSource.txt	4de183525e3b037affda608cc477206ee01676916b3e2c7b3b1a191e56b3c659
+ivd.txt	https://www.unicode.org/ivd/data/2026-08-03/IVD_Sequences.txt	2b466659c2bfde1c52e60bd9fc883ab14dfa5c583df024b80352420265d2cd87
+mj.xlsx	https://moji.or.jp/wp-content/uploads/2024/01/mji.00602.xlsx	f79075bf006b66c5e57a6df60503c5a01679cabbcea2f124eb3758593cf6fd3f
+unihan.zip	https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip	4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e
+dwpi.txt	https://raw.githubusercontent.com/jp-rad/tofurengo/4d69ab71d56545de06fcb2c9562e52659497551d/glyph/mj_plus_v4_10/src/tofurengo_data/mj_plus/v4_10/data_mj_plus_v4_10.py	bd0f2f2cf46072bead2d5b9dccda17a630a96ecc66d9d37370bd2bb71572d92d
+dev.tsv	https://raw.githubusercontent.com/c933103/cjkfont1/main/work/reports/targets-dev.tsv	e211afe883ebf5b933293d0516eb4b3d69e8b99f6d4fa7a881b845ef7a5432f4
+glyphs.txt	https://glyphwiki.org/dump.tar.gz	a19d114f52c42d519487fbbefa981dba5570bba35f2fb55c4f3bbc167b1fc759
+cbeta.csv	https://raw.githubusercontent.com/cbeta-org/cbeta_gaiji/7b5c279ab4f7cc40e7e9268fb6dadd0d3ed01802/cbeta_gaiji.csv	d76c38ecda6e79d3d089e882299f4a345f20fd552c6e19b8015e15c3ba877de7
+svs.txt	https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt	c7ae634a7e2bb0932258548a1e81df984fbb38e30cecf4269391d6a4f94581ac
+ecma.zip	https://codeload.github.com/harjitmoe/ecma35lib/zip/a869cfc3eb3bf4d5cf9c5dab8349165b318dbad9	bbe2a3661126ac4d4163c44e9ccc9aad96b3d1052e9f51d5cbd354f234cb2436
+sanskrit.csv	https://raw.githubusercontent.com/cbeta-org/cbeta_gaiji/7b5c279ab4f7cc40e7e9268fb6dadd0d3ed01802/cbeta_sanskrit.csv	7c99a06ed6ca0074087f751599fe33a9ac26a78318781a5a638a6256e1bbc076

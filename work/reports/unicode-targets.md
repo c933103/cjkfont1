@@ -15,6 +15,8 @@ These counts are targets. Released builds retain their own measurements. The dra
 
 The independent [IVD dated 2026-08-03](https://www.unicode.org/ivd/data/2026-08-03/) adds **29,642 distinct pairs** on 15,304 bases. The original Regular union explicitly maps 14,718. Another 14,924 lack an explicit mapping in that union. See the [per-face breakdown](target-regular.tsv) for the original Sans, Sans Mono and Serif collections. A format 14 entry selecting the default glyph counts as mapped. Dropping a selector does not. These figures measure cmap entries and say nothing about outline accuracy.
 
+The [future targets and review files](future/README.md) specify the following stages, including source-specific variants, grouped family-register forms and archival recovery. Keep their review counts separate from the Unicode inventory. Move verified standard mappings into the first stage as they become available.
+
 ## What is included
 
 The [stable inventory](targets-18.0.0.tsv) and [draft inventory](targets-dev.tsv) give inclusive hexadecimal ranges. Read the `text` and `layout` rows separately. Other rows describe overlapping reasons for inclusion. The earlier 44,836 original mappings include U+00AD SOFT HYPHEN, counted under layout here.

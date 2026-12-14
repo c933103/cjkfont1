@@ -1,0 +1,8 @@
+key	phase	unit	low	high	selection
+standard	1	text scalars	143959	143959	Unicode 18 plus the pinned 19 preview
+registered	1	IVS pairs	29642	29642	All distinct pairs, across applicable regional and historical forms
+named	2	candidate checks	74139	85906	Named sources, including both GJ cohorts
+grouped	3	candidate checks	114964	126731	Replace the first GJ cohort with roughly 50000 non-MJ groups
+ungrouped	4	candidate checks	214964	226731	Replace the first GJ cohort with roughly 150000 pre-grouping records
+expanded	2	candidate checks	126505	126505	Separate sensitivity case adding general variants, IRG 2024 and Sawndip samples
+design-capacity	engineering	total glyph slots per major typeface	300000	500000	Exercise storage, build and packaging at both sizes with room for expansion

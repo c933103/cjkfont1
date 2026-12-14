@@ -1,12 +1,12 @@
 area	inventory	unit to preserve	initial evidence
-Libraries	CCCII	edition, layer and three bytes including variant forms	46089 raw positions reversible within this table, 72 NFC failures, incomplete glyph distinctions
+Libraries	CCCII	edition, layer and three bytes including variant forms	46089 raw positions reversible within this table, 72 NFC failures, check 3773 further positions in future/other.tsv
 Libraries	EACC, ANSI/NISO Z39.64 and MARC-8	edition, three bytes and extensions including Version J	438 positions share outputs in the ideograph mapping
 Libraries	Hong Kong HKIUG CJK table	table version, local ID, alternatives and preference flag	1.0.5 mirror has nine ambiguous inputs and 209 shared outputs
 Libraries	JAPAN/MARC and NDL authority records	applicable cataloguing rules, source characters and documented substitutions	pending
-Taiwan	CNS 11643 and 全字庫	CNS plane, row, cell and dated mapping	1531 candidate T-source matches in 20644 PUA records, compare editions
+Taiwan	CNS 11643 and 全字庫	CNS plane, row, cell and dated mapping	earlier 20644 PUA rows, 2026-10-28 edition has 19073 including 18567 whole-form candidates
 Taiwan	Big5 core Han	original byte position and Unicode compatibility mapping	Unicode represented, 13053 positions verified in six original HK and TC Regular faces
 Taiwan	ETen, Big5-2003, CP950 and user-defined profiles	version, byte position and vendor extensions	CP950 two-byte Han checked, other profiles pending
-Taiwan	教育部異體字字典	dictionary entry and variant identifier	pending
+Taiwan	教育部異體字字典	dictionary entry and variant identifier	106303 entries in the 2024 edition, verify all source forms
 Hong Kong	HKSCS-2016 and additions	standard Unicode mapping and reference glyph	Unicode represented, HK Serif snapshot verified, check other faces
 Hong Kong	GCCS and historical Big5-HKSCS	byte position, historical PUA and modern mapping	legacy crosswalk pending
 Macao	MSCS and MSARG	MSCS ID, Unicode character or registered IVS and reference glyph	443 entries represented in Unicode or IVD, exact glyph audit pending
@@ -24,6 +24,6 @@ TRON	National sets in TRON Code	implementation, plane, position and original JIS
 TRON	超漢字V GT書体	GT release, plane 2–4, slot and GT ID	78675 published entries, direct crosswalk pending
 TRON	超漢字V 大漢和辞典	plane 8 or 9A, position, volume, number and primes	51053 published entries, independent dictionary indexes compared, slot audit pending
 Archives	今昔文字鏡	product version, repertoire, source identifier and glyph	separate historical inventory pending
-Archives	T-Font 宋明異体字 and 金文釈文	collection and source drawing	separate inventory pending
-Taiwan	Academia Sinica CDP	source ID and standalone or component status	pending
+Archives	T-Font 宋明異体字 and 金文釈文	collection and source drawing	about 35000 Song and Ming variant records, verify the full set and bronze transcriptions
+Taiwan	Academia Sinica CDP	source ID and standalone or component status	CDP 2.7 covers 91510 regular and 74143 historical forms, separate all traditions
 Mainland China	CAAPH	registered sequence and reference form	198 registered pairs, rendering pending

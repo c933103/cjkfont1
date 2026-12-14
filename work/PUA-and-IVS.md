@@ -38,6 +38,8 @@ For [TRON Code](reports/unicode-and-tron.md#tron-code), retain the implementatio
 
 Preserve the source code before conversion. For example, EACC positions `216324` and `456324` both convert to 齡. A Unicode-only record cannot tell a reader which position was used. A private code can also identify different records in two collections. Preserve a versioned source ID alongside the text and select an explicit compatibility font if needed. The [regional guide](reports/regional-ideographs.md) describes how to handle unmapped forms and conflicting codes.
 
+For mixed sources see the [dated collision list](reports/future/collisions.tsv) and the [private marker experiment](reports/legacy-text.md#overlapping-private-values). Never infer a document’s source from a bare private value. Ordinary fonts use assigned variation sequences. The private ligature test has no release assignments.
+
 ## Japanese administrative characters
 
 The primary target is **行政事務標準文字 (MJ+)**. It builds on **文字情報基盤 (MJ)**. A legacy record may map to a modern form that differs in detail. The project therefore also targets **住基ネット明朝互換** and **戸籍統一文字** in full. The [target list and audit](reports/japanese-admin.md) distinguish character access, exact glyph selection and migration between systems.

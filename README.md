@@ -12,6 +12,8 @@ The [component-fit audit](work/qa/README.md) records per-glyph geometry findings
 
 The [coverage target](work/reports/unicode-targets.md) starts with all relevant Unicode 18 characters, the Unicode 19 draft additions, **every registered IVS** and all regional and historical forms. It separates the target from the [original Regular measurements](work/reports/target-regular.tsv). The [legacy text assessment](work/reports/legacy-text.md) covers conversion, conflicting private assignments and source-specific fonts for the remaining forms.
 
+The [future coverage plan](work/reports/future/README.md) tracks 49,815 distinct drawing records for review, additional source IDs, and progressively wider Japanese family-register coverage. It sets capacity goals separately from verified glyph coverage. The [private marker experiment](work/reports/legacy-text.md#overlapping-private-values) tests mixed-source documents without changing release fonts.
+
 ## PUA and IVS support
 
 The [private-use area (PUA) and ideographic variation sequence (IVS) guide](work/PUA-and-IVS.md) reports variation sequence counts by regional face, explains how to check a specific variant and gives the experimental character assignments.
