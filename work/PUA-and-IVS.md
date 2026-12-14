@@ -76,9 +76,22 @@ The same codes draw below horizontal text and to the left of upright vertical te
 
 ### Collision and interchange policy
 
-The eight values are in Supplementary Private Use Area-B, Plane 16. They are independent of the GJ mappings. The [11 pinned inputs](https://github.com/c933103/cjkfont1/blob/806b9245e2828e16c6d4d8382d32e4e69dc42616/work/marks/sources.json) cover Taiwan CNS Plane 15, DWPI 4.10, DWPIex 1.20, CBETA gaiji and Sanskrit, and six Adobe CMaps. No conflicts appeared in those snapshots or the source faces. **Other East Asian private mappings may still collide.**
+**Existing assignments and reservations take priority.** The eight Marks v1 codes are provisional. Treat the two mark types and their four positions as stable design IDs. Before publication choose one block that works across all supported profiles. If any code conflicts, move the project marks together and keep every external mapping intact. No permanent aliases are required for an unused trial. Never detect, strip or rewrite marks in unidentified text.
 
-Refresh the mapping tables and check local gaiji before wider deployment. Block a conflicting build. If a reassignment is necessary, version it and migrate only documents identified as using the old profile. Never strip or reinterpret this range in arbitrary text. Use font or language selection for historical styles and seal traditions. Private-use language tags do not allocate PUA characters.
+Marks can be an optional module in compatible fonts. Use the same mapping across regions, styles, weights and both writing directions. Keep them out of ordinary Unicode builds. A build must stop on a collision. Never pick another block silently per font or installation. If the mapping changes, regenerate the encoder, its input checks, font mappings and examples together, then retest adjacency, variation sequences and both directions. Retain the original marked-up text for re-encoding. The linked prototype and its encoder always use the v1 table above.
+
+### Check proposed assignments
+
+The [audit](../tools/audit_mark_codes.py) found **66,358 distinct private values** across 16 pinned inputs, with no hits at `U+103D68–U+103D6F`. These include 4,823 in the BMP, 50,191 in Plane 15 and 11,344 in Plane 16. The 16 inputs cover both CNS editions, GJ, DWPI and DWPIex, both CBETA tables, EACC, HKIUG, CCCII and six Adobe UTF-32 CMaps. A previous candidate, `U+104B68–U+104B6F`, would conflict with CBETA `SD-AB6A` and `SD-AB6B`. [Private agreements](https://www.unicode.org/faq/private_use.html) can exist outside any published inventory.
+
+Supply the five files used by the [collision check](reports/legacy-text.md#reproduce-the-checks). The first run caches additional inputs from the [regional](../tools/regional_sources.json) and [Marks](../tools/mark_sources.json) lists and verifies their Git blob IDs. Use `--offline` after populating the cache.
+
+```sh
+python tools/audit_mark_codes.py INPUT_DIRECTORY
+python tools/audit_mark_codes.py INPUT_DIRECTORY --offline --font site.ttc --reserve 103D68..103D6F
+```
+
+The second example deliberately blocks v1. Repeat `--font` for each unmodified base font and local gaiji font, and `--reserve` for each additional code or inclusive range in hex. Include documented reservations even if a font has no glyphs there yet. Use `--start HEX` to check a proposed replacement without changing any assignments. Recheck the full union when a source changes.
 
 ## Reproduce the counts
 

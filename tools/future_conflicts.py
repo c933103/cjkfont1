@@ -13,6 +13,20 @@ from fontTools.ttLib import TTFont
 from audit_regional_mappings import edges, private
 
 DATA = Path(__file__).resolve().parents[1] / "work/reports/future"
+MARKS_START = 0x103D68  # Provisional. Change only as a single project-wide mapping.
+MARK_NAMES = tuple(f"{kind}.{position}" for kind in ("name", "title")
+                   for position in ("initial", "medial", "final", "isolated"))
+
+
+def mark_mapping(occupied, start=MARKS_START):
+    """Give all external assignments priority over the project's eight marks."""
+    codes = range(start, start + len(MARK_NAMES))
+    if not all(private(cp) for cp in codes):
+        raise ValueError("All eight marks must fit inside one private-use area")
+    conflicts = [f"U+{cp:X} ({', '.join(sorted(occupied[cp]))})" for cp in codes if cp in occupied]
+    if conflicts:
+        raise ValueError("Move the proposed Marks block. Already occupied: " + ", ".join(conflicts))
+    return dict(zip(MARK_NAMES, codes))
 
 
 def read_tsv(name):
@@ -60,7 +74,7 @@ def load_cbeta(directory):
                          pinned(directory, "sanskrit.csv").decode("utf-8-sig"))
 
 
-def check(directory):
+def external_owners(directory):
     cbeta = load_cbeta(directory)
     with ZipFile(BytesIO(pinned(directory, "gj.zip"))) as z:
         name, = [n for n in z.namelist() if n.endswith("/acgjm.ttf")]
@@ -87,8 +101,12 @@ def check(directory):
         cp = int(code, 16)
         if private(cp):
             owners[cp].add(f"CNS-20261028/{key}")
-    for cp in range(0x103D68, 0x103D70):
-        owners[cp].add(f"Marks-v1/{cp:06X}")
+    return owners
+
+
+def check(directory):
+    owners = external_owners(directory)
+    mark_mapping(owners)  # Even a candidate snapshot must not absorb a Marks collision.
     return ["scalar\tassignments"] + [
         f"U+{cp:04X}\t{' '.join(sorted(ids))}" for cp, ids in sorted(owners.items())
         if len(ids) > 1

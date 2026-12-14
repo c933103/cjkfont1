@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "jp-rad/tofurengo",
+    "path": "glyph/mj_plusx_v1_20/src/tofurengo_data/mj_plusx/v1_20/data_mj_plusx_v1_20.py",
+    "ref": "4d69ab71d56545de06fcb2c9562e52659497551d",
+    "blob": "3bebf46fc44bfd8a606fe480c3e2b8435c3dba36"
+  },
+  {
+    "repo": "adobe-type-tools/cmap-resources",
+    "path": "Adobe-GB1-6/CMap/UniGB-UTF32-H",
+    "ref": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+    "blob": "75879587b8ba229d2775774bef0c2c20ee02edad"
+  },
+  {
+    "repo": "adobe-type-tools/cmap-resources",
+    "path": "Adobe-Japan1-7/CMap/UniJIS-UTF32-H",
+    "ref": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+    "blob": "bdf61a04a29c82dec4c5e0945758ddbe0686dfa9"
+  },
+  {
+    "repo": "adobe-type-tools/cmap-resources",
+    "path": "Adobe-CNS1-7/CMap/UniCNS-UTF32-H",
+    "ref": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+    "blob": "beee8bb2efd85b85fb5457c1f048732bdde7d0a2"
+  },
+  {
+    "repo": "adobe-type-tools/cmap-resources",
+    "path": "Adobe-Korea1-2/CMap/UniKS-UTF32-H",
+    "ref": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+    "blob": "4f6c419826124b8b950cb39304e0a56cebc7a1b0"
+  },
+  {
+    "repo": "adobe-type-tools/cmap-resources",
+    "path": "Adobe-KR-9/CMap/UniAKR-UTF32-H",
+    "ref": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+    "blob": "82b117b4f1846a88dc2cbb0364b8f5f643a53d4f"
+  },
+  {
+    "repo": "adobe-type-tools/cmap-resources",
+    "path": "Adobe-Japan1-7/CMap/UniJIS2004-UTF32-H",
+    "ref": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+    "blob": "723328206a8d9a875c39c24ace32bcc649b38ea0"
+  }
+]
