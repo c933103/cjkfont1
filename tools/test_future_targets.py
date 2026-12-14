@@ -84,6 +84,20 @@ class FutureTargets(unittest.TestCase):
         for k, delta in (("named", 0), ("grouped", 50000 - 9175), ("ungrouped", 150000 - 9175)):
             self.assertEqual(goals[k], (low + delta, high + delta))
 
+    def test_cns_preserves_unicode(self):
+        stable = next(r for r in rows("../targets-18.0.0.tsv") if r["group"] == "text")
+        standard = set(expand(stable["inclusive_hex_ranges"]))
+        entries = list(rows("cns-reassignments.tsv"))
+        by_code = {int(r["scalar"][2:], 16): r for r in entries}
+        self.assertEqual(len(entries), len(by_code))
+        self.assertEqual(len(by_code), 9)
+        self.assertEqual(set(by_code) - standard, {0xFFE80})
+        for cp, row in by_code.items():
+            self.assertNotEqual(row["CNS_20260318"], row["CNS_20261028"])
+            self.assertEqual(row["resolved_by"], "private-profile" if private(cp) else "regional-unicode")
+        self.assertEqual(by_code[0x2403D]["CNS_20261028"], "9-7C28")
+        self.assertEqual(by_code[0xFFE80]["CNS_20261028"], "10-5952")
+
     def test_regional_releases(self):
         profiles = list(rows("release-profiles.tsv"))
         regional = [r for r in profiles if r["distribution"] == "regional-edition"]

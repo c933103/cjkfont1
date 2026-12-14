@@ -48,7 +48,20 @@ The [release plan](future/release-profiles.tsv) counts logical editions per appl
 | CNS March 2026 | Taiwan (TC) only | 20,644 | Named legacy edition |
 | CBETA | Undecided, test TC first | 33,907 | One named edition |
 
-Keep both CNS editions selectable. In the [March snapshot](https://github.com/yintzuyuan/CNS11643-OpenData/tree/27a0ea7451215a4b4e5bad0fa1640977630e4b00/Tables/MapingTables/Unicode), `U+FFE80` maps to `9-7C28` and `U+2403D` maps to `10-5952`. The [October tables](future/sources.tsv) reverse these assignments. Check both positions, including the standard Unicode form, when building from TC.
+### CNS and Unicode
+
+**Both CNS profiles share one TC Unicode base.** Select the private mappings by edition. Keep the standard character, registered and standardized sequences, regional defaults and shaping unchanged. An old source position is evidence for an importer, never an instruction to replace a standard mapping.
+
+The [March tables](https://github.com/yintzuyuan/CNS11643-OpenData/tree/27a0ea7451215a4b4e5bad0fa1640977630e4b00/Tables/MapingTables/Unicode) and [October tables](future/sources.tsv) associate [nine shared code points](future/cns-reassignments.tsv) with different CNS positions. Eight stay under Unicode control. Only `U+FFE80` is private. All 1,604 CNS positions that moved from private use to standard text have destinations in the [Unicode 18 target](unicode-targets.md). Count their standard coverage there, with separate checks for any legacy aliases.
+
+| Input | March profile | October profile |
+| --- | --- | --- |
+| `U+2403D` | TC Unicode base | Same TC Unicode base |
+| `U+FFE80` | CNS `9-7C28` | CNS `10-5952` |
+
+[IRG N2972R, item 420](https://www.unicode.org/irg/docs/n2972r-TCAHorizontalExtension.pdf#page=1) identifies `9-7C28` as the match for the existing `U+2403D` glyph. The [Unicode 19 source addition](https://www.unicode.org/L2/L2026/26232.htm#189-C9) supplies reference evidence for an already encoded character. Keep draft data identified separately. If an identified March document used `U+2403D` for `10-5952`, an importer can preserve that record and explicitly select the verified form. Never infer that intent from plain Unicode text or from the chosen font.
+
+To reproduce the comparison, place October's pinned `MapingTables.zip` in `INPUT_DIRECTORY` and run `python tools/audit_cns_editions.py INPUT_DIRECTORY`. The first run caches the four pinned March tables there. Add `--offline` to reuse them. This checks the source mappings and Unicode targets. Rendered fonts need independent verification.
 
 ### Main release
 

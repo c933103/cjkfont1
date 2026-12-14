@@ -2,6 +2,8 @@
 
 **First priority** is the union of the Unicode 18 repertoire below, relevant Unicode 19 draft additions, all registered ideographic variation sequences (IVS) and all regional forms. Include the Unicode portions of administrative, library, historical and vendor sets here, regardless of the original encoding. **Second priority** is preserving remaining source distinctions and reading private or legacy text through [versioned compatibility profiles](legacy-text.md). Existing compatibility commitments remain in force.
 
+**The regional Unicode base controls standard text in every edition.** Compare nominal glyphs, SVS, registered IVS and regional shaping against the same base, style, weight, language and direction with the private profile absent. Compare rendered forms and metrics since glyph IDs can differ between builds. A legacy table cannot supply a different default at a standard code point, even if the base glyph is still missing. Count such gaps as Unicode work. See the [CNS reassignment checks](legacy-text.md#cns-and-unicode).
+
 These counts are targets. Released builds retain their own measurements. The draft is provisional and cannot change a stable mapping silently.
 
 | Unit | Unicode 18 | Unicode 19 development snapshot | Original Regular union against 18 |

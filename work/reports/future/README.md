@@ -4,7 +4,7 @@
 
 ## Release targets
 
-Use the [regional plan](../legacy-text.md#regional-release-targets) and [profile list](release-profiles.tsv) for each applicable style. Pair GJ with JP and both CNS editions with TC (Taiwan). Choose one Unicode base for CBETA after review. Include validated marks and explicitly selected EACC support in the [main distribution](../legacy-text.md#main-release).
+Use the [regional plan](../legacy-text.md#regional-release-targets) and [profile list](release-profiles.tsv) for each applicable style. Pair GJ with JP. Both [CNS profiles](../legacy-text.md#cns-and-unicode) inherit the same TC (Taiwan) Unicode mappings and differ only in their private mappings. Choose one Unicode base for CBETA after review. Include validated marks and explicitly selected EACC support in the [main distribution](../legacy-text.md#main-release).
 
 ## Order and scale
 
