@@ -10,7 +10,7 @@ The [component-fit audit](work/qa/README.md) records per-glyph geometry findings
 
 ## Coverage priorities
 
-The [coverage target](work/reports/unicode-targets.md) starts with all relevant Unicode 18 characters, the Unicode 19 draft additions, **every registered IVS** and all regional and historical forms. It separates the target from the [original Regular measurements](work/reports/target-regular.tsv). The [legacy text assessment](work/reports/legacy-text.md) covers conversion, conflicting private assignments and [companion fonts for complementary sets](work/reports/legacy-text.md#companion-fonts).
+The [coverage target](work/reports/unicode-targets.md) starts with all relevant Unicode 18 characters, the Unicode 19 draft additions, **every registered IVS** and all regional and historical forms. It separates the target from the [original Regular measurements](work/reports/target-regular.tsv). The [legacy text assessment](work/reports/legacy-text.md) covers conversion, conflicting private assignments and [regional compatibility editions](work/reports/legacy-text.md#regional-release-targets).
 
 The [future coverage plan](work/reports/future/README.md) tracks 49,815 distinct drawing records for review, additional source IDs, and progressively wider Japanese family-register coverage. It sets capacity goals separately from verified glyph coverage. For [overlapping private codes](work/reports/legacy-text.md#overlapping-private-values), select the source and edition explicitly. Automatic marker substitution can silently change the displayed character.
 
@@ -18,6 +18,7 @@ The [future coverage plan](work/reports/future/README.md) tracks 49,815 distinct
 
 The [private-use area (PUA) and ideographic variation sequence (IVS) guide](work/PUA-and-IVS.md) reports variation sequence counts by regional face, explains how to check a specific variant and gives the experimental character assignments.
 
+- **Planned releases.** Pair Japanese GJ with JP and both CNS editions with TC (Taiwan). CBETA's Unicode base is under review. The [main release plan](work/reports/legacy-text.md#main-release) includes validated punctuation marks and explicit EACC import.
 - **Regional and library characters.** The [source repertoire targets](work/reports/regional-ideographs.md) cover unencoded characters and distinct forms that share a Unicode mapping. They include CCCII, EACC, the Hong Kong HKIUG table, regional standards and Buddhist text collections. Core Big5 Han and HKSCS already have Unicode representations. MSCS also uses registered variation sequences. The [round-trip tests](work/reports/roundtrips.md) show where normalization, shared encodings and identical glyphs can lose distinctions.
 - **TRON Code and historical collections.** The [Unicode and TRON comparison](work/reports/unicode-and-tron.md) tracks GT書体, 大漢和辞典 and related sources by edition and position. The font cannot recover a source ID lost during conversion.
 - **Japanese administrative text.** The [coverage target](work/reports/japanese-admin.md) is the full 行政事務標準文字 (MJ+) repertoire, including 文字情報基盤 (MJ), 変体仮名, GJ additions and non-kanji. Older documents also require independent 住基ネット明朝互換 and 戸籍統一文字 support. Coverage is incomplete, including IVS and private-use mappings.

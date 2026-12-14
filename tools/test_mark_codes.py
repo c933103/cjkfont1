@@ -7,7 +7,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTCollection
 
-from audit_mark_codes import cmap_codes, font_codes, reservation
+from audit_mark_codes import cmap_codes, cmap_mappings, font_codes, reservation
 from future_conflicts import MARKS_START, mark_mapping
 
 
@@ -60,6 +60,8 @@ class MarkCodes(unittest.TestCase):
         data = ("1 begincidrange\n<00103d67> <00103d69> 1\nendcidrange\n"
                 "1 begincidchar\n<00103d6f> 9\nendcidchar")
         self.assertEqual(list(cmap_codes(data)), [0x103D67, 0x103D68, 0x103D69, 0x103D6F])
+        self.assertEqual(list(cmap_mappings(data)), [
+            (0x103D67, 1), (0x103D68, 2), (0x103D69, 3), (0x103D6F, 9)])
         for bad in ("", data + "\nusecmap", data.replace("1 begin", "2 begin")):
             with self.assertRaises(ValueError):
                 list(cmap_codes(bad))

@@ -20,7 +20,7 @@ The draft adds no new candidate scalar in this particular comparison. Some sourc
 
 1. **Direct standard text.** Decode bytes with a versioned converter. Prefer the exact assigned scalar, standardized sequence or registered IVS where glyph evidence permits. Verify each destination, including combining sequences and compatibility forms. Test Big5, CP950, HKSCS, MSCS, GB, KS, KPS, Vietnamese and JIS editions and vendor extensions independently. Even when a whole repertoire has Unicode representations, duplicate encodings may still need provenance.
 2. **Shared Unicode mapping.** If language, historical feature or named face selects the correct glyph, preserve that selection in rich text. Retain a source record for plain-text export whenever several originals share an output. A font cannot reconstruct which input was intended from a collapsed string.
-3. **Existing PUA.** Read the document with its known profile. For unchanged text select one [companion font](#companion-fonts) for the compatible sets used together. For mixed sources bind profiles per span or convert with retained originals. Never infer the profile from a private scalar alone. Keep the [project marks](../PUA-and-IVS.md#collision-and-interchange-policy) optional. Reassign them first if a conflict arises.
+3. **Existing PUA.** Read the document with its known profile. For unchanged text select one [companion font](#companion-fonts) for the compatible sets used together. For mixed sources bind profiles per span or convert with retained originals. Never infer the profile from a private scalar alone. The [project marks](../PUA-and-IVS.md#collision-and-interchange-policy) are planned for the main release. Reassign them first if a conflict arises.
 4. **Unencoded or unresolved identity.** Preserve the edition, raw bytes or ID, original character string, reference image and mapping decision. For TRON also preserve the implementation and plane, for dictionaries retain volume, entry and primes. Use an identified glyph or image in archival rendering until a mapping is verified. Consider a new private assignment only if standard selection and source-specific import cannot express a verified distinction. Check all known profiles for collisions, document scope and migration, and leave ambiguous imports unresolved.
 
 The earlier pinned audit found **2,470 distinct conflicting private values**. CNS15 and CBETA overlap at 2,156 values, including U+F0001 for CNS 19-2122 and CB00001. CBETA Sanskrit and DWPI overlap at 314, including U+10504D for SD-B04D and GJ001180. A single global cmap cannot implement both meanings. These comparisons cannot prove a private value is free in every circulated font. No new private codes are assigned here.
@@ -31,13 +31,37 @@ Run the [inventory commands](unicode-targets.md#reproduce-the-inventories) to ge
 
 ## Companion fonts
 
-**Group sets designed for use together in one selectable font per style.** A compatibility profile identifies the sets and their editions. One selection can cover an entire document, including changes of script. Switch profiles only where the document uses a different convention. Keep the individual source IDs for round trips.
+**Group complementary sets in a single selectable edition per applicable style.** A compatibility profile identifies the sets and their editions. One selection can cover an entire document, including changes of script. Switch profiles only where the document uses a different convention. Keep the individual source IDs for round trips.
 
 Use the source specifications or documented joint usage to establish which sets belong together. Check the combined mappings, reserved positions and shaping rules at each update. A shared value needs verified agreement on meaning and required form. If these differ, offer separate profiles. An empty intersection alone gives no reason to merge unrelated sets.
 
+### Regional release targets
+
+Each named compatibility edition includes the matching regional Unicode repertoire, variation sequences and layout behavior alongside its private mappings. For example, a document using Japanese GJ needs one JP edition for its ordinary text and its GJ forms. Keep its source-specific forms independent of the language of nearby text. Share outlines and build inputs with the main regional fonts.
+
+The [release plan](future/release-profiles.tsv) counts logical editions per applicable style. Weights, file formats and compatibility parts do not multiply the mapping profiles.
+
+| Edition | Unicode base | Private values | Selection |
+| --- | --- | ---: | --- |
+| Japanese GJ including compatible DWPI positions | JP only | 9,420 | Named edition |
+| CNS October 2026 | Taiwan (TC) only | 19,073 | Named edition |
+| CNS March 2026 | Taiwan (TC) only | 20,644 | Named legacy edition |
+| CBETA | Undecided, test TC first | 33,907 | One named edition |
+
+Keep both CNS editions selectable. In the [March snapshot](https://github.com/yintzuyuan/CNS11643-OpenData/tree/27a0ea7451215a4b4e5bad0fa1640977630e4b00/Tables/MapingTables/Unicode), `U+FFE80` maps to `9-7C28` and `U+2403D` maps to `10-5952`. The [October tables](future/sources.tsv) reverse these assignments. Check both positions, including the standard Unicode form, when building from TC.
+
+### Main release
+
+- **Name and title marks.** Include the eight [project marks](../PUA-and-IVS.md#collision-and-interchange-policy) directly in applicable main faces after verifying the common allocation and layout. Keep the mark, base and optional selector together. Test zero advances, adjacent spans and both writing directions. Carry the same validated marks into editions based on those faces.
+- **EACC.** Include support in the main distribution through explicit EACC import. Preserve original MARC-8 positions. For previously converted PUA text require a declared EACC mapping. Resolve to a verified form or show an unresolved reference. Do not claim the 61 private values in the default Unicode cmap. Neither feature requires a separate family.
+
+All 61 [EACC private values](https://www.loc.gov/marc/specifications/specchar.pua.html) overlap the pinned Adobe-CNS1 UniCNS-UTF32-H CMap. They represent 35 components and 26 Hangul entries in EACC. In Adobe-CNS1 each shares a CID with a non-private Han character. For example, `U+E8D0` denotes EACC component `212A21`, while Adobe-CNS1 uses CID 15553 for both that code and `U+28BE7` (𨯧). The [comparison](future/eacc-conflicts.tsv) documents conflicting meanings. Its last column must never be used to convert EACC to Unicode. Adobe-CNS1 and Taiwan's CNS 11643 Plane 15 table are separate sources.
+
 ### CBETA
 
-[CBETA's combined database](https://github.com/cbeta-org/cbeta_gaiji/tree/7b5c279ab4f7cc40e7e9268fb6dadd0d3ed01802) defines coordinated private assignments in two files. Target **one CBETA companion font** for the following sets.
+Try Taiwan (TC) for surrounding Unicode text. [CBETA's older Word guide](https://www.cbeta-org-tw.cbeta.org/format/whelp6.htm) uses PMingLiU as the default. Its [supplemental font](https://cbeta.org/post/30218) covers missing characters and does not establish a regional base. Compare ordinary text with CBETA editions before committing to the base. Preserve CBETA's documented forms regardless of the chosen region.
+
+[CBETA's combined database](https://github.com/cbeta-org/cbeta_gaiji/tree/7b5c279ab4f7cc40e7e9268fb6dadd0d3ed01802) defines coordinated private assignments in two files. Target **one CBETA edition** for the following sets.
 
 | Set | Source ID | Assignment rule | Distinct values |
 | --- | --- | --- | ---: |
@@ -88,3 +112,5 @@ python tools/probe_private_markers.py
 python tools/future_conflicts.py INPUT_DIRECTORY --cbeta-only
 python tools/future_conflicts.py INPUT_DIRECTORY
 ```
+
+Run `python tools/audit_eacc.py CACHE` to check the EACC comparison using the pinned [EACC table](../../tools/regional_sources.json) and [Adobe-CNS1 CMap](../../tools/mark_sources.json). Reuse the [Marks audit cache](../PUA-and-IVS.md#check-proposed-assignments) with `--offline` when available.

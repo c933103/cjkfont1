@@ -10,8 +10,8 @@ from audit_regional_mappings import edges, private, read_source
 from future_conflicts import MARKS_START, external_owners, mark_mapping
 
 
-def cmap_codes(text):
-    """Read explicit UTF-32 CID mappings, excluding codespace and .notdef ranges."""
+def cmap_mappings(text):
+    """Yield (scalar, CID) for explicit UTF-32 char and range entries."""
     blocks = re.findall(r"(\d+) begincid(char|range)\s*(.*?)endcid\2", text, re.S)
     if "usecmap" in text or not blocks or len(blocks) != text.count("begincid"):
         raise ValueError("Incomplete or inherited Adobe CMap")
@@ -26,7 +26,13 @@ def cmap_codes(text):
             lo, hi = int(codes[0], 16), int(codes[-1], 16)
             if not 0 <= lo <= hi <= 0x10FFFF:
                 raise ValueError(row)
-            yield from range(lo, hi + 1)
+            first_cid = int(row.split()[-1])
+            for cp in range(lo, hi + 1):
+                yield cp, first_cid + cp - lo
+
+
+def cmap_codes(text):
+    return (cp for cp, _ in cmap_mappings(text))
 
 
 def historical_codes(item, text):

@@ -1,0 +1,7 @@
+repertoire	edition	PUA_values	distribution	unicode_base	selection
+GJ	2026-08-18	9420	regional-edition	JP	named
+CNS	2026-10-28	19073	regional-edition	TC	named
+CNS	2026-03-18	20644	regional-edition	TC	named-legacy
+CBETA	7b5c279	33907	regional-edition	undecided	named
+EACC	MARC-8	61	main	inherited	explicit-import
+Marks	v1	8	main	inherited	direct-after-validation

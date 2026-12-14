@@ -84,6 +84,33 @@ class FutureTargets(unittest.TestCase):
         for k, delta in (("named", 0), ("grouped", 50000 - 9175), ("ungrouped", 150000 - 9175)):
             self.assertEqual(goals[k], (low + delta, high + delta))
 
+    def test_regional_releases(self):
+        profiles = list(rows("release-profiles.tsv"))
+        regional = [r for r in profiles if r["distribution"] == "regional-edition"]
+        self.assertCountEqual(
+            [(r["repertoire"], r["edition"], r["unicode_base"], int(r["PUA_values"]))
+             for r in regional],
+            [("GJ", "2026-08-18", "JP", 9420), ("CNS", "2026-10-28", "TC", 19073),
+             ("CNS", "2026-03-18", "TC", 20644), ("CBETA", "7b5c279", "undecided", 33907)])
+        self.assertEqual(len(profiles), 6)
+        self.assertCountEqual(
+            [(r["repertoire"], r["selection"], int(r["PUA_values"])) for r in profiles
+             if r["distribution"] == "main" and r["unicode_base"] == "inherited"],
+            [("EACC", "explicit-import", 61), ("Marks", "direct-after-validation", 8)])
+
+    def test_eacc_conflicts(self):
+        overlaps = list(rows("eacc-conflicts.tsv"))
+        self.assertEqual(len(overlaps), 61)
+        for key in ("private_scalar", "EACC_position", "Adobe_CNS1_CID"):
+            self.assertEqual(len({row[key] for row in overlaps}), 61)
+        for row in overlaps:
+            self.assertTrue(private(int(row["private_scalar"][2:], 16)))
+            self.assertRegex(row["Adobe_nonprivate_same_CID"], r"^U\+[0-9A-F]{4,6}$")
+            self.assertFalse(private(int(row["Adobe_nonprivate_same_CID"][2:], 16)))
+        example = next(r for r in overlaps if r["private_scalar"] == "U+E8D0")
+        self.assertEqual(example["EACC_position"], "212A21")
+        self.assertEqual(example["Adobe_nonprivate_same_CID"], "U+28BE7")
+
     def test_complementary_cbeta_sets(self):
         # One CBETA font must never have to choose between two of its own IDs.
         conflicts = Counter()

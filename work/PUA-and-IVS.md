@@ -38,7 +38,7 @@ For [TRON Code](reports/unicode-and-tron.md#tron-code), retain the implementatio
 
 Preserve the source code before conversion. For example, EACC positions `216324` and `456324` both convert to 齡. A Unicode-only record cannot tell a reader which position was used. A private code can also identify different records in two collections. Preserve a versioned source ID alongside the text and select an explicit compatibility font if needed. The [regional guide](reports/regional-ideographs.md) describes how to handle unmapped forms and conflicting codes.
 
-Group complementary sets in one explicitly selected [companion font](reports/legacy-text.md#companion-fonts) when their documented assignments work together. For example, one CBETA font should support gaiji, Siddham and Rañjanā in the same text. Preserve each source ID for conversion. Split incompatible interpretations into separately selectable faces.
+Build [regional compatibility editions](reports/legacy-text.md#regional-release-targets) with their Unicode base included. GJ uses JP only. Both CNS editions use TC (Taiwan) only. Keep complementary sets together. For example, one CBETA font should support gaiji, Siddham and Rañjanā in the same text. Preserve each source ID for conversion. Split incompatible interpretations into separately selectable faces.
 
 For [overlapping private values](reports/future/collisions.tsv), preserve the source and edition per span. Keep conflicting mappings out of ordinary fonts. Do not automatically combine adjacent private characters or select a compatibility face through fallback. The [two-font experiment](reports/legacy-text.md#overlapping-private-values) shows how either choice can display an unintended character. Flag unknown input visibly in the application and retain the original.
 
@@ -78,7 +78,7 @@ The same codes draw below horizontal text and to the left of upright vertical te
 
 **Existing assignments and reservations take priority.** The eight Marks v1 codes are provisional. Treat the two mark types and their four positions as stable design IDs. Before publication choose one block that works across all supported profiles. If any code conflicts, move the project marks together and keep every external mapping intact. No permanent aliases are required for an unused trial. Never detect, strip or rewrite marks in unidentified text.
 
-Marks can be an optional module in compatible fonts. Use the same mapping across regions, styles, weights and both writing directions. Keep them out of ordinary Unicode builds. A build must stop on a collision. Never pick another block silently per font or installation. If the mapping changes, regenerate the encoder, its input checks, font mappings and examples together, then retest adjacency, variation sequences and both directions. Retain the original marked-up text for re-encoding. The linked prototype and its encoder always use the v1 table above.
+Target direct inclusion in the [main release](reports/legacy-text.md#main-release) after collision and layout checks. Use the same mapping across applicable regions, styles, weights and both writing directions. A build must stop on a collision. Never pick another block silently per font or installation. If the mapping changes, regenerate the encoder, its input checks, font mappings and examples together, then retest adjacency, variation sequences and both directions. Retain the original marked-up text for re-encoding. The linked prototype and its encoder always use the v1 table above.
 
 ### Check proposed assignments
 
