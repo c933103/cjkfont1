@@ -1,7 +1,7 @@
 """Recheck the four dated private mappings. Keep previous audit editions intact."""
 import argparse
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -20,43 +20,73 @@ def read_tsv(name):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
-def check(directory):
+def cbeta_profile(gaiji, sanskrit):
+    """Check CBETA's coordinated CB, SD and RJ assignments as one repertoire."""
+    combined = {}
+    counts = Counter()
+    for table, source, data in (
+        ("CBETA", "CBETA-7b5c279", gaiji),
+        ("CBETA-Sanskrit", "Sanskrit-7b5c279", sanskrit),
+    ):
+        for key, code in edges(table, data):
+            cp = int(code, 16)
+            if cp in combined:
+                raise ValueError(f"CBETA overlap at U+{cp:X}: {combined[cp]} and {key}")
+            if table == "CBETA" and re.fullmatch(r"CB[0-9]+", key):
+                expected = 0xF0000 + int(key[2:])
+            elif table == "CBETA-Sanskrit" and re.fullmatch(r"(SD|RJ)-[0-9A-F]{4}", key):
+                expected = (0xFA000 if key.startswith("SD") else 0x100000) + int(key[3:], 16)
+            else:
+                raise ValueError(f"Unexpected {table} ID: {key}")
+            if not private(cp) or cp != expected:
+                raise ValueError(f"Unexpected private assignment for {key}: U+{cp:X}")
+            counts[key[:2]] += 1
+            combined[cp] = f"{source}/{key}"
+    if counts != {"CB": 31667, "SD": 2074, "RJ": 166}:
+        raise ValueError(f"CBETA edition counts changed: {counts}")
+    return combined
+
+
+def pinned(directory, name):
     hashes = {r["input"]: r["SHA256"] for r in read_tsv("sources.tsv")}
+    data = (directory / name).read_bytes()
+    if sha256(data).hexdigest() != hashes[name]:
+        raise ValueError(f"{name}: expected the pinned edition")
+    return data
 
-    def load(name):
-        data = (directory / name).read_bytes()
-        if sha256(data).hexdigest() != hashes[name]:
-            raise ValueError(f"{name}: expected the pinned edition")
-        return data
 
-    with ZipFile(BytesIO(load("gj.zip"))) as z:
+def load_cbeta(directory):
+    return cbeta_profile(pinned(directory, "cbeta.csv").decode("utf-8-sig"),
+                         pinned(directory, "sanskrit.csv").decode("utf-8-sig"))
+
+
+def check(directory):
+    cbeta = load_cbeta(directory)
+    with ZipFile(BytesIO(pinned(directory, "gj.zip"))) as z:
         name, = [n for n in z.namelist() if n.endswith("/acgjm.ttf")]
         font = TTFont(BytesIO(z.read(name)))
         official = {cp: gid.upper() for cp, gid in font.getBestCmap().items() if private(cp)}
     gj = read_tsv("gj.tsv")
     if official != {int(r["official_PUA"][2:], 16): r["ID"] for r in gj}:
         raise ValueError("GJ font and manifest disagree")
-    ivd = load("ivd.txt").decode("utf-8")
+    ivd = pinned(directory, "ivd.txt").decode("utf-8")
     pairs = {key: pair for pair, key in re.findall(
         r"^([A-F0-9]+ [A-F0-9]+); Hanyo-Denshi; (TK[0-9]{8})$", ivd, re.M)}
     for r in gj:
         if r["Hanyo_Denshi_IVS"] != pairs.get(r["registry_ID"], "-"):
             raise ValueError(f"IVD mismatch for {r['ID']}")
 
-    with ZipFile(BytesIO(load("MapingTables.zip"))) as z:
+    with ZipFile(BytesIO(pinned(directory, "MapingTables.zip"))) as z:
         cns = z.read("Unicode/CNS2UNICODE_Unicode 15.txt").decode("utf-8-sig")
     owners = defaultdict(set)
     for cp, key in official.items():
         owners[cp].add(f"GJ-20260818/{key}")
-    for source, profile, data in (
-        ("CNS15", "CNS-20261028", cns),
-        ("CBETA", "CBETA-7b5c279", load("cbeta.csv").decode("utf-8-sig")),
-        ("CBETA-Sanskrit", "Sanskrit-7b5c279", load("sanskrit.csv").decode("utf-8-sig")),
-    ):
-        for key, code in edges(source, data):
-            cp = int(code, 16)
-            if private(cp):
-                owners[cp].add(f"{profile}/{key}")
+    for cp, item in cbeta.items():
+        owners[cp].add(item)
+    for key, code in edges("CNS15", cns):
+        cp = int(code, 16)
+        if private(cp):
+            owners[cp].add(f"CNS-20261028/{key}")
     for cp in range(0x103D68, 0x103D70):
         owners[cp].add(f"Marks-v1/{cp:06X}")
     return ["scalar\tassignments"] + [
@@ -68,8 +98,14 @@ def check(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
-    parser.add_argument("--output", type=Path, help="write a candidate TSV instead of comparing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--output", type=Path, help="write a candidate TSV instead of comparing")
+    mode.add_argument("--cbeta-only", action="store_true", help="check only the two CBETA tables")
     args = parser.parse_args()
+    if args.cbeta_only:
+        combined = load_cbeta(args.inputs)
+        print(f"One CBETA profile: {len(combined):,} distinct assignments, no internal overlaps.")
+        raise SystemExit(0)
     lines = check(args.inputs)
     if args.output:
         args.output.write_text("\n".join(lines) + "\n", encoding="utf-8")

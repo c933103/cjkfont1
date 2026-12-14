@@ -84,6 +84,21 @@ class FutureTargets(unittest.TestCase):
         for k, delta in (("named", 0), ("grouped", 50000 - 9175), ("ungrouped", 150000 - 9175)):
             self.assertEqual(goals[k], (low + delta, high + delta))
 
+    def test_complementary_cbeta_sets(self):
+        # One CBETA font must never have to choose between two of its own IDs.
+        conflicts = Counter()
+        for row in rows("collisions.tsv"):
+            owners = [item.split("/") for item in row["assignments"].split()]
+            cbeta = [key for src, key in owners if src in ("CBETA-7b5c279", "Sanskrit-7b5c279")]
+            if not cbeta:
+                continue
+            self.assertEqual(len(cbeta), 1, row["scalar"])
+            family = cbeta[0][:2]
+            other = "CNS-20261028" if family == "CB" else "GJ-20260818"
+            self.assertIn(other, {src for src, key in owners})
+            conflicts[family] += 1
+        self.assertEqual(conflicts, {"CB": 1763, "SD": 285, "RJ": 31})
+
     def test_collision_ownership(self):
         data = list(rows("collisions.tsv"))
         pairs = {r["scalar"]: r["assignments"].split() for r in data}

@@ -53,7 +53,7 @@ for style in ("Sans", "Serif"):
 | Three bytes `21 33 5C` | EACC gives `U+5220` 删. The tested CCCII table gives `U+522A` 刪. HKIUG lists both and marks `U+5220` as preferred. | Identify the source before converting. Retain both alternatives and the mapping direction. |
 | EACC `216324` and `456324` | Both map to `U+9F61` 齡. The former is labelled a variant of the latter. | Keep the original position even when the catalogue uses one search key. |
 | `U+F0001` | CNS `19-2122` and CBETA `CB00001` share the value. | Require the collection ID. Do not infer identity from a shared number. |
-| `U+10C973` | DWPI 4.10 `GJ007085` and CBETA Sanskrit `RJ-C973` share the value. | Keep private mappings separate across scripts and collections. |
+| `U+10C973` | DWPI 4.10 `GJ007085` and CBETA Sanskrit `RJ-C973` share the value. | Keep DWPI and CBETA in separate [compatibility profiles](legacy-text.md#companion-fonts). |
 
 ### Measurements
 

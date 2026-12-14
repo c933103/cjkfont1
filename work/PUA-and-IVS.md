@@ -38,6 +38,8 @@ For [TRON Code](reports/unicode-and-tron.md#tron-code), retain the implementatio
 
 Preserve the source code before conversion. For example, EACC positions `216324` and `456324` both convert to 齡. A Unicode-only record cannot tell a reader which position was used. A private code can also identify different records in two collections. Preserve a versioned source ID alongside the text and select an explicit compatibility font if needed. The [regional guide](reports/regional-ideographs.md) describes how to handle unmapped forms and conflicting codes.
 
+Group complementary sets in one explicitly selected [companion font](reports/legacy-text.md#companion-fonts) when their documented assignments work together. For example, one CBETA font should support gaiji, Siddham and Rañjanā in the same text. Preserve each source ID for conversion. Split incompatible interpretations into separately selectable faces.
+
 For [overlapping private values](reports/future/collisions.tsv), preserve the source and edition per span. Keep conflicting mappings out of ordinary fonts. Do not automatically combine adjacent private characters or select a compatibility face through fallback. The [two-font experiment](reports/legacy-text.md#overlapping-private-values) shows how either choice can display an unintended character. Flag unknown input visibly in the application and retain the original.
 
 ## Japanese administrative characters
