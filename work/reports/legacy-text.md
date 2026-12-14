@@ -31,7 +31,11 @@ Run the [inventory commands](unicode-targets.md#reproduce-the-inventories) to ge
 
 ## Overlapping private values
 
-**Preserve a source and edition for every ambiguous span.** For unmodified documents, select the matching compatibility font. For conversion, prefer an exact Unicode character, SVS or registered IVS after checking the original form. Keep the original ID for reverse conversion. If the source is unknown, show an unresolved character and retain the input. A selector cannot recover a missing source.
+**Require an explicit source and edition per span.** For example, `U+F0001` can mean CBETA `CB00001` or CNS `19-2122`. An adjacent private character can be independent text. Neither value proves which source the writer intended.
+
+- **Known source.** Preserve the original bytes or string and source ID. Use a verified exact Unicode character, SVS or registered IVS where possible. For unchanged legacy text, bind the matching compatibility face through explicit document metadata or user selection. Keep conflicting codes out of ordinary fonts and compatibility faces out of automatic fallback.
+- **Missing or conflicting source, or unavailable face.** Preserve the input. The importer or viewer should show a visible diagnostic such as `[unresolved U+F0001]` outside the original text. A font cannot guarantee this warning once a different font handles the value.
+- **Copy or export to an unaware application.** If exact display cannot be established, offer a visible reference such as `[CNS-20261028/19-2122]` or an unresolved diagnostic in a separate plain-text rendering. Never silently reparse literal brackets as a private encoding. For exact appearance supply a verified rendered copy with the original record.
 
 The [updated comparison](future/collisions.tsv) uses four source tables and checks the eight Marks v1 codes separately. It finds 2,079 overlapping values. The October 2026 CNS table and CBETA share 1,763. The official August 2026 GJ font and CBETA Sanskrit share 316, including GJ009244 and SD-DA42 at U+107A42 and GJ009249 and SD-E2EA at U+1082EA. Marks v1 has no overlap in these tables. Preserve the earlier 2,470-value snapshot for older editions. These are conflicting assignments to check, even if two drawings later prove equivalent.
 
@@ -39,11 +43,20 @@ The [updated comparison](future/collisions.tsv) uses four source tables and chec
 
 [Unicode 18 §3.6.2, D57a–D57g](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) and [§23.4–5](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-23/) distinguish assigned variation sequences from private characters. A PUA code has no standard variation-selector behavior. A standard selector after a private base creates no assigned pair. Using an unassigned pair to switch meanings conflicts with Unicode conformance. [IVD registration](https://www.unicode.org/reports/tr37/) requires an eligible ideograph and a variant of that ideograph. It cannot resolve unrelated meanings of a reused code.
 
-An opt-in converter could instead emit **original PUA value followed by a private source marker**. A dedicated font could select the corresponding drawing with an OpenType [required ligature](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#rlig). The marker identifies the source edition and has ordinary private-character semantics. Use a visible unresolved glyph for an ambiguous base and a visible warning for a detached marker. Keep the pair in the same font, part and shaping run. Keep independent source metadata.
+### Why private marker ligatures are excluded from release fonts
 
-The [in-memory probe](../../tools/probe_private_markers.py) uses synthetic boxes and distinct output glyph IDs. On HarfBuzz 15.0.0 with uharfbuzz 0.57.0, all 4,158 source assignments selected the expected IDs in both directions. NFC and NFKC preserved these pairs. Adjacent conflicting uses were distinct. With ligatures disabled, the wrong profile marker, or the pair split across runs, the warning glyphs remained separate. With the marker stripped, the ambiguous base remained unresolved. A deliberately unassigned U+F0001 U+E0100 control worked mechanically in [cmap format 14](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap#format-14-unicode-variation-sequences). An unsupported real selector was ignored. A PUA value used as a format 14 selector remained a separate glyph.
+The [in-memory probe](../../tools/probe_private_markers.py) gives the same text to two synthetic fonts. One uses an OpenType [required ligature](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt#rlig) to combine a base and a private token. The other maps each token independently and assigns the first listed owner to each base. Both use boxes with a shared glyph order so the test can compare glyph IDs. No private tokens are allocated for release.
 
-**Experimental only.** No real marker assignments, default conversion, new registered sequences or release font changes. Before adoption, check marker collisions and literal escaping, mixed profiles, missing and unknown markers, grapheme navigation, editing, line wrapping, font fallback, copy and paste, PDF extraction, and lossless export on each target platform. Keep profiles selectable without modifying legacy text. Never apply this protocol automatically to arbitrary PUA input.
+| Input | Marker font | Independent font |
+| --- | --- | --- |
+| Two literal private characters matching a rule | One source glyph, even without requesting a feature | Two ordinary glyphs |
+| Token changed to the other valid source | Other source glyph without a warning | Two ordinary glyphs |
+| Token with no rule for this base | Two separate glyphs | Two ordinary glyphs |
+| Token lost | Unresolved base ID | First owner's glyph, even if the second was intended |
+
+On HarfBuzz 15.0.0, all 4,158 test pairs combined by default in horizontal and vertical shaping. Every swap to the other valid token silently changed the selected ID. NFC and NFKC preserved the ambiguity. After token loss the second font chose a different owner for 2,079 assignments by construction. These counts describe the fixtures, not the frequency of errors in documents. The probe switches fonts directly and does not simulate an operating system's fallback order.
+
+A deliberately unassigned `U+F0001 U+E0100` control selected a test glyph through [cmap format 14](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap#format-14-unicode-variation-sequences). The other font ignored that selector and returned its own base mapping. A PUA value used in the selector field remained a separate glyph. Neither technique can tell whether the application or reader intended the protocol.
 
 ### Reproduce the checks
 

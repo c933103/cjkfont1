@@ -1,4 +1,4 @@
-"""In-memory experiment only. No fonts or private assignments are published."""
+"""Demonstrate ambiguous private pairs. No fonts or assignments are published."""
 import csv
 from io import BytesIO
 from pathlib import Path
@@ -19,6 +19,9 @@ def fixture():
     profiles = sorted({item.split("/")[0] for ids in rows.values() for item in ids})
     markers = {p: 0xE100 + i for i, p in enumerate(profiles)}
     cmap = {cp: f"unknown{cp:X}" for cp in rows}
+    # A second synthetic font treats the same tokens as ordinary characters.
+    # Pick the first owner of each base solely to model a conflicting lookup.
+    literal = {cp: f"literal{cp:X}" for cp in markers.values()}
     cmap[0xE200] = "plainControl"
     cmap.update({cp: f"marker{cp:X}" for cp in markers.values()})
     rules, tests = [], []
@@ -27,15 +30,22 @@ def fixture():
         for item in ids:
             mark = markers[item.split("/")[0]]
             result = f"result{len(tests)}"
+            literal.setdefault(cp, result)
             tests.append((cp, mark, item, len(order)))
             order.append(result)
             rules.append(f"sub {cmap[cp]} {cmap[mark]} by {result};")
 
+    # Shared glyph order makes IDs comparable across these two fonts only.
+    order.extend(literal[m] for m in markers.values())
+    return build_font(order, cmap, rules), build_font(order, literal), tests, cmap, literal, order
+
+
+def build_font(order, cmap, rules=None):
     font = FontBuilder(1000, isTTF=True)
     font.setupGlyphOrder(order)
     # Deliberately unsupported controls. Do not put either pair in a release.
-    font.setupCharacterMap(cmap, uvs=[(0xF0001, 0xE0100, "vsControl"),
-                                      (0xF0001, 0xE200, "puaControl")])
+    controls = [(0xF0001, 0xE0100, "vsControl"), (0xF0001, 0xE200, "puaControl")]
+    font.setupCharacterMap(cmap, uvs=controls if rules else None)
     pen = TTGlyphPen(None)
     pen.moveTo((100, 100))
     pen.lineTo((100, 800))
@@ -50,25 +60,29 @@ def fixture():
     font.setupOS2()
     font.setupPost()
     font.setupMaxp()
-    features = ["languagesystem DFLT dflt;", "languagesystem hani dflt;",
-                "feature rlig {", *rules, "} rlig;"]
-    addOpenTypeFeaturesFromString(font.font, "\n".join(features))
+    if rules:
+        features = ["languagesystem DFLT dflt;", "languagesystem hani dflt;",
+                    "feature rlig {", *rules, "} rlig;"]
+        addOpenTypeFeaturesFromString(font.font, "\n".join(features))
     buf = BytesIO()
     font.save(buf)
-    return hb.Font(hb.Face(buf.getvalue())), tests, cmap, order
+    return hb.Font(hb.Face(buf.getvalue()))
 
 
 def main():
-    font, tests, cmap, order = fixture()
+    font, other, tests, cmap, literal, order = fixture()
     gid = {name: i for i, name in enumerate(order)}
 
-    def shape(cps, direction="ltr", features=None):
+    def shape(cps, direction="ltr", features=None, face=font, script="Hani"):
         buf = hb.Buffer()
         buf.add_codepoints(cps)
         buf.direction = direction
-        buf.script = "Hani"
+        if script:
+            buf.script = script
+        else:
+            buf.guess_segment_properties()
         buf.language = "und"
-        hb.shape(font, buf, features or {})
+        hb.shape(face, buf, features or {})
         return [g.codepoint for g in buf.glyph_infos]
 
     # A real VS may activate even an unassigned pair. A PUA token is not a VS.
@@ -79,8 +93,19 @@ def main():
     assert len(inverse) == len(tests)
     assert len(set(inverse.values())) == len(tests)
     markers = {m for _, m in inverse}
+    owners = {}
+    for cp, mark, _, target in tests:
+        owners.setdefault(cp, {})[mark] = target
+    assert all(len(pair) == 2 for pair in owners.values())
+    changed = 0
     for cp, mark, item, target in tests:
         seq = [cp, mark]
+        (alternate,) = owners[cp].keys() - {mark}
+        assert inverse[cp, alternate] != item
+        independent = [gid[literal[cp]], gid[literal[mark]]]
+        if independent[0] != target:
+            assert independent[0] == owners[cp][alternate]
+            changed += 1
         for form in ("NFC", "NFKC"):
             text = normalize(form, "".join(map(chr, seq)))
             assert inverse[tuple(map(ord, text))] == item
@@ -90,14 +115,26 @@ def main():
             assert shape(seq, direction, {"rlig": False}) == raw
             assert shape([cp], direction) == raw[:1]
             assert shape([mark], direction) == raw[1:]
-            wrong = next(m for m in markers if (cp, m) not in inverse)
-            assert shape([cp, wrong], direction) == [raw[0], gid[cmap[wrong]]]
+            unused = next(m for m in markers if (cp, m) not in inverse)
+            assert shape([cp, unused], direction) == [raw[0], gid[cmap[unused]]]
+            assert shape([cp, unused], direction, face=other) == [independent[0], gid[literal[unused]]]
+            # A valid but unintended source silently selects its own result.
+            assert shape([cp, alternate], direction) == [owners[cp][alternate]]
+            # No user opt-in, script hint or private protocol in the caller.
+            assert shape(seq, direction, script=None) == [target]
+            assert shape(seq, direction, face=other, script=None) == independent
+            assert shape([cp], direction, face=other, script=None) == independent[:1]
+    assert changed == len(owners)
     # Adjacent conflicting uses of one scalar must preserve order and selection.
     a, b = tests[:2]
     assert a[0] == b[0] and a[1] != b[1]
     for d in ("ltr", "ttb"):
         assert shape([*a[:2], *b[:2]], d) == [a[3], b[3]]
-    print(f"HarfBuzz {hb.version_string()}: {len(tests):,} assignments, both directions passed.")
+    assert shape([0xF0001, 0xE0100], face=other, script=None) == [gid[literal[0xF0001]]]
+    print(f"HarfBuzz {hb.version_string()}: {len(tests):,} synthetic pairs in both directions.")
+    print(f"U+{a[0]:X}: a valid token swap silently changes {a[2]} to {b[2]}.")
+    print("Every literal pair collapsed with rlig. Every valid marker swap changed the ID.")
+    print(f"After marker loss the second font selected another owner in {changed:,} cases.")
 
 
 if __name__ == "__main__":
