@@ -39,22 +39,25 @@ Use the source specifications or documented joint usage to establish which sets 
 
 Each named compatibility edition includes the matching regional Unicode repertoire, variation sequences and layout behavior alongside its private mappings. For example, a document using Japanese GJ needs one JP edition for its ordinary text and its GJ forms. Keep its source-specific forms independent of the language of nearby text. Share outlines and build inputs with the main regional fonts.
 
-The [release plan](future/release-profiles.tsv) counts logical editions per applicable style. Weights, file formats and compatibility parts do not multiply the mapping profiles.
+The [release plan](future/release-profiles.tsv) groups components by `profile`. Target **five independently selectable compatibility editions** per applicable style. The counts cover distinct private inputs within each profile. They exclude inherited project marks. Several inputs may share one drawing, and one input may need a historical alternate.
 
-| Edition | Unicode base | Private values | Selection |
+| Edition | Unicode base | Private values | Sources |
 | --- | --- | ---: | --- |
-| Japanese GJ including compatible DWPI positions | JP only | 9,420 | Named edition |
-| CNS October 2026 | Taiwan (TC) only | 19,073 | Named edition |
-| CNS March 2026 | Taiwan (TC) only | 20,644 | Named legacy edition |
-| CBETA | Undecided, test TC first | 33,907 | One named edition |
+| JP-GJ | JP only | 9,425 | 9,420 GJ including compatible DWPI positions and five Adobe-Japan1 AAT codes |
+| TW-CNS | Taiwan (TC) only | 25,498 | 20,680 Taiwan CNS values across March and October 2026 plus 4,818 Adobe-CNS1 values |
+| SC-GB | SC only | 106 | Adobe-GB1 |
+| CBETA | Undecided, test TC first | 33,907 | CB gaiji, SD and RJ |
+| EACC | Undecided | 296 | 61 current and 235 retired EACC private assignments |
+
+Use the [pinned Adobe UTF-32 CMaps](../../tools/mark_sources.json) for source identification. The [five Apple compatibility codes](https://github.com/adobe-type-tools/Adobe-Japan1) require separate shaping checks. Keep registered Adobe-Japan1 IVS in the Unicode repertoire. All 106 Adobe-GB1 private inputs have standard aliases in that CMap and conflict with Adobe-CNS1. For example, `U+E76C` shares a CID with `U+20AC` in UniGB and with `U+2082C` in UniCNS. Compare aliases within each collection. CID numbers are local to a collection.
 
 ### CNS and Unicode
 
-**Both CNS profiles share one TC Unicode base.** Select the private mappings by edition. Keep the standard character, registered and standardized sequences, regional defaults and shaping unchanged. An old source position is evidence for an importer, never an instruction to replace a standard mapping.
+**TW-CNS uses one TC Unicode base.** Retain the 19,073 October private inputs and the 1,607 March-only inputs. Use October's default for the one reassigned private value and make the March form available through an explicitly selected historical alternate. Retain both source IDs. Validate each historical drawing independently, including where an assignment stayed the same. Keep standard characters, registered and standardized sequences, regional defaults and shaping unchanged.
 
 The [March tables](https://github.com/yintzuyuan/CNS11643-OpenData/tree/27a0ea7451215a4b4e5bad0fa1640977630e4b00/Tables/MapingTables/Unicode) and [October tables](future/sources.tsv) associate [nine shared code points](future/cns-reassignments.tsv) with different CNS positions. Eight stay under Unicode control. Only `U+FFE80` is private. All 1,604 CNS positions that moved from private use to standard text have destinations in the [Unicode 18 target](unicode-targets.md). Count their standard coverage there, with separate checks for any legacy aliases.
 
-| Input | March profile | October profile |
+| Input | March alternate selected | October default |
 | --- | --- | --- |
 | `U+2403D` | TC Unicode base | Same TC Unicode base |
 | `U+FFE80` | CNS `9-7C28` | CNS `10-5952` |
@@ -66,9 +69,19 @@ To reproduce the comparison, place October's pinned `MapingTables.zip` in `INPUT
 ### Main release
 
 - **Name and title marks.** Include the eight [project marks](../PUA-and-IVS.md#collision-and-interchange-policy) directly in applicable main faces after verifying the common allocation and layout. Keep the mark, base and optional selector together. Test zero advances, adjacent spans and both writing directions. Carry the same validated marks into editions based on those faces.
-- **EACC.** Include support in the main distribution through explicit EACC import. Preserve original MARC-8 positions. For previously converted PUA text require a declared EACC mapping. Resolve to a verified form or show an unresolved reference. Do not claim the 61 private values in the default Unicode cmap. Neither feature requires a separate family.
 
-All 61 [EACC private values](https://www.loc.gov/marc/specifications/specchar.pua.html) overlap the pinned Adobe-CNS1 UniCNS-UTF32-H CMap. They represent 35 components and 26 Hangul entries in EACC. In Adobe-CNS1 each shares a CID with a non-private Han character. For example, `U+E8D0` denotes EACC component `212A21`, while Adobe-CNS1 uses CID 15553 for both that code and `U+28BE7` (𨯧). The [comparison](future/eacc-conflicts.tsv) documents conflicting meanings. Its last column must never be used to convert EACC to Unicode. Adobe-CNS1 and Taiwan's CNS 11643 Plane 15 table are separate sources.
+### EACC
+
+Give **EACC its own named edition** for library records. Its regional Unicode base remains open. Keep EACC meanings out of the default fonts, SC-GB, JP-GJ, TW-CNS and CBETA. Zero overlap with Adobe-GB1 does not establish joint usage. Bind EACC explicitly to a document or span. Keep this edition out of automatic fallback.
+
+| EACC source | Distinct private inputs | Handling |
+| --- | ---: | --- |
+| [Current Library of Congress table](https://www.loc.gov/marc/specifications/specchar.pua.html) | 61 | Verify 35 RLIN input components and 26 Hangul records against exemplars. |
+| [September 2004 reassessment](https://www.loc.gov/marc/specifications/specchar.chg9-04.html) | 235 | Accept the former codes for archived text. Check the [recorded Unicode destinations](future/eacc-2004.tsv) for new text. |
+
+Preserve the original bytes or private string, mapping edition, six-digit MARC-8 position and expected form. The [historical table](future/eacc-2004.tsv) lists the former PUA value, MARC-8 position and updated Unicode mapping from the reassessment, sorted by former PUA value. Its 235 positions lead to 225 distinct Unicode destinations. For example, `U+E900`, `U+E916` and `U+E91C` correspond to `213538`, `27605D` and `283B7D`. All three now map to 台 (`U+53F0`). Reuse an outline only after checking the source forms. Never infer an original position from 台 alone.
+
+All 296 values overlap Adobe-CNS1. Its private mappings are separate from Taiwan’s Plane 15 assignments. The [61 current conflicts](future/eacc-conflicts.tsv) include `U+E8D0`, EACC component `212A21`, which shares Adobe-CNS1 CID 15553 with `U+28BE7` (𨯧). The Adobe alias cannot be used to convert EACC. For undeclared input preserve the source and report the ambiguity. A MARC-8 decoder must still handle the complete EACC repertoire, including ordinary Unicode destinations and shared outputs.
 
 ### CBETA
 
@@ -126,4 +139,4 @@ python tools/future_conflicts.py INPUT_DIRECTORY --cbeta-only
 python tools/future_conflicts.py INPUT_DIRECTORY
 ```
 
-Run `python tools/audit_eacc.py CACHE` to check the EACC comparison using the pinned [EACC table](../../tools/regional_sources.json) and [Adobe-CNS1 CMap](../../tools/mark_sources.json). Reuse the [Marks audit cache](../PUA-and-IVS.md#check-proposed-assignments) with `--offline` when available.
+Run `python tools/audit_eacc.py CACHE` to check both EACC cohorts against the [pinned EACC table](../../tools/regional_sources.json), [Adobe-CNS1 and Adobe-GB1 CMaps](../../tools/mark_sources.json). The audit verifies the historical table digest and looks up all 235 modern destinations by original EACC position. Its optional `--output` preserves the 61-row current-only comparison. Reuse the [Marks audit cache](../PUA-and-IVS.md#check-proposed-assignments) with `--offline` when available.

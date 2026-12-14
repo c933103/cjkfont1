@@ -100,17 +100,43 @@ class FutureTargets(unittest.TestCase):
 
     def test_regional_releases(self):
         profiles = list(rows("release-profiles.tsv"))
-        regional = [r for r in profiles if r["distribution"] == "regional-edition"]
-        self.assertCountEqual(
-            [(r["repertoire"], r["edition"], r["unicode_base"], int(r["PUA_values"]))
-             for r in regional],
-            [("GJ", "2026-08-18", "JP", 9420), ("CNS", "2026-10-28", "TC", 19073),
-             ("CNS", "2026-03-18", "TC", 20644), ("CBETA", "7b5c279", "undecided", 33907)])
-        self.assertEqual(len(profiles), 6)
-        self.assertCountEqual(
-            [(r["repertoire"], r["selection"], int(r["PUA_values"])) for r in profiles
-             if r["distribution"] == "main" and r["unicode_base"] == "inherited"],
-            [("EACC", "explicit-import", 61), ("Marks", "direct-after-validation", 8)])
+        editions = defaultdict(list)
+        for r in profiles:
+            if r["profile"] == "main":
+                self.assertEqual((r["distribution"], r["selection"]), ("main", "direct-after-validation"))
+            else:
+                self.assertEqual((r["distribution"], r["selection"]), ("regional-edition", "named"))
+            editions[r["profile"]].append((r["repertoire"], r["edition"], r["unicode_base"],
+                                           int(r["PUA_values"])))
+        expected = {
+            "JP-GJ": [("GJ", "2026-08-18", "JP", 9420), ("Adobe-Japan1", "7", "JP", 5)],
+            "TW-CNS": [("CNS", "2026-10-28+2026-03-18", "TC", 20680), ("Adobe-CNS1", "7", "TC", 4818)],
+            "SC-GB": [("Adobe-GB1", "6", "SC", 106)],
+            "CBETA": [("CBETA", "7b5c279", "undecided", 33907)],
+            "EACC": [("EACC", "MARC-8", "undecided", 61), ("EACC", "retired-2004", "undecided", 235)],
+            "main": [("Marks", "v1", "inherited", 8)],
+        }
+        self.assertEqual(set(editions), set(expected))
+        for name, entries in expected.items():
+            self.assertCountEqual(editions[name], entries, name)
+
+    def test_eacc_archive(self):
+        retired = list(rows("eacc-2004.tsv"))
+        current = list(rows("eacc-conflicts.tsv"))
+        stable = next(r for r in rows("../targets-18.0.0.tsv") if r["group"] == "text")
+        text = set(expand(stable["inclusive_hex_ranges"]))
+        codes = {int(r["former_PUA"][2:], 16) for r in retired}
+        codes.update(int(r["private_scalar"][2:], 16) for r in current)
+        positions = {r["EACC_position"] for r in retired + current}
+        self.assertEqual((len(retired), len(codes), len(positions)), (235, 296, 296))
+        self.assertTrue(all(map(private, codes)))
+        self.assertFalse(codes & text)
+        destinations = {int(r["current_Unicode"][2:], 16) for r in retired}
+        self.assertEqual(len(destinations), 225)
+        self.assertTrue(destinations <= text)
+        # Replacing the private input by its current mapping loses these distinctions.
+        self.assertEqual({r["EACC_position"] for r in retired if r["current_Unicode"] == "U+53F0"},
+                         {"213538", "27605D", "283B7D"})
 
     def test_eacc_conflicts(self):
         overlaps = list(rows("eacc-conflicts.tsv"))
