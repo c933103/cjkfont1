@@ -1,0 +1,82 @@
+name: Build and verify Unicode base fonts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unicode-base.yml'
+      - 'work/unicode/**'
+      - 'work/glyphs/parametric/**'
+      - 'work/mappings/unicode/**'
+      - 'work/reports/targets-18.0.0.tsv'
+      - 'work/reports/ivd-targets.tsv'
+      - 'work/coverage/kx-witnesses.tsv'
+      - 'work/regular/regional.json'
+      - 'work/formats/multipart.py'
+      - 'work/noto-regions/artwork.py'
+      - 'tools/unicode_targets.py'
+      - 'Sans/OTC/*.ttc'
+      - 'Serif/OTC/*.ttc'
+      - 'Sans/Variable/TTF/NotoSansCJK*-VF.ttf'
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [Sans, Serif]
+        group: [Regular, Bold, light, other]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /work/
+            /Sans/LICENSE
+            /Serif/LICENSE
+            /${{ matrix.family }}/OTC/*.ttc
+            /${{ matrix.family }}/Variable/TTF/NotoSansCJKsc-VF.ttf
+            /${{ matrix.family }}/Variable/TTF/NotoSansCJKjp-VF.ttf
+            /${{ matrix.family }}/Variable/TTF/NotoSansCJKhk-VF.ttf
+            /${{ matrix.family }}/Variable/TTF/NotoSansCJKtc-VF.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            work/regular/requirements.txt
+            work/unicode/requirements.txt
+      - run: python -m pip install -r work/unicode/requirements.txt
+      - name: Build named parts and test exported collections
+        env:
+          FAMILY: ${{ matrix.family }}
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$FAMILY/$GROUP" in
+            Sans/light) weights="Thin Light DemiLight" ;;
+            Serif/light) weights="ExtraLight Light" ;;
+            Sans/other) weights="Medium Black" ;;
+            Serif/other) weights="Medium SemiBold Black" ;;
+            *) weights="$GROUP" ;;
+          esac
+          for weight in $weights; do
+            python work/unicode/build.py "$FAMILY" "$weight" fonts
+          done
+          python work/unicode/verify.py fonts/coverage.tsv fonts/*.ttc
+          cp "$FAMILY/LICENSE" "fonts/$FAMILY-LICENSE.txt"
+          cp work/reports/UNICODE-LICENSE.txt work/mappings/unicode/NOTICE.txt work/unicode/INSTALL.txt fonts/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CJKFont1-Unicode-${{ matrix.family }}-${{ matrix.group }}
+          path: fonts/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,6 @@
+-r ../regular/requirements.txt
+freetype-py==2.5.1
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
+opentype-sanitizer==9.2.0

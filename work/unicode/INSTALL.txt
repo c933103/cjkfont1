@@ -1,0 +1,25 @@
+CJKFont1 Unicode 0.110 preview
+
+Install the TTC collection for the desired weight. The Sans Regular and Bold
+collections also include Sans Mono. The two parts of each regional edition
+are already in the same file. In an application that supports a font fallback
+list, use both names with the same family and regional code, in order.
+
+Example for Hong Kong
+1. CJKFont1 Unicode Sans HK Part 1
+2. CJKFont1 Unicode Sans HK Part 2
+
+Available region codes are JP, KR, SC, TC, HK and KX. KX is an experimental
+HK-based edition with 31 selected historical overrides. Part 1 contains
+the full IICore, every explicit variation sequence and all non-Han text.
+Part 2 supplies the rest of the base Han characters. Apps that allow only a
+single family can silently use a different font for gaps. Variation selector
+support depends on the text engine.
+
+Keep prior releases and regional supplements installed if you use their
+additional characters. Put those families after both Unicode parts.
+This build does not bundle the previous growth supplements, experimental
+component studies, private profiles or draft characters.
+
+Source, measurements and limitations
+https://github.com/c933103/cjkfont1/tree/main/work/unicode

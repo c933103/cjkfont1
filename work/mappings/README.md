@@ -1,5 +1,7 @@
 # Private mapping candidates
 
+The [standard Unicode links](unicode/README.md) are kept separately. The private-profile planner continues to use the versioned candidates described below.
+
 These tables link original records to [unencoded drawings](../glyphs/README.md). They contain no release membership, compiled GIDs or outlines. They are review data. A single candidate does not establish a verified match.
 
 Keep the repertoire, edition, original position and private scalar together. A source position can have several inputs. Different sources may assign unrelated meanings to the same scalar. `standard_references` records comparison evidence. `forms` holds candidate IDs and `vertical` holds explicitly drawn vertical alternatives. A dash means no recorded value. Do not pick the first candidate or fall back to another source.

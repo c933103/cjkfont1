@@ -27,7 +27,7 @@ def check(path, expected):
         raise ValueError(f"Unexpected source revision: {path}")
 
 
-def mj_rows(path):
+def mj_rows(path, columns=("C", "E", "F", "G", "H", "I")):
     """Read Strict Open XML. Keep identifiers as strings, including leading zeros."""
     check(path, MJ_SHA)
     with ZipFile(path) as book:
@@ -41,7 +41,7 @@ def mj_rows(path):
                 fields = {}
                 for cell in row:
                     key = cell.get("r").rstrip("0123456789")
-                    if key not in ("C", "E", "F", "G", "H", "I"):
+                    if key not in columns:
                         continue
                     value = cell.findtext("{*}v")
                     if value:
