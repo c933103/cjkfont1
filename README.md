@@ -16,6 +16,10 @@ The [coverage target](work/reports/unicode-targets.md) starts with all relevant 
 
 The [future coverage plan](work/reports/future/README.md) tracks 49,815 distinct drawing records for review, additional source IDs, and progressively wider Japanese family-register coverage. It sets capacity goals separately from verified glyph coverage. For [overlapping private codes](work/reports/legacy-text.md#overlapping-private-values), select the source and edition explicitly. Automatic marker substitution can silently change the displayed character.
 
+## Glyph sources
+
+Edit [drawings and master references](work/glyphs/README.md) independently of [mapping candidates](work/mappings/README.md) and [release profiles](work/reports/future/release-profiles.tsv). Stable form IDs let a drawing exist before it has an encoding and let several sources reuse one drawing. An inventory link alone does not establish glyph coverage.
+
 ## PUA and IVS support
 
 The [private-use area (PUA) and ideographic variation sequence (IVS) guide](work/PUA-and-IVS.md) reports variation sequence counts by regional face, explains how to check a specific variant and gives the experimental character assignments.

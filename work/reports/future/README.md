@@ -2,6 +2,10 @@
 
 **Goal.** Be able to read the intended form and recover the original identifier in each supported source edition. Keep one source record for every distinction, even when several records use the same outline. The [project tracker](https://github.com/c933103/cjkfont1/issues/1) tracks delivery. These [targets](targets.tsv) are open work. No release gains coverage from an inventory entry.
 
+## Making and storing glyphs
+
+Keep [editable art](../../glyphs/README.md) under stable form IDs. Link it separately to [source records and proposed mappings](../../mappings/README.md). Only the release plan groups those records into editions. An unassigned drawing is valid work. Candidate links and generated font parts do not replace the source.
+
 ## Release targets
 
 The [regional plan](../legacy-text.md#regional-release-targets) groups the rows of [release-profiles.tsv](release-profiles.tsv) by `profile`. Target five named editions per applicable style. JP-GJ uses JP, TW-CNS uses TC and SC-GB uses SC. Choose a Unicode base independently for CBETA and [EACC](../legacy-text.md#eacc). Keep EACC's 61 current and [235 historical](eacc-2004.tsv) private positions in the same dedicated EACC edition. Only the validated project marks are planned for direct inclusion in the [main release](../legacy-text.md#main-release).
