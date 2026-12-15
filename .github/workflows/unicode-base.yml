@@ -7,6 +7,9 @@ on:
       - '.github/workflows/unicode-base.yml'
       - 'work/unicode/**'
       - 'work/glyphs/parametric/**'
+      - 'work/glyphs/extended/**'
+      - 'work/reports/regional-targets-by-source.tsv'
+      - 'work/regular/hk-inventory.txt'
       - 'work/mappings/unicode/**'
       - 'work/reports/targets-18.0.0.tsv'
       - 'work/reports/ivd-targets.tsv'
@@ -30,7 +33,12 @@ jobs:
       fail-fast: false
       matrix:
         family: [Sans, Serif]
-        group: [Regular, Bold, light, other]
+        weight: [Regular, Bold, Light, Medium, Black]
+        include:
+          - {family: Sans, weight: Thin}
+          - {family: Sans, weight: DemiLight}
+          - {family: Serif, weight: ExtraLight}
+          - {family: Serif, weight: SemiBold}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +49,7 @@ jobs:
             /work/
             /Sans/LICENSE
             /Serif/LICENSE
-            /${{ matrix.family }}/OTC/*.ttc
+            /${{ matrix.family }}/OTC/Noto${{ matrix.family }}CJK-${{ matrix.weight }}.ttc
             /${{ matrix.family }}/Variable/TTF/NotoSansCJKsc-VF.ttf
             /${{ matrix.family }}/Variable/TTF/NotoSansCJKjp-VF.ttf
             /${{ matrix.family }}/Variable/TTF/NotoSansCJKhk-VF.ttf
@@ -54,29 +62,26 @@ jobs:
             work/regular/requirements.txt
             work/unicode/requirements.txt
       - run: python -m pip install -r work/unicode/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix work/glyphs/extended --ignore-scripts --no-fund --no-audit
+      - run: python work/unicode/sources.py
       - name: Build named parts and test exported collections
         env:
           FAMILY: ${{ matrix.family }}
-          GROUP: ${{ matrix.group }}
+          WEIGHT: ${{ matrix.weight }}
         shell: bash
         run: |
           set -euo pipefail
-          case "$FAMILY/$GROUP" in
-            Sans/light) weights="Thin Light DemiLight" ;;
-            Serif/light) weights="ExtraLight Light" ;;
-            Sans/other) weights="Medium Black" ;;
-            Serif/other) weights="Medium SemiBold Black" ;;
-            *) weights="$GROUP" ;;
-          esac
-          for weight in $weights; do
-            python work/unicode/build.py "$FAMILY" "$weight" fonts
-          done
-          python work/unicode/verify.py fonts/coverage.tsv fonts/*.ttc
+          python work/unicode/build.py "$FAMILY" "$WEIGHT" fonts
+          python work/unicode/verify.py fonts/coverage.tsv fonts/CJKFont1Unicode*.ttc
+          cp work/glyphs/extended/*-LICENSE.txt fonts/
           cp "$FAMILY/LICENSE" "fonts/$FAMILY-LICENSE.txt"
           cp work/reports/UNICODE-LICENSE.txt work/mappings/unicode/NOTICE.txt work/unicode/INSTALL.txt fonts/
       - uses: actions/upload-artifact@v4
         with:
-          name: CJKFont1-Unicode-${{ matrix.family }}-${{ matrix.group }}
+          name: CJKFont1-Unicode-${{ matrix.family }}-${{ matrix.weight }}
           path: fonts/
           if-no-files-found: error
           retention-days: 30

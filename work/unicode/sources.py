@@ -1,0 +1,89 @@
+"""Check the offline regional evidence independently from the compiled fonts."""
+
+import csv
+import lzma
+from hashlib import sha256
+from fontTools.ttLib import TTFont
+
+from extension import SOURCES
+from repertoire import MAP, REGIONS, WORK, expand, ivd, rows, target
+
+
+def macao_sources():
+    path = SOURCES / "Hei_MSCS.ttf"
+    assert sha256(path.read_bytes()).hexdigest() == (
+        "237127afc4cae0a815aab1d32c2a0afb5c722d843b2ae6cdedc882aeb9b6aa76"
+    )
+    with TTFont(path) as t:
+        cmap = t.getBestCmap()
+        uvs = {
+            (c, v): glyph or cmap[c]
+            for table in t["cmap"].tables
+            if table.format == 14
+            for v, variants in table.uvsDict.items()
+            for c, glyph in variants
+        }
+    glyphs = {r["form"]: r["glyph"] for r in rows(SOURCES / "mscs.tsv")}
+    assert len(glyphs) == len(set(glyphs.values())) == 427
+    data = list(rows(MAP / "mscs.tsv"))
+    assert len(data) == len({r["reference"] for r in data}) == 443
+    scalars = set()
+    pairs = set()
+    for r in data:
+        key = r["form"]
+        if r["scalar"] != "-":
+            c = int(r["scalar"], 16)
+            scalars.add(c)
+            if key != "-":
+                assert c in target("Han")
+                if r["selector"] != "FE00":
+                    assert glyphs[key] == cmap[c]
+            else:
+                assert c in cmap and c not in target("Han")
+        if r["selector"] != "-":
+            p = int(r["base"], 16), int(r["selector"], 16)
+            assert glyphs[key] == uvs[p]
+            pairs.add(p)
+    assert len(scalars) == 364 and pairs == set(uvs)
+    assert (scalars & target("Han")) == irg("M")
+    assert {p for p in pairs if p[1] >= 0xE0100} == ivd()["MSARG"]
+    assert {r["form"] for r in data} - {"-"} == set(glyphs)
+    return set(glyphs)
+
+
+def irg(letter):
+    return {
+        c
+        for r in rows(WORK / "reports/regional-targets-by-source.tsv")
+        if r["property"] == f"kIRG_{letter}Source" and r["status"] != "added"
+        for c in expand(r["inclusive_hex_ranges"])
+    }
+
+
+def check():
+    old = {f"g{i:08d}" for i in range(1, 12468)}
+    new = {r["form"] for r in rows(MAP / "hk.tsv")}
+    assert len(new) == 11 and not new & old
+    mo = macao_sources()
+    assert not (old | new) & mo
+    sources = {tag: irg(letter) for tag, letter in zip(REGIONS, "JKGTH")}
+    with lzma.open(SOURCES / "strokes.tsv.xz", "rt") as source:
+        forms = [r["form"] for r in csv.DictReader(source, delimiter="\t")]
+    assert len(set(forms)) == len(forms) == 142950
+    assert not (old | new | mo) & set(forms)
+    ids = set(forms)
+    with lzma.open(MAP / "han.tsv.xz", "rt") as source:
+        seen = set()
+        for row in csv.DictReader(source, delimiter="\t"):
+            c = int(row["base"], 16)
+            assert c not in seen and c in target("Han") and row["default"] in ids
+            seen.add(c)
+            for tag, region in sources.items():
+                if row[tag] != "-":
+                    assert c in region and row[tag] in ids, (tag, row)
+    assert len(seen) == 72617
+    print("MSCS reference glyphs, stable form IDs and regional links verified")
+
+
+if __name__ == "__main__":
+    check()

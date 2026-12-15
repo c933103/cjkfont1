@@ -35,7 +35,7 @@ def specimen(folder, dest):
     @cache
     def face(family, part=1):
         path = folder / f"CJKFont1Unicode{family}-Regular.ttc"
-        index = 2 if part == 1 else 14 if family == "Sans" else 8
+        index = 2 if part == 1 else 16 if family == "Sans" else 9
         return hb.Font(hb.Face(path.read_bytes(), index)), ft.Face(
             str(path), index=index
         )
@@ -58,7 +58,7 @@ def specimen(folder, dest):
         sheet.paste(color, (left, top, left + b.width, top + b.rows), mask)
 
     text(54, 61, "CJKFont1   /   Unicode", 44, INK, "-Bold")
-    text(1405, 57, "0.110     •     Regular     /     SC face", 23, TEAL, "", "rm")
+    text(1405, 57, "0.111     •     Regular     /     SC face", 23, TEAL, "", "rm")
     title(
         152,
         "01",

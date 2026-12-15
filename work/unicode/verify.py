@@ -7,6 +7,7 @@ from pathlib import Path
 import csv
 
 from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 import freetype as ft
 import numpy as np
@@ -15,6 +16,7 @@ from scipy.ndimage import label
 import uharfbuzz as hb
 
 from build import SHARED, collection, pinned, vertical_forms
+from extension import assignments, EXT_B, records, SOURCES
 from repertoire import (
     EXT_H,
     LANGUAGES,
@@ -24,6 +26,8 @@ from repertoire import (
     WORK,
     ivd,
     kx,
+    macao,
+    expand,
     resolve,
     rows,
     source_fonts,
@@ -61,6 +65,21 @@ def spans(mask):
 
 def raster_checks(path, font, family):
     face = ft.Face(str(path), index=2)
+    for cp in (0x2BB37, 0x2D25D):
+        pen = RecordingPen()
+        font.draw_glyph_with_pen(font.get_nominal_glyph(cp), pen)
+        left, right = BoundsPen(None), BoundsPen(None)
+        count = 0
+        for op, args in pen.value:
+            getattr(left if count < 2 else right, op)(*args)
+            if op == "closePath":
+                count += 1
+        assert right.bounds[0] - left.bounds[2] >= 15, (
+            path,
+            cp,
+            left.bounds,
+            right.bounds,
+        )
     definitions = {r["form"]: r for r in rows(WORK / "glyphs/parametric/forms.tsv")}
     assert len(definitions) == 203
     for r in rows(MAP / "forms.tsv"):
@@ -173,6 +192,146 @@ def mixed_text(old, out, lang, direction, bind):
             bind(gid, src)
 
 
+def compare_macao(path, font):
+    """Bound conversion error after quadratic to CFF conversion and rounding."""
+    original = SOURCES / "Hei_MSCS.ttf"
+    reference = hb.Font(hb.Face(original.read_bytes()))
+    source = ft.Face(str(original))
+    exported = ft.Face(str(path), index=REGIONS.index("MO"))
+    scores = []
+
+    def trim(mask):
+        y, x = np.nonzero(mask)
+        return mask[y.min() : y.max() + 1, x.min() : x.max() + 1]
+
+    for row in rows(MAP / "mscs.tsv"):
+        if row["form"] == "-":
+            continue
+
+        def glyph(f):
+            if row["selector"] != "-":
+                return f.get_variation_glyph(
+                    int(row["base"], 16), int(row["selector"], 16)
+                )
+            return f.get_nominal_glyph(int(row["scalar"], 16))
+
+        a = trim(pixels(source, glyph(reference), 192))
+        b = trim(pixels(exported, glyph(font), 192))
+        dy, dx = np.subtract(a.shape, b.shape)
+        assert abs(dy) <= 3 and abs(dx) <= 3
+        pad = np.pad(b, ((3, 3 + dy), (3, 3 + dx)))
+        # Dice coefficient over ink only, with at most two pixels of translation.
+        total = a.sum() + b.sum()
+        score = max(
+            2
+            * np.count_nonzero(a & pad[y : y + a.shape[0], x : x + a.shape[1]])
+            / total
+            for x in range(1, 6)
+            for y in range(1, 6)
+        )
+        assert score > 0.95, (path, row["SN"], score)
+        scores.append(score)
+    assert len(scores) == 427
+    return min(scores)
+
+
+def check_inventories(combined, main):
+    raw = (WORK / "regular/hk-inventory.txt").read_text()
+    hk, h_source = (expand(s) for s in raw.split("[HKSCS]")[1].split("[Unihan-H]"))
+    assert len(hk) == 5033 and len(h_source) == 17669 and (hk | h_source) <= combined
+    core = expand((MAP / "iicore.txt").read_text())
+    assert len(core) == 9810 and core <= main
+    noto = expand((MAP / "noto-cjk.txt").read_text())
+    assert len(noto) == 44836 and noto <= combined
+    assert set(range(0x2F00, 0x2FD6)) <= combined
+    for r in rows(MAP / "mscs.tsv"):
+        if r["scalar"] != "-":
+            assert int(r["scalar"], 16) in main
+
+
+def check_regional(out, reg, found):
+    defaults, variants = macao()
+    alt = {found[p] for p in variants}
+    assert len(alt) == 158 and all(alt)
+    if reg == "MO":
+        nominal = {c: out.get_nominal_glyph(c) for c in defaults}
+        assert len(set(nominal.values()) | alt) == 427
+        for r in rows(MAP / "mscs.tsv"):
+            if r["form"] == "-":
+                continue
+            if r["scalar"] != "-" and r["selector"] != "-":
+                key = int(r["base"], 16), int(r["selector"], 16)
+                assert nominal[int(r["scalar"], 16)] == found[key]
+    # HKSCS Big5 8862, 8864, 88A3 and 88A5 are input sequences.
+    for a in (0xCA, 0xEA):
+        for v in (0x304, 0x30C):
+            for direction in DIRECTIONS:
+                run = shape(out, [a, v], "zh-HK", direction, "latn")
+                assert all(run) and run != [out.get_nominal_glyph(a)]
+
+
+def check_extra(path, editions, weight, names):
+    data = path.read_bytes()
+    b = hb.Blob(data)
+    assert hb.Face(b).count == 2 * editions
+    result = ots.sanitize(str(path), capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr[-2000:])
+    parts, sizes = [], []
+    for part in (3, 4):
+        start = (part - 3) * editions
+        codes = sorted(hb.Face(b, start).unicodes)
+        assert codes and all((c in EXT_B) == (part == 3) for c in codes)
+        assert set(codes) <= records().keys()
+        parts.append(set(codes))
+        order, forms, regions = assignments(codes)
+        sizes.append(len(order))
+        expected = [[r[c] for c in codes] for r in regions]
+        common = None
+        renderer = ft.Face(str(path), index=start)
+        renderer.set_pixel_sizes(0, 48)
+        for gid in range(1, len(order)):
+            renderer.load_glyph(gid, ft.FT_LOAD_RENDER | ft.FT_LOAD_NO_HINTING)
+            bitmap = renderer.glyph.bitmap
+            assert (
+                bitmap.rows
+                and bitmap.width
+                and any(string_at(bitmap._FT_Bitmap.buffer, bitmap.rows * bitmap.pitch))
+            ), (path, part, gid, forms[gid - 1])
+        for i in range(editions):
+            locale = min(i % len(REGIONS), 4)
+            index = start + i
+            face = hb.Font(hb.Face(b, index))
+            assert face.face.glyph_count == len(order)
+            assert sorted(face.face.unicodes) == codes
+            assert [face.get_nominal_glyph(c) for c in codes] == expected[locale]
+            with TTFont(path, fontNumber=index, lazy=True) as font:
+                name = font["name"].getDebugName(6)
+                assert REGIONS[i % len(REGIONS)] + f"Part{part}-" + weight in name
+                assert name not in names
+                names.add(name)
+                offsets = tuple(
+                    font.reader.tables[t].offset
+                    for t in ("glyf", "loca", "hmtx", "vmtx", "GSUB")
+                )
+                if common is None:
+                    common = offsets
+                    for gid in range(1, len(order)):
+                        assert face.get_glyph_h_advance(gid) == 1000
+                        assert face.get_glyph_v_advance(gid) == -1000
+                        assert face.get_glyph_v_origin(gid) == (500, 880)
+                assert offsets == common
+            for j, lang in enumerate(LANGUAGES):
+                for direction in DIRECTIONS:
+                    actual = shape(face, codes, lang, direction)
+                    assert actual == expected[locale if lang == "und" else j], (
+                        name,
+                        lang,
+                        direction,
+                    )
+    return set.union(*parts), [len(p) for p in parts] + sizes, sha256(data).hexdigest()
+
+
 def check(path):
     family, weight = path.stem.removeprefix("CJKFont1Unicode").split("-")
     original = source_fonts(pinned(collection(family, weight)))
@@ -183,7 +342,7 @@ def check(path):
     blob = hb.Blob(data)
     count = hb.Face(blob).count
     editions = count // 2
-    assert count == (24 if len(original) == 10 else 12)
+    assert count == (28 if len(original) == 10 else 14)
     result = ots.sanitize(str(path), capture_output=True)
     if result.returncode:
         raise RuntimeError(result.stderr[-2000:])
@@ -200,16 +359,19 @@ def check(path):
     ]:
         assert set(range(lo, hi)) & target("text") <= combined
     assert combined - target("text") == {0xAD}
-    new_ext = [f.get_nominal_glyph(EXT_H) for f in faces[:6]]
+    new_ext = [f.get_nominal_glyph(EXT_H) for f in faces[: len(REGIONS)]]
     assert new_ext[0] != new_ext[2] and len(set(new_ext)) == 2
     historical = kx(family)
     pairs = sorted(inventory[0])
     ivs = {p for p in pairs if p[1] >= 0xE0100}
-    assert len(ivs) == 17246 and len(pairs) - len(ivs) == 425
+    assert len(ivs) == 17400 and len(pairs) - len(ivs) == 428
+    assert ivd()["MSARG"] <= ivs
     assert ivd()["Adobe-Japan1"] | ivd()["KRName"] <= ivs
     sequence = [x for p in pairs for x in p]
     punct_indices = [n for n, p in enumerate(pairs) if p[0] in PUNCT]
     names = set()
+    defaults, mo_pairs = macao()
+    mo_codes = set(defaults)
     for part, codes in enumerate(parts):
         start = part * editions
         known = {}
@@ -218,8 +380,8 @@ def check(path):
         for i in range(editions):
             idx = i + start
             out = faces[idx]
-            reg = REGIONS[i % 6]
-            j = min(i % 6, 4) + (5 if i >= 6 else 0)
+            reg = REGIONS[i % len(REGIONS)]
+            j = min(i % len(REGIONS), 4) + (5 if i >= len(REGIONS) else 0)
             old = original[j]
             assert set(out.face.unicodes) == codes
             with TTFont(path, fontNumber=idx, lazy=True) as tt:
@@ -242,25 +404,35 @@ def check(path):
                     known[gid] = src
 
             for c in codes & base:
+                if reg == "MO" and c in defaults:
+                    continue
                 src = historical.get(c) if reg == "KX" else None
                 bind(out.get_nominal_glyph(c), src or old.get_nominal_glyph(c))
             found = uvs(out)
             if part == 0:
                 assert found.keys() == inventory[j].keys()
                 for p, src in inventory[j].items():
-                    if isinstance(src, int):
+                    if isinstance(src, int) and (reg != "MO" or p not in mo_pairs):
                         bind(found[p], src)
                 for p, gid in uvs(old).items():
-                    assert known[found[p]] == gid
+                    if reg != "MO" or p not in mo_pairs:
+                        assert known[found[p]] == gid
                 for c in (0x845B, 0x8FBB):
                     assert found[c, 0xE0102] != found[c, 0xE0103]
                 if reg != "SC":
-                    bind(new_ext[i % 6], inventory[j][EXT_H, 0xE0100])
+                    bind(new_ext[i % len(REGIONS)], inventory[j][EXT_H, 0xE0100])
                 for c in forms:
                     gid = out.get_nominal_glyph(c)
-                    assert out.get_glyph_h_advance(gid) == 1000
+                    advance = out.get_glyph_h_advance(gid)
+                    if c < 0x300:
+                        assert 0 < advance < 1000
+                        if i >= len(REGIONS):
+                            assert advance == 500
+                    else:
+                        assert advance == 1000
                     assert out.get_glyph_v_advance(gid) == -1000
-                    assert out.get_glyph_v_origin(gid) == (500, 880)
+                    assert out.get_glyph_v_origin(gid) == (advance // 2, 880)
+                check_regional(out, reg, found)
                 selected = [found[p] for p in pairs]
             else:
                 assert not found
@@ -294,6 +466,9 @@ def check(path):
                             if c in historical:
                                 expected[k] = historical[c]
                     for c, src, gid in zip(han, expected, actual):
+                        if reg == "MO" and c in mo_codes:
+                            assert gid == out.get_nominal_glyph(c)
+                            continue
                         assert known.get(gid, gids[gid]) == src, (
                             ps,
                             lang,
@@ -309,6 +484,16 @@ def check(path):
         for gid, src in known.items():
             equal_ink(original[0], src, faces[start], gid)
     raster_checks(path, faces[2], family)
+    score = compare_macao(path, faces[REGIONS.index("MO")])
+    companion = path.with_name(path.name.replace("Unicode", "Han"))
+    extra, counts, digest = check_extra(companion, editions, weight, names)
+    assert combined.isdisjoint(extra)
+    combined |= extra
+    assert target("Han") <= combined
+    assert len(combined) == 117730
+    assert len(EXT_B & combined) == 42720
+    check_inventories(combined, parts[0])
+    assert len(names) == editions * 4
     print(f"{path.name}: {editions} editions OK", flush=True)
     return [
         family,
@@ -323,8 +508,11 @@ def check(path):
         len(parts[1]),
         faces[0].face.glyph_count,
         faces[editions].face.glyph_count,
+        *counts,
         editions * len(pairs) * len(LANGUAGES) * 2,
+        f"{score:.5f}",
         sha256(data).hexdigest(),
+        digest,
     ]
 
 
@@ -333,10 +521,14 @@ if __name__ == "__main__":
     cli.add_argument("table", type=Path)
     cli.add_argument("fonts", nargs="+", type=Path)
     args = cli.parse_args()
-    fieldnames = "family weight editions text Han added_scalars IVS SVS part1_scalars part2_scalars part1_glyphs part2_glyphs shaped_pairs sha256"
+    fieldnames = "family weight editions text Han added_scalars IVS SVS part1_scalars part2_scalars part1_glyphs part2_glyphs part3_scalars part4_scalars part3_glyphs part4_glyphs shaped_pairs min_mscs_dice sha256 han_sha256"
     source_ids()
-    records = [check(p) for p in args.fonts]
+    paths = dict.fromkeys(
+        p.with_name(p.name.replace("CJKFont1Han", "CJKFont1Unicode"))
+        for p in args.fonts
+    )
+    results = [check(p) for p in paths]
     with args.table.open("w", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(fieldnames.split())
-        writer.writerows(records)
+        writer.writerows(results)

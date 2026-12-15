@@ -12,7 +12,7 @@ A **form ID** such as `g00000134` is permanent. Its name carries no character co
 
 ## Authoring
 
-The [parametric sources](parametric/README.md) reserve g00012239 through g00012467 across masters. They have their own drawing and identity checks. Include these IDs when allocating new drawings.
+The [additional masters](extended/README.md) reserve g00012468 through g00155855. The [parametric sources](parametric/README.md) reserve g00012239 through g00012467 across masters. They have their own drawing and identity checks. Include these IDs when allocating new drawings.
 
 1. Choose an unused ID (`g` and eight decimal digits) across all masters. Keep the same ID across masters for the same intended form. For an independent variant allocate another ID. Retain earlier forms needed for old documents.
 2. Add an unencoded format 2 GLIF named after the ID under a [master](masters.tsv). Nested directories are allowed. See [a straight mark](Sans-Regular/g00000001.glif) and [a wave](Serif-Regular/g00000005.glif). Use font units, horizontal and vertical advances, and `public.verticalOrigin` where needed. An omitted GLIF advance is zero. Components reference form IDs in the same master. Record drawing provenance and review evidence alongside the art.

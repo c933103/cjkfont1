@@ -10,7 +10,7 @@ The [component-fit audit](work/qa/README.md) records per-glyph geometry findings
 
 ## Coverage priorities
 
-[Build the Unicode base preview](work/unicode/README.md) or inspect the [rendered forms](work/unicode/proof.png). The static Sans, Sans Mono and Serif editions cover the basic CJK unified block and Extension A, with 17,246 registered IVS and 425 standardized pairs per edition.
+[Build the Unicode 0.111 preview](work/unicode/README.md) or inspect the [regional specimen](work/unicode/details.png). Each static Sans, Sans Mono and Serif edition covers the project's 102,999 Unicode 18 Han scalars, including all 42,720 in Extension B. Tests include HKSCS, MSCS, IICore, the Noto CJK union, 17,400 registered IVS and 428 standardized pairs. Use the four matching parts together. Regional drawing review and Kangxi verification remain open.
 
 The [coverage target](work/reports/unicode-targets.md) starts with all relevant Unicode 18 characters, the Unicode 19 draft additions, **every registered IVS** and all regional and historical forms. It separates the target from the [original Regular measurements](work/reports/target-regular.tsv). The [legacy text assessment](work/reports/legacy-text.md) covers conversion, conflicting private assignments and [regional compatibility editions](work/reports/legacy-text.md#regional-release-targets).
 

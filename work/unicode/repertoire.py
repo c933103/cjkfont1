@@ -15,7 +15,7 @@ MAP = WORK / "mappings/unicode"
 sys.path.insert(0, str(ROOT / "tools"))
 from unicode_targets import points
 
-REGIONS = ("JP", "KR", "SC", "TC", "HK", "KX")
+REGIONS = ("JP", "KR", "SC", "TC", "HK", "KX", "MO")
 LANGUAGES = ("ja", "ko", "zh-Hans", "zh-Hant", "zh-HK", "und")
 PUNCT = {0x3001, 0x3002, 0xFF01, 0xFF0C, 0xFF0E, 0xFF1A, 0xFF1B, 0xFF1F}
 EXT_H = 0x31350
@@ -75,6 +75,24 @@ def link(result, key, value):
     result[key] = value
 
 
+@cache
+def macao():
+    defaults, variants = {}, {}
+    records = list(rows(MAP / "mscs.tsv"))
+    assert [int(r["SN"]) for r in records] == list(range(1, 444))
+    for r in records:
+        if r["form"] == "-":
+            continue
+        if r["scalar"] != "-":
+            link(defaults, int(r["scalar"], 16), r["form"])
+        if r["selector"] != "-":
+            key = int(r["base"], 16), int(r["selector"], 16)
+            link(variants, key, r["form"])
+    assert len(defaults) == 348 and len(variants) == 158
+    assert {key for key in variants if key[1] >= 0xE0100} == ivd()["MSARG"]
+    return defaults, variants
+
+
 def resolve(fonts, family):
     # Resolve default UVS entries in their *own* face first. None in one
     # format 14 table is not a portable reference to a regional drawing.
@@ -109,6 +127,15 @@ def resolve(fonts, family):
         if r["evidence"][0].isdigit():
             assert jp[c, old] == fonts[0].get_nominal_glyph(c)
         link(pairs, (c, v), jp[c, old])
+    for r in rows(MAP / "hk.tsv"):
+        link(forms, int(r["base"], 16), r["form"])
+    defaults, variants = macao()
+    for c, form in defaults.items():
+        if c not in forms and not fonts[0].get_nominal_glyph(c):
+            link(forms, c, form)
+    for key, form in variants.items():
+        if key[1] >= 0xE0100:
+            link(pairs, key, form)
     assert set(pairs) <= set.union(*ivd().values())
     assert set(forms) <= target("text") - set(fonts[0].face.unicodes)
     compat = {
@@ -128,6 +155,10 @@ def resolve(fonts, family):
             gid = font.get_nominal_glyph(cp)
             if gid and key not in result and font.get_nominal_glyph(key[0]):
                 link(result, key, gid)
+        for key, form in variants.items():
+            if key[1] < 0xE0100 and key not in result:
+                assert forms[compat[key]] == form
+                link(result, key, form)
         assert retained.items() <= result.items()
         assert all(c in forms or font.get_nominal_glyph(c) for c, v in result)
         if by_face:
@@ -139,7 +170,7 @@ def resolve(fonts, family):
 def partition(source, pairs, family):
     core = expand((MAP / "iicore.txt").read_text())
     assert len(core) == 9810 and core <= source
-    owners = {c for c, _ in pairs} - {EXT_H}
+    owners = ({c for c, _ in pairs} | set(macao()[0])) & source
     # Keep every unmodified non-Han run, including Hangul, in one part.
     main = (source - target("Han")) | core | owners | set(kx(family))
     # Keep the named compatibility characters with their canonical bases.

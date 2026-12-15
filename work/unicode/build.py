@@ -21,12 +21,15 @@ from repertoire import (
     ROOT,
     WORK,
     kx,
+    macao,
     partition,
     resolve,
     source_fonts,
 )
 
 sys.path[:0] = [str(WORK / "glyphs/parametric"), str(WORK / "noto-regions")]
+sys.path.insert(0, str(WORK / "glyphs/extended"))
+from reference import references
 from draw import artwork
 from sans import shapes
 from artwork import WEIGHTS, collection
@@ -35,7 +38,7 @@ sys.path.insert(0, str(WORK / "formats"))
 from multipart import names
 
 STAMP = 3880137600
-VERSION = "0.110"
+VERSION = "0.111"
 SHARED = ("CFF ", "hmtx", "vmtx", "VORG", "hhea", "vhea", "maxp")
 
 
@@ -83,7 +86,7 @@ def vertical_forms(fonts):
     return vertical
 
 
-def append_glyphs(font, remap, protected, drawings, special):
+def append_glyphs(font, remap, protected, drawings, special, widths):
     """Keep subroutine calls, hint bytes and FD selection for every clone."""
     order = list(font.getGlyphOrder())
     top = font["CFF "].cff.topDictIndex[0]
@@ -116,18 +119,32 @@ def append_glyphs(font, remap, protected, drawings, special):
     default = clone(special)
     fd = top.FDSelect[remap[special]]
     private = top.FDArray[fd].Private
-    width = None if private.defaultWidthX == 1000 else 1000 - private.nominalWidthX
     for key, outline in sorted(drawings.items()):
+        advance = widths.get(key, 1000)
+        width = (
+            None
+            if private.defaultWidthX == advance
+            else advance - private.nominalWidthX
+        )
         pen = T2CharStringPen(width, None)
         bounds = BoundsPen(None)
         outline.replay(pen)
         outline.replay(bounds)
         x, y, right, top_y = map(round, bounds.bounds)
-        assert 0 <= x < right <= 1000 and -120 <= y < top_y <= 880, (key, bounds.bounds)
+        if key in widths or key in macao()[0].values() or key in macao()[1].values():
+            assert -130 <= x < right <= 1140 and -320 <= y < top_y <= 970, (
+                key,
+                bounds.bounds,
+            )
+        else:
+            assert 0 <= x < right <= 1000 and -120 <= y < top_y <= 880, (
+                key,
+                bounds.bounds,
+            )
         string = pen.getCharString(
             private=private, globalSubrs=font["CFF "].cff.GlobalSubrs
         )
-        selected[key] = append(fd, string, (1000, x), (1000, 880 - top_y), 880)
+        selected[key] = append(fd, string, (advance, x), (1000, 880 - top_y), 880)
     top.charset = order
     top.CIDCount = max(int(n[3:]) for n in order[1:]) + 1
     font.setGlyphOrder(order)
@@ -232,7 +249,7 @@ def pinned(path):
     return data
 
 
-def make(path, out):
+def make_core(path, out):
     data = pinned(path)
     fonts = source_fonts(data)
     family, weight = path.stem.replace("Noto", "").split("CJK-")
@@ -251,7 +268,14 @@ def make(path, out):
         drawings = artwork(sc, jp, family, WEIGHTS[family][weight])
         if family == "Sans":
             drawings.update(shapes(WEIGHTS[family][weight], pinned))
-        assert set(drawings) == set(forms.values()) | {
+        with TTFont(path, fontNumber=4, lazy=True) as hk:
+            additions, widths = references(
+                family, WEIGHTS[family][weight], len(fonts) == 10, hk
+            )
+        drawings.update(additions)
+        assert {g for g in drawings if not g.endswith(".mono")} == set(
+            forms.values()
+        ) | set(macao()[0].values()) | {
             g for g in inventories[0].values() if isinstance(g, str)
         }
     dest = TTCollection()
@@ -265,7 +289,7 @@ def make(path, out):
         for style, offset in [(family, 0)] + (
             [("SansMono", 5)] if len(fonts) == 10 else []
         ):
-            for reg, face in zip(REGIONS, (0, 1, 2, 3, 4, 4)):
+            for reg, face in zip(REGIONS, (0, 1, 2, 3, 4, 4, 4)):
                 i = offset + face
                 f = TTFont(
                     BytesIO(original[i]),
@@ -282,6 +306,7 @@ def make(path, out):
                             protected,
                             drawings,
                             inventories[0][EXT_H, 0xE0100],
+                            widths,
                         )
                     order = f.getGlyphOrder()
                     name_face(f, style, weight, part, reg)
@@ -301,6 +326,17 @@ def make(path, out):
                 if first:
                     pairs = {key: selected[g] for key, g in inventories[i].items()}
                     nominal.update({c: selected[g] for c, g in forms.items()})
+                    if offset:
+                        nominal.update(
+                            {
+                                c: selected[g + ".mono"]
+                                for c, g in forms.items()
+                                if g in widths
+                            }
+                        )
+                    if reg == "MO":
+                        nominal.update({c: selected[g] for c, g in macao()[0].items()})
+                        pairs.update({p: selected[g] for p, g in macao()[1].items()})
                     if reg != "SC":
                         nominal[EXT_H] = utc
                     if reg == "KX":
@@ -329,6 +365,21 @@ def make(path, out):
     target = out / f"CJKFont1Unicode{family}-{weight}.ttc"
     dest.save(target)
     dest.close()
+    return target, family, weight, source | set(forms)
+
+
+def make(path, out):
+    target, family, weight, present = make_core(path, out)
+    # Keep CFF and TrueType in separate collections. Some consumers assume
+    # that all faces of a collection have the first face's outline format.
+    from extension import extend
+
+    with TTCollection(target, lazy=True, recalcTimestamp=False) as core:
+        extension = extend(
+            core, family, weight, WEIGHTS[family][weight], present, name_face
+        )
+        extension.save(out / f"CJKFont1Han{family}-{weight}.ttc")
+        extension.close()
     return target
 
 
