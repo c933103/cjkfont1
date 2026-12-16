@@ -8,9 +8,15 @@ The [expanded original regional editions](work/noto-regions/README.md) cover JP,
 
 The [component-fit audit](work/qa/README.md) records per-glyph geometry findings in the released regional editions and the checks applied to future builds.
 
+## Unicode 0.111 preview
+
+[Sans Regular ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/CJKFont1-Unicode-0.111-Sans-Regular.zip) · [Serif Regular ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/CJKFont1-Unicode-0.111-Serif-Regular.zip) · [All 14 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) · [Individual TTCs in this repository](CJKFont1/Unicode/0.111/)
+
+**Install both TTCs** from the same package and use the [four matching parts in order](CJKFont1/Unicode/0.111/INSTALL.txt). Sans Regular and Bold also include Sans Mono. See the [build and coverage notes](work/unicode/README.md) and [regional specimen](work/unicode/details.png).
+
 ## Coverage priorities
 
-[Build the Unicode 0.111 preview](work/unicode/README.md) or inspect the [regional specimen](work/unicode/details.png). Each static Sans, Sans Mono and Serif edition covers the project's 102,999 Unicode 18 Han scalars, including all 42,720 in Extension B. Tests include HKSCS, MSCS, IICore, the Noto CJK union, 17,400 registered IVS and 428 standardized pairs. Use the four matching parts together. Regional drawing review and Kangxi verification remain open.
+Each static Sans, Sans Mono and Serif edition covers the project's 102,999 Unicode 18 Han scalars, including all 42,720 in Extension B. Tests include HKSCS, MSCS, IICore, the Noto CJK union, 17,400 registered IVS and 428 standardized pairs. Regional drawing review and Kangxi verification remain open.
 
 The [coverage target](work/reports/unicode-targets.md) starts with all relevant Unicode 18 characters, the Unicode 19 draft additions, **every registered IVS** and all regional and historical forms. It separates the target from the [original Regular measurements](work/reports/target-regular.tsv). The [legacy text assessment](work/reports/legacy-text.md) covers conversion, conflicting private assignments and [regional compatibility editions](work/reports/legacy-text.md#regional-release-targets).
 
