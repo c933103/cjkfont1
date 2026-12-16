@@ -1,0 +1,73 @@
+name: Preserve verified Unicode fonts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/unicode-publication.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-unicode
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'c933103/cjkfont1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/unicode-publication.json
+            /tools/publish_unicode.py
+            /tools/test_publish_unicode.py
+            /work/unicode/coverage.tsv
+            /work/unicode/build.py
+            /CJKFont1/Unicode/
+      - name: Test publication checks
+        run: python3 tools/test_publish_unicode.py
+      - name: Verify the source run, archives and both collections per weight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/publish_unicode.py
+      - name: Commit the installable collections without replacing an existing version
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version .github/unicode-publication.json)
+          dir="CJKFont1/Unicode/$version"
+          git add -- "$dir"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -c core.compression=1 commit -m "Store verified Unicode $version TTCs, notices and checksums"
+            git -c http.postBuffer=1048576000 push origin HEAD:refs/heads/main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Publish the original weight packages as a versioned preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.commit.outputs.version }}
+          TARGET: ${{ steps.commit.outputs.commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION-unicode"
+          if gh release view "$tag" --json isDraft >/dev/null 2>&1; then
+            echo "Existing release $tag left unchanged"
+            python3 tools/publish_unicode.py --check-release
+            exit 0
+          fi
+          gh release create "$tag" packages/*.zip packages/SHA256SUMS \
+            --target "$TARGET" --title "CJKFont1 Unicode $VERSION preview" \
+            --notes-file release-notes.md --prerelease --latest=false
+          python3 tools/publish_unicode.py --check-release
