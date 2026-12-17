@@ -1,6 +1,6 @@
 # Additional Han and Hong Kong masters
 
-The [encoding links](../../mappings/unicode/README.md) are independent of these drawings. Keep each existing ID when changing the shape of a component. Allocate new IDs above g00155855 for independent variants. The collection builder assigns its own glyph IDs.
+The [encoding links](../../mappings/unicode/README.md) are independent of these drawings. Keep each existing ID when changing the shape of a component. Allocate new IDs above g00167705 for independent variants. The collection builder assigns its own glyph IDs.
 
 ## Hong Kong and Macao
 
@@ -23,3 +23,11 @@ The [GlyphWiki dump](https://glyphwiki.org/dump.tar.gz) dated 2026-12-14 UTC has
 To inspect the editable source from this directory, run `xz -dc strokes.tsv.xz > strokes.tsv`. After editing, run `xz -6c strokes.tsv > strokes.tsv.xz` and remove the temporary plain copy. Keep the tab-separated header. [strokes.cjs](strokes.cjs) checks component references and draws the requested IDs with [KAGE](https://github.com/kurgm/kage-engine) in Gothic or Mincho, adjusting the stroke widths for weight and density. It normalizes the winding of filled strokes and writes unhinted quadratic contours with OVERLAP_SIMPLE.
 
 A regional skeleton is a candidate for review. The compiler has no automatic evidence for a historical Kangxi selection. No private mapping follows from a component name.
+
+## Selector drawing sources for 0.112
+
+[variants.tsv.xz](variants.tsv.xz) adds 11,850 unencoded sources and dependencies, g00155856–g00167705, with the same three columns as the original stroke bank. The [separate inventory](../../mappings/unicode/ivs-gaps.tsv) controls which of them have selector mappings. A held candidate can be edited without activating it. Never renumber a form when changing a mapping.
+
+The [GlyphWiki dump](https://glyphwiki.org/dump.tar.gz) dated 2026-12-16 UTC has SHA-256 `1b430fc71766d5481dc9855a212a7799c6a0a4d3114ca8e13489f6297e6bdf42`. Its license is byte-identical to [GlyphWiki-LICENSE.txt](GlyphWiki-LICENSE.txt). The importer retains the 0.111 definition for any existing component name, including u5e73-k, and adds only missing names or revisions. Both banks are checked in. The rolling upstream archive is needed only to repeat the initial import. Keep the existing form ID table when adding later batches.
+
+The same KAGE engine and weight settings draw all four parts. The first two parts convert quadratic paths to CFF. The last two use the quadratic data directly. Explicit variants have protected addresses outside the ordinary language substitution rules.

@@ -8,11 +8,15 @@ The [expanded original regional editions](work/noto-regions/README.md) cover JP,
 
 The [component-fit audit](work/qa/README.md) records per-glyph geometry findings in the released regional editions and the checks applied to future builds.
 
+## Unicode variation-sequence development
+
+The [0.112 source and local test results](work/unicode/README.md) cover 28,283 distinct registered IVS and 1,018 standardized pairs per edition. See the [remaining work and mapping evidence](work/mappings/unicode/README.md#variation-sequences-in-0112). The packages below are the published 0.111 preview.
+
 ## Unicode 0.111 preview
 
 [Sans Regular ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/CJKFont1-Unicode-0.111-Sans-Regular.zip) · [Serif Regular ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/CJKFont1-Unicode-0.111-Serif-Regular.zip) · [All 14 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) · [Individual TTCs in this repository](CJKFont1/Unicode/0.111/)
 
-**Install both TTCs** from the same package and use the [four matching parts in order](CJKFont1/Unicode/0.111/INSTALL.txt). Sans Regular and Bold also include Sans Mono. See the [build and coverage notes](work/unicode/README.md) and [regional specimen](work/unicode/details.png).
+**Install both TTCs** from the same package and use the [four matching parts in order](CJKFont1/Unicode/0.111/INSTALL.txt). Sans Regular and Bold also include Sans Mono. See the [0.111 coverage measurements](CJKFont1/Unicode/0.111/coverage.tsv).
 
 ## Coverage priorities
 

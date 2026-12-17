@@ -64,7 +64,7 @@ def specimen(folder, output):
 
     text(56, 65, "CJKFont1   /   Han coverage", 46, INK, "lm", "-Bold")
     text(
-        1524, 65, "0.111     •     Regular     /     exported outlines", 23, TEAL, "rm"
+        1524, 65, "0.112     •     Regular     /     exported outlines", 23, TEAL, "rm"
     )
     section(162, "01    Hong Kong", "HKSCS amendments and phonetic letters")
     for i, c in enumerate(

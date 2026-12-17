@@ -1,12 +1,12 @@
-# CJKFont1 Unicode 0.111 preview
+# CJKFont1 Unicode 0.112 development build
 
-Every edition now covers **all 102,999 Han scalars** in the [Unicode 18 target](../reports/unicode-targets.md). This includes the unified blocks through Extension J and the compatibility ideographs. The [regional specimen](details.png) shows the exported Regular outlines. Download a [ZIP for each family and weight](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) or get the [individual TTCs from the repository](../../CJKFont1/Unicode/0.111/). The [build workflow](../../.github/workflows/unicode-base.yml) tests changes with read-only access. The [publication workflow](../../CJKFont1/Unicode/README.md#publishing-a-verified-preview) preserves selected builds in Git and on GitHub Releases.
+This build adds **10,883 registered IVS** and **590 standardized sequences** without changing the nominal repertoire. The [previous 0.111 release](../../CJKFont1/Unicode/0.111/) remains available. See the [build workflow](../../.github/workflows/unicode-base.yml) and [publication procedure](../../CJKFont1/Unicode/README.md#publishing-a-verified-preview).
 
 **Install both collections for one family and weight. Use four matching names in order.** For example, install `CJKFont1UnicodeSans-Regular.ttc` and `CJKFont1HanSans-Regular.ttc` and list `CJKFont1 Unicode Sans HK Part 1` through `CJKFont1 Unicode Sans HK Part 4`. Single-family applications can pick unrelated fallback fonts. See [installation](INSTALL.txt) and [per-weight measurements and SHA-256 digests](coverage.tsv).
 
 ## Measured repertoire
 
-The 14 weight builds produce 112 editions across JP, KR, SC, TC, HK, KX and MO. Sans and Serif each have seven weights. Sans Regular and Bold also include Sans Mono. Each edition maps **117,729 of 143,448 target text scalars** plus U+00AD as a layout control. Relative to 0.110 this adds 72,692 text scalars to Sans and Sans Mono and 72,751 to Serif. The remaining 25,719 target scalars are outside the Han group. Draft characters, private profiles and native bitmap designs remain separate.
+The 14 weight builds produce 112 editions across JP, KR, SC, TC, HK, KX and MO. Sans and Serif each have seven weights. Sans Regular and Bold also include Sans Mono. Each edition maps **117,729 of 143,448 target text scalars** plus U+00AD as a layout control. All 102,999 Han scalars in the [Unicode 18 target](../reports/unicode-targets.md) remain covered. The remaining 25,719 target scalars are outside the Han group. Draft characters, private profiles and native bitmap designs remain separate.
 
 | Inventory | Passed in each edition | How coverage is checked |
 | --- | ---: | --- |
@@ -22,12 +22,12 @@ These inventories overlap. The [mapping evidence](../mappings/unicode/README.md)
 
 | Named part | Sans and Sans Mono | Serif | Contents |
 | --- | ---: | ---: | --- |
-| 1 | 30,856 | 30,833 | Non-Han text, IICore, MSCS, variation bases and historical selections |
-| 2 | 14,314 | 14,280 | Further original Han |
+| 1 | 25,255 | 25,232 | Non-Han text, IICore, MSCS, original standardized bases and historical selections |
+| 2 | 19,915 | 19,881 | Further original Han |
 | 3 | 40,583 | 40,634 | Remaining Extension B |
 | 4 | 31,977 | 31,983 | Remaining Han including compatibility characters |
 
-The four parts have disjoint nominal mappings. The largest face has 63,758 glyphs. Parts 1 and 2 share CFF data within each part. Parts 3 and 4 use shared TrueType outlines and language substitutions. Separate collections keep the two outline formats apart for compatibility. Prior growth supplements and the Fit, Neighbour and Join studies remain independent.
+The four parts have disjoint nominal mappings. Each selector stays with its base. Part 2 now owns 5,601 bases that previously lived in Part 1. Update all four parts together. The largest face has 61,914 glyphs, leaving 3,621 slots under the 65,535 limit. Parts 1 and 2 share CFF data within each part. Parts 3 and 4 use shared TrueType outlines and language substitutions. Separate collections keep the two outline formats apart for compatibility. Prior growth supplements and the Fit, Neighbour and Join studies remain independent.
 
 ![Compiled Hong Kong, Macao and Extension B forms](details.png)
 
@@ -40,20 +40,24 @@ The four parts have disjoint nominal mappings. The largest face has 63,758 glyph
 
 ## Variation coverage
 
-Each edition exposes **17,400 distinct registered IVS**. The 2026-08-03 [IVD](https://www.unicode.org/ivd/data/2026-08-03/) contains 29,642 distinct pairs, leaving 12,242. The same 2,466 pairs occur in both of the middle Japanese collections below. Count them once.
+The [2026-08-03 IVD](https://www.unicode.org/ivd/data/2026-08-03/) contains 29,642 distinct pairs. Coverage is **28,283 / 29,642** (95.42%). The counts below are per edition.
 
-| Collection | Explicit pairs | Registered pairs |
-| --- | ---: | ---: |
-| Adobe-Japan1 | 14,684 | 14,684 |
-| Moji_Joho | 2,526 | 11,392 |
-| Hanyo-Denshi | 2,466 | 13,045 |
-| KRName | 36 | 36 |
-| CAAPH | 0 | 198 |
-| MSARG | 154 | 154 |
+| Collection | 0.111 | Added | 0.112 | Registered | Missing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Adobe-Japan1 | 14,684 | 0 | 14,684 | 14,684 | 0 |
+| Moji_Joho | 2,526 | 7,680 | 10,206 | 11,392 | 1,186 |
+| Hanyo-Denshi | 2,466 | 9,291 | 11,757 | 13,045 | 1,288 |
+| KRName | 36 | 0 | 36 | 36 | 0 |
+| CAAPH | 0 | 198 | 198 | 198 | 0 |
+| MSARG | 154 | 0 | 154 | 154 | 0 |
+| **Distinct IVS** | **17,400** | **10,883** | **28,283** | **29,642** | **1,359** |
+| Standardized sequences | 428 | 590 | 1,018 | 1,063 | 45 |
 
-Each edition separately maps **428 of 1,063 standardized variation sequences**. These comprise 412 compatibility-ideograph sequences and 16 punctuation sequences. The original union had 381. Text and emoji presentation pairs remain outside these counts.
+Moji_Joho and Hanyo-Denshi share 9,867 pairs. Of these, 2,466 were already covered, 6,286 were added and 1,115 remain. The remaining IVS comprise those 1,115 plus 71 exclusive to Moji_Joho and 173 exclusive to Hanyo-Denshi. The standardized sequences include all 1,002 named compatibility forms and the original 16 punctuation variants. The 45 gaps concern quotes, digits, mathematical symbols and CJK strokes. Emoji presentation is separate.
 
-[Registry evidence](../mappings/unicode/README.md) distinguishes explicit cross-references, individual chart comparisons and provisional JIS-based matches. Coverage counts measure functioning mappings. They do not certify every proposed shape or regional convention.
+The [deduplicated IVS inventory](../mappings/unicode/ivs-gaps.tsv) and [standardized inventory](../mappings/unicode/svs-gaps.tsv) keep the complete 0.111 gap lists. Filter out rows with `action=add` for the remaining work. The [evidence notes](../mappings/unicode/README.md#variation-sequences-in-0112) explain conflicting sources, same-collection collisions and the [2,435 provisional JIS links](../mappings/unicode/jis-audit.tsv). The 0.112 mappings use explicitly named GlyphWiki stroke sources and the named compatibility scalars. They do not establish that every drawing matches the registrant’s chart. This build makes no new JIS identity assumptions.
+
+![Regular Sans and Serif selector examples in section 04](proof.png)
 
 ## Shapes and regional selection
 
@@ -85,8 +89,10 @@ for path in {Sans,Serif}/OTC/*.ttc; do
 done
 ```
 
-The [verification program](verify.py) reopens both TTCs per build and runs OpenType Sanitizer. It compares preserved outlines, metrics, vertical origins, original Han shaping and mixed-script runs. It shapes all 17,828 explicit pairs horizontally and vertically under ja, ko, zh-Hans, zh-Hant, zh-HK and und. This exercises 23,960,832 sequence cases. Language substitutions in the added parts are checked against each expected regional address.
+The [verification program](verify.py) reopens both TTCs per build and runs OpenType Sanitizer. It compares preserved outlines, metrics, vertical origins, original Han shaping and mixed-script runs. It shapes all 29,301 explicit pairs horizontally and vertically under ja, ko, zh-Hans, zh-Hant, zh-HK and und. This exercises 39,380,544 sequence cases. Language substitutions in the added parts are checked against each expected regional address.
 
-FreeType renders all 1,419,376 supplementary glyph slots across the 14 weight builds at 48 ppem to check for blank output. This counts shared glyphs once per part and weight. The MO comparison measures the Dice coefficient of exported and reference ink masks at 192 ppem with up to two pixels of translation after trimming. The lowest score was 0.97223. This measures fidelity to the reference. It cannot establish historical authenticity, stylistic consistency or small-screen legibility.
+FreeType renders all 1,444,737 supplementary glyph slots across the 14 weight builds at 48 ppem to check for blank output. This counts shared glyphs once per part and weight. The MO comparison measures the Dice coefficient of exported and reference ink masks at 192 ppem with up to two pixels of translation after trimming. The lowest score was 0.97223. This measures fidelity to the reference. It cannot establish historical authenticity, stylistic consistency or small-screen legibility.
+
+The verifier regenerates each newly mapped drawing and checks its serialized CFF charstring or TrueType data along with its advances and origin. For a direct regression test, check out the four 0.111 Regular TTCs and run `python work/unicode/compare_preview.py out`. This compares all nominal and previous selector outlines and metrics in 21 Regular editions across both families, checks that held pairs remain absent and checks for identical sibling outlines involving a new IVS within one collection. It compares exact drawing commands, so small visual differences and mistaken source identifications still require review.
 
 Font and data credits appear in the [notices](../mappings/unicode/NOTICE.txt), [Unicode license](../reports/UNICODE-LICENSE.txt), [additional source directory](../glyphs/extended/) and the [Sans](../../Sans/LICENSE) and [Serif](../../Serif/LICENSE) licenses.

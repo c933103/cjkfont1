@@ -1,4 +1,4 @@
-CJKFont1 Unicode 0.111 preview
+CJKFont1 Unicode 0.112 preview
 
 Install BOTH TTC files for each family and weight. For example, a Sans
 Regular installation uses CJKFont1UnicodeSans-Regular.ttc and
@@ -15,11 +15,12 @@ font fallback list. For example, the Hong Kong Sans list is
 
 Replace Sans with Serif or Sans Mono for those styles. Available defaults
 are JP, KR, SC, TC, HK, KX and MO. Part 1 holds the non-Han text, IICore,
-MSCS and all supported variation sequences. Part 2 retains more of the
-original CJK characters. Part 3 supplies the remaining Extension B forms.
-Part 4 supplies the remaining Unicode 18 Han. Applications that allow only
-one family can silently use unrelated fallback fonts. Variation-selector
-and language support depend on the shaping engine.
+MSCS and historical selections. Part 2 retains more of the original
+CJK characters. Part 3 supplies the remaining Extension B forms.
+Part 4 supplies the remaining Unicode 18 Han. Each variation sequence
+stays with its base. Update all four parts together. Applications that
+allow only one family can silently use unrelated fallback fonts. Support
+for selectors and languages depends on the shaping engine.
 
 This is a development build. The added stroke-based forms still need
 individual review. Macao reference drawings use one Hei master across
@@ -28,4 +29,4 @@ Previous growth supplements can follow these four names. Private profiles,
 Unicode draft additions and bitmap studies remain separate.
 
 Sources, checks and limitations
-https://github.com/c933103/cjkfont1/tree/main/work/unicode
+https://github.com/c933103/cjkfont1/tree/unicode/selector-sources-0112/work/unicode

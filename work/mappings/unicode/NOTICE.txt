@@ -72,3 +72,15 @@ Noto Sans, Noto Sans Mono and Noto Serif phonetic outlines
 Copyright 2022 The Noto Project Authors
 https://github.com/notofonts/latin-greek-cyrillic
 See NotoLatin-LICENSE.txt for the SIL Open Font License 1.1.
+
+Additional sources for Unicode 0.112
+
+GlyphWiki Project, copyright 2009. Additional editable stroke data and
+alias references were extracted from the 2026-12-16 UTC dump at
+https://glyphwiki.org/dump.tar.gz. See GlyphWiki-LICENSE.txt.
+The drawing engine is a build dependency and is not embedded in the fonts.
+The IVS and SVS inventories adapt the above Unicode IVD and Unicode 18
+data. See UNICODE-LICENSE.txt. The separate jis-audit.tsv is derived
+from mj.tsv, retaining the IPA attribution and CC BY-SA 2.1 JP terms
+above. It adds comparisons with GlyphWiki source names. No IPAmj or
+IVD chart outlines were imported. The font software remains under OFL 1.1.

@@ -8,6 +8,8 @@ import csv
 
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.ttLib.tables._g_l_y_f import Glyph
 from fontTools.ttLib import TTFont
 import freetype as ft
 import numpy as np
@@ -16,7 +18,16 @@ from scipy.ndimage import label
 import uharfbuzz as hb
 
 from build import SHARED, collection, pinned, vertical_forms
-from extension import assignments, EXT_B, records, SOURCES
+from extension import (
+    assignments,
+    EXT_B,
+    records,
+    SOURCES,
+    additions,
+    protected_targets,
+    compile_drawings,
+)
+from artwork import WEIGHTS
 from repertoire import (
     EXT_H,
     LANGUAGES,
@@ -270,7 +281,70 @@ def check_regional(out, reg, found):
                 assert all(run) and run != [out.get_nominal_glyph(a)]
 
 
-def check_extra(path, editions, weight, names):
+def verify_slots(path, start, face, slots, bank):
+    """Check actual selector outlines against independently regenerated source IDs."""
+    raster = ft.Face(str(path), index=start)
+    raster.set_pixel_sizes(0, 48)
+    with TTFont(path, fontNumber=start, lazy=True) as tt:
+        cff = "CFF " in tt
+        if cff:
+            strings = tt["CFF "].cff.topDictIndex[0].CharStrings
+            order = tt.getGlyphOrder()
+        else:
+            data = tt.reader["glyf"]
+            offsets = tt["loca"].locations
+        for gid, form in slots.items():
+            assert gid and face.get_glyph_h_advance(gid) == 1000
+            assert face.get_glyph_v_advance(gid) == -1000 and face.get_glyph_v_origin(
+                gid
+            ) == (500, 880)
+            source = bytes(bank[form])
+            if cff:
+                char = strings[order[gid]]
+                private = char.private
+                pen = T2CharStringPen(
+                    (
+                        None
+                        if private.defaultWidthX == 1000
+                        else 1000 - private.nominalWidthX
+                    ),
+                    None,
+                )
+                Glyph(source).draw(pen, None)
+                expected = pen.getCharString(private=private)
+                expected.compile()
+                assert char.bytecode == expected.bytecode, (path, gid, form)
+                raster.load_glyph(gid, ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_RENDER)
+                bm = raster.glyph.bitmap
+                assert (
+                    bm.rows
+                    and bm.width
+                    and any(string_at(bm._FT_Bitmap.buffer, bm.rows * bm.pitch))
+                ), (path, gid, form)
+            else:
+                assert data[offsets[gid] : offsets[gid + 1]] == source, (
+                    path,
+                    gid,
+                    form,
+                )
+
+
+def check_selected(font, found, locale, slots, codes):
+    ordinary = {font.get_nominal_glyph(c) for c in codes}
+    for p, form in additions()[locale].items():
+        if p[0] not in codes:
+            continue
+        gid = found[p]
+        assert gid and gid not in ordinary and slots.setdefault(gid, form) == form, (
+            p,
+            gid,
+            form,
+        )
+    # Every explicit selector belongs to the part containing its base.
+    assert all(c in codes for c, v in found)
+
+
+def check_extra(path, editions, weight, names, bank):
     data = path.read_bytes()
     b = hb.Blob(data)
     assert hb.Face(b).count == 2 * editions
@@ -285,6 +359,10 @@ def check_extra(path, editions, weight, names):
         assert set(codes) <= records().keys()
         parts.append(set(codes))
         order, forms, regions = assignments(codes)
+        targets = protected_targets(codes, order, forms)
+        slots = {}
+        pairs = sorted(targets[0])
+        sequence = [x for p in pairs for x in p]
         sizes.append(len(order))
         expected = [[r[c] for c in codes] for r in regions]
         common = None
@@ -302,7 +380,11 @@ def check_extra(path, editions, weight, names):
             locale = min(i % len(REGIONS), 4)
             index = start + i
             face = hb.Font(hb.Face(b, index))
-            assert face.face.glyph_count == len(order)
+            assert face.face.glyph_count == len(order) <= 65535
+            found = uvs(face)
+            assert found == targets[locale]
+            check_selected(face, found, locale, slots, parts[-1])
+            selected = [found[p] for p in pairs]
             assert sorted(face.face.unicodes) == codes
             assert [face.get_nominal_glyph(c) for c in codes] == expected[locale]
             with TTFont(path, fontNumber=index, lazy=True) as font:
@@ -323,12 +405,18 @@ def check_extra(path, editions, weight, names):
                 assert offsets == common
             for j, lang in enumerate(LANGUAGES):
                 for direction in DIRECTIONS:
+                    assert shape(face, sequence, lang, direction) == selected, (
+                        name,
+                        lang,
+                        direction,
+                    )
                     actual = shape(face, codes, lang, direction)
                     assert actual == expected[locale if lang == "und" else j], (
                         name,
                         lang,
                         direction,
                     )
+        verify_slots(path, start, hb.Font(hb.Face(b, start)), slots, bank)
     return set.union(*parts), [len(p) for p in parts] + sizes, sha256(data).hexdigest()
 
 
@@ -362,18 +450,34 @@ def check(path):
     new_ext = [f.get_nominal_glyph(EXT_H) for f in faces[: len(REGIONS)]]
     assert new_ext[0] != new_ext[2] and len(set(new_ext)) == 2
     historical = kx(family)
-    pairs = sorted(inventory[0])
-    ivs = {p for p in pairs if p[1] >= 0xE0100}
-    assert len(ivs) == 17400 and len(pairs) - len(ivs) == 428
-    assert ivd()["MSARG"] <= ivs
-    assert ivd()["Adobe-Japan1"] | ivd()["KRName"] <= ivs
-    sequence = [x for p in pairs for x in p]
-    punct_indices = [n for n, p in enumerate(pairs) if p[0] in PUNCT]
+    assert inventory[0].keys().isdisjoint(additions()[0])
+    all_pairs = inventory[0].keys() | additions()[0].keys()
+    ivs = {p for p in all_pairs if p[1] >= 0xE0100}
+    assert len(ivs) == 28283 and len(all_pairs) - len(ivs) == 1018
+    expected_counts = {
+        "Adobe-Japan1": 14684,
+        "KRName": 36,
+        "MSARG": 154,
+        "CAAPH": 198,
+        "Moji_Joho": 10206,
+        "Hanyo-Denshi": 11757,
+    }
+    assert {k: len(v & ivs) for k, v in ivd().items()} == expected_counts
+    assert ivs <= set.union(*ivd().values())
+    bank = compile_drawings(
+        sorted({g for m in additions() for g in m.values()}),
+        family,
+        WEIGHTS[family][weight],
+    )
     names = set()
     defaults, mo_pairs = macao()
     mo_codes = set(defaults)
     for part, codes in enumerate(parts):
         start = part * editions
+        slots = {}
+        pairs = sorted(p for p in all_pairs if p[0] in codes)
+        sequence = [x for p in pairs for x in p]
+        punct_indices = [n for n, p in enumerate(pairs) if p[0] in PUNCT]
         known = {}
         shared = None
         han = sorted((codes & target("Han")) - set(forms))
@@ -409,16 +513,23 @@ def check(path):
                 src = historical.get(c) if reg == "KX" else None
                 bind(out.get_nominal_glyph(c), src or old.get_nominal_glyph(c))
             found = uvs(out)
-            if part == 0:
-                assert found.keys() == inventory[j].keys()
-                for p, src in inventory[j].items():
-                    if isinstance(src, int) and (reg != "MO" or p not in mo_pairs):
-                        bind(found[p], src)
-                for p, gid in uvs(old).items():
-                    if reg != "MO" or p not in mo_pairs:
-                        assert known[found[p]] == gid
-                for c in (0x845B, 0x8FBB):
+            assert set(found) == set(pairs)
+            check_selected(out, found, j % 5, slots, codes)
+            selected = [found[p] for p in pairs]
+            for p, src in inventory[j].items():
+                if (
+                    p[0] in codes
+                    and isinstance(src, int)
+                    and (reg != "MO" or p not in mo_pairs)
+                ):
+                    bind(found[p], src)
+            for p, gid in uvs(old).items():
+                if p[0] in codes and (reg != "MO" or p not in mo_pairs):
+                    assert known[found[p]] == gid
+            for c in (0x845B, 0x8FBB):
+                if c in codes:
                     assert found[c, 0xE0102] != found[c, 0xE0103]
+            if part == 0:
                 if reg != "SC":
                     bind(new_ext[i % len(REGIONS)], inventory[j][EXT_H, 0xE0100])
                 for c in forms:
@@ -433,27 +544,23 @@ def check(path):
                     assert out.get_glyph_v_advance(gid) == -1000
                     assert out.get_glyph_v_origin(gid) == (advance // 2, 880)
                 check_regional(out, reg, found)
-                selected = [found[p] for p in pairs]
-            else:
-                assert not found
             for lang in LANGUAGES:
                 for direction in DIRECTIONS:
                     if part == 0:
                         mixed_text(old, out, lang, direction, bind)
-                        actual = shape(out, sequence, lang, direction)
-                        assert len(actual) == len(pairs)
-                        if direction == "ttb":
-                            for n in punct_indices:
-                                src = inventory[j][pairs[n]]
-                                bind(actual[n], vertical.get(src, src))
-                                actual[n] = selected[n]
-                        if actual != selected:
-                            n = next(
-                                k for k, g in enumerate(actual) if g != selected[k]
-                            )
-                            raise AssertionError(
-                                (ps, lang, direction, pairs[n], actual[n], selected[n])
-                            )
+                    actual = shape(out, sequence, lang, direction)
+                    assert len(actual) == len(pairs)
+                    if direction == "ttb":
+                        for n in punct_indices:
+                            src = inventory[j][pairs[n]]
+                            bind(actual[n], vertical.get(src, src))
+                            actual[n] = selected[n]
+                    if actual != selected:
+                        n = next(k for k, g in enumerate(actual) if g != selected[k])
+                        raise AssertionError(
+                            (ps, lang, direction, pairs[n], actual[n], selected[n])
+                        )
+                    if part == 0:
                         sc = lang == "zh-Hans" or (lang == "und" and reg == "SC")
                         assert shape(out, [EXT_H], lang, direction) == [
                             new_ext[2 if sc else 0]
@@ -481,14 +588,16 @@ def check(path):
                             bind(gid, src)
         # Layout, cmap and name tables differ. Outlines and metrics are
         # physically shared by all faces of a part. Compare each once.
+        verify_slots(path, start, faces[start], slots, bank)
         for gid, src in known.items():
             equal_ink(original[0], src, faces[start], gid)
     raster_checks(path, faces[2], family)
     score = compare_macao(path, faces[REGIONS.index("MO")])
     companion = path.with_name(path.name.replace("Unicode", "Han"))
-    extra, counts, digest = check_extra(companion, editions, weight, names)
+    extra, counts, digest = check_extra(companion, editions, weight, names, bank)
     assert combined.isdisjoint(extra)
     combined |= extra
+    assert {c for c, v in all_pairs} <= combined
     assert target("Han") <= combined
     assert len(combined) == 117730
     assert len(EXT_B & combined) == 42720
@@ -503,13 +612,13 @@ def check(path):
         len(combined & target("Han")),
         len(combined - base),
         len(ivs),
-        len(pairs) - len(ivs),
+        len(all_pairs) - len(ivs),
         len(parts[0]),
         len(parts[1]),
         faces[0].face.glyph_count,
         faces[editions].face.glyph_count,
         *counts,
-        editions * len(pairs) * len(LANGUAGES) * 2,
+        editions * len(all_pairs) * len(LANGUAGES) * 2,
         f"{score:.5f}",
         sha256(data).hexdigest(),
         digest,

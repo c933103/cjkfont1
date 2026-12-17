@@ -170,7 +170,13 @@ def resolve(fonts, family):
 def partition(source, pairs, family):
     core = expand((MAP / "iicore.txt").read_text())
     assert len(core) == 9810 and core <= source
-    owners = ({c for c, _ in pairs} | set(macao()[0])) & source
+    # Reserve Part 1 for the original standardized bases and regional
+    # anchors. Other IVS follow their base into Parts 2–4.
+    owners = (
+        {c for c, v in pairs if v < 0xE0100}
+        | set(macao()[0])
+        | {c for c, v in macao()[1]}
+    ) & source
     # Keep every unmodified non-Han run, including Hangul, in one part.
     main = (source - target("Han")) | core | owners | set(kx(family))
     # Keep the named compatibility characters with their canonical bases.

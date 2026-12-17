@@ -16,7 +16,7 @@ RULE = "#C2D3D4"
 
 
 def specimen(folder, dest):
-    sheet = Image.new("RGB", (1460, 1380), "#FFFEFA")
+    sheet = Image.new("RGB", (1460, 1740), "#FFFEFA")
     d = ImageDraw.Draw(sheet)
 
     @cache
@@ -33,21 +33,26 @@ def specimen(folder, dest):
         text(1405, y, note, 19, NOTE, "", "rm")
 
     @cache
-    def face(family, part=1):
-        path = folder / f"CJKFont1Unicode{family}-Regular.ttc"
-        index = 2 if part == 1 else 16 if family == "Sans" else 9
-        return hb.Font(hb.Face(path.read_bytes(), index)), ft.Face(
-            str(path), index=index
-        )
+    def collection(family, bank):
+        path = folder / f"CJKFont1{bank}{family}-Regular.ttc"
+        blob = hb.Blob(path.read_bytes())
+        return path, blob, hb.Face(blob).count // 2
+
+    @cache
+    def face(family, part):
+        path, blob, count = collection(family, "Unicode" if part < 2 else "Han")
+        index = 2 + count * (part % 2)
+        return hb.Font(hb.Face(blob, index)), ft.Face(str(path), index=index)
 
     def glyph(x, y, seq, px=82, family="Sans", language="zh-Hans", color=INK):
-        f, renderer = face(family)
         if isinstance(seq, int):
             seq = [seq]
-        if not f.get_nominal_glyph(seq[0]):
-            f, renderer = face(family, 2)
+        for part in range(4):
+            f, renderer = face(family, part)
+            if f.get_nominal_glyph(seq[0]):
+                break
         (gid,) = shape(f, list(seq), language, "ltr")
-        if not gid:
+        if not gid or (len(seq) == 2 and gid != f.get_variation_glyph(*seq)):
             raise ValueError(seq)
         renderer.set_pixel_sizes(0, px)
         renderer.load_glyph(gid, ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_RENDER)
@@ -58,7 +63,7 @@ def specimen(folder, dest):
         sheet.paste(color, (left, top, left + b.width, top + b.rows), mask)
 
     text(54, 61, "CJKFont1   /   Unicode", 44, INK, "-Bold")
-    text(1405, 57, "0.111     •     Regular     /     SC face", 23, TEAL, "", "rm")
+    text(1405, 57, "0.112     •     Regular     /     SC face", 23, TEAL, "", "rm")
     title(
         152,
         "01",
@@ -119,12 +124,34 @@ def specimen(folder, dest):
         glyph(x, 1124, c, 72)
         glyph(x, 1205, c, 72, "Serif", color=TEAL)
         text(x, 1271, f"{c:X}", 18, NOTE, "Mono", "mm")
-    d.line((54, 1310, 1406, 1310), RULE, 2)
-    text(54, 1344, "CJKFont1 Unicode Sans", 20, INK, "-Bold")
-    text(373, 1344, "CJKFont1 Unicode Serif", 20, TEAL, "-Bold")
+    title(1341, "04", "New registered pairs", "Hanyo-Denshi, Moji_Joho and CAAPH")
+    for i, (c, v) in enumerate(
+        [
+            (0x3402, 3),
+            (0x3402, 4),
+            (0x3404, 0),
+            (0x3404, 1),
+            (0x3404, 2),
+            (0x4E2D, 3),
+            (0x4E2D, 4),
+            (0x20000, 0),
+            (0x20000, 1),
+            (0x20000, 2),
+        ]
+    ):
+        x = 120 + 135 * i
+        seq = [c, 0xE0100 + v]
+        glyph(x, 1434, seq, 96)
+        glyph(x, 1542, seq, 92, "Serif", color=TEAL)
+        text(x, 1620, f"{c:X} {seq[1]:X}", 17, NOTE, "Mono", "mm")
+        if i in (1, 4, 6):
+            d.line((x + 68, 1384, x + 68, 1635), RULE, 1)
+    d.line((54, 1660, 1406, 1660), RULE, 2)
+    text(54, 1694, "CJKFont1 Unicode Sans", 20, INK, "-Bold")
+    text(373, 1694, "CJKFont1 Unicode Serif", 20, TEAL, "-Bold")
     text(
         1405,
-        1344,
+        1694,
         "HarfBuzz   /   FreeType     •     U+ values in hexadecimal",
         18,
         NOTE,

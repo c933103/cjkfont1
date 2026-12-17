@@ -1,4 +1,4 @@
-"""Build two shared TrueType outline banks for the remaining Unicode 18 Han."""
+"""Resolve new selector sources and build shared TrueType banks for additional Han."""
 
 from copy import copy, deepcopy
 import csv
@@ -13,7 +13,7 @@ from fontTools.otlLib.builder import buildLookup, buildSingleSubstSubtable
 from fontTools.ttLib import TTCollection
 from fontTools.ttLib.tables.DefaultTable import DefaultTable
 
-from repertoire import MAP, WORK, REGIONS, target
+from repertoire import MAP, WORK, REGIONS, target, rows, ivd, link
 
 SOURCES = WORK / "glyphs/extended"
 EXT_B = set(range(0x20000, 0x2A6E0))
@@ -30,6 +30,68 @@ def records():
             + (row["default"],)
             for row in csv.DictReader(source, delimiter="\t")
         }
+
+
+@cache
+def additions():
+    """Explicit selector targets for JP/KR/SC/TC/HK. KX and MO inherit HK."""
+    result = [{} for _ in range(5)]
+    for r in rows(MAP / "ivs-gaps.tsv"):
+        p = int(r["base"], 16), int(r["selector"], 16)
+        if r["action"] != "add":
+            continue
+        assert (
+            p in ivd()["Moji_Joho"] or p in ivd()["Hanyo-Denshi"] or p in ivd()["CAAPH"]
+        )
+        for dest in result:
+            link(dest, p, r["form"])
+    # The compatibility characters for the remaining SVS have editable
+    # drawings in the Han bank. Select the same regional source used by
+    # the named scalar and give the selector an independent address.
+    compat = {
+        (int(r["base"], 16), int(r["selector"], 16)): int(r["scalar"], 16)
+        for r in rows(MAP / "compat.tsv")
+    }
+    for r in rows(MAP / "svs-gaps.tsv"):
+        if r["action"] != "add":
+            continue
+        p = int(r["base"], 16), int(r["selector"], 16)
+        cp = int(r["scalar"], 16)
+        assert compat[p] == cp
+        for locale, dest in enumerate(result):
+            link(dest, p, records()[cp][locale])
+    return result
+
+
+def for_codes(codes):
+    return [
+        {p: g for p, g in inventory.items() if p[0] in codes}
+        for inventory in additions()
+    ]
+
+
+def core_pairs(inventories, codes):
+    extra = for_codes(codes)
+    resolved = []
+    for i, inventory in enumerate(inventories):
+        selected = {p: g for p, g in inventory.items() if p[0] in codes}
+        assert selected.keys().isdisjoint(extra[i % 5])
+        resolved.append(selected | extra[i % 5])
+    return resolved
+
+
+def protected_targets(codes, order, forms):
+    # GSUB only knows the ordinary glyph addresses assigned above.
+    # Reuse a protected address between selectors for the same drawing.
+    links = for_codes(codes)
+    slots = {}
+    for key in sorted({key for mapping in links for key in mapping.values()}):
+        slots[key] = len(order)
+        forms.append(key)
+        order.append(f"h{len(order)}")
+    if len(order) > 65535:
+        raise ValueError("TrueType part capacity exceeded")
+    return [{p: slots[key] for p, key in mapping.items()} for mapping in links]
 
 
 def assignments(codes):
@@ -52,6 +114,8 @@ def assignments(codes):
 
 def compile_drawings(ids, family, weight):
     data = lzma.decompress((SOURCES / "strokes.tsv.xz").read_bytes())
+    more = lzma.decompress((SOURCES / "variants.tsv.xz").read_bytes())
+    data += more.split(b"\n", 1)[1]
     result = subprocess.run(
         ["node", str(SOURCES / "strokes.cjs"), family, str(weight)],
         input=(" ".join(ids) + "\n").encode() + data,
@@ -168,12 +232,16 @@ def localized(font, order, by_region):
 def extend(dest, family, weight, axis, present, name_face):
     missing = target("Han") - present
     assert len(missing) in (72560, 72617) and missing <= records().keys()
-    ids = sorted({form for c in missing for form in records()[c]})
+    ids = sorted(
+        {form for c in missing for form in records()[c]}
+        | {g for mapping in for_codes(missing) for g in mapping.values()}
+    )
     glyphs = compile_drawings(ids, family, axis)
     editions = len(dest.fonts) // 2
     extra = TTCollection()
     for part, codes in enumerate([missing & EXT_B, missing - EXT_B], 3):
         order, forms, regions = assignments(codes)
+        selected = protected_targets(codes, order, forms)
         print(f"{family} {weight} part {part}: {len(order)} glyphs", flush=True)
         base = outline_tables(order, forms, glyphs, dest.fonts[0])
         localized(base, order, regions)
@@ -192,7 +260,11 @@ def extend(dest, family, weight, axis, present, name_face):
             if locale not in encoded:
                 builder = FontBuilder(font=face)
                 builder.setupCharacterMap(
-                    {c: order[g] for c, g in regions[locale].items()}
+                    {c: order[g] for c, g in regions[locale].items()},
+                    uvs=[
+                        (c, v, order[g])
+                        for (c, v), g in sorted(selected[locale].items())
+                    ],
                 )
                 metrics = face["OS/2"] = deepcopy(source["OS/2"])
                 metrics.xAvgCharWidth = 1000
