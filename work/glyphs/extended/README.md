@@ -1,6 +1,6 @@
 # Additional Han and Hong Kong masters
 
-The [encoding links](../../mappings/unicode/README.md) are independent of these drawings. Keep each existing ID when changing the shape of a component. Allocate new IDs above g00167705 for independent variants. The collection builder assigns its own glyph IDs.
+The [encoding links](../../mappings/unicode/README.md) are independent of these drawings. Keep each existing ID when changing the shape of a component. Allocate new IDs above g00171051 for independent variants. The collection builder assigns its own glyph IDs.
 
 ## Hong Kong and Macao
 
@@ -31,3 +31,11 @@ A regional skeleton is a candidate for review. The compiler has no automatic evi
 The [GlyphWiki dump](https://glyphwiki.org/dump.tar.gz) dated 2026-12-16 UTC has SHA-256 `1b430fc71766d5481dc9855a212a7799c6a0a4d3114ca8e13489f6297e6bdf42`. Its license is byte-identical to [GlyphWiki-LICENSE.txt](GlyphWiki-LICENSE.txt). The importer retains the 0.111 definition for any existing component name, including u5e73-k, and adds only missing names or revisions. Both banks are checked in. The rolling upstream archive is needed only to repeat the initial import. Keep the existing form ID table when adding later batches.
 
 The same KAGE engine and weight settings draw all four parts. The first two parts convert quadratic paths to CFF. The last two use the quadratic data directly. Explicit variants have protected addresses outside the ordinary language substitution rules.
+
+## Chart review sources in 0.113
+
+[review.tsv](review.tsv) extends the two compressed banks by 3,330 entries, g00167706 through g00171035. It includes alternatives for comparison, unencoded components and versioned dependencies. The importer preserved all earlier definitions. The GlyphWiki dump from 2026-12-17 UTC has SHA-256 `ab8b623cebaac18cbb172028349e4621338181d2eb560714f154be4285f33ffb`. The optional [review tool](../../unicode/chart_review.py) checks those rows against the archive and its [license](GlyphWiki-LICENSE.txt).
+
+[adjustments.tsv](adjustments.tsv) holds editable changes to the strokes, including separate addresses for drawings that the official chart repeats. [selector_art.py](selector_art.py) supplies the mathematical designs, quotes and zero variants. For Sans, it also replaces one detached stroke of a Noto donor whose two CID outlines are identical. All conversion and drawing happens at the selected weight. The [mapping directory](../../mappings/unicode/README.md#chart-review-in-0113) assigns these sources to sequences.
+
+The reference charts, IPAmj Mincho and image-comparison dependencies are only used during review. No glyphs were copied from them. The normal compiler uses the pinned source files in this repository.

@@ -16,6 +16,7 @@ import uharfbuzz as hb
 
 from extension import compile_drawings, core_pairs, for_codes
 from repertoire import (
+    symbols,
     rows,
     EXT_H,
     PUNCT,
@@ -32,6 +33,7 @@ from repertoire import (
 sys.path[:0] = [str(WORK / "glyphs/parametric"), str(WORK / "noto-regions")]
 sys.path.insert(0, str(WORK / "glyphs/extended"))
 from reference import references
+from selector_art import symbol_art, hooked_top
 from draw import artwork
 from sans import shapes
 from artwork import WEIGHTS, collection
@@ -40,7 +42,7 @@ sys.path.insert(0, str(WORK / "formats"))
 from multipart import names
 
 STAMP = 3880137600
-VERSION = "0.112"
+VERSION = "0.113"
 SHARED = ("CFF ", "hmtx", "vmtx", "VORG", "hhea", "vhea", "maxp")
 
 
@@ -98,7 +100,7 @@ class StrokeDrawing:
         Glyph(bytes(self.data)).draw(pen, None)
 
 
-def append_glyphs(font, remap, protected, drawings, special, widths, first):
+def append_glyphs(font, remap, protected, drawings, special, widths, heights, first):
     """Keep subroutine calls, hint bytes and FD selection for every clone."""
     order = list(font.getGlyphOrder())
     top = font["CFF "].cff.topDictIndex[0]
@@ -156,7 +158,9 @@ def append_glyphs(font, remap, protected, drawings, special, widths, first):
         string = pen.getCharString(
             private=private, globalSubrs=font["CFF "].cff.GlobalSubrs
         )
-        selected[key] = append(fd, string, (advance, x), (1000, 880 - top_y), 880)
+        selected[key] = append(
+            fd, string, (advance, x), (heights.get(key, 1000), 880 - top_y), 880
+        )
     top.charset = order
     top.CIDCount = max(int(n[3:]) for n in order[1:]) + 1
     font.setGlyphOrder(order)
@@ -277,6 +281,7 @@ def make_core(path, out):
         drawings = artwork(sc, jp, family, WEIGHTS[family][weight])
         if family == "Sans":
             drawings.update(shapes(WEIGHTS[family][weight], pinned))
+            drawings["hooked-top"] = hooked_top(fonts[0])
         with TTFont(path, fontNumber=4, lazy=True) as hk:
             additions, widths = references(
                 family, WEIGHTS[family][weight], len(fonts) == 10, hk
@@ -285,8 +290,22 @@ def make_core(path, out):
         assert {g for g in drawings if not g.endswith(".mono")} == set(
             forms.values()
         ) | set(macao()[0].values()) | {
-            g for g in inventories[0].values() if isinstance(g, str)
+            g
+            for g in inventories[0].values()
+            if isinstance(g, str) and g not in {r["form"] for r in symbols().values()}
         }
+    symbols_art, advances, heights = symbol_art(fonts, WEIGHTS[family][weight])
+    shapes_used = {
+        r[k]
+        for r in symbols().values()
+        for k in ("form", "vertical", "mono")
+        if r[k] != "-"
+        and not r[k].startswith("g0")
+        and (k != "mono" or len(fonts) == 10)
+    }
+    assert symbols_art.keys() == shapes_used and drawings.keys().isdisjoint(shapes_used)
+    widths.update(advances)
+    drawings.update(symbols_art)
     bank_ids = sorted(
         {key for m in for_codes(source | set(forms)) for key in m.values()}
     )
@@ -335,6 +354,7 @@ def make_core(path, out):
                         outlines,
                         special,
                         widths,
+                        heights,
                         first,
                     )
                     order = f.getGlyphOrder()
@@ -374,7 +394,12 @@ def make_core(path, out):
                         reg == "SC",
                         utc,
                         selected[forms[EXT_H]],
-                        {selected[a]: selected[b] for a, b in vertical.items()},
+                        {selected[a]: selected[b] for a, b in vertical.items()}
+                        | {
+                            selected[r["form"]]: selected[r["vertical"]]
+                            for r in symbols().values()
+                            if r["vertical"] != "-"
+                        },
                     )
                 cmap(f, nominal, pairs)
                 f["OS/2"].recalcUnicodeRanges(f)

@@ -84,3 +84,17 @@ data. See UNICODE-LICENSE.txt. The separate jis-audit.tsv is derived
 from mj.tsv, retaining the IPA attribution and CC BY-SA 2.1 JP terms
 above. It adds comparisons with GlyphWiki source names. No IPAmj or
 IVD chart outlines were imported. The font software remains under OFL 1.1.
+
+Additional sources for Unicode 0.113
+
+The review bank contains additional editable stroke data from the
+2026-12-17 UTC GlyphWiki Project dump and local edits of the same
+data. See GlyphWiki-LICENSE.txt. The new symbol masters are original
+CJKFont1 work or adaptations of the included OFL Noto CJK sources.
+The compiler, the IVD charts and the IPAmj Mincho comparison font
+are not embedded in these fonts. The 2026-08-03 IVD and Unicode 18
+provide identifiers and design references under UNICODE-LICENSE.txt.
+The MJ data in the review tables and generated review index adapt
+the IPA data credited above under CC BY-SA 2.1 JP. The review adds
+source IDs, measurements and decisions. Numeric image comparisons
+describe CJKFont1's own evaluation, without registrant endorsement.

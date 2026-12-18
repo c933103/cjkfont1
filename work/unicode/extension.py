@@ -13,7 +13,7 @@ from fontTools.otlLib.builder import buildLookup, buildSingleSubstSubtable
 from fontTools.ttLib import TTCollection
 from fontTools.ttLib.tables.DefaultTable import DefaultTable
 
-from repertoire import MAP, WORK, REGIONS, target, rows, ivd, link
+from repertoire import corrections, symbols, MAP, WORK, REGIONS, target, rows, ivd, link
 
 SOURCES = WORK / "glyphs/extended"
 EXT_B = set(range(0x20000, 0x2A6E0))
@@ -45,6 +45,19 @@ def additions():
         )
         for dest in result:
             link(dest, p, r["form"])
+    for p, form in corrections().items():
+        if isinstance(form, str):
+            for dest in result:
+                link(dest, p, form)
+    for r in rows(MAP / "review.tsv"):
+        p = int(r["base"], 16), int(r["selector"], 16)
+        assert p in ivd()["Moji_Joho"] or p in ivd()["Hanyo-Denshi"]
+        for dest in result:
+            link(dest, p, r["form"])
+    for p, r in symbols().items():
+        if r["form"].startswith("g0"):
+            for dest in result:
+                link(dest, p, r["form"])
     # The compatibility characters for the remaining SVS have editable
     # drawings in the Han bank. Select the same regional source used by
     # the named scalar and give the selector an independent address.
@@ -116,6 +129,8 @@ def compile_drawings(ids, family, weight):
     data = lzma.decompress((SOURCES / "strokes.tsv.xz").read_bytes())
     more = lzma.decompress((SOURCES / "variants.tsv.xz").read_bytes())
     data += more.split(b"\n", 1)[1]
+    data += (SOURCES / "review.tsv").read_bytes().split(b"\n", 1)[1]
+    data += (SOURCES / "adjustments.tsv").read_bytes().split(b"\n", 1)[1]
     result = subprocess.run(
         ["node", str(SOURCES / "strokes.cjs"), family, str(weight)],
         input=(" ".join(ids) + "\n").encode() + data,

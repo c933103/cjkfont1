@@ -67,3 +67,50 @@ python work/unicode/sources.py
 ```
 
 See [credits and data terms](NOTICE.txt). The adapted JIS comparison retains CC BY-SA 2.1 JP. The IVD and standardized sequence records follow the Unicode license. The drawing sources follow the GlyphWiki data license. The derived fonts use OFL 1.1.
+
+## Chart review in 0.113
+
+The [0.111 inventories](ivs-gaps.tsv) and [0.112 JIS comparison](jis-audit.tsv) remain reproducible snapshots. The following tables record the next decision for each of the 1,359 IVS gaps, 45 [standardized gaps](svs-gaps.tsv) and 2,435 existing JIS links. No row relies on the selector number alone. Each key includes the base scalar.
+
+| File | Rows | Purpose |
+| --- | ---: | --- |
+| [review.tsv](review.tsv) | 1,359 | Added registered pairs with MJ and HD IDs, unencoded form and decision |
+| [symbols.tsv](symbols.tsv) | 45 | Standardized forms, including separate vertical and fixed-width choices |
+| [jis-chart.tsv](jis-chart.tsv) | 2,435 | Original AJ selector, pages, measured comparisons, review status and new donor |
+| [chart-scores.tsv](chart-scores.tsv) | 5,177 | Direct GlyphWiki candidates and competing Japanese index drawings |
+| [regular-chart.tsv](regular-chart.tsv) | 3,794 | Final exported Regular drawings against each applicable Japanese chart |
+
+### Interpreting the evidence
+
+The audit uses the actual [2026-08-03 IVD charts](https://www.unicode.org/ivd/data/2026-08-03/), including glyph images, rather than just the character list. It checks the hash, base, selector, collection, identifier and total membership of each PDF against the registry. It reads the original 128 × 128 images in page drawing order and composites transparency on white. The chart pages in the tables are one-based. Of the 2,435 JIS links, 2,376 also have a Hanyo-Denshi entry.
+
+Each image is trimmed at ink level 60, scaled to a 96 × 96 square and smoothed at sigma 1.8. The measurements use normalized cross-correlation of ink with up to three pixels of translation per axis. The score fields give `target / margin / rival selector` in units of 0.0001. The margin is the target score minus the best other selector score for the same base in the same collection. A dash means no rival exists. A negative margin is a review signal. Font weight, spacing and the relative size of components can outweigh one short stroke. Scores are neither probabilities nor proof of outline identity.
+
+The JIS audit compares the original Adobe chart and actual Sans and Serif Regular donors to MJ and, where registered, HD. It also scores MJ against the other AJ selectors. The original donors are measured before correction. [regular-chart.tsv](regular-chart.tsv) reports the result after correction. The charts establish the design references. The audit and classifications below are project judgments.
+
+| JIS status | Count | Meaning |
+| --- | ---: | --- |
+| corrected-MJ | 5 | Replaced the provisional donor following visual comparison |
+| visual-retain | 4 | Retained after checking the decisive component by eye |
+| corroborated | 1,010 | Shared GlyphWiki root, all MJ target scores at least 0.76 and all available margins at least 0.003, including HD and reverse AJ checks |
+| provisional | 1,416 | Measured, still uncertain and retained pending further design review |
+
+- U+59FF, U+6B21, U+8AEE and U+8CC7 with E0103 show a turned lower stroke on the left of the 次 component in MJ, while HD uses a rising stroke. The two registrations share one pair. The original MJ-derived link now favors MJ across editions. The reviewed AJ donor is E0102 in place of E0100. The Sans source collapses those two drawings for U+59FF, so the Sans MJ selector alone uses the independent `hooked-top` edit. Other Sans donors express the distinction by a steeper stroke. Serif uses the turned terminal. Both original AJ selectors remain unchanged.
+- U+92CC E0101 uses a continuous start to the long sweep from `u92cc-jn`. The separate forked start belongs to E0103. U+4543 E0101 retains the connected grass top, U+5207 E0101 the turned left foot, U+6E23 E0103 the lower box on the baseline and U+8846 E0102 the central descending vertical with a long diagonal above it.
+- For the 1,337 index conflicts, prefer the explicitly named pair unless both styles and registrations taken together favor an indexed alternative. The automated alternative needs a mean score increase above 0.009, a better positive mean sibling margin and improvement in the two-style average for each chart. An existing sibling form cannot be reused. The [review code](../../unicode/chart_review.py) lists individual visual decisions separately. The 546 entries marked `pair-provisional` or `index-provisional` have a margin below 0.002 in at least one comparison. They have named sources and explicit mappings but need closer inspection.
+- U+43D9, U+43E2, U+2314D and U+28119 have pixel-identical E0100 and E0101 images in the MJ chart. [IPAmj Mincho 006.01](https://moji.or.jp/mojikiban/font/) also returns identical outline commands for three. For U+43E2 the point sets agree with reordered contours. Both addresses remain separately selectable with the same ink. U+269E0 differs by only eight low-contrast pixels. The high-resolution source has one changed control point, so the local edit is confined to the top tip. Other edits distinguish the left heart dot of U+440B, the cross of U+2628B, the rising foot of U+5207, the interior of U+91A7 and the upper horizontal strokes of U+9415.
+- The 17 stroke variants use the named GlyphWiki sources. The 14 math designs and two slashed digits are drawn from local recipes and the original weight-specific zero. The 12 quote choices use proportional, fullwidth and Sibe forms. Horizontal and vertical behavior follows the design references in [Unicode 18](https://www.unicode.org/Public/18.0.0/charts/PDF/) and [L2/25-028](https://www.unicode.org/L2/L2025/25028-vs3-sibe-quotation-marks.pdf). Vertical writing in an application still depends on its support for vertical substitution and text orientation.
+
+### Repeat the chart comparison
+
+The font build is offline. Only this optional audit needs the PDF inputs. Put `IVD_Sequences.txt` in the cache as `ivd` and save the three chart PDFs as `Adobe-Japan1.pdf`, `Moji_Joho.pdf` and `Hanyo-Denshi.pdf`. The [review tool](../../unicode/chart_review.py) pins the SHA-256 digests and checks every registration. The audit additionally uses PyMuPDF 1.26.6 and OpenCV 4.12.0.88 with the build's NumPy. The IPAmj font served only for inspecting a few near-duplicates. The SHA-256 of the reference TTF was `a3e84f495f3c388db7a1473bf1985c1c076d0c814100f10a027ca6853eb1e8cb`. No chart or IPAmj outline is distributed here.
+
+```sh
+python -m pip install PyMuPDF==1.26.6
+python -m pip install --no-deps opencv-python-headless==4.12.0.88
+python work/unicode/chart_review.py cache audit --extract
+python work/unicode/chart_review.py cache audit --fonts out
+python work/unicode/review_page.py out review.html
+```
+
+Use `--dump cache/dump.tar.gz` to verify the added GlyphWiki bank against the pinned archive, or `--sheets` with `--fonts` to produce private reference sheets. The local review page shows only CJKFont1 rasterizations and links to original chart pages. It uses the checked-in table of Regular measurements.

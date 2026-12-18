@@ -1,4 +1,4 @@
-CJKFont1 Unicode 0.112 preview
+CJKFont1 Unicode 0.113 preview
 
 Install BOTH TTC files for each family and weight. For example, a Sans
 Regular installation uses CJKFont1UnicodeSans-Regular.ttc and

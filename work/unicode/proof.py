@@ -63,7 +63,7 @@ def specimen(folder, dest):
         sheet.paste(color, (left, top, left + b.width, top + b.rows), mask)
 
     text(54, 61, "CJKFont1   /   Unicode", 44, INK, "-Bold")
-    text(1405, 57, "0.112     •     Regular     /     SC face", 23, TEAL, "", "rm")
+    text(1405, 57, "0.113     •     Regular     /     SC face", 23, TEAL, "", "rm")
     title(
         152,
         "01",

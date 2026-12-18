@@ -6,7 +6,18 @@ from hashlib import sha256
 from fontTools.ttLib import TTFont
 
 from extension import SOURCES, additions
-from repertoire import MAP, REGIONS, WORK, expand, ivd, rows, target
+from repertoire import sans_overrides
+from repertoire import (
+    symbols,
+    corrections,
+    MAP,
+    REGIONS,
+    WORK,
+    expand,
+    ivd,
+    rows,
+    target,
+)
 
 
 def macao_sources():
@@ -74,6 +85,12 @@ def check_variants():
         for r in bank:
             assert r["source"] not in ids
             ids[r["source"]] = r["form"]
+    for name, lo, hi in [("review", 167706, 171035), ("adjustments", 171036, 171051)]:
+        bank = list(rows(SOURCES / (name + ".tsv")))
+        assert len(bank) == hi - lo + 1
+        for i, r in enumerate(bank, lo):
+            assert r["source"] not in ids and r["form"] == f"g{i:08d}"
+            ids[r["source"]] = r["form"]
     # The full component closure is checked by strokes.cjs when rendering.
     previous = set.union(*(ivd()[name] for name in ("Adobe-Japan1", "KRName", "MSARG")))
     provisional = set()
@@ -90,6 +107,66 @@ def check_variants():
     pending = set.union(*ivd().values()) - previous
     assert len(pending) == 12242
     served = set()
+    reviewed = {
+        (int(r["base"], 16), int(r["selector"], 16)): r
+        for r in rows(MAP / "review.tsv")
+    }
+    audit = list(rows(MAP / "jis-chart.tsv"))
+    assert len(audit) == 2435 and len(reviewed) == 1359 and len(corrections()) == 5
+    assert provisional == {(int(r["base"], 16), int(r["selector"], 16)) for r in audit}
+    assert all(
+        r["MJ_page"].isdigit()
+        and r["AJ_page"].isdigit()
+        and (r["status"] == "corrected-MJ") == (r["donor"] != r["chosen"])
+        for r in audit
+    )
+    assert all(
+        (int(r["base"], 16), int(r["chosen"], 16)) in ivd()["Adobe-Japan1"]
+        for r in audit
+        if not r["chosen"].startswith("g0")
+    )
+
+    def read_keys(name):
+        items = list(rows(MAP / name))
+        keys = {(int(r["base"], 16), int(r["selector"], 16)): r for r in items}
+        assert len(keys) == len(items), name
+        return keys
+
+    before = read_keys("jis-audit.tsv")
+    assert len(read_keys("symbols.tsv")) == 45
+    assert len(read_keys("review.tsv")) == 1359
+    measured = read_keys("regular-chart.tsv")
+    assert measured.keys() == provisional | reviewed.keys()
+    for p, r in measured.items():
+        for name, tag in [("Moji_Joho", "MJ"), ("Hanyo-Denshi", "HD")]:
+            covered = p in ivd()[name]
+            assert r[tag + "_page"].isdigit() == covered
+            for family in ("Sans", "Serif"):
+                score = r[family + "_" + tag].split("/")[0]
+                assert (
+                    (score.isdigit() and 0 < int(score) <= 10000)
+                    if covered
+                    else score == "-"
+                )
+    for p, r in read_keys("jis-chart.tsv").items():
+        assert r["donor"] == before[p]["donor"] and r["MJ"] == before[p]["MJ"]
+        assert (r["MJ_page"], r["HD_page"]) == (
+            measured[p]["MJ_page"],
+            measured[p]["HD_page"],
+        )
+    candidates = list(rows(MAP / "chart-scores.tsv"))
+    assert len(candidates) == 5177
+    assert {
+        (int(r["base"], 16), int(r["selector"], 16))
+        for r in candidates
+        if r["candidate"] == "pair"
+    } == measured.keys()
+    assert all(ids[r["root"]] == r["form"] for r in candidates)
+    assert sans_overrides() == {(0x59FF, 0xE0103): "hooked-top"}
+    assert corrections()[(0x92CC, 0xE0101)] == ids["u92cc-jn"]
+    assert all(
+        corrections()[c, 0xE0103] == 0xE0102 for c in [0x6B21, 0x59FF, 0x8AEE, 0x8CC7]
+    )
     for r in rows(MAP / "ivs-gaps.tsv"):
         p = int(r["base"], 16), int(r["selector"], 16)
         pending.remove(p)
@@ -112,13 +189,28 @@ def check_variants():
             served.add(p)
         else:
             assert r["action"] in {"review-index", "review-JIS", "distinct-drawing"}
-            assert all(p not in m for m in additions())
+            entry = reviewed[p]
+            assert (entry["MJ"], entry["HD"]) == (r["MJ"], r["HD"])
+            assert all(
+                m[p] == entry["form"] == ids[entry["source"]] for m in additions()
+            )
     assert not pending and len(served) == 10883
     svs = list(rows(MAP / "svs-gaps.tsv"))
     keys = {(int(r["base"], 16), int(r["selector"], 16)) for r in svs}
     assert len(svs) == len(keys) == 635
+    assert len(symbols()) == 45 and symbols().keys() == {
+        (int(r["base"], 16), int(r["selector"], 16))
+        for r in svs
+        if r["action"] == "design-review"
+    }
     for m in additions():
-        assert m.keys() - served <= keys and len(m) == 11473
+        assert (
+            m.keys() - served - reviewed.keys() - {(0x92CC, 0xE0101)} <= keys
+            and len(m) == 12850
+        )
+        for p, r in symbols().items():
+            if r["form"].startswith("g0"):
+                assert m[p] == ids["u%x-u%x" % p]
     print("12,242 distinct IVS gaps and 635 SVS gaps checked against offline evidence")
 
 

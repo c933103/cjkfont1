@@ -17,7 +17,7 @@ import ots
 from scipy.ndimage import label
 import uharfbuzz as hb
 
-from build import SHARED, collection, pinned, vertical_forms
+from build import hooked_top, symbol_art, SHARED, collection, pinned, vertical_forms
 from extension import (
     assignments,
     EXT_B,
@@ -29,6 +29,7 @@ from extension import (
 )
 from artwork import WEIGHTS
 from repertoire import (
+    symbols,
     EXT_H,
     LANGUAGES,
     MAP,
@@ -57,6 +58,42 @@ def shape(font, text, lang, direction, script="hani"):
     buf.script, buf.language, buf.direction = script, lang, direction
     hb.shape(font, buf)
     return [g.codepoint for g in buf.glyph_infos]
+
+
+def symbol_scripts(font):
+    """Check script selection and ignored selectors on the actual exported face."""
+
+    def clean(sequence, lang, direction):
+        b = hb.Buffer()
+        b.add_codepoints(sequence)
+        b.script, b.language, b.direction = "hani", lang, direction
+        b.flags = hb.BufferFlags.REMOVE_DEFAULT_IGNORABLES
+        hb.shape(font, b)
+        return [i.codepoint for i in b.glyph_infos]
+
+    for p in symbols():
+        for direction in DIRECTIONS:
+            expected = shape(font, list(p), "ja", direction)
+            for script, lang in [
+                ("mong", "sjo"),
+                ("latn", "en"),
+                ("zyyy", "und"),
+                ("hani", "zh-HK"),
+            ]:
+                assert shape(font, list(p), lang, direction, script) == expected, (
+                    p,
+                    script,
+                    lang,
+                    direction,
+                )
+    for c in (0x30, 0x2018, 0x2248, 0x31DD, 0x59FF, 0x6B21, 0x908A):
+        if not font.get_nominal_glyph(c):
+            continue
+        for v in (0xFE0D, 0xE01EF):
+            assert not font.get_variation_glyph(c, v)
+            for lang in LANGUAGES:
+                for direction in DIRECTIONS:
+                    assert clean([c, v], lang, direction) == clean([c], lang, direction)
 
 
 def pixels(face, gid, size):
@@ -281,6 +318,18 @@ def check_regional(out, reg, found):
                 assert all(run) and run != [out.get_nominal_glyph(a)]
 
 
+def test_art(strings, name, drawing, width):
+    char = strings[name]
+    private = char.private
+    pen = T2CharStringPen(
+        None if private.defaultWidthX == width else width - private.nominalWidthX, None
+    )
+    drawing.replay(pen)
+    expected = pen.getCharString(private=private)
+    expected.compile()
+    assert char.bytecode == expected.bytecode, name
+
+
 def verify_slots(path, start, face, slots, bank):
     """Check actual selector outlines against independently regenerated source IDs."""
     raster = ft.Face(str(path), index=start)
@@ -385,6 +434,46 @@ def check_extra(path, editions, weight, names, bank):
             assert found == targets[locale]
             check_selected(face, found, locale, slots, parts[-1])
             selected = [found[p] for p in pairs]
+            rotated = {}
+            symbol_slots = {}
+            if not part:
+                addresses = set()
+                ordinary = {out.get_nominal_glyph(c) for c in codes}
+                for p, r in symbols().items():
+                    g = found[p]
+                    assert g not in ordinary and g not in addresses
+                    addresses.add(g)
+                    key = inventory[j].get(p)
+                    if not key:
+                        continue
+                    assert out.get_glyph_h_advance(g) == widths[key]
+                    if r["vertical"] != "-":
+                        (v,) = shape(out, list(p), "und", "ttb")
+                        assert v != g and v not in ordinary and v not in addresses
+                        addresses.add(v)
+                        rotated[pairs.index(p)] = v
+                        assert -out.get_glyph_v_advance(v) == heights.get(
+                            r["vertical"], 1000
+                        )
+                    if i in (0, 7):
+                        symbol_slots[g] = key
+                        if r["vertical"] != "-":
+                            symbol_slots[v] = r["vertical"]
+                if family == "Sans":
+                    g = found[0x59FF, 0xE0103]
+                    assert (
+                        g not in ordinary
+                        and g != found[0x59FF, 0xE0102]
+                        and g != found[0x59FF, 0xE0100]
+                    )
+                    if i in (0, 7):
+                        symbol_slots[g] = "hooked-top"
+                if symbol_slots:
+                    with TTFont(path, fontNumber=idx, lazy=True) as tt:
+                        strings = tt["CFF "].cff.topDictIndex[0].CharStrings
+                        for gid, k in symbol_slots.items():
+                            test_art(strings, order[gid], art[k], widths[k])
+
             assert sorted(face.face.unicodes) == codes
             assert [face.get_nominal_glyph(c) for c in codes] == expected[locale]
             with TTFont(path, fontNumber=index, lazy=True) as font:
@@ -449,18 +538,22 @@ def check(path):
     assert combined - target("text") == {0xAD}
     new_ext = [f.get_nominal_glyph(EXT_H) for f in faces[: len(REGIONS)]]
     assert new_ext[0] != new_ext[2] and len(set(new_ext)) == 2
+    art, widths, heights = symbol_art(original, WEIGHTS[family][weight])
+    if family == "Sans":
+        art["hooked-top"] = hooked_top(original[0])
+        widths["hooked-top"] = 1000
     historical = kx(family)
     assert inventory[0].keys().isdisjoint(additions()[0])
     all_pairs = inventory[0].keys() | additions()[0].keys()
     ivs = {p for p in all_pairs if p[1] >= 0xE0100}
-    assert len(ivs) == 28283 and len(all_pairs) - len(ivs) == 1018
+    assert len(ivs) == 29642 and len(all_pairs) - len(ivs) == 1063
     expected_counts = {
         "Adobe-Japan1": 14684,
         "KRName": 36,
         "MSARG": 154,
         "CAAPH": 198,
-        "Moji_Joho": 10206,
-        "Hanyo-Denshi": 11757,
+        "Moji_Joho": 11392,
+        "Hanyo-Denshi": 13045,
     }
     assert {k: len(v & ivs) for k, v in ivd().items()} == expected_counts
     assert ivs <= set.union(*ivd().values())
@@ -516,6 +609,46 @@ def check(path):
             assert set(found) == set(pairs)
             check_selected(out, found, j % 5, slots, codes)
             selected = [found[p] for p in pairs]
+            rotated = {}
+            symbol_slots = {}
+            if not part:
+                addresses = set()
+                ordinary = {out.get_nominal_glyph(c) for c in codes}
+                for p, r in symbols().items():
+                    g = found[p]
+                    assert g not in ordinary and g not in addresses
+                    addresses.add(g)
+                    key = inventory[j].get(p)
+                    if not key:
+                        continue
+                    assert out.get_glyph_h_advance(g) == widths[key]
+                    if r["vertical"] != "-":
+                        (v,) = shape(out, list(p), "und", "ttb")
+                        assert v != g and v not in ordinary and v not in addresses
+                        addresses.add(v)
+                        rotated[pairs.index(p)] = v
+                        assert -out.get_glyph_v_advance(v) == heights.get(
+                            r["vertical"], 1000
+                        )
+                    if i in (0, 7):
+                        symbol_slots[g] = key
+                        if r["vertical"] != "-":
+                            symbol_slots[v] = r["vertical"]
+                if family == "Sans":
+                    g = found[0x59FF, 0xE0103]
+                    assert (
+                        g not in ordinary
+                        and g != found[0x59FF, 0xE0102]
+                        and g != found[0x59FF, 0xE0100]
+                    )
+                    if i in (0, 7):
+                        symbol_slots[g] = "hooked-top"
+                if symbol_slots:
+                    with TTFont(path, fontNumber=idx, lazy=True) as tt:
+                        strings = tt["CFF "].cff.topDictIndex[0].CharStrings
+                        for gid, k in symbol_slots.items():
+                            test_art(strings, order[gid], art[k], widths[k])
+
             for p, src in inventory[j].items():
                 if (
                     p[0] in codes
@@ -544,6 +677,7 @@ def check(path):
                     assert out.get_glyph_v_advance(gid) == -1000
                     assert out.get_glyph_v_origin(gid) == (advance // 2, 880)
                 check_regional(out, reg, found)
+                symbol_scripts(out)
             for lang in LANGUAGES:
                 for direction in DIRECTIONS:
                     if part == 0:
@@ -551,6 +685,9 @@ def check(path):
                     actual = shape(out, sequence, lang, direction)
                     assert len(actual) == len(pairs)
                     if direction == "ttb":
+                        for n, vert in rotated.items():
+                            assert actual[n] == vert
+                            actual[n] = selected[n]
                         for n in punct_indices:
                             src = inventory[j][pairs[n]]
                             bind(actual[n], vertical.get(src, src))
