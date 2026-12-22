@@ -1,0 +1,16 @@
+Sans 100 valid nonbaseline 98
+Sans 300 valid nonbaseline 93
+Sans 350 valid nonbaseline 88
+Sans 400 valid nonbaseline 91
+Sans 500 valid nonbaseline 75
+Sans 700 valid nonbaseline 50
+Sans 900 valid nonbaseline 32
+Serif 200 valid nonbaseline 95
+Serif 300 valid nonbaseline 94
+Serif 400 valid nonbaseline 96
+Serif 500 valid nonbaseline 92
+Serif 600 valid nonbaseline 94
+Serif 700 valid nonbaseline 89
+Serif 900 valid nonbaseline 72
+Sans complete 109 improved 98 invalid [] metrics [{'weight': 100, 'origMedian': 0.7074782194468521, 'selectedMedian': 0.9848709123592183, 'nonbaseline': 96}, {'weight': 300, 'origMedian': 0.9279590106373647, 'selectedMedian': 0.995367651767792, 'nonbaseline': 70}, {'weight': 350, 'origMedian': 0.8080954406437184, 'selectedMedian': 0.8402303410621202, 'nonbaseline': 30}, {'weight': 400, 'origMedian': 0.8516116160655548, 'selectedMedian': 0.88480712957356, 'nonbaseline': 30}, {'weight': 500, 'origMedian': 0.787070473292927, 'selectedMedian': 0.8292969894253774, 'nonbaseline': 31}, {'weight': 700, 'origMedian': 0.7822005448965181, 'selectedMedian': 0.8179630105835738, 'nonbaseline': 31}, {'weight': 900, 'origMedian': 0.7630815123651805, 'selectedMedian': 0.7902944170784514, 'nonbaseline': 32}]
+Serif complete 109 improved 95 invalid [] metrics [{'weight': 200, 'origMedian': 0.677007679662858, 'selectedMedian': 0.9610334589146181, 'nonbaseline': 88}, {'weight': 300, 'origMedian': 0.7773430228360532, 'selectedMedian': 0.9960533735706185, 'nonbaseline': 90}, {'weight': 400, 'origMedian': 0.9091028634470673, 'selectedMedian': 0.9990556777775752, 'nonbaseline': 62}, {'weight': 500, 'origMedian': 0.9127437303613217, 'selectedMedian': 0.9872884505537725, 'nonbaseline': 58}, {'weight': 600, 'origMedian': 0.8932801477422172, 'selectedMedian': 0.971949492727168, 'nonbaseline': 53}, {'weight': 700, 'origMedian': 0.8517443507269395, 'selectedMedian': 0.9642566060798259, 'nonbaseline': 62}, {'weight': 900, 'origMedian': 0.8404371600682362, 'selectedMedian': 0.9347517150618587, 'nonbaseline': 63}]
