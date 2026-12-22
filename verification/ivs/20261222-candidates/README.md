@@ -16,19 +16,21 @@ From this directory in a checkout with the base commit available, run `sha256sum
 
 ## Build evidence
 
-The tables below count only saved builds. Each stage TSV lists both font digests per weight. All 50 archived TTC digests were independently recalculated and matched the corresponding rows. Shaping counts come from the recorded runs. The source resolver checks for stages 2–4 covered all 14 weights and 80 input faces, with no further changes to prior mappings or nominal forms.
+The tables below count only saved builds. Each stage TSV lists both font digests per weight. All 72 archived TTC digests were independently recalculated and matched the corresponding rows. Shaping counts come from the recorded runs. The source resolver checks for stages 2–4 covered all 14 weights and 80 input faces, with no further changes to prior mappings or nominal forms.
 
 | Stage | IVS | SVS | CAAPH | Weights built | Editions | Shaping checks |
 |---|---:|---:|---:|---:|---:|---:|
 | 1 | 17,421 | 428 | 21 | 14 | 112 | 23,989,056 |
 | 2 | 17,446 | 428 | 46 | 8 | 70 | 15,014,160 |
 | 3 | 17,467 | 428 | 67 | No separate build claimed | — | — |
-| 4 | 17,489 | 428 | 89 | 3 | 35 | 7,525,140 |
+| 4 | 17,489 | 428 | 89 | 14 | 112 | 24,080,448 |
 
-Stage 4 has build evidence only for Serif Regular, Sans Regular including SansMono, and Sans Bold. Review the remaining weights and the exact integration commit before release. Visual screening does not establish exact reference outlines. Of 109 unresolved CAAPH pairs, 98 scored below 0.88 and 11 had no donor in the tested pool.
+The complete stage 4 results supersede the earlier three-weight subset in replay.tar.gz. Extract stage-4-checks.tar.gz in a separate directory for all 14 weights. The targeted checks cover 10,080 selected-source outline and metric comparisons and 120,960 shaping cases. Check the exact integration commit before release. Visual screening does not establish exact reference outlines. Of 109 unresolved CAAPH pairs, 98 scored below 0.88 and 11 had no donor in the tested pool.
 
 ## Reproduction files
 
 Extract `replay.tar.gz` into an empty directory. It contains the original investigation scripts, input tables, per-stage decisions, resolver comparisons, build logs, witness results and stage summaries. The dated notes describe what was available during each experiment. The table above includes the later build receipts. Some original scripts use local paths under /tmp and require the corresponding external fonts, workbook, registry files and pinned dependencies. See 01-initial/README-0830.md for the inputs and digests. Rendered sample sheets are omitted. Use the included drawing scripts with the identified sources for visual review.
 
 The MJ workbook join covers all 2,435 provisional rows. The alternate screen flagged 204 with a better score in either style, 49 where both agreed on an alternate, and eight with both margins at least 0.02. Another 1,698 had no distinct alternate in the screen. These figures are overlapping review categories. Only the reviewed correction above is proposed, leaving 2,434 provisional rows.
+
+The [preliminary review](review-top.md) flagged four false positives among the eight strongest alternatives. Four more require chart review. No alternate was adopted from this ranking. The source comparison image remains excluded. To recreate it with the original inputs, point review-top.py to the extracted mj-screen directory and local reference fonts.

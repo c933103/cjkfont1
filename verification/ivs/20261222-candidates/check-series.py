@@ -27,10 +27,14 @@ with tempfile.TemporaryDirectory() as tmp:
         rows = [r for f in maps.glob('caaph*.tsv') for r in table(f)]
         assert len(rows)==len({(r['base'],r['selector']) for r in rows})==count
         print(patch, count, 'CAAPH pairs')
-    for stage,weights,editions,ivs in [(1,14,112,17421),(2,8,70,17446),(4,3,35,17489)]:
+    for stage,weights,editions,ivs in [(1,14,112,17421),(2,8,70,17446),(4,14,112,17489)]:
         rows=table(here/f'stage-{stage}.tsv')
         assert len(rows)==len({(r['family'],r['weight']) for r in rows})==weights
         assert sum(int(r['editions']) for r in rows)==editions
         assert all(int(r['IVS'])==ivs and int(r['SVS'])==428 for r in rows)
         assert all(int(r['shaped_pairs'])==int(r['editions'])*(ivs+428)*12 for r in rows)
         print(stage, weights, editions, sum(int(r['shaped_pairs']) for r in rows))
+
+        if stage==4:
+            assert sum(int(r['outline_metric_checks']) for r in rows)==10080
+            assert sum(int(r['targeted_shapes']) for r in rows)==120960
