@@ -1,0 +1,438 @@
+[
+  {
+    "key": "3560 E0101",
+    "variant": "7-4"
+  },
+  {
+    "key": "3AB4 E0103",
+    "variant": 0
+  },
+  {
+    "key": "4E2D E0104",
+    "variant": 0
+  },
+  {
+    "key": "4E9B E0102",
+    "variant": 0
+  },
+  {
+    "key": "4EA8 E0104",
+    "variant": 5
+  },
+  {
+    "key": "5026 E0105",
+    "variant": 0
+  },
+  {
+    "key": "502A E0102",
+    "variant": 0
+  },
+  {
+    "key": "5036 E0104",
+    "variant": 0
+  },
+  {
+    "key": "50D6 E0102",
+    "variant": 7
+  },
+  {
+    "key": "5114 E0104",
+    "variant": 5
+  },
+  {
+    "key": "5169 E0104",
+    "variant": 9
+  },
+  {
+    "key": "525B E0102",
+    "variant": 0
+  },
+  {
+    "key": "528D E0105",
+    "variant": 0
+  },
+  {
+    "key": "52DD E0105",
+    "variant": 0
+  },
+  {
+    "key": "52F8 E0105",
+    "variant": 9
+  },
+  {
+    "key": "5377 E0108",
+    "variant": 0
+  },
+  {
+    "key": "53C8 E0104",
+    "variant": 0
+  },
+  {
+    "key": "5466 E0102",
+    "variant": 0
+  },
+  {
+    "key": "5492 E0104",
+    "variant": 0
+  },
+  {
+    "key": "555A E0107",
+    "variant": 9
+  },
+  {
+    "key": "559A E0102",
+    "variant": 9
+  },
+  {
+    "key": "5668 E010C",
+    "variant": 0
+  },
+  {
+    "key": "56B4 E0102",
+    "variant": 9
+  },
+  {
+    "key": "570B E0102",
+    "variant": 3
+  },
+  {
+    "key": "570D E0107",
+    "variant": 9
+  },
+  {
+    "key": "5712 E0102",
+    "variant": 5
+  },
+  {
+    "key": "5716 E0105",
+    "variant": 9
+  },
+  {
+    "key": "592E E0102",
+    "variant": 0
+  },
+  {
+    "key": "5BA7 E0101",
+    "variant": 0
+  },
+  {
+    "key": "5C07 E0106",
+    "variant": 7
+  },
+  {
+    "key": "5DE5 E0105",
+    "variant": 0
+  },
+  {
+    "key": "5E73 E0105",
+    "variant": 0
+  },
+  {
+    "key": "5EA7 E0103",
+    "variant": 3
+  },
+  {
+    "key": "5F13 E0105",
+    "variant": 0
+  },
+  {
+    "key": "6050 E0106",
+    "variant": 0
+  },
+  {
+    "key": "61C8 E0102",
+    "variant": "7-4"
+  },
+  {
+    "key": "6230 E0104",
+    "variant": 5
+  },
+  {
+    "key": "6259 E0101",
+    "variant": 0
+  },
+  {
+    "key": "62DB E0102",
+    "variant": 0
+  },
+  {
+    "key": "6307 E0102",
+    "variant": 0
+  },
+  {
+    "key": "6372 E0105",
+    "variant": 0
+  },
+  {
+    "key": "63DB E0102",
+    "variant": 0
+  },
+  {
+    "key": "640D E0104",
+    "variant": 5
+  },
+  {
+    "key": "64AD E0102",
+    "variant": 0
+  },
+  {
+    "key": "6620 E0102",
+    "variant": 0
+  },
+  {
+    "key": "662D E0102",
+    "variant": 9
+  },
+  {
+    "key": "671B E010C",
+    "variant": 0
+  },
+  {
+    "key": "6886 E0104",
+    "variant": 0
+  },
+  {
+    "key": "6958 E0101",
+    "variant": 0
+  },
+  {
+    "key": "69B4 E0102",
+    "variant": 3
+  },
+  {
+    "key": "6A02 E0104",
+    "variant": 7
+  },
+  {
+    "key": "6BB3 E0104",
+    "variant": 3
+  },
+  {
+    "key": "6BBB E0105",
+    "variant": 5
+  },
+  {
+    "key": "6C0A E0102",
+    "variant": 7
+  },
+  {
+    "key": "6CBC E0102",
+    "variant": 0
+  },
+  {
+    "key": "6D1B E0102",
+    "variant": 0
+  },
+  {
+    "key": "6DF5 E0106",
+    "variant": 0
+  },
+  {
+    "key": "6EFF E0107",
+    "variant": 0
+  },
+  {
+    "key": "70CE E0101",
+    "variant": 0
+  },
+  {
+    "key": "7136 E0104",
+    "variant": 0
+  },
+  {
+    "key": "7136 E0105",
+    "variant": 0
+  },
+  {
+    "key": "7167 E0102",
+    "variant": 0
+  },
+  {
+    "key": "7167 E0103",
+    "variant": 0
+  },
+  {
+    "key": "7240 E0104",
+    "variant": 0
+  },
+  {
+    "key": "7247 E0106",
+    "variant": 0
+  },
+  {
+    "key": "732E E0102",
+    "variant": 0
+  },
+  {
+    "key": "732E E0103",
+    "variant": 0
+  },
+  {
+    "key": "732E E0104",
+    "variant": 0
+  },
+  {
+    "key": "732E E0105",
+    "variant": 0
+  },
+  {
+    "key": "7396 E0102",
+    "variant": 0
+  },
+  {
+    "key": "7409 E0102",
+    "variant": 0
+  },
+  {
+    "key": "753B E0106",
+    "variant": 9
+  },
+  {
+    "key": "7686 E0102",
+    "variant": 9
+  },
+  {
+    "key": "7761 E0102",
+    "variant": 0
+  },
+  {
+    "key": "77BB E0102",
+    "variant": 0
+  },
+  {
+    "key": "77E3 E0102",
+    "variant": 0
+  },
+  {
+    "key": "77E3 E0103",
+    "variant": 9
+  },
+  {
+    "key": "79A7 E0107",
+    "variant": 7
+  },
+  {
+    "key": "7AE0 E0104",
+    "variant": 5
+  },
+  {
+    "key": "7BC9 E0105",
+    "variant": 0
+  },
+  {
+    "key": "7C3E E0107",
+    "variant": 5
+  },
+  {
+    "key": "7D43 E0102",
+    "variant": 0
+  },
+  {
+    "key": "7DA3 E0104",
+    "variant": 0
+  },
+  {
+    "key": "7E02 E0103",
+    "variant": 0
+  },
+  {
+    "key": "7E23 E0104",
+    "variant": 0
+  },
+  {
+    "key": "7EFB E0101",
+    "variant": 0
+  },
+  {
+    "key": "7F4D E0104",
+    "variant": "5-4"
+  },
+  {
+    "key": "7F68 E0102",
+    "variant": 7
+  },
+  {
+    "key": "7FE0 E0106",
+    "variant": "7-8"
+  },
+  {
+    "key": "8072 E0104",
+    "variant": 9
+  },
+  {
+    "key": "812B E0104",
+    "variant": 0
+  },
+  {
+    "key": "84BF E0105",
+    "variant": 7
+  },
+  {
+    "key": "8A18 E0104",
+    "variant": 9
+  },
+  {
+    "key": "8A18 E0105",
+    "variant": 9
+  },
+  {
+    "key": "8AAA E0104",
+    "variant": 0
+  },
+  {
+    "key": "8BAF E0100",
+    "variant": 0
+  },
+  {
+    "key": "8BAF E0101",
+    "variant": 0
+  },
+  {
+    "key": "90ED E0102",
+    "variant": 7
+  },
+  {
+    "key": "20F96 E0100",
+    "variant": 0
+  },
+  {
+    "key": "20F96 E0101",
+    "variant": 0
+  },
+  {
+    "key": "28941 E0100",
+    "variant": 0
+  },
+  {
+    "key": "28941 E0101",
+    "variant": 0
+  },
+  {
+    "key": "2B598 E0100",
+    "variant": 0
+  },
+  {
+    "key": "2B598 E0101",
+    "variant": 0
+  },
+  {
+    "key": "2EDA5 E0100",
+    "variant": 0
+  },
+  {
+    "key": "2EDA5 E0101",
+    "variant": 0
+  },
+  {
+    "key": "30654 E0100",
+    "variant": 0
+  },
+  {
+    "key": "30654 E0101",
+    "variant": 5
+  },
+  {
+    "key": "30654 E0102",
+    "variant": 0
+  }
+]

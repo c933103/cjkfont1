@@ -1,0 +1,12 @@
+20 n 327 loss orig/prior/new 384 225 210 regress v orig/prior 3 9
+24 n 327 loss orig/prior/new 396 189 117 regress v orig/prior 0 6
+28 n 327 loss orig/prior/new 420 183 162 regress v orig/prior 0 6
+32 n 327 loss orig/prior/new 297 90 90 regress v orig/prior 0 6
+40 n 327 loss orig/prior/new 339 141 105 regress v orig/prior 3 0
+48 n 327 loss orig/prior/new 270 93 63 regress v orig/prior 0 0
+56 n 327 loss orig/prior/new 246 90 66 regress v orig/prior 0 6
+64 n 327 loss orig/prior/new 246 60 51 regress v orig/prior 0 6
+80 n 327 loss orig/prior/new 240 69 54 regress v orig/prior 0 0
+96 n 327 loss orig/prior/new 258 66 48 regress v orig/prior 0 0
+112 n 327 loss orig/prior/new 228 51 39 regress v orig/prior 0 0
+nonmonotone 0 [] exact lower 436

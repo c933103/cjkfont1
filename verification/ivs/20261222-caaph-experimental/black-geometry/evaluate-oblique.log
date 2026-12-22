@@ -1,0 +1,11 @@
+24 41 39
+32 33 30
+48 23 21
+64 18 17
+96 18 16
+accepted oblique 5
+5466 E0102 0 O9 [np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] [np.int64(1), np.int64(1), np.int64(0), np.int64(0), np.int64(0)]
+6230 E0104 5 O5 [np.int64(0), np.int64(2), np.int64(1), np.int64(1), np.int64(0)] [np.int64(0), np.int64(1), np.int64(0), np.int64(1), np.int64(0)]
+6A02 E0104 7 O7 [np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] [np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(0)]
+7DA3 E0104 0 O9 [np.int64(1), np.int64(0), 0, 0, 0] [np.int64(0), np.int64(0), 0, 0, 0]
+7EFB E0101 0 O9 [np.int64(0), np.int64(1), np.int64(0), np.int64(0), 0] [np.int64(0), np.int64(0), np.int64(0), np.int64(0), 0]
