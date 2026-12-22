@@ -1,0 +1,6 @@
+24 total 338 lost 132 63 improved glyphs 25 regressed glyphs 3
+32 total 316 lost 99 30 improved glyphs 29 regressed glyphs 0
+48 total 301 lost 90 31 improved glyphs 22 regressed glyphs 0
+64 total 282 lost 82 20 improved glyphs 21 regressed glyphs 0
+96 total 270 lost 86 22 improved glyphs 22 regressed glyphs 1
+nonmonotone 1 [{'key': '7F4D E0104', 'ink': [808353, 1198878, 1259802, 1449723, 1613985, 1572711, 1613143]}] exact lower-weight outlines 436
