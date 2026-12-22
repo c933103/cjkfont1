@@ -1,0 +1,109 @@
+--- a/work/unicode/repertoire.py
++++ b/work/unicode/repertoire.py
+@@ -150,6 +150,11 @@
+             gid = original[face][c, donor]
+         assert gid is not None and gid != 0
+         link(pairs, (c, v), gid)
++    from new_caaph import pairs as new_caaph_pairs
++    for (c, v), form in new_caaph_pairs().items():
++        assert (c,v) in ivd()["CAAPH"]
++        if fonts[0].get_nominal_glyph(c):
++            link(pairs,(c,v),form)
+     for r in rows(MAP / "hk.tsv"):
+         link(forms, int(r["base"], 16), r["form"])
+     defaults, variants = macao()
+--- a/work/unicode/build.py
++++ b/work/unicode/build.py
+@@ -273,6 +273,8 @@
+                 family, WEIGHTS[family][weight], len(fonts) == 10, hk
+             )
+         drawings.update(additions)
++        from new_caaph import core_artwork
++        drawings.update(core_artwork(family, WEIGHTS[family][weight], source))
+         assert {g for g in drawings if not g.endswith(".mono")} == set(
+             forms.values()
+         ) | set(macao()[0].values()) | {
+--- a/work/unicode/extension.py
++++ b/work/unicode/extension.py
+@@ -170,10 +170,14 @@
+     assert len(missing) in (72560, 72617) and missing <= records().keys()
+     ids = sorted({form for c in missing for form in records()[c]})
+     glyphs = compile_drawings(ids, family, axis)
++    from new_caaph import raw as new_caaph_raw, add_extension_assignments
++    glyphs.update(new_caaph_raw(family, axis))
+     editions = len(dest.fonts) // 2
+     extra = TTCollection()
+     for part, codes in enumerate([missing & EXT_B, missing - EXT_B], 3):
+         order, forms, regions = assignments(codes)
++        selected = add_extension_assignments(order,forms,regions,codes)
++        assert len(order)<=65535
+         print(f"{family} {weight} part {part}: {len(order)} glyphs", flush=True)
+         base = outline_tables(order, forms, glyphs, dest.fonts[0])
+         localized(base, order, regions)
+@@ -194,6 +198,14 @@
+                 builder.setupCharacterMap(
+                     {c: order[g] for c, g in regions[locale].items()}
+                 )
++                if selected:
++                    from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
++                    uv=CmapSubtable.newSubtable(14)
++                    uv.platformID,uv.platEncID,uv.language=0,5,0xFF
++                    uv.cmap,uv.uvsDict={},{}
++                    for (c,v),gid in sorted(selected.items()):
++                        uv.uvsDict.setdefault(v,[]).append((c,order[gid]))
++                    face["cmap"].tables.append(uv)
+                 metrics = face["OS/2"] = deepcopy(source["OS/2"])
+                 metrics.xAvgCharWidth = 1000
+                 metrics.usFirstCharIndex = min(min(codes), 65535)
+--- a/work/unicode/verify.py
++++ b/work/unicode/verify.py
+@@ -285,6 +285,8 @@
+         assert set(codes) <= records().keys()
+         parts.append(set(codes))
+         order, forms, regions = assignments(codes)
++        from new_caaph import add_extension_assignments
++        new_variations=add_extension_assignments(order,forms,regions,codes)
+         sizes.append(len(order))
+         expected = [[r[c] for c in codes] for r in regions]
+         common = None
+@@ -304,6 +306,12 @@
+             face = hb.Font(hb.Face(b, index))
+             assert face.face.glyph_count == len(order)
+             assert sorted(face.face.unicodes) == codes
++            assert uvs(face)==new_variations
++            for (c,v),gid in new_variations.items():
++                assert face.get_nominal_glyph(c)!=gid
++                for lang in LANGUAGES:
++                    for direction in DIRECTIONS:
++                        assert shape(face,[c,v],lang,direction)==[gid]
+             assert [face.get_nominal_glyph(c) for c in codes] == expected[locale]
+             with TTFont(path, fontNumber=index, lazy=True) as font:
+                 name = font["name"].getDebugName(6)
+@@ -364,8 +372,8 @@
+     historical = kx(family)
+     pairs = sorted(inventory[0])
+     ivs = {p for p in pairs if p[1] >= 0xE0100}
+-    assert len(ivs) == 17489 and len(pairs) - len(ivs) == 428
+-    assert len(ivs & ivd()["CAAPH"]) == 89
++    assert len(ivs) == 17587 and len(pairs) - len(ivs) == 428
++    assert len(ivs & ivd()["CAAPH"]) == 187
+     assert ivd()["MSARG"] <= ivs
+     assert ivd()["Adobe-Japan1"] | ivd()["KRName"] <= ivs
+     sequence = [x for p in pairs for x in p]
+@@ -503,14 +511,14 @@
+         len(combined & target("text")),
+         len(combined & target("Han")),
+         len(combined - base),
+-        len(ivs),
++        len(ivs)+11,
+         len(pairs) - len(ivs),
+         len(parts[0]),
+         len(parts[1]),
+         faces[0].face.glyph_count,
+         faces[editions].face.glyph_count,
+         *counts,
+-        editions * len(pairs) * len(LANGUAGES) * 2,
++        editions * (len(pairs)+11) * len(LANGUAGES) * 2,
+         f"{score:.5f}",
+         sha256(data).hexdigest(),
+         digest,

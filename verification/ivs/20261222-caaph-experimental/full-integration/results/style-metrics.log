@@ -1,0 +1,16 @@
+Sans 100 Noto ratio p10/median/p90 [0.635 0.707 0.782] above 1.4 0 below .7 48
+Sans 300 Noto ratio p10/median/p90 [0.853 0.928 1.01 ] above 1.4 0 below .7 0
+Sans 350 Noto ratio p10/median/p90 [0.743 0.808 0.865] above 1.4 0 below .7 1
+Sans 400 Noto ratio p10/median/p90 [0.779 0.852 0.909] above 1.4 0 below .7 1
+Sans 500 Noto ratio p10/median/p90 [0.723 0.787 0.848] above 1.4 0 below .7 5
+Sans 700 Noto ratio p10/median/p90 [0.71  0.782 0.851] above 1.4 0 below .7 8
+Sans 900 Noto ratio p10/median/p90 [0.688 0.763 0.833] above 1.4 0 below .7 13
+Serif 200 Noto ratio p10/median/p90 [0.607 0.677 0.772] above 1.4 0 below .7 57
+Serif 300 Noto ratio p10/median/p90 [0.701 0.777 0.886] above 1.4 0 below .7 9
+Serif 400 Noto ratio p10/median/p90 [0.83  0.909 1.039] above 1.4 0 below .7 0
+Serif 500 Noto ratio p10/median/p90 [0.826 0.913 1.026] above 1.4 0 below .7 0
+Serif 600 Noto ratio p10/median/p90 [0.806 0.893 1.   ] above 1.4 0 below .7 0
+Serif 700 Noto ratio p10/median/p90 [0.775 0.852 0.952] above 1.4 0 below .7 0
+Serif 900 Noto ratio p10/median/p90 [0.754 0.84  0.942] above 1.4 0 below .7 0
+Sans 32px enclosed counter loss 20 [('4EA8 E0104', 3, 1), ('50D6 E0102', 5, 3), ('5114 E0104', 7, 3), ('52F8 E0105', 8, 7), ('570D E0107', 9, 8), ('6230 E0104', 8, 7), ('63DB E0102', 8, 7), ('640D E0104', 4, 3), ('6A02 E0104', 7, 4), ('6C0A E0102', 9, 5), ('732E E0104', 4, 3), ('7686 E0102', 3, 2), ('7AE0 E0104', 7, 1), ('7C3E E0107', 6, 5), ('7F68 E0102', 7, 3), ('7FE0 E0106', 4, 3), ('8072 E0104', 8, 6), ('84BF E0105', 4, 1), ('90ED E0102', 4, 1), ('30654 E0101', 3, 2)]
+Serif 32px enclosed counter loss 0 []
