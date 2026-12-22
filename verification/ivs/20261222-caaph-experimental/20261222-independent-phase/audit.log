@@ -1,0 +1,11 @@
+20 total 1330 loss 513 336 287 regression 0 10 phaseChanges 327
+24 total 1372 loss 511 259 200 regression 1 6 phaseChanges 327
+28 total 1338 loss 490 218 180 regression 2 6 phaseChanges 327
+32 total 1294 loss 438 161 127 regression 0 3 phaseChanges 327
+40 total 1244 loss 401 140 118 regression 1 3 phaseChanges 327
+48 total 1194 loss 361 114 89 regression 1 1 phaseChanges 327
+56 total 1162 loss 330 110 90 regression 0 3 phaseChanges 327
+64 total 1138 loss 315 102 80 regression 0 0 phaseChanges 327
+80 total 1105 loss 334 98 71 regression 0 0 phaseChanges 327
+96 total 1083 loss 337 82 65 regression 0 0 phaseChanges 327
+112 total 1060 loss 295 64 53 regression 0 0 phaseChanges 327
