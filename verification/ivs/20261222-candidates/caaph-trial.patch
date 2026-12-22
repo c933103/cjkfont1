@@ -1,0 +1,53 @@
+--- a/work/unicode/repertoire.py
++++ b/work/unicode/repertoire.py
+@@ -127,6 +127,13 @@
+         if r["evidence"][0].isdigit():
+             assert jp[c, old] == fonts[0].get_nominal_glyph(c)
+         link(pairs, (c, v), jp[c, old])
++    # CAAPH aliases use the protected JP Adobe-Japan1 glyph, not a
++    # region-dependent nominal form. The explicit selector is independent.
++    for r in rows(MAP / "caaph.tsv"):
++        c, v, donor = (int(r[k], 16) for k in ("base", "selector", "donor"))
++        assert (c, v) in ivd()["CAAPH"]
++        assert (c, donor) in ivd()["Adobe-Japan1"]
++        link(pairs, (c, v), jp[c, donor])
+     for r in rows(MAP / "hk.tsv"):
+         link(forms, int(r["base"], 16), r["form"])
+     defaults, variants = macao()
+--- a/work/unicode/verify.py
++++ b/work/unicode/verify.py
+@@ -364,7 +364,8 @@
+     historical = kx(family)
+     pairs = sorted(inventory[0])
+     ivs = {p for p in pairs if p[1] >= 0xE0100}
+-    assert len(ivs) == 17400 and len(pairs) - len(ivs) == 428
++    assert len(ivs) == 17421 and len(pairs) - len(ivs) == 428
++    assert len(ivs & ivd()["CAAPH"]) == 21
+     assert ivd()["MSARG"] <= ivs
+     assert ivd()["Adobe-Japan1"] | ivd()["KRName"] <= ivs
+     sequence = [x for p in pairs for x in p]
+--- /dev/null
++++ b/work/mappings/unicode/caaph.tsv
+@@ -0,0 +1,22 @@
++base	selector	donor	CAAPH	Adobe-Japan1
++4E2D	E0103	E0100	M8107	CID+2980
++4E9B	E0101	E0100	M8061	CID+2083
++5036	E0103	E0100	M8097	CID+1758
++53C8	E0103	E0100	M8094	CID+3746
++5492	E0103	E0100	M8081	CID+4357
++5668	E010B	E0101	M8096	CID+13333
++570B	E0101	E0100	M8030	CID+4467
++5DE5	E0104	E0100	M8133	CID+1979
++5E73	E0104	E0100	M8048	CID+3599
++6230	E0103	E0100	M8003	CID+4940
++62DB	E0101	E0100	M8033	CID+2463
++6307	E0101	E0100	M8042	CID+2214
++640D	E0103	E0100	M8056	CID+2843
++662D	E0101	E0100	M8006	CID+2468
++6CBC	E0101	E0100	M8020	CID+2474
++6D1B	E0101	E0100	M8078	CID+3926
++6DF5	E0105	E0100	M8102	CID+3573
++7167	E0101	E0100	M8026	CID+2480
++7396	E0101	E0100	M8099	CID+1762
++7BC9	E0104	E0100	M8136	CID+2969
++7F68	E0101	E0100	M8145	CID+6169

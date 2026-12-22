@@ -1,0 +1,67 @@
+--- a/work/unicode/repertoire.py
++++ b/work/unicode/repertoire.py
+@@ -134,6 +134,22 @@
+         assert (c, v) in ivd()["CAAPH"]
+         assert (c, donor) in ivd()["Adobe-Japan1"]
+         link(pairs, (c, v), jp[c, donor])
++    # A reviewed CAAPH mapping can refer to a particular regional nominal
++    # drawing only when the exact current Noto source identity has been verified.
++    # Resolve it once from the pinned original collection, then protect the
++    # explicit drawing identically across every output region.
++    for r in rows(MAP / "caaph-regional.tsv"):
++        c, v = int(r["base"], 16), int(r["selector"], 16)
++        assert (c, v) in ivd()["CAAPH"]
++        face = ("JP", "KR", "SC", "TC", "HK").index(r["donor_face"])
++        if r["donor_selector"] == "-":
++            gid = fonts[face].get_nominal_glyph(c)
++        else:
++            donor = int(r["donor_selector"], 16)
++            assert (c, donor) in ivd()["Adobe-Japan1"]
++            gid = original[face][c, donor]
++        assert gid is not None and gid != 0
++        link(pairs, (c, v), gid)
+     for r in rows(MAP / "hk.tsv"):
+         link(forms, int(r["base"], 16), r["form"])
+     defaults, variants = macao()
+--- a/work/unicode/verify.py
++++ b/work/unicode/verify.py
+@@ -364,8 +364,8 @@
+     historical = kx(family)
+     pairs = sorted(inventory[0])
+     ivs = {p for p in pairs if p[1] >= 0xE0100}
+-    assert len(ivs) == 17421 and len(pairs) - len(ivs) == 428
+-    assert len(ivs & ivd()["CAAPH"]) == 21
++    assert len(ivs) == 17446 and len(pairs) - len(ivs) == 428
++    assert len(ivs & ivd()["CAAPH"]) == 46
+     assert ivd()["MSARG"] <= ivs
+     assert ivd()["Adobe-Japan1"] | ivd()["KRName"] <= ivs
+     sequence = [x for p in pairs for x in p]
+--- /dev/null
++++ b/work/mappings/unicode/caaph-regional.tsv
+@@ -0,0 +1,26 @@
++base	selector	donor_face	donor_selector	CAAPH	evidence
++5026	E0104	SC	-	M8128	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++502A	E0101	JP	E0100	M8065	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++555A	E0106	SC	-	M8005	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++56B4	E0101	SC	-	M8044	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++570D	E0106	SC	-	M8046	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++5712	E0101	SC	-	M8137	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++5716	E0104	SC	-	M8114	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++592E	E0101	JP	E0100	M8108	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++5F13	E0104	SC	-	M8121	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++61C8	E0101	SC	-	M8146	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++6620	E0101	JP	E0100	M8105	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++671B	E010B	SC	-	M8117	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++69B4	E0101	SC	-	M8017	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7136	E0103	JP	E0100	M8072	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7240	E0103	SC	-	M8043	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7409	E0101	SC	-	M8098	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++753B	E0105	SC	-	M8106	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++77BB	E0101	SC	-	M8040	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7AE0	E0103	SC	-	M8074	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7C3E	E0106	SC	-	M8071	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7E02	E0102	SC	-	M8010	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7EFB	E0100	SC	-	M8130	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7F4D	E0103	SC	-	M8116	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++7FE0	E0105	SC	-	M8012	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed
++84BF	E0104	SC	-	M8037	WenJin-v2.101-exact-Serif-outline+metrics/chart-2025-07-14/Sans-regular-reviewed

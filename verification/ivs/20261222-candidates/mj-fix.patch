@@ -1,0 +1,65 @@
+--- a/work/unicode/registry.py
++++ b/work/unicode/registry.py
+@@ -79,6 +79,15 @@
+     aj = {(c, int(g[4:])): s for c, s, g in ivd["Adobe-Japan1"]}
+     mj = {(c, s): g for c, s, g in ivd["Moji_Joho"]}
+     hd = {(c, s): g for c, s, g in ivd["Hanyo-Denshi"]}
++    # Explicit, individually reviewed glyph identities take precedence over
++    # a JIS-position inference, which can conflate registered shapes.
++    reviewed = {
++        (0x845B, 0xE0102, "MJ022335"): 1481,
++        (0x8FBB, 0xE0102, "MJ025760"): 3056,
++        # IPAmj Mincho 006.01 and Adobe-Japan1's actual E0102 outline:
++        # https://repository.ninjal.ac.jp/record/2837/files/digest-v04_ninjal.pdf#page=12
++        (0x6B21, 0xE0103, "MJ014749"): 13800,
++    }
+     for r in rows:
+         if "F" not in r:
+             continue
+@@ -92,6 +101,10 @@
+                 if base != c or compat[base, donor] != int(r["E"][2:], 16):
+                     raise ValueError(r)
+                 evidence = r["E"]
++            elif (c, s, r["C"]) in reviewed:
++                cid = reviewed[c, s, r["C"]]
++                donor = aj[c, cid]
++                evidence = "chart/" + str(cid)
+             elif (
+                 r.get("P") == "0"
+                 and counts[r["N"]] == 1
+@@ -101,11 +114,6 @@
+             ):
+                 donor = aj[c, cmap[c]]
+                 evidence = r["N"] + "/" + str(cmap[c])
+-            elif r["C"] in ("MJ025760", "MJ022335"):
+-                # Individual chart comparisons, independent of the JIS-2004 route.
+-                cid = {"MJ025760": 3056, "MJ022335": 1481}[r["C"]]
+-                donor = aj[c, cid]
+-                evidence = "chart/" + str(cid)
+             else:
+                 continue
+             yield (f"{c:X}", f"{s:X}", f"{donor:X}", r["C"], hd.get(p, "-"), evidence)
+--- a/work/mappings/unicode/mj.tsv
++++ b/work/mappings/unicode/mj.tsv
+@@ -842,7 +842,7 @@
+ 6B17	E0101	E0100	MJ014734	JB3769	2-15-86/17886
+ 6B1D	E0102	E0100	MJ014742	JA1721	1-17-21/1239
+ 6B1F	E0101	E0100	MJ014745	JA6122	1-61-22/5333
+-6B21	E0103	E0100	MJ014749	JA2801	1-28-01/2253
++6B21	E0103	E0102	MJ014749	JA2801	chart/13800
+ 6B47	E0101	E0100	MJ014790	JA6128	1-61-28/5339
+ 6B49	E0101	E0100	MJ014792	JA6130	1-61-30/5341
+ 6B4E	E0103	E0101	MJ014799	FT2916	1-35-23/13915
+--- a/work/mappings/unicode/README.md
++++ b/work/mappings/unicode/README.md
+@@ -6,8 +6,8 @@
+ 
+ - [Compatibility records](compat.tsv) reproduce the 1,002 named CJK compatibility mappings from Unicode 18 StandardizedVariants.txt. Retain an original variation mapping first, including a default UVS resolved in the source face. Otherwise require both the base and the exact named compatibility character in that face. The builder never derives a glyph from normalization.
+ - [MJ links](mj.tsv) record the base, new selector, existing JP donor selector on that same base, MJ ID, any Hanyo-Denshi ID and evidence. A dash means no shared Hanyo-Denshi registration. The source identifiers remain reviewable without a particular compiled font.
+-- Of the 2,526 MJ links, 89 have the standardized and ideographic pair on the same MJ row with a matching compatibility scalar. Another 2,435 use a unique class-0 JIS X 0213 position among all 58,862 rows. The implemented scalar and JIS-2004 decoding must agree. The pinned Adobe CMap must identify a registered CID for the base and the selected Noto JP glyph must match the original JP default. These are provisional identity matches. A JIS position alone cannot certify the precise design.
+-- Two additional links compare [Adobe-Japan1](https://www.unicode.org/ivd/data/2026-08-03/IVD_Charts_Adobe-Japan1.pdf) and [Moji_Joho](https://www.unicode.org/ivd/data/2026-08-03/IVD_Charts_Moji_Joho.pdf) chart forms. Compare CID+3056 with MJ025760 for the one-dot form of 辻, and CID+1481 with MJ022335 for the lower component of 葛. The alternate forms MJ025761 and MJ022336 follow the JIS rule. Both pairs appear in the [specimen](../../unicode/proof.png).
++- Of the 2,526 MJ links, 89 have the standardized and ideographic pair on the same MJ row with a matching compatibility scalar. Another 2,434 use a unique class-0 JIS X 0213 position among all 58,862 rows. The implemented scalar and JIS-2004 decoding must agree. The pinned Adobe CMap must identify a registered CID for the base and the selected Noto JP glyph must match the original JP default. These are provisional identity matches. A JIS position alone cannot certify the precise design.
++- Three additional links compare [Adobe-Japan1](https://www.unicode.org/ivd/data/2026-08-03/IVD_Charts_Adobe-Japan1.pdf) and [Moji_Joho](https://www.unicode.org/ivd/data/2026-08-03/IVD_Charts_Moji_Joho.pdf) chart forms. Compare CID+3056 with MJ025760 for the one-dot form of 辻, and CID+1481 with MJ022335 for the lower component of 葛. The alternate forms MJ025761 and MJ022336 follow the JIS rule. Both pairs appear in the [specimen](../../unicode/proof.png). For 次, actual IPAmj Mincho 006.01 MJ014749 matches the E0102 reference rather than E0100; the differing lower left stroke is visible in the Noto Serif JP source. The registered forms are discussed in the [NINJAL figure](https://repository.ninjal.ac.jp/record/2837/files/digest-v04_ninjal.pdf#page=12). Explicit individual evidence takes precedence over the JIS-position inference. The existing Adobe-Japan1 selectors are retained.
+ - [IICore](iicore.txt) lists 9,810 ordinary bases that stay in Part 1. The [IVD ranges](../../reports/ivd-targets.tsv) and [Unicode target](../../reports/targets-18.0.0.tsv) bound the allowed additions.
+ 
+ ## Reproduce the data

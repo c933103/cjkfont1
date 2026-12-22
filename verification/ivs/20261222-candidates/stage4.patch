@@ -1,0 +1,41 @@
+--- a/work/mappings/unicode/caaph-regional.tsv
++++ b/work/mappings/unicode/caaph-regional.tsv
+@@ -45,3 +45,25 @@
+ 7DA3	E0103	SC	-	M8131	WenJin-v2.101-normalized-unhinted-raster-equal/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
+ 8A18	E0103	SC	-	M8031	WenJin-v2.101-normalized-unhinted-raster-equal/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
+ 90ED	E0101	SC	-	M8004	WenJin-v2.101-normalized-unhinted-raster-equal/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++3AB4	E0102	SC	-	M8076	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++5114	E0103	JP	E0100	M8028	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++5169	E0103	SC	-	M8011	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++525B	E0101	SC	-	M8059	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++528D	E0104	JP	E0100	M8007	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++52DD	E0104	SC	-	M8068	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++559A	E0101	SC	-	M8016	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++5C07	E0105	SC	-	M8135	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++5EA7	E0102	SC	-	M8100	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++6372	E0104	SC	-	M8129	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++63DB	E0101	SC	-	M8022	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++6958	E0100	SC	-	M8123	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++6A02	E0103	SC	-	M8091	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++6BB3	E0103	SC	-	M8122	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++732E	E0101	JP	E0100	M8127	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++7686	E0101	SC	-	M8080	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++7761	E0101	SC	-	M8027	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++7D43	E0101	SC	-	M8077	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++7E23	E0103	SC	-	M8118	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++8072	E0103	SC	-	M8047	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++812B	E0103	SC	-	M8023	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
++8AAA	E0103	SC	-	M8021	WenJin-v2.101-normalized-unhinted-raster-near/chart-2025-07-14/Serif-and-Sans-Regular-visual-reviewed
+--- a/work/unicode/verify.py
++++ b/work/unicode/verify.py
+@@ -364,8 +364,8 @@
+     historical = kx(family)
+     pairs = sorted(inventory[0])
+     ivs = {p for p in pairs if p[1] >= 0xE0100}
+-    assert len(ivs) == 17467 and len(pairs) - len(ivs) == 428
+-    assert len(ivs & ivd()["CAAPH"]) == 67
++    assert len(ivs) == 17489 and len(pairs) - len(ivs) == 428
++    assert len(ivs & ivd()["CAAPH"]) == 89
+     assert ivd()["MSARG"] <= ivs
+     assert ivd()["Adobe-Japan1"] | ivd()["KRName"] <= ivs
+     sequence = [x for p in pairs for x in p]
