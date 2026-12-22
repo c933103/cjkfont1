@@ -1,0 +1,5547 @@
+{
+  "freetypeVersion": [
+    2,
+    13,
+    3
+  ],
+  "weights": [
+    100,
+    300,
+    350,
+    400,
+    500,
+    700,
+    900
+  ],
+  "samplesPerMode": 2616,
+  "bitmapComparisonsPerPair": 18312,
+  "descendingPairs": {
+    "default": 52,
+    "force_auto": 52,
+    "no_auto": 6,
+    "no_hint": 6,
+    "light": 21
+  },
+  "bitmapDifferences": {
+    "default_vs_force_auto": 0,
+    "no_auto_vs_no_hint": 0,
+    "default_vs_no_auto": 18312,
+    "light_vs_default": 18291,
+    "default_ink_vs_prior": 0,
+    "no_hint_ink_vs_prior": 0
+  },
+  "vectorAreaPairs": 0,
+  "areaMethod": "absolute signed contour area, not union or independent glyph identity",
+  "globalHintPrograms": [
+    {
+      "weight": 100,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 300,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 350,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 400,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 500,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 700,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 900,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    }
+  ],
+  "glyphHintPrograms": 0,
+  "area": [
+    {
+      "key": "3560 E0101",
+      "absoluteSignedArea": [
+        188298.0,
+        270450.0,
+        311620.0,
+        363779.5,
+        395961.0,
+        445836.0,
+        505305.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "3AB4 E0103",
+      "absoluteSignedArea": [
+        129312.0,
+        186912.5,
+        215051.5,
+        252062.0,
+        366596.5,
+        462267.0,
+        565817.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "4E2D E0104",
+      "absoluteSignedArea": [
+        102686.0,
+        165162.5,
+        177896.5,
+        211073.0,
+        244999.0,
+        315894.0,
+        386419.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "4E9B E0102",
+      "absoluteSignedArea": [
+        120366.0,
+        182367.5,
+        183095.5,
+        214475.0,
+        246424.0,
+        310097.0,
+        371515.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "4EA8 E0104",
+      "absoluteSignedArea": [
+        124792.0,
+        197391.5,
+        210873.0,
+        248476.5,
+        286441.5,
+        322496.0,
+        354915.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5026 E0105",
+      "absoluteSignedArea": [
+        150041.5,
+        233811.5,
+        247461.5,
+        290324.5,
+        330356.0,
+        410839.0,
+        486380.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "502A E0102",
+      "absoluteSignedArea": [
+        154059.0,
+        226951.5,
+        263950.5,
+        312905.0,
+        362491.0,
+        466376.0,
+        553155.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5036 E0104",
+      "absoluteSignedArea": [
+        155286.0,
+        250830.0,
+        336096.0,
+        373256.0,
+        469419.0,
+        579094.5,
+        665516.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "50D6 E0102",
+      "absoluteSignedArea": [
+        175203.5,
+        259072.5,
+        299558.5,
+        353588.0,
+        409767.0,
+        436195.5,
+        459876.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5114 E0104",
+      "absoluteSignedArea": [
+        188967.5,
+        292005.5,
+        308337.0,
+        365863.5,
+        416154.0,
+        450337.0,
+        503325.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5169 E0104",
+      "absoluteSignedArea": [
+        156014.0,
+        245352.5,
+        326182.5,
+        365326.5,
+        456744.5,
+        582437.5,
+        627331.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "525B E0102",
+      "absoluteSignedArea": [
+        157696.5,
+        242323.0,
+        259178.0,
+        305131.0,
+        349774.0,
+        432184.5,
+        473734.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "528D E0105",
+      "absoluteSignedArea": [
+        144610.0,
+        230538.0,
+        244657.5,
+        289621.5,
+        335219.5,
+        423859.5,
+        494913.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "52DD E0105",
+      "absoluteSignedArea": [
+        175000.5,
+        273720.5,
+        292099.0,
+        341369.5,
+        390651.0,
+        488461.0,
+        581139.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "52F8 E0105",
+      "absoluteSignedArea": [
+        186612.0,
+        292300.5,
+        311385.0,
+        364857.5,
+        417677.5,
+        496494.5,
+        546065.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5377 E0108",
+      "absoluteSignedArea": [
+        146714.0,
+        227631.5,
+        242485.5,
+        283734.0,
+        324090.0,
+        405845.5,
+        483546.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "53C8 E0104",
+      "absoluteSignedArea": [
+        91630.5,
+        141763.0,
+        196606.0,
+        230760.0,
+        281987.5,
+        349840.5,
+        404331.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5466 E0102",
+      "absoluteSignedArea": [
+        148726.0,
+        238194.5,
+        253526.5,
+        299673.5,
+        346358.5,
+        431734.0,
+        507543.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5492 E0104",
+      "absoluteSignedArea": [
+        120044.0,
+        193381.0,
+        262140.5,
+        295171.0,
+        377956.5,
+        484517.5,
+        586855.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "555A E0107",
+      "absoluteSignedArea": [
+        167389.0,
+        261832.5,
+        279196.0,
+        335799.5,
+        388364.0,
+        438392.0,
+        456478.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "559A E0102",
+      "absoluteSignedArea": [
+        157714.0,
+        251503.0,
+        267526.0,
+        318168.5,
+        368619.0,
+        468319.5,
+        547911.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5668 E010C",
+      "absoluteSignedArea": [
+        172250.5,
+        276822.0,
+        295046.0,
+        351319.0,
+        407947.5,
+        512734.5,
+        601261.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "56B4 E0102",
+      "absoluteSignedArea": [
+        188170.0,
+        289230.0,
+        306061.5,
+        359288.0,
+        403960.0,
+        465016.0,
+        527159.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "570B E0102",
+      "absoluteSignedArea": [
+        192320.5,
+        282471.5,
+        323992.0,
+        383610.0,
+        408721.5,
+        463889.0,
+        496053.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "570D E0107",
+      "absoluteSignedArea": [
+        195373.5,
+        312133.5,
+        330106.0,
+        391406.5,
+        429788.0,
+        480441.5,
+        520393.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5712 E0102",
+      "absoluteSignedArea": [
+        186786.0,
+        296337.5,
+        311941.5,
+        369315.5,
+        416027.5,
+        458004.5,
+        495560.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5716 E0105",
+      "absoluteSignedArea": [
+        202357.5,
+        300067.5,
+        345013.0,
+        411069.0,
+        426928.5,
+        483460.5,
+        536303.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "592E E0102",
+      "absoluteSignedArea": [
+        119442.0,
+        193144.5,
+        270144.0,
+        301974.0,
+        376940.5,
+        472455.0,
+        563366.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5BA7 E0101",
+      "absoluteSignedArea": [
+        153693.5,
+        226519.5,
+        263525.0,
+        311727.5,
+        359393.0,
+        419880.0,
+        449289.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5C07 E0106",
+      "absoluteSignedArea": [
+        148235.5,
+        240823.5,
+        316885.5,
+        354398.0,
+        437575.0,
+        538198.0,
+        622048.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5DE5 E0105",
+      "absoluteSignedArea": [
+        60808.0,
+        122099.0,
+        174273.5,
+        193816.0,
+        240497.0,
+        305068.5,
+        373345.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5E73 E0105",
+      "absoluteSignedArea": [
+        94435.5,
+        150272.5,
+        207147.0,
+        231576.0,
+        284084.0,
+        360010.5,
+        439663.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5EA7 E0103",
+      "absoluteSignedArea": [
+        164011.0,
+        240070.0,
+        352274.5,
+        391656.5,
+        488877.5,
+        521875.0,
+        581588.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "5F13 E0105",
+      "absoluteSignedArea": [
+        91724.5,
+        150960.0,
+        214575.0,
+        245202.0,
+        307651.0,
+        401456.5,
+        508065.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6050 E0106",
+      "absoluteSignedArea": [
+        128635.5,
+        203518.5,
+        272244.0,
+        320764.5,
+        400516.0,
+        511653.5,
+        608322.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "61C8 E0102",
+      "absoluteSignedArea": [
+        186666.0,
+        284534.5,
+        305469.0,
+        353290.5,
+        404434.0,
+        474644.5,
+        538372.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6230 E0104",
+      "absoluteSignedArea": [
+        178227.5,
+        277477.5,
+        295460.5,
+        346533.0,
+        395170.0,
+        472425.5,
+        542129.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6259 E0101",
+      "absoluteSignedArea": [
+        131316.0,
+        203962.5,
+        268283.0,
+        294866.5,
+        366243.5,
+        452057.0,
+        526205.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "62DB E0102",
+      "absoluteSignedArea": [
+        143870.5,
+        231462.0,
+        328822.0,
+        376503.0,
+        424663.0,
+        479065.5,
+        503906.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6307 E0102",
+      "absoluteSignedArea": [
+        153093.0,
+        245716.0,
+        261675.5,
+        311252.5,
+        358741.0,
+        438133.0,
+        471019.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6372 E0105",
+      "absoluteSignedArea": [
+        156915.5,
+        238035.0,
+        253855.0,
+        297252.0,
+        337929.0,
+        419483.5,
+        492472.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "63DB E0102",
+      "absoluteSignedArea": [
+        166230.5,
+        262169.0,
+        280615.0,
+        329866.5,
+        379439.0,
+        477747.0,
+        556096.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "640D E0104",
+      "absoluteSignedArea": [
+        164287.5,
+        260330.5,
+        276398.5,
+        325752.0,
+        374110.5,
+        432171.0,
+        489599.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "64AD E0102",
+      "absoluteSignedArea": [
+        177295.5,
+        272390.5,
+        291427.5,
+        343186.0,
+        368694.5,
+        461833.5,
+        553346.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6620 E0102",
+      "absoluteSignedArea": [
+        156279.0,
+        253611.0,
+        344145.0,
+        388911.0,
+        492492.0,
+        638002.0,
+        775961.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "662D E0102",
+      "absoluteSignedArea": [
+        154489.5,
+        260786.0,
+        353797.0,
+        393722.0,
+        456884.0,
+        528623.5,
+        569320.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "671B E010C",
+      "absoluteSignedArea": [
+        172517.5,
+        251428.0,
+        286972.0,
+        337510.5,
+        362523.0,
+        425141.0,
+        503589.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6886 E0104",
+      "absoluteSignedArea": [
+        168578.0,
+        244051.5,
+        281239.5,
+        327888.0,
+        375305.5,
+        469806.0,
+        552067.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6958 E0101",
+      "absoluteSignedArea": [
+        169467.5,
+        264475.0,
+        282322.5,
+        329613.5,
+        371253.5,
+        434394.5,
+        505176.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "69B4 E0102",
+      "absoluteSignedArea": [
+        186477.5,
+        294217.0,
+        312407.5,
+        368759.5,
+        421797.5,
+        488059.5,
+        567434.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6A02 E0104",
+      "absoluteSignedArea": [
+        189877.0,
+        270348.0,
+        311832.0,
+        363653.0,
+        414468.5,
+        460831.0,
+        490880.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6BB3 E0104",
+      "absoluteSignedArea": [
+        117603.5,
+        184276.5,
+        244957.0,
+        285667.0,
+        355806.5,
+        412167.0,
+        469853.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6BBB E0105",
+      "absoluteSignedArea": [
+        168382.0,
+        243756.0,
+        282311.0,
+        333685.5,
+        384982.5,
+        479223.5,
+        529091.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6C0A E0102",
+      "absoluteSignedArea": [
+        194281.5,
+        283288.5,
+        326058.5,
+        384612.0,
+        440115.5,
+        479358.5,
+        531985.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6CBC E0102",
+      "absoluteSignedArea": [
+        126072.5,
+        202625.5,
+        216247.5,
+        256392.5,
+        296034.0,
+        379656.5,
+        481891.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6D1B E0102",
+      "absoluteSignedArea": [
+        141110.0,
+        206928.0,
+        238441.5,
+        281599.0,
+        324819.0,
+        407026.5,
+        449997.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6DF5 E0106",
+      "absoluteSignedArea": [
+        149679.0,
+        243985.0,
+        325045.5,
+        361356.5,
+        451939.0,
+        579345.5,
+        703360.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "6EFF E0107",
+      "absoluteSignedArea": [
+        173405.5,
+        247969.0,
+        285556.5,
+        336032.5,
+        385921.0,
+        427281.5,
+        490790.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "70CE E0101",
+      "absoluteSignedArea": [
+        137762.5,
+        201779.5,
+        286365.0,
+        319628.0,
+        398242.5,
+        494611.0,
+        578061.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7136 E0104",
+      "absoluteSignedArea": [
+        134358.5,
+        194119.0,
+        274690.5,
+        304117.5,
+        323343.5,
+        402517.0,
+        481346.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7136 E0105",
+      "absoluteSignedArea": [
+        139392.5,
+        200966.0,
+        229688.5,
+        267945.5,
+        305191.5,
+        378681.5,
+        447716.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7167 E0102",
+      "absoluteSignedArea": [
+        147117.0,
+        233416.5,
+        248908.5,
+        295685.5,
+        342412.0,
+        435370.0,
+        524954.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7167 E0103",
+      "absoluteSignedArea": [
+        141833.0,
+        236123.0,
+        316941.5,
+        358309.5,
+        452859.5,
+        588100.5,
+        735496.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7240 E0104",
+      "absoluteSignedArea": [
+        137764.5,
+        222538.5,
+        287442.0,
+        322558.5,
+        395106.5,
+        496345.5,
+        604096.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7247 E0106",
+      "absoluteSignedArea": [
+        69562.0,
+        143924.0,
+        206584.5,
+        229508.5,
+        288607.0,
+        387312.5,
+        474604.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "732E E0102",
+      "absoluteSignedArea": [
+        184041.0,
+        265313.5,
+        303737.5,
+        354743.0,
+        405650.5,
+        503848.0,
+        592920.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "732E E0103",
+      "absoluteSignedArea": [
+        166881.5,
+        244362.0,
+        279183.0,
+        329413.0,
+        375556.0,
+        468974.5,
+        557476.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "732E E0104",
+      "absoluteSignedArea": [
+        176721.5,
+        275305.5,
+        294811.5,
+        344901.5,
+        385618.0,
+        443124.0,
+        504847.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "732E E0105",
+      "absoluteSignedArea": [
+        172130.0,
+        266275.0,
+        284273.0,
+        331560.5,
+        378837.0,
+        473746.0,
+        560261.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7396 E0102",
+      "absoluteSignedArea": [
+        123542.0,
+        194309.5,
+        257209.5,
+        283985.0,
+        370245.5,
+        477168.5,
+        557903.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7409 E0102",
+      "absoluteSignedArea": [
+        146394.5,
+        229869.5,
+        304029.5,
+        337224.5,
+        417843.5,
+        524218.0,
+        559811.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "753B E0106",
+      "absoluteSignedArea": [
+        182577.0,
+        271092.0,
+        317412.0,
+        378329.0,
+        438768.0,
+        567900.0,
+        617128.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7686 E0102",
+      "absoluteSignedArea": [
+        168109.0,
+        249578.5,
+        287351.0,
+        336758.0,
+        369884.5,
+        390022.5,
+        397402.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7761 E0102",
+      "absoluteSignedArea": [
+        187100.0,
+        296342.5,
+        314974.5,
+        372822.5,
+        427686.0,
+        521119.0,
+        567356.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "77BB E0102",
+      "absoluteSignedArea": [
+        179848.0,
+        283757.0,
+        301235.0,
+        356428.5,
+        409015.5,
+        483844.5,
+        533940.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "77E3 E0102",
+      "absoluteSignedArea": [
+        134838.0,
+        210795.5,
+        277722.0,
+        309071.0,
+        396610.5,
+        495439.0,
+        571944.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "77E3 E0103",
+      "absoluteSignedArea": [
+        140568.0,
+        219440.0,
+        289429.5,
+        320379.0,
+        398801.5,
+        496653.5,
+        551099.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "79A7 E0107",
+      "absoluteSignedArea": [
+        169495.0,
+        264712.5,
+        284746.0,
+        333917.5,
+        385572.5,
+        440733.0,
+        470387.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7AE0 E0104",
+      "absoluteSignedArea": [
+        179434.0,
+        264619.0,
+        305392.0,
+        360084.5,
+        414395.0,
+        503243.5,
+        544568.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7BC9 E0105",
+      "absoluteSignedArea": [
+        169665.0,
+        265155.0,
+        282317.5,
+        331104.0,
+        378857.0,
+        473669.5,
+        561486.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7C3E E0107",
+      "absoluteSignedArea": [
+        210949.5,
+        323058.0,
+        340943.0,
+        400905.0,
+        442419.5,
+        478897.5,
+        545733.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7D43 E0102",
+      "absoluteSignedArea": [
+        137946.0,
+        211866.5,
+        224790.5,
+        261687.5,
+        297507.0,
+        367947.5,
+        432697.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7DA3 E0104",
+      "absoluteSignedArea": [
+        155295.5,
+        235885.0,
+        251448.0,
+        290797.0,
+        329532.0,
+        400984.0,
+        459220.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7E02 E0103",
+      "absoluteSignedArea": [
+        152469.0,
+        217731.0,
+        250952.0,
+        293357.5,
+        333770.0,
+        414693.0,
+        489322.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7E23 E0104",
+      "absoluteSignedArea": [
+        171068.0,
+        265610.5,
+        282442.5,
+        329931.5,
+        374441.5,
+        466349.5,
+        548689.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7EFB E0101",
+      "absoluteSignedArea": [
+        150368.0,
+        231679.0,
+        247414.0,
+        287853.5,
+        327329.5,
+        403273.5,
+        461330.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7F4D E0104",
+      "absoluteSignedArea": [
+        214480.5,
+        332600.0,
+        356582.5,
+        423583.5,
+        483857.0,
+        573676.5,
+        592806.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7F68 E0102",
+      "absoluteSignedArea": [
+        182119.5,
+        268157.0,
+        309101.5,
+        362891.0,
+        417396.5,
+        469916.0,
+        536322.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "7FE0 E0106",
+      "absoluteSignedArea": [
+        176204.0,
+        258126.0,
+        294269.0,
+        347839.0,
+        396991.0,
+        502620.0,
+        546838.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "8072 E0104",
+      "absoluteSignedArea": [
+        183401.0,
+        289837.5,
+        307284.0,
+        358621.0,
+        384953.5,
+        428361.0,
+        483623.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "812B E0104",
+      "absoluteSignedArea": [
+        162164.0,
+        256009.0,
+        271759.5,
+        321054.0,
+        367259.5,
+        462136.0,
+        552058.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "84BF E0105",
+      "absoluteSignedArea": [
+        173020.0,
+        271149.5,
+        289223.0,
+        341967.5,
+        385595.5,
+        420386.5,
+        471990.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "8A18 E0104",
+      "absoluteSignedArea": [
+        138525.5,
+        222905.0,
+        306927.5,
+        339943.0,
+        418180.0,
+        474610.5,
+        492701.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "8A18 E0105",
+      "absoluteSignedArea": [
+        134432.5,
+        216014.0,
+        296700.5,
+        328333.0,
+        403114.0,
+        455327.5,
+        471680.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "8AAA E0104",
+      "absoluteSignedArea": [
+        141184.5,
+        222177.0,
+        238728.0,
+        280098.0,
+        321563.5,
+        401667.0,
+        444640.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "8BAF E0100",
+      "absoluteSignedArea": [
+        117651.0,
+        181633.0,
+        246521.5,
+        273872.5,
+        328377.5,
+        405699.5,
+        446881.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "8BAF E0101",
+      "absoluteSignedArea": [
+        121671.0,
+        187010.0,
+        255438.0,
+        280047.0,
+        355746.5,
+        438359.0,
+        494311.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "90ED E0102",
+      "absoluteSignedArea": [
+        159457.0,
+        248337.0,
+        264210.5,
+        309688.5,
+        355272.5,
+        413908.0,
+        475610.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "20F96 E0100",
+      "absoluteSignedArea": [
+        105573.5,
+        228833.5,
+        268384.5,
+        319160.5,
+        371721.5,
+        475641.5,
+        576984.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "20F96 E0101",
+      "absoluteSignedArea": [
+        116624.5,
+        252919.5,
+        294878.0,
+        350765.0,
+        408631.5,
+        520191.0,
+        631583.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "28941 E0100",
+      "absoluteSignedArea": [
+        107959.0,
+        222883.0,
+        254746.5,
+        297693.5,
+        341900.5,
+        401418.0,
+        447209.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "28941 E0101",
+      "absoluteSignedArea": [
+        101339.0,
+        208131.0,
+        239057.5,
+        279873.0,
+        320366.0,
+        358679.5,
+        398533.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "2B598 E0100",
+      "absoluteSignedArea": [
+        111454.5,
+        227877.0,
+        262880.5,
+        309737.0,
+        353803.5,
+        443483.0,
+        492503.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "2B598 E0101",
+      "absoluteSignedArea": [
+        115058.5,
+        236908.5,
+        273174.0,
+        321967.0,
+        368966.0,
+        462608.0,
+        514932.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "2EDA5 E0100",
+      "absoluteSignedArea": [
+        90524.0,
+        190338.5,
+        219734.0,
+        256620.0,
+        295541.0,
+        374971.0,
+        448617.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "2EDA5 E0101",
+      "absoluteSignedArea": [
+        90316.0,
+        185282.0,
+        212811.0,
+        253177.0,
+        289786.0,
+        365296.0,
+        439554.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "30654 E0100",
+      "absoluteSignedArea": [
+        102523.0,
+        213117.5,
+        246108.0,
+        289760.5,
+        332480.5,
+        417961.5,
+        500538.0
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "30654 E0101",
+      "absoluteSignedArea": [
+        110288.5,
+        228404.5,
+        264241.5,
+        311592.0,
+        354544.5,
+        400899.5,
+        463272.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    },
+    {
+      "key": "30654 E0102",
+      "absoluteSignedArea": [
+        106210.5,
+        221839.0,
+        256466.5,
+        301982.5,
+        347745.5,
+        435522.0,
+        510252.5
+      ],
+      "glyphProgramBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "descendingPairs": 0
+    }
+  ],
+  "regressions": [
+    {
+      "key": "555A E0107",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -19
+        }
+      ],
+      "ink": [
+        7369,
+        9513,
+        9821,
+        11810,
+        12958,
+        13853,
+        13834
+      ]
+    },
+    {
+      "key": "555A E0107",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -19
+        }
+      ],
+      "ink": [
+        7369,
+        9513,
+        9821,
+        11810,
+        12958,
+        13853,
+        13834
+      ]
+    },
+    {
+      "key": "5668 E010C",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -46
+        }
+      ],
+      "ink": [
+        8160,
+        10304,
+        10258,
+        12112,
+        13345,
+        15109,
+        16494
+      ]
+    },
+    {
+      "key": "5668 E010C",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -46
+        }
+      ],
+      "ink": [
+        8160,
+        10304,
+        10258,
+        12112,
+        13345,
+        15109,
+        16494
+      ]
+    },
+    {
+      "key": "56B4 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -28
+        }
+      ],
+      "ink": [
+        7807,
+        10426,
+        10780,
+        12270,
+        13747,
+        13719,
+        14988
+      ]
+    },
+    {
+      "key": "56B4 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -28
+        }
+      ],
+      "ink": [
+        7807,
+        10426,
+        10780,
+        12270,
+        13747,
+        13719,
+        14988
+      ]
+    },
+    {
+      "key": "62DB E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1634
+        }
+      ],
+      "ink": [
+        6931,
+        9285,
+        10674,
+        12227,
+        14288,
+        12654,
+        14277
+      ]
+    },
+    {
+      "key": "62DB E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1634
+        }
+      ],
+      "ink": [
+        6931,
+        9285,
+        10674,
+        12227,
+        14288,
+        12654,
+        14277
+      ]
+    },
+    {
+      "key": "64AD E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -104
+        }
+      ],
+      "ink": [
+        8784,
+        10996,
+        10892,
+        11757,
+        11843,
+        13947,
+        16059
+      ]
+    },
+    {
+      "key": "64AD E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -104
+        }
+      ],
+      "ink": [
+        8784,
+        10996,
+        10892,
+        11757,
+        11843,
+        13947,
+        16059
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1723
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -580
+        }
+      ],
+      "ink": [
+        8348,
+        9992,
+        11761,
+        12846,
+        13832,
+        12109,
+        11529
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1723
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -580
+        }
+      ],
+      "ink": [
+        8348,
+        9992,
+        11761,
+        12846,
+        13832,
+        12109,
+        11529
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "no_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -3
+        }
+      ],
+      "ink": [
+        5927,
+        8436,
+        9658,
+        11182,
+        11968,
+        12361,
+        12358
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "no_hint",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -3
+        }
+      ],
+      "ink": [
+        5927,
+        8436,
+        9658,
+        11182,
+        11968,
+        12361,
+        12358
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -607
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -147
+        }
+      ],
+      "ink": [
+        5955,
+        8662,
+        9806,
+        11377,
+        12373,
+        11766,
+        11619
+      ]
+    },
+    {
+      "key": "7F4D E0104",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -443
+        }
+      ],
+      "ink": [
+        10503,
+        12938,
+        13438,
+        14482,
+        15382,
+        17873,
+        17430
+      ]
+    },
+    {
+      "key": "7F4D E0104",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -443
+        }
+      ],
+      "ink": [
+        10503,
+        12938,
+        13438,
+        14482,
+        15382,
+        17873,
+        17430
+      ]
+    },
+    {
+      "key": "8A18 E0104",
+      "px": 12,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -73
+        }
+      ],
+      "ink": [
+        5021,
+        7662,
+        10235,
+        11191,
+        13081,
+        14964,
+        14891
+      ]
+    },
+    {
+      "key": "555A E0107",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -23
+        }
+      ],
+      "ink": [
+        7369,
+        9513,
+        9821,
+        11810,
+        12958,
+        13854,
+        13831
+      ]
+    },
+    {
+      "key": "555A E0107",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -23
+        }
+      ],
+      "ink": [
+        7369,
+        9513,
+        9821,
+        11810,
+        12958,
+        13854,
+        13831
+      ]
+    },
+    {
+      "key": "5668 E010C",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -46
+        }
+      ],
+      "ink": [
+        8160,
+        10304,
+        10258,
+        12112,
+        13343,
+        15110,
+        16507
+      ]
+    },
+    {
+      "key": "5668 E010C",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -46
+        }
+      ],
+      "ink": [
+        8160,
+        10304,
+        10258,
+        12112,
+        13343,
+        15110,
+        16507
+      ]
+    },
+    {
+      "key": "56B4 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -30
+        }
+      ],
+      "ink": [
+        7807,
+        10426,
+        10780,
+        12270,
+        13746,
+        13716,
+        14987
+      ]
+    },
+    {
+      "key": "56B4 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -30
+        }
+      ],
+      "ink": [
+        7807,
+        10426,
+        10780,
+        12270,
+        13746,
+        13716,
+        14987
+      ]
+    },
+    {
+      "key": "62DB E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1640
+        }
+      ],
+      "ink": [
+        6931,
+        9285,
+        10674,
+        12229,
+        14308,
+        12668,
+        14293
+      ]
+    },
+    {
+      "key": "62DB E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1640
+        }
+      ],
+      "ink": [
+        6931,
+        9285,
+        10674,
+        12229,
+        14308,
+        12668,
+        14293
+      ]
+    },
+    {
+      "key": "64AD E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -104
+        }
+      ],
+      "ink": [
+        8784,
+        10996,
+        10892,
+        11757,
+        11843,
+        13959,
+        16092
+      ]
+    },
+    {
+      "key": "64AD E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -104
+        }
+      ],
+      "ink": [
+        8784,
+        10996,
+        10892,
+        11757,
+        11843,
+        13959,
+        16092
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1717
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -581
+        }
+      ],
+      "ink": [
+        8348,
+        9992,
+        11761,
+        12846,
+        13833,
+        12116,
+        11535
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1717
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -581
+        }
+      ],
+      "ink": [
+        8348,
+        9992,
+        11761,
+        12846,
+        13833,
+        12116,
+        11535
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "no_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1
+        }
+      ],
+      "ink": [
+        5927,
+        8436,
+        9658,
+        11182,
+        11968,
+        12362,
+        12361
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "no_hint",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1
+        }
+      ],
+      "ink": [
+        5927,
+        8436,
+        9658,
+        11182,
+        11968,
+        12362,
+        12361
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -606
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -145
+        }
+      ],
+      "ink": [
+        5955,
+        8662,
+        9806,
+        11377,
+        12373,
+        11767,
+        11622
+      ]
+    },
+    {
+      "key": "7F4D E0104",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -443
+        }
+      ],
+      "ink": [
+        10503,
+        12938,
+        13438,
+        14482,
+        15382,
+        17880,
+        17437
+      ]
+    },
+    {
+      "key": "7F4D E0104",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -443
+        }
+      ],
+      "ink": [
+        10503,
+        12938,
+        13438,
+        14482,
+        15382,
+        17880,
+        17437
+      ]
+    },
+    {
+      "key": "8A18 E0104",
+      "px": 12,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -96
+        }
+      ],
+      "ink": [
+        5021,
+        7662,
+        10235,
+        11190,
+        13075,
+        14972,
+        14876
+      ]
+    },
+    {
+      "key": "555A E0107",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -21
+        }
+      ],
+      "ink": [
+        7369,
+        9513,
+        9821,
+        11810,
+        12957,
+        13851,
+        13830
+      ]
+    },
+    {
+      "key": "555A E0107",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -21
+        }
+      ],
+      "ink": [
+        7369,
+        9513,
+        9821,
+        11810,
+        12957,
+        13851,
+        13830
+      ]
+    },
+    {
+      "key": "5668 E010C",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -46
+        }
+      ],
+      "ink": [
+        8160,
+        10304,
+        10258,
+        12112,
+        13345,
+        15108,
+        16507
+      ]
+    },
+    {
+      "key": "5668 E010C",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -46
+        }
+      ],
+      "ink": [
+        8160,
+        10304,
+        10258,
+        12112,
+        13345,
+        15108,
+        16507
+      ]
+    },
+    {
+      "key": "56B4 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -29
+        }
+      ],
+      "ink": [
+        7807,
+        10426,
+        10780,
+        12270,
+        13747,
+        13718,
+        14987
+      ]
+    },
+    {
+      "key": "56B4 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -29
+        }
+      ],
+      "ink": [
+        7807,
+        10426,
+        10780,
+        12270,
+        13747,
+        13718,
+        14987
+      ]
+    },
+    {
+      "key": "62DB E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1635
+        }
+      ],
+      "ink": [
+        6931,
+        9285,
+        10673,
+        12229,
+        14299,
+        12664,
+        14296
+      ]
+    },
+    {
+      "key": "62DB E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1635
+        }
+      ],
+      "ink": [
+        6931,
+        9285,
+        10673,
+        12229,
+        14299,
+        12664,
+        14296
+      ]
+    },
+    {
+      "key": "64AD E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -104
+        }
+      ],
+      "ink": [
+        8784,
+        10996,
+        10892,
+        11756,
+        11842,
+        13958,
+        16097
+      ]
+    },
+    {
+      "key": "64AD E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 300,
+          "heavier": 350,
+          "deltaInk": -104
+        }
+      ],
+      "ink": [
+        8784,
+        10996,
+        10892,
+        11756,
+        11842,
+        13958,
+        16097
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1716
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -581
+        }
+      ],
+      "ink": [
+        8348,
+        9992,
+        11761,
+        12845,
+        13832,
+        12116,
+        11535
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1716
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -581
+        }
+      ],
+      "ink": [
+        8348,
+        9992,
+        11761,
+        12845,
+        13832,
+        12116,
+        11535
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "no_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -5
+        }
+      ],
+      "ink": [
+        5927,
+        8436,
+        9658,
+        11182,
+        11968,
+        12362,
+        12357
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "no_hint",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -5
+        }
+      ],
+      "ink": [
+        5927,
+        8436,
+        9658,
+        11182,
+        11968,
+        12362,
+        12357
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -609
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -142
+        }
+      ],
+      "ink": [
+        5955,
+        8662,
+        9806,
+        11377,
+        12373,
+        11764,
+        11622
+      ]
+    },
+    {
+      "key": "7F4D E0104",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -442
+        }
+      ],
+      "ink": [
+        10503,
+        12938,
+        13438,
+        14482,
+        15382,
+        17878,
+        17436
+      ]
+    },
+    {
+      "key": "7F4D E0104",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -442
+        }
+      ],
+      "ink": [
+        10503,
+        12938,
+        13438,
+        14482,
+        15382,
+        17878,
+        17436
+      ]
+    },
+    {
+      "key": "8A18 E0104",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -93
+        }
+      ],
+      "ink": [
+        5021,
+        7662,
+        10235,
+        11191,
+        13081,
+        14979,
+        14886
+      ]
+    },
+    {
+      "key": "8BAF E0101",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -5
+        }
+      ],
+      "ink": [
+        6465,
+        7743,
+        9133,
+        9703,
+        10391,
+        14191,
+        14186
+      ]
+    },
+    {
+      "key": "8BAF E0101",
+      "px": 12,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -5
+        }
+      ],
+      "ink": [
+        6465,
+        7743,
+        9133,
+        9703,
+        10391,
+        14191,
+        14186
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1794
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1186
+        }
+      ],
+      "ink": [
+        13116,
+        15817,
+        18970,
+        21392,
+        22978,
+        21184,
+        19998
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1794
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1186
+        }
+      ],
+      "ink": [
+        13116,
+        15817,
+        18970,
+        21392,
+        22978,
+        21184,
+        19998
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "no_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -15
+        }
+      ],
+      "ink": [
+        10490,
+        15052,
+        17049,
+        19599,
+        21259,
+        21952,
+        21937
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "no_hint",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -15
+        }
+      ],
+      "ink": [
+        10490,
+        15052,
+        17049,
+        19599,
+        21259,
+        21952,
+        21937
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -803
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -150
+        }
+      ],
+      "ink": [
+        10491,
+        15031,
+        17121,
+        20033,
+        22053,
+        21250,
+        21100
+      ]
+    },
+    {
+      "key": "77BB E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -147
+        }
+      ],
+      "ink": [
+        13819,
+        17761,
+        18458,
+        20711,
+        23422,
+        26799,
+        26652
+      ]
+    },
+    {
+      "key": "77BB E0102",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -147
+        }
+      ],
+      "ink": [
+        13819,
+        17761,
+        18458,
+        20711,
+        23422,
+        26799,
+        26652
+      ]
+    },
+    {
+      "key": "84BF E0105",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -248
+        }
+      ],
+      "ink": [
+        13400,
+        17401,
+        17990,
+        20251,
+        22303,
+        22055,
+        25675
+      ]
+    },
+    {
+      "key": "84BF E0105",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -248
+        }
+      ],
+      "ink": [
+        13400,
+        17401,
+        17990,
+        20251,
+        22303,
+        22055,
+        25675
+      ]
+    },
+    {
+      "key": "8A18 E0105",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -60
+        }
+      ],
+      "ink": [
+        10401,
+        13687,
+        17671,
+        19465,
+        23395,
+        26223,
+        26163
+      ]
+    },
+    {
+      "key": "8A18 E0105",
+      "px": 16,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -60
+        }
+      ],
+      "ink": [
+        10401,
+        13687,
+        17671,
+        19465,
+        23395,
+        26223,
+        26163
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1810
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1195
+        }
+      ],
+      "ink": [
+        13116,
+        15817,
+        18979,
+        21412,
+        23025,
+        21215,
+        20020
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1810
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1195
+        }
+      ],
+      "ink": [
+        13116,
+        15817,
+        18979,
+        21412,
+        23025,
+        21215,
+        20020
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "no_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -14
+        }
+      ],
+      "ink": [
+        10490,
+        15052,
+        17049,
+        19597,
+        21253,
+        21950,
+        21936
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "no_hint",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -14
+        }
+      ],
+      "ink": [
+        10490,
+        15052,
+        17049,
+        19597,
+        21253,
+        21950,
+        21936
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -801
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -144
+        }
+      ],
+      "ink": [
+        10491,
+        15031,
+        17121,
+        20034,
+        22054,
+        21253,
+        21109
+      ]
+    },
+    {
+      "key": "77BB E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -154
+        }
+      ],
+      "ink": [
+        13819,
+        17761,
+        18458,
+        20713,
+        23430,
+        26848,
+        26694
+      ]
+    },
+    {
+      "key": "77BB E0102",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -154
+        }
+      ],
+      "ink": [
+        13819,
+        17761,
+        18458,
+        20713,
+        23430,
+        26848,
+        26694
+      ]
+    },
+    {
+      "key": "84BF E0105",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -268
+        }
+      ],
+      "ink": [
+        13400,
+        17401,
+        17990,
+        20256,
+        22334,
+        22066,
+        25686
+      ]
+    },
+    {
+      "key": "84BF E0105",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -268
+        }
+      ],
+      "ink": [
+        13400,
+        17401,
+        17990,
+        20256,
+        22334,
+        22066,
+        25686
+      ]
+    },
+    {
+      "key": "8A18 E0105",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -53
+        }
+      ],
+      "ink": [
+        10401,
+        13687,
+        17710,
+        19500,
+        23405,
+        26214,
+        26161
+      ]
+    },
+    {
+      "key": "8A18 E0105",
+      "px": 16,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -53
+        }
+      ],
+      "ink": [
+        10401,
+        13687,
+        17710,
+        19500,
+        23405,
+        26214,
+        26161
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1811
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1202
+        }
+      ],
+      "ink": [
+        13116,
+        15817,
+        18972,
+        21405,
+        23024,
+        21213,
+        20011
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -1811
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1202
+        }
+      ],
+      "ink": [
+        13116,
+        15817,
+        18972,
+        21405,
+        23024,
+        21213,
+        20011
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "no_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -11
+        }
+      ],
+      "ink": [
+        10490,
+        15052,
+        17049,
+        19599,
+        21256,
+        21946,
+        21935
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "no_hint",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -11
+        }
+      ],
+      "ink": [
+        10490,
+        15052,
+        17049,
+        19599,
+        21256,
+        21946,
+        21935
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -813
+        },
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -143
+        }
+      ],
+      "ink": [
+        10491,
+        15031,
+        17121,
+        20033,
+        22060,
+        21247,
+        21104
+      ]
+    },
+    {
+      "key": "77BB E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -164
+        }
+      ],
+      "ink": [
+        13819,
+        17761,
+        18458,
+        20713,
+        23430,
+        26841,
+        26677
+      ]
+    },
+    {
+      "key": "77BB E0102",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -164
+        }
+      ],
+      "ink": [
+        13819,
+        17761,
+        18458,
+        20713,
+        23430,
+        26841,
+        26677
+      ]
+    },
+    {
+      "key": "84BF E0105",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -269
+        }
+      ],
+      "ink": [
+        13400,
+        17401,
+        17990,
+        20256,
+        22334,
+        22065,
+        25673
+      ]
+    },
+    {
+      "key": "84BF E0105",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 500,
+          "heavier": 700,
+          "deltaInk": -269
+        }
+      ],
+      "ink": [
+        13400,
+        17401,
+        17990,
+        20256,
+        22334,
+        22065,
+        25673
+      ]
+    },
+    {
+      "key": "8A18 E0105",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -69
+        }
+      ],
+      "ink": [
+        10401,
+        13687,
+        17706,
+        19499,
+        23425,
+        26237,
+        26168
+      ]
+    },
+    {
+      "key": "8A18 E0105",
+      "px": 16,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -69
+        }
+      ],
+      "ink": [
+        10401,
+        13687,
+        17706,
+        19499,
+        23425,
+        26237,
+        26168
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -113
+        }
+      ],
+      "ink": [
+        24654,
+        33890,
+        38694,
+        45327,
+        47334,
+        49016,
+        48903
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -113
+        }
+      ],
+      "ink": [
+        24654,
+        33890,
+        38694,
+        45327,
+        47334,
+        49016,
+        48903
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -116
+        }
+      ],
+      "ink": [
+        23574,
+        33858,
+        38293,
+        44031,
+        47230,
+        48905,
+        48789
+      ]
+    },
+    {
+      "key": "7761 E0102",
+      "px": 24,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -240
+        }
+      ],
+      "ink": [
+        27584,
+        38095,
+        40538,
+        47052,
+        54712,
+        66682,
+        66442
+      ]
+    },
+    {
+      "key": "7761 E0102",
+      "px": 24,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -240
+        }
+      ],
+      "ink": [
+        27584,
+        38095,
+        40538,
+        47052,
+        54712,
+        66682,
+        66442
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -101
+        }
+      ],
+      "ink": [
+        24654,
+        33989,
+        38774,
+        45359,
+        47363,
+        49034,
+        48933
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -101
+        }
+      ],
+      "ink": [
+        24654,
+        33989,
+        38774,
+        45359,
+        47363,
+        49034,
+        48933
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -105
+        }
+      ],
+      "ink": [
+        23574,
+        33894,
+        38318,
+        44051,
+        47242,
+        48924,
+        48819
+      ]
+    },
+    {
+      "key": "7761 E0102",
+      "px": 24,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -208
+        }
+      ],
+      "ink": [
+        27584,
+        38191,
+        40626,
+        47077,
+        54722,
+        66685,
+        66477
+      ]
+    },
+    {
+      "key": "7761 E0102",
+      "px": 24,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -208
+        }
+      ],
+      "ink": [
+        27584,
+        38191,
+        40626,
+        47077,
+        54722,
+        66685,
+        66477
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -84
+        }
+      ],
+      "ink": [
+        24654,
+        33989,
+        38741,
+        45352,
+        47357,
+        49026,
+        48942
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -84
+        }
+      ],
+      "ink": [
+        24654,
+        33989,
+        38741,
+        45352,
+        47357,
+        49026,
+        48942
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 24,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -92
+        }
+      ],
+      "ink": [
+        23574,
+        33887,
+        38291,
+        44044,
+        47227,
+        48900,
+        48808
+      ]
+    },
+    {
+      "key": "7761 E0102",
+      "px": 24,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -166
+        }
+      ],
+      "ink": [
+        27584,
+        38196,
+        40638,
+        47138,
+        54779,
+        66670,
+        66504
+      ]
+    },
+    {
+      "key": "7761 E0102",
+      "px": 24,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -166
+        }
+      ],
+      "ink": [
+        27584,
+        38196,
+        40638,
+        47138,
+        54779,
+        66670,
+        66504
+      ]
+    },
+    {
+      "key": "570B E0102",
+      "px": 32,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -284
+        }
+      ],
+      "ink": [
+        47941,
+        69410,
+        78375,
+        90857,
+        97281,
+        112095,
+        111811
+      ]
+    },
+    {
+      "key": "570B E0102",
+      "px": 32,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -284
+        }
+      ],
+      "ink": [
+        47941,
+        69410,
+        78375,
+        90857,
+        97281,
+        112095,
+        111811
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 32,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -95
+        }
+      ],
+      "ink": [
+        41262,
+        59288,
+        67881,
+        77936,
+        85840,
+        87416,
+        87321
+      ]
+    },
+    {
+      "key": "570B E0102",
+      "px": 32,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -255
+        }
+      ],
+      "ink": [
+        47966,
+        69438,
+        78406,
+        90866,
+        97294,
+        112144,
+        111889
+      ]
+    },
+    {
+      "key": "570B E0102",
+      "px": 32,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -255
+        }
+      ],
+      "ink": [
+        47966,
+        69438,
+        78406,
+        90866,
+        97294,
+        112144,
+        111889
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 32,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -81
+        }
+      ],
+      "ink": [
+        41267,
+        59289,
+        67895,
+        77952,
+        85826,
+        87405,
+        87324
+      ]
+    },
+    {
+      "key": "570B E0102",
+      "px": 32,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -246
+        }
+      ],
+      "ink": [
+        47964,
+        69506,
+        78470,
+        90859,
+        97309,
+        112138,
+        111892
+      ]
+    },
+    {
+      "key": "570B E0102",
+      "px": 32,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -246
+        }
+      ],
+      "ink": [
+        47964,
+        69506,
+        78470,
+        90859,
+        97309,
+        112138,
+        111892
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 32,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "light",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -134
+        }
+      ],
+      "ink": [
+        41266,
+        59283,
+        67865,
+        77963,
+        85852,
+        87435,
+        87301
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 48,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1912
+        }
+      ],
+      "ink": [
+        93287,
+        132254,
+        154715,
+        177657,
+        190040,
+        196283,
+        194371
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 48,
+      "phase": [
+        0,
+        0
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1912
+        }
+      ],
+      "ink": [
+        93287,
+        132254,
+        154715,
+        177657,
+        190040,
+        196283,
+        194371
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 48,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1910
+        }
+      ],
+      "ink": [
+        93371,
+        132437,
+        154800,
+        177680,
+        190207,
+        196356,
+        194446
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 48,
+      "phase": [
+        16,
+        48
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1910
+        }
+      ],
+      "ink": [
+        93371,
+        132437,
+        154800,
+        177680,
+        190207,
+        196356,
+        194446
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 48,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "default",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1973
+        }
+      ],
+      "ink": [
+        93363,
+        132448,
+        154776,
+        177676,
+        190183,
+        196386,
+        194413
+      ]
+    },
+    {
+      "key": "7686 E0102",
+      "px": 48,
+      "phase": [
+        48,
+        16
+      ],
+      "mode": "force_auto",
+      "pairs": [
+        {
+          "lighter": 700,
+          "heavier": 900,
+          "deltaInk": -1973
+        }
+      ],
+      "ink": [
+        93363,
+        132448,
+        154776,
+        177676,
+        190183,
+        196386,
+        194413
+      ]
+    }
+  ]
+}

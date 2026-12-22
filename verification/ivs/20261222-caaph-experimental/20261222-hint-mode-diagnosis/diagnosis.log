@@ -1,0 +1,80 @@
+{
+  "freetypeVersion": [
+    2,
+    13,
+    3
+  ],
+  "weights": [
+    100,
+    300,
+    350,
+    400,
+    500,
+    700,
+    900
+  ],
+  "samplesPerMode": 2616,
+  "bitmapComparisonsPerPair": 18312,
+  "descendingPairs": {
+    "default": 52,
+    "force_auto": 52,
+    "no_auto": 6,
+    "no_hint": 6,
+    "light": 21
+  },
+  "bitmapDifferences": {
+    "default_vs_force_auto": 0,
+    "no_auto_vs_no_hint": 0,
+    "default_vs_no_auto": 18312,
+    "light_vs_default": 18291,
+    "default_ink_vs_prior": 0,
+    "no_hint_ink_vs_prior": 0
+  },
+  "vectorAreaPairs": 0,
+  "areaMethod": "absolute signed contour area, not union or independent glyph identity",
+  "globalHintPrograms": [
+    {
+      "weight": 100,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 300,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 350,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 400,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 500,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 700,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    },
+    {
+      "weight": 900,
+      "hasFpgm": false,
+      "hasPrep": false,
+      "hasCvt": false
+    }
+  ],
+  "glyphHintPrograms": 0
+}
