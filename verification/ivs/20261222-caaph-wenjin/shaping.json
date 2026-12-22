@@ -1,0 +1,128 @@
+{
+  "harfbuzz": "10.2.0",
+  "total": 396,
+  "matches": 396,
+  "mismatches": [],
+  "u732e": [
+    {
+      "base": "0x732e",
+      "selector": "0xe0101",
+      "direction": "ltr",
+      "expected": [
+        22204
+      ],
+      "actual": [
+        22204
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0101",
+      "direction": "ttb",
+      "expected": [
+        22204
+      ],
+      "actual": [
+        22204
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0102",
+      "direction": "ltr",
+      "expected": [
+        41499
+      ],
+      "actual": [
+        41499
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0102",
+      "direction": "ttb",
+      "expected": [
+        41499
+      ],
+      "actual": [
+        41499
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0103",
+      "direction": "ltr",
+      "expected": [
+        41500
+      ],
+      "actual": [
+        41500
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0103",
+      "direction": "ttb",
+      "expected": [
+        41500
+      ],
+      "actual": [
+        41500
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0104",
+      "direction": "ltr",
+      "expected": [
+        41501
+      ],
+      "actual": [
+        41501
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0104",
+      "direction": "ttb",
+      "expected": [
+        41501
+      ],
+      "actual": [
+        41501
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0105",
+      "direction": "ltr",
+      "expected": [
+        41502
+      ],
+      "actual": [
+        41502
+      ],
+      "match": true
+    },
+    {
+      "base": "0x732e",
+      "selector": "0xe0105",
+      "direction": "ttb",
+      "expected": [
+        41502
+      ],
+      "actual": [
+        41502
+      ],
+      "match": true
+    }
+  ]
+}
