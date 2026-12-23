@@ -7,7 +7,7 @@ Choose a font by the text you need to preserve. A Han character count alone cann
 | Text or requirement | Support | What to use |
 | --- | --- | --- |
 | Existing base + variation selector pairs | Available for specific pairs, with different inventories by region | Check the [Regular source counts](#regular-source-counts) and the exact face you use. The [expanded regional builds](noto-regions/README.md) include preservation checks. |
-| Chinese proper name and wavy book title marks | Experimental, eight private-use characters | Use [CJKFont1 Marks v1](#cjkfont1-marks-v1) in HK, TC or SC Sans or Serif Regular. The ordinary releases do not implement this convention. |
+| Chinese proper name and book title marks | Adopted variation-sequence design; implementation pending | See [new design](#chinese-name-and-title-marks--adopted-variation-sequence-design); Marks v1 is superseded. |
 | Regional and library records | Initial mapping audit, glyph checks pending | Identify the encoding, edition and source ID before choosing a font. See [regional and library targets](reports/regional-ideographs.md). |
 | Current municipal text · 行政事務標準文字 (MJ+) | Full set targeted, incomplete | Check the [administrative coverage report](reports/japanese-admin.md) for MJ, 変体仮名, GJ and non-kanji requirements. |
 | Existing records · 住基ネット統一文字 and 戸籍統一文字 | Separate full compatibility targets, incomplete | Retain the source system, version and identifier. Check the legacy glyph independently of its modern correspondence. |
@@ -57,7 +57,34 @@ For example, [MJ001588](https://moji.or.jp/mojikibansearch/info?MJ%E6%96%87%E5%A
 - Retain documented private mappings for each source, including the GJ provisional Plane 16 assignments in the applicable table. Preserve older documents when a standard encoding becomes available. Use explicitly named compatibility fonts or source-aware conversion for conflicting mappings. Keep the ordinary Unicode character map intact.
 - Report direct characters, SVS, IVS, PUA, legacy codes and verified glyph shapes separately by face and version. A missing selector, fallback glyph or approximate regional substitute fails the exact-form check.
 
-## CJKFont1 Marks v1
+## Chinese name and title marks — adopted variation-sequence design
+
+The active design replaces the eight experimental Marks v1 private-use scalars with **ten project-specific variation sequences**. No PUA scalar is allocated for Chinese name or title marks in future main or compatibility editions. Existing unrelated legacy/profile PUA assignments are unaffected. Ordinary punctuation without a selector is unchanged (Type-B book title brackets by default).
+
+| Base | VS1 (U+FE00) | VS2 (U+FE01) |
+| --- | --- | --- |
+| U+FF3F ＿ | Proper name opening | Proper name closing |
+| U+300A 《 | Type A opening | Type B opening |
+| U+300B 》 | Type A closing | Type B closing |
+| U+3008 〈 | Type A secondary opening | Type B secondary opening |
+| U+3009 〉 | Type A secondary closing | Type B secondary closing |
+
+These are private, unregistered sequences of existing Unicode variation selectors, not standardized SVS or registered IVS. Before enabling them, check the exact ten pairs against the pinned current UCD, draft targets and every target face's existing cmap format 14. Preserve existing standard and registered mappings; do not silently redefine a conflicting sequence. Unsupported renderers retain the base punctuation when ignoring the selector.
+
+Examples (code point notation; intervening spaces are for readability only):
+- `FF3F FE00 674E 767D FF3F FE01 FF3F FE00 675C 752B FF3F FE01`: two adjacent proper names 李白 and 杜甫.
+- `300A FE00 53F2 8A18 300B FE00`: Type A for 史記.
+- `300A FE01 53F2 8A18 300B FE01`: explicit Type B for 《史記》.
+
+### Layout implementation and acceptance
+
+Use non-default cmap format 14 entries for explicit delimiter glyphs. Propagate the straight or wavy mark state using contextual GSUB, suppress the Type-A/proper-name delimiter advances, and reuse line-segment glyphs through GSUB/GPOS where possible rather than duplicating character outlines. Initial, medial, final and isolated line segments are internal glyph design IDs, not encoded characters. Select horizontal or vertical segments through the ordinary vertical layout features. Join interior segments; separate adjacent spans at their shared boundary. Explicit Type B must retain visible brackets, including under any future stylistic default selecting Type A. Preserve ordinary unselected brackets and underscores.
+
+Test arbitrary-length spans within the same shaping run, one-character spans, adjacent names and titles, conventional nested title levels, mixed Type A/B, Han IVS/SVS, horizontal and vertical text, different widths, weights and region/style editions. Test line wrapping, tracking, copy/paste and fallback separately. Independently shaped runs cannot share font-only state; do not claim compatibility across such boundaries without evidence. Prototype and exported coverage remain unverified. Treat this as an ordinary OpenType feature addition.
+
+## CJKFont1 Marks v1 (retired prototype)
+
+**Historical only.** The following eight values and encoder are retained to document the old experiment; they are not an active allocation, release requirement, or input convention for new documents. Do not add these PUA mappings to future fonts. Convert known v1 documents from retained delimited source or an explicitly identified v1 run; never rewrite unidentified private text.
 
 The [experimental source, encoder and tests](https://github.com/c933103/cjkfont1/tree/806b9245e2828e16c6d4d8382d32e4e69dc42616/work/marks) define a private agreement for the two marks. These six static faces use the original Regular collections and retain their variation pairs. They do not inherit the expanded regional repertoire.
 
@@ -76,11 +103,11 @@ The same codes draw below horizontal text and to the left of upright vertical te
 
 ### Collision and interchange policy
 
-**Existing assignments and reservations take priority.** The eight Marks v1 codes are provisional. Treat the two mark types and their four positions as stable design IDs. Before publication choose one block that works across all supported profiles. If any code conflicts, move the project marks together and keep every external mapping intact. No permanent aliases are required for an unused trial. Never detect, strip or rewrite marks in unidentified text.
+The old Marks v1 PUA allocation is retired, not relocated. Existing external mappings and reservations continue to take priority. No PUA block is reserved for the replacement design. Keep the historical prototype and its audit reproducible; do not ship its provisional mappings in new releases. Check the exact variation-sequence pairs for conflicts instead.
 
-Target direct inclusion in the [main release](reports/legacy-text.md#main-release) after collision and layout checks. Use the same mapping across applicable regions, styles, weights and both writing directions. A build must stop on a collision. Never pick another block silently per font or installation. If the mapping changes, regenerate the encoder, its input checks, font mappings and examples together, then retest adjacency, variation sequences and both directions. Retain the original marked-up text for re-encoding. The linked prototype and its encoder always use the v1 table above.
+### Check proposed assignments (historical audit)
 
-### Check proposed assignments
+These commands reproduce the old PUA experiment only, not an active release gate.
 
 The [audit](../tools/audit_mark_codes.py) found **66,358 distinct private values** across 16 pinned inputs, with no hits at `U+103D68–U+103D6F`. These include 4,823 in the BMP, 50,191 in Plane 15 and 11,344 in Plane 16. The 16 inputs cover both CNS editions, GJ, DWPI and DWPIex, both CBETA tables, EACC, HKIUG, CCCII and six Adobe UTF-32 CMaps. A previous candidate, `U+104B68–U+104B6F`, would conflict with CBETA `SD-AB6A` and `SD-AB6B`. [Private agreements](https://www.unicode.org/faq/private_use.html) can exist outside any published inventory.
 
@@ -91,7 +118,7 @@ python tools/audit_mark_codes.py INPUT_DIRECTORY
 python tools/audit_mark_codes.py INPUT_DIRECTORY --offline --font site.ttc --reserve 103D68..103D6F
 ```
 
-The second example deliberately blocks v1. Repeat `--font` for each unmodified base font and local gaiji font, and `--reserve` for each additional code or inclusive range in hex. Include documented reservations even if a font has no glyphs there yet. Use `--start HEX` to check a proposed replacement without changing any assignments. Recheck the full union when a source changes.
+The second example deliberately blocks v1. For historical audit reproduction, repeat `--font` for each unmodified base font and local gaiji font, and `--reserve` for each additional code or inclusive range in hex. Include documented reservations even if a font has no glyphs there yet. Use `--start HEX` to check a proposed replacement without changing any assignments. Recheck the full union when a source changes.
 
 ## Reproduce the counts
 
