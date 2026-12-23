@@ -1,0 +1,3634 @@
+{
+  "400/prior/default": {
+    "sha256": "7b100cdd2cad486391184bb4338d1e6bd18100f94602dc00a5c4cf343982b5f8",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      59.0,
+      54.0,
+      59.0,
+      68.0,
+      60.0,
+      47.0,
+      60.0
+    ],
+    "lowerFrameSpan": 407.0,
+    "minimumIdealPpemAnyCenterPhase": 14.742014742014742,
+    "minimumIdealPpemAllCenterPhase": 17.1990171990172,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 8,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.256,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.663,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 12,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.07,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.477,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 25,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.884,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 37,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.291,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 40,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.698,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 66,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.105,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 99,
+          "160": 18
+        },
+        "successTopology127": 18,
+        "jointCenterlineAndTopology127": 16,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.512,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 0,
+          "127": 144,
+          "160": 112
+        },
+        "successTopology127": 32,
+        "jointCenterlineAndTopology127": 25,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.919,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 96,
+          "127": 160,
+          "160": 128
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 17,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.326,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 160,
+          "127": 208,
+          "160": 160
+        },
+        "successTopology127": 37,
+        "jointCenterlineAndTopology127": 29,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.14,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 208,
+          "127": 240,
+          "160": 256
+        },
+        "successTopology127": 177,
+        "jointCenterlineAndTopology127": 177,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.768,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 240,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 13.024,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 242,
+        "jointCenterlineAndTopology127": 242,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 19.536,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 245,
+        "jointCenterlineAndTopology127": 245,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 26.048,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "400/prior/unhinted": {
+    "sha256": "7b100cdd2cad486391184bb4338d1e6bd18100f94602dc00a5c4cf343982b5f8",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      59.0,
+      54.0,
+      59.0,
+      68.0,
+      60.0,
+      47.0,
+      60.0
+    ],
+    "lowerFrameSpan": 407.0,
+    "minimumIdealPpemAnyCenterPhase": 14.742014742014742,
+    "minimumIdealPpemAllCenterPhase": 17.1990171990172,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.256,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.663,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 12,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.07,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 6,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.477,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 8,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.884,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 15,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.291,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 18,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.698,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 16,
+          "127": 38,
+          "160": 6
+        },
+        "successTopology127": 24,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.105,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 96,
+          "127": 144,
+          "160": 65
+        },
+        "successTopology127": 31,
+        "jointCenterlineAndTopology127": 12,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.512,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 143,
+          "127": 192,
+          "160": 160
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 20,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.919,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 96,
+          "127": 208,
+          "160": 148
+        },
+        "successTopology127": 38,
+        "jointCenterlineAndTopology127": 29,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.326,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 128,
+          "127": 240,
+          "160": 196
+        },
+        "successTopology127": 71,
+        "jointCenterlineAndTopology127": 66,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.14,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 224,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.768,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 246,
+        "jointCenterlineAndTopology127": 246,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 13.024,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 245,
+        "jointCenterlineAndTopology127": 245,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 19.536,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 241,
+        "jointCenterlineAndTopology127": 241,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 26.048,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "400/reposition/default": {
+    "sha256": "2ecbad7ce1a0f7e39f52877b1c6e778ec7aa182a795673bc74d3aba66aaf8ce0",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      59.0,
+      74.0,
+      59.0,
+      68.0,
+      60.0,
+      67.0,
+      60.0
+    ],
+    "lowerFrameSpan": 447.0,
+    "minimumIdealPpemAnyCenterPhase": 13.422818791946309,
+    "minimumIdealPpemAllCenterPhase": 15.659955257270694,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 2,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 3.576,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 23,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.023,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 4,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.47,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.917,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.364,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 14,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.811,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 192,
+          "127": 176,
+          "160": 112
+        },
+        "successTopology127": 5,
+        "jointCenterlineAndTopology127": 4,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.258,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 208,
+          "127": 208,
+          "160": 144
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.705,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 208,
+          "127": 240,
+          "160": 160
+        },
+        "successTopology127": 24,
+        "jointCenterlineAndTopology127": 24,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.152,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "17": {
+        "successCenterline": {
+          "96": 192,
+          "127": 240,
+          "160": 176
+        },
+        "successTopology127": 15,
+        "jointCenterlineAndTopology127": 15,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.599,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 208,
+          "127": 240,
+          "160": 160
+        },
+        "successTopology127": 36,
+        "jointCenterlineAndTopology127": 36,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.046,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 208,
+          "127": 240,
+          "160": 192
+        },
+        "successTopology127": 19,
+        "jointCenterlineAndTopology127": 19,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.94,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.728,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 14.304,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 242,
+        "jointCenterlineAndTopology127": 242,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 21.456,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 245,
+        "jointCenterlineAndTopology127": 245,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 28.608,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "400/reposition/unhinted": {
+    "sha256": "2ecbad7ce1a0f7e39f52877b1c6e778ec7aa182a795673bc74d3aba66aaf8ce0",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      59.0,
+      74.0,
+      59.0,
+      68.0,
+      60.0,
+      67.0,
+      60.0
+    ],
+    "lowerFrameSpan": 447.0,
+    "minimumIdealPpemAnyCenterPhase": 13.422818791946309,
+    "minimumIdealPpemAllCenterPhase": 15.659955257270694,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.576,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.023,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.47,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 2,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.917,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 1,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.364,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 12,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 8,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.811,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 96,
+          "127": 81,
+          "160": 17
+        },
+        "successTopology127": 9,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.258,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 176,
+          "127": 198,
+          "160": 126
+        },
+        "successTopology127": 9,
+        "jointCenterlineAndTopology127": 9,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.705,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 192,
+          "127": 208,
+          "160": 128
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 14,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.152,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "17": {
+        "successCenterline": {
+          "96": 223,
+          "127": 256,
+          "160": 35
+        },
+        "successTopology127": 20,
+        "jointCenterlineAndTopology127": 20,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.599,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 96
+        },
+        "successTopology127": 43,
+        "jointCenterlineAndTopology127": 43,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.046,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 196
+        },
+        "successTopology127": 65,
+        "jointCenterlineAndTopology127": 65,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.94,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.728,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 246,
+        "jointCenterlineAndTopology127": 246,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 14.304,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 245,
+        "jointCenterlineAndTopology127": 245,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 21.456,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 241,
+        "jointCenterlineAndTopology127": 241,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 28.608,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "500/prior/default": {
+    "sha256": "8502b3fe87dab1b3cd288569b63d9a1b01bfc900eeb7a2f5ef2cbc9d02ec5371",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      67.0,
+      30.0,
+      67.0,
+      71.0,
+      68.0,
+      39.0,
+      68.0
+    ],
+    "lowerFrameSpan": 410.0,
+    "minimumIdealPpemAnyCenterPhase": 14.634146341463415,
+    "minimumIdealPpemAllCenterPhase": 17.073170731707318,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 43,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.28,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.69,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 14,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.1,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 27,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.51,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 13,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.92,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 29,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.33,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.74,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 63,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.15,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 74,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.56,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 8,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.97,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 112
+        },
+        "successTopology127": 56,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 7.38,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 0,
+          "127": 128,
+          "160": 160
+        },
+        "successTopology127": 97,
+        "jointCenterlineAndTopology127": 75,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.2,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 128,
+          "127": 160,
+          "160": 256
+        },
+        "successTopology127": 152,
+        "jointCenterlineAndTopology127": 152,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.84,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 176,
+          "127": 224,
+          "160": 256
+        },
+        "successTopology127": 183,
+        "jointCenterlineAndTopology127": 183,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 13.12,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 19.68,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 243,
+        "jointCenterlineAndTopology127": 243,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 26.24,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "500/prior/unhinted": {
+    "sha256": "8502b3fe87dab1b3cd288569b63d9a1b01bfc900eeb7a2f5ef2cbc9d02ec5371",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      67.0,
+      30.0,
+      67.0,
+      71.0,
+      68.0,
+      39.0,
+      68.0
+    ],
+    "lowerFrameSpan": 410.0,
+    "minimumIdealPpemAnyCenterPhase": 14.634146341463415,
+    "minimumIdealPpemAllCenterPhase": 17.073170731707318,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 23,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.28,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 17,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.69,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.1,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 35,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.51,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 9,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.92,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 21,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.33,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 37,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.74,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 9
+        },
+        "successTopology127": 20,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.15,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 72
+        },
+        "successTopology127": 35,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.56,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 0,
+          "127": 128,
+          "160": 144
+        },
+        "successTopology127": 61,
+        "jointCenterlineAndTopology127": 46,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.97,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 0,
+          "127": 80,
+          "160": 148
+        },
+        "successTopology127": 75,
+        "jointCenterlineAndTopology127": 21,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.38,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 0,
+          "127": 128,
+          "160": 224
+        },
+        "successTopology127": 105,
+        "jointCenterlineAndTopology127": 97,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.2,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 96,
+          "127": 144,
+          "160": 256
+        },
+        "successTopology127": 122,
+        "jointCenterlineAndTopology127": 122,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.84,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 192,
+          "127": 240,
+          "160": 256
+        },
+        "successTopology127": 230,
+        "jointCenterlineAndTopology127": 230,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 13.12,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 19.68,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 243,
+        "jointCenterlineAndTopology127": 243,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 26.24,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "500/reposition/default": {
+    "sha256": "26a77bf658c16e548a8c17c0d401578c4d9d637fe6e756a02d19bb3e2f6ac05f",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      67.0,
+      55.0,
+      67.0,
+      71.0,
+      68.0,
+      54.0,
+      68.0
+    ],
+    "lowerFrameSpan": 450.0,
+    "minimumIdealPpemAnyCenterPhase": 13.333333333333334,
+    "minimumIdealPpemAllCenterPhase": 15.555555555555555,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 31,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.6,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.05,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 14,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.5,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 5,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.95,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.4,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 91,
+          "127": 95,
+          "160": 24
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 9,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 5.85,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 55,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.3,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 176,
+          "127": 224,
+          "160": 176
+        },
+        "successTopology127": 28,
+        "jointCenterlineAndTopology127": 28,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.75,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 160,
+          "127": 208,
+          "160": 176
+        },
+        "successTopology127": 58,
+        "jointCenterlineAndTopology127": 57,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.2,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "17": {
+        "successCenterline": {
+          "96": 128,
+          "127": 176,
+          "160": 176
+        },
+        "successTopology127": 78,
+        "jointCenterlineAndTopology127": 70,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.65,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 112,
+          "127": 160,
+          "160": 192
+        },
+        "successTopology127": 75,
+        "jointCenterlineAndTopology127": 58,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.1,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 208,
+          "127": 240,
+          "160": 256
+        },
+        "successTopology127": 154,
+        "jointCenterlineAndTopology127": 148,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.0,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 219,
+        "jointCenterlineAndTopology127": 219,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.8,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 208,
+          "127": 240,
+          "160": 256
+        },
+        "successTopology127": 199,
+        "jointCenterlineAndTopology127": 199,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 14.4,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 21.6,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 243,
+        "jointCenterlineAndTopology127": 243,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 28.8,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "500/reposition/unhinted": {
+    "sha256": "26a77bf658c16e548a8c17c0d401578c4d9d637fe6e756a02d19bb3e2f6ac05f",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      67.0,
+      55.0,
+      67.0,
+      71.0,
+      68.0,
+      54.0,
+      68.0
+    ],
+    "lowerFrameSpan": 450.0,
+    "minimumIdealPpemAnyCenterPhase": 13.333333333333334,
+    "minimumIdealPpemAllCenterPhase": 15.555555555555555,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.6,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 17,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.05,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 6,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.5,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.95,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 10,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.4,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 63,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.85,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 48,
+          "127": 88,
+          "160": 37
+        },
+        "successTopology127": 44,
+        "jointCenterlineAndTopology127": 4,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.3,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 128,
+          "127": 176,
+          "160": 142
+        },
+        "successTopology127": 17,
+        "jointCenterlineAndTopology127": 14,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.75,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 128,
+          "127": 192,
+          "160": 160
+        },
+        "successTopology127": 77,
+        "jointCenterlineAndTopology127": 51,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.2,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "17": {
+        "successCenterline": {
+          "96": 64,
+          "127": 208,
+          "160": 181
+        },
+        "successTopology127": 75,
+        "jointCenterlineAndTopology127": 70,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.65,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 127,
+          "127": 240,
+          "160": 197
+        },
+        "successTopology127": 78,
+        "jointCenterlineAndTopology127": 73,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.1,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 192,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 165,
+        "jointCenterlineAndTopology127": 165,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.0,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 234,
+        "jointCenterlineAndTopology127": 234,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.8,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 246,
+        "jointCenterlineAndTopology127": 246,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 14.4,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 21.6,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 243,
+        "jointCenterlineAndTopology127": 243,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 28.8,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "700/prior/default": {
+    "sha256": "495baf3a189f3c3da54a9e64575b1be4a9ccc48be56204e33e3fcb54973486a2",
+    "centerX": 499.5,
+    "lowerBandsAndGapsFontUnits": [
+      72.0,
+      30.0,
+      42.0,
+      95.0,
+      61.0,
+      44.0,
+      61.0
+    ],
+    "lowerFrameSpan": 405.0,
+    "minimumIdealPpemAnyCenterPhase": 14.814814814814815,
+    "minimumIdealPpemAllCenterPhase": 17.28395061728395,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 25,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.24,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.645,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 28,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.05,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 37,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.455,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 1,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.86,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 9,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.265,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 4,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.67,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 32,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.075,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 4,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.48,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.885,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 0,
+          "127": 48,
+          "160": 16
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 3,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.29,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 0,
+          "127": 144,
+          "160": 144
+        },
+        "successTopology127": 105,
+        "jointCenterlineAndTopology127": 105,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.1,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 176,
+          "127": 208,
+          "160": 208
+        },
+        "successTopology127": 96,
+        "jointCenterlineAndTopology127": 96,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.72,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 112,
+          "127": 160,
+          "160": 240
+        },
+        "successTopology127": 69,
+        "jointCenterlineAndTopology127": 69,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 12.96,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 249,
+        "jointCenterlineAndTopology127": 249,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 19.44,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 25.92,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "700/prior/unhinted": {
+    "sha256": "495baf3a189f3c3da54a9e64575b1be4a9ccc48be56204e33e3fcb54973486a2",
+    "centerX": 499.5,
+    "lowerBandsAndGapsFontUnits": [
+      72.0,
+      30.0,
+      42.0,
+      95.0,
+      61.0,
+      44.0,
+      61.0
+    ],
+    "lowerFrameSpan": 405.0,
+    "minimumIdealPpemAnyCenterPhase": 14.814814814814815,
+    "minimumIdealPpemAllCenterPhase": 17.28395061728395,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 34,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.24,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 47,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.645,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 21,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.05,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 24,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.455,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.86,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.265,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 4,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.67,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 5,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.075,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 16
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.48,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 32
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.885,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 0,
+          "127": 48,
+          "160": 30
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 3,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.29,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 0,
+          "127": 110,
+          "160": 112
+        },
+        "successTopology127": 76,
+        "jointCenterlineAndTopology127": 76,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.1,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 80,
+          "127": 192,
+          "160": 192
+        },
+        "successTopology127": 72,
+        "jointCenterlineAndTopology127": 72,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.72,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 192,
+          "127": 240,
+          "160": 256
+        },
+        "successTopology127": 230,
+        "jointCenterlineAndTopology127": 230,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 12.96,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 248,
+        "jointCenterlineAndTopology127": 248,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 19.44,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 248,
+        "jointCenterlineAndTopology127": 248,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 25.92,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "700/reposition/default": {
+    "sha256": "b4844693d2db3dec841035526158191da4b21a88779ea7e413a2ebaadf9318f5",
+    "centerX": 499.5,
+    "lowerBandsAndGapsFontUnits": [
+      72.0,
+      50.0,
+      42.0,
+      95.0,
+      61.0,
+      64.0,
+      61.0
+    ],
+    "lowerFrameSpan": 445.0,
+    "minimumIdealPpemAnyCenterPhase": 13.48314606741573,
+    "minimumIdealPpemAllCenterPhase": 15.730337078651685,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 14,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 3.56,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 23,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.005,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 26,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.45,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 10,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.895,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 22,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.34,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 37,
+          "127": 56,
+          "160": 12
+        },
+        "successTopology127": 52,
+        "jointCenterlineAndTopology127": 5,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 5.785,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 93,
+          "127": 130,
+          "160": 59
+        },
+        "successTopology127": 77,
+        "jointCenterlineAndTopology127": 69,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.23,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 128,
+          "127": 160,
+          "160": 112
+        },
+        "successTopology127": 92,
+        "jointCenterlineAndTopology127": 75,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.675,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 128,
+          "127": 160,
+          "160": 128
+        },
+        "successTopology127": 117,
+        "jointCenterlineAndTopology127": 105,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.12,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "17": {
+        "successCenterline": {
+          "96": 160,
+          "127": 192,
+          "160": 160
+        },
+        "successTopology127": 107,
+        "jointCenterlineAndTopology127": 105,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.565,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 157,
+          "127": 214,
+          "160": 160
+        },
+        "successTopology127": 125,
+        "jointCenterlineAndTopology127": 125,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.01,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 128,
+          "127": 176,
+          "160": 176
+        },
+        "successTopology127": 159,
+        "jointCenterlineAndTopology127": 159,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.9,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 224
+        },
+        "successTopology127": 185,
+        "jointCenterlineAndTopology127": 185,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.68,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 245,
+        "jointCenterlineAndTopology127": 245,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 14.24,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 249,
+        "jointCenterlineAndTopology127": 249,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 21.36,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 28.48,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "700/reposition/unhinted": {
+    "sha256": "b4844693d2db3dec841035526158191da4b21a88779ea7e413a2ebaadf9318f5",
+    "centerX": 499.5,
+    "lowerBandsAndGapsFontUnits": [
+      72.0,
+      50.0,
+      42.0,
+      95.0,
+      61.0,
+      64.0,
+      61.0
+    ],
+    "lowerFrameSpan": 445.0,
+    "minimumIdealPpemAnyCenterPhase": 13.48314606741573,
+    "minimumIdealPpemAllCenterPhase": 15.730337078651685,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 21,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 3.56,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 44,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.005,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.45,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 19,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.895,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 20,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.34,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 34,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.785,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 24,
+          "127": 59,
+          "160": 0
+        },
+        "successTopology127": 76,
+        "jointCenterlineAndTopology127": 44,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.23,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 96,
+          "127": 96,
+          "160": 48
+        },
+        "successTopology127": 40,
+        "jointCenterlineAndTopology127": 16,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.675,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 128,
+          "127": 128,
+          "160": 64
+        },
+        "successTopology127": 118,
+        "jointCenterlineAndTopology127": 70,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.12,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "17": {
+        "successCenterline": {
+          "96": 95,
+          "127": 144,
+          "160": 43
+        },
+        "successTopology127": 37,
+        "jointCenterlineAndTopology127": 26,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.565,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 155,
+          "127": 160,
+          "160": 80
+        },
+        "successTopology127": 144,
+        "jointCenterlineAndTopology127": 122,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.01,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 192,
+          "127": 224,
+          "160": 136
+        },
+        "successTopology127": 128,
+        "jointCenterlineAndTopology127": 128,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.9,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 240,
+          "127": 256,
+          "160": 192
+        },
+        "successTopology127": 224,
+        "jointCenterlineAndTopology127": 224,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.68,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 246,
+        "jointCenterlineAndTopology127": 246,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 14.24,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 248,
+        "jointCenterlineAndTopology127": 248,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 21.36,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 248,
+        "jointCenterlineAndTopology127": 248,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 28.48,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "900/prior/default": {
+    "sha256": "f5547a5082fc69695b80f5b99eb1aa0a75d388801765dfa93fb53bdfca8bf3e0",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      69.0,
+      43.0,
+      69.0,
+      48.0,
+      58.0,
+      42.0,
+      59.0
+    ],
+    "lowerFrameSpan": 388.0,
+    "minimumIdealPpemAnyCenterPhase": 15.463917525773196,
+    "minimumIdealPpemAllCenterPhase": 18.04123711340206,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 17,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 1,
+        "idealSpanPx": 3.104,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 1,
+        "idealSpanPx": 3.492,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 12,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 1,
+        "idealSpanPx": 3.88,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 14,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 1,
+        "idealSpanPx": 4.268,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.656,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 1,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.044,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.432,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.82,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 53,
+          "160": 38
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.208,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 49,
+          "127": 123,
+          "160": 133
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.596,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 105,
+          "127": 169,
+          "160": 183
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.984,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "20": {
+        "successCenterline": {
+          "96": 56,
+          "127": 172,
+          "160": 195
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.76,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 112,
+          "127": 191,
+          "160": 256
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.312,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 224,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 36,
+        "jointCenterlineAndTopology127": 36,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 12.416,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 18.624,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 183,
+        "jointCenterlineAndTopology127": 183,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 24.832,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "900/prior/unhinted": {
+    "sha256": "f5547a5082fc69695b80f5b99eb1aa0a75d388801765dfa93fb53bdfca8bf3e0",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      69.0,
+      43.0,
+      69.0,
+      48.0,
+      58.0,
+      42.0,
+      59.0
+    ],
+    "lowerFrameSpan": 388.0,
+    "minimumIdealPpemAnyCenterPhase": 15.463917525773196,
+    "minimumIdealPpemAllCenterPhase": 18.04123711340206,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 17,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.104,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 3,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 1,
+        "idealSpanPx": 3.492,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 13,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 1,
+        "idealSpanPx": 3.88,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 21,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.268,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 4.656,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.044,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.432,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.82,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 28,
+          "160": 27
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.208,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 37,
+          "127": 102,
+          "160": 118
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.596,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "18": {
+        "successCenterline": {
+          "96": 106,
+          "127": 171,
+          "160": 177
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.984,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "20": {
+        "successCenterline": {
+          "96": 64,
+          "127": 174,
+          "160": 224
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.76,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 141,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 9.312,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 12.416,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 118,
+        "jointCenterlineAndTopology127": 118,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 18.624,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 199,
+        "jointCenterlineAndTopology127": 199,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 24.832,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "900/reposition/default": {
+    "sha256": "7cdf1cfee279f4c5a6e9458bda6f6a20766e050a47bc77dded1a51efd63d20b1",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      69.0,
+      63.0,
+      69.0,
+      48.0,
+      58.0,
+      62.0,
+      59.0
+    ],
+    "lowerFrameSpan": 428.0,
+    "minimumIdealPpemAnyCenterPhase": 14.018691588785046,
+    "minimumIdealPpemAllCenterPhase": 16.35514018691589,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 25,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 3.424,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.852,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 13,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.28,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 25,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.708,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.136,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 12,
+          "160": 5
+        },
+        "successTopology127": 16,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 5.564,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 142,
+          "127": 176,
+          "160": 112
+        },
+        "successTopology127": 20,
+        "jointCenterlineAndTopology127": 20,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 5.992,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 155,
+          "127": 203,
+          "160": 144
+        },
+        "successTopology127": 61,
+        "jointCenterlineAndTopology127": 61,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.42,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 4,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 6.848,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 128,
+          "127": 144,
+          "160": 72
+        },
+        "successTopology127": 30,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.276,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 160,
+          "127": 192,
+          "160": 135
+        },
+        "successTopology127": 13,
+        "jointCenterlineAndTopology127": 13,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.704,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 176,
+          "127": 240,
+          "160": 210
+        },
+        "successTopology127": 130,
+        "jointCenterlineAndTopology127": 130,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.56,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 224,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 96,
+        "jointCenterlineAndTopology127": 96,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.272,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 137,
+        "jointCenterlineAndTopology127": 137,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 13.696,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 20.544,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 27.392,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  },
+  "900/reposition/unhinted": {
+    "sha256": "7cdf1cfee279f4c5a6e9458bda6f6a20766e050a47bc77dded1a51efd63d20b1",
+    "centerX": 500.0,
+    "lowerBandsAndGapsFontUnits": [
+      69.0,
+      63.0,
+      69.0,
+      48.0,
+      58.0,
+      62.0,
+      59.0
+    ],
+    "lowerFrameSpan": 428.0,
+    "minimumIdealPpemAnyCenterPhase": 14.018691588785046,
+    "minimumIdealPpemAllCenterPhase": 16.35514018691589,
+    "observationsPerSize": 256,
+    "rows": {
+      "8": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 22,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 2,
+        "idealSpanPx": 3.424,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "9": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 11,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 3.852,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "10": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 14,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.28,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "11": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 26,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 4.708,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "12": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 8,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.136,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "13": {
+        "successCenterline": {
+          "96": 0,
+          "127": 0,
+          "160": 0
+        },
+        "successTopology127": 12,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 3,
+        "idealSpanPx": 5.564,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "14": {
+        "successCenterline": {
+          "96": 0,
+          "127": 25,
+          "160": 6
+        },
+        "successTopology127": 4,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 5.992,
+        "sevenRowCenterSpanPossibleNoHint": false,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "15": {
+        "successCenterline": {
+          "96": 59,
+          "127": 118,
+          "160": 61
+        },
+        "successTopology127": 8,
+        "jointCenterlineAndTopology127": 8,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.42,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "16": {
+        "successCenterline": {
+          "96": 116,
+          "127": 156,
+          "160": 124
+        },
+        "successTopology127": 2,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 6.848,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": false
+      },
+      "17": {
+        "successCenterline": {
+          "96": 141,
+          "127": 205,
+          "160": 167
+        },
+        "successTopology127": 0,
+        "jointCenterlineAndTopology127": 0,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.276,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "18": {
+        "successCenterline": {
+          "96": 160,
+          "127": 208,
+          "160": 158
+        },
+        "successTopology127": 2,
+        "jointCenterlineAndTopology127": 2,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 7.704,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "20": {
+        "successCenterline": {
+          "96": 174,
+          "127": 240,
+          "160": 208
+        },
+        "successTopology127": 18,
+        "jointCenterlineAndTopology127": 18,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 8.56,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "24": {
+        "successCenterline": {
+          "96": 224,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 119,
+        "jointCenterlineAndTopology127": 119,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 10.272,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "32": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 214,
+        "jointCenterlineAndTopology127": 214,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 13.696,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "48": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 246,
+        "jointCenterlineAndTopology127": 246,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 20.544,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      },
+      "64": {
+        "successCenterline": {
+          "96": 256,
+          "127": 256,
+          "160": 256
+        },
+        "successTopology127": 247,
+        "jointCenterlineAndTopology127": 247,
+        "centerlineMaxRuns": 4,
+        "idealSpanPx": 27.392,
+        "sevenRowCenterSpanPossibleNoHint": true,
+        "sevenRowsPhaseRobustIdeal": true
+      }
+    }
+  }
+}
