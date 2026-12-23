@@ -68,7 +68,7 @@ To reproduce the comparison, place October's pinned `MapingTables.zip` in `INPUT
 
 ### Main release
 
-- **Name and title marks.** Include the ten [project-specific variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design) in applicable main faces after verifying layout and exact pair compatibility. Preserve unselected punctuation, explicit Type B and registered sequences. Carry the feature into editions based on those faces. The old eight PUA assignments are retired.
+- **Name and title marks.** Include the eleven [project-specific variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design) in applicable main faces after verifying layout and exact pair compatibility. Ship two named typography variants of each applicable face and compatibility edition (conventional and interlinear defaults). Both preserve identical explicit selectors, including explicit literal underscore and Type B, and all registered sequences. Prefer unbounded same-run spans; if necessary support 8,192 characters before the cap. The old eight PUA assignments are retired.
 
 ### EACC
 
