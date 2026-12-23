@@ -1,0 +1,9 @@
+{
+  "weight": 400,
+  "seeds": 11,
+  "trials": 110,
+  "feasibleNew": 110,
+  "rejected": {},
+  "minimumLossNew": 0,
+  "oldFloor": 1
+}

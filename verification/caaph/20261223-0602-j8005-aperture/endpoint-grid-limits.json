@@ -1,0 +1,95 @@
+{
+  "400": {
+    "tested": 100,
+    "individualMinimumLoss": 1,
+    "selectedLoss": 1,
+    "failures": [
+      [
+        "second/14/light/0",
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    ]
+  },
+  "500": {
+    "tested": 81,
+    "individualMinimumLoss": 3,
+    "selectedLoss": 3,
+    "failures": [
+      [
+        "prior/13/default/0",
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        "prior/13/light/0",
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        "prior/15/default/0",
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ]
+  },
+  "700": {
+    "tested": 36,
+    "individualMinimumLoss": 2,
+    "selectedLoss": 2,
+    "failures": [
+      [
+        "prior/13/default/0",
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        "prior/13/light/0",
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ]
+  },
+  "900": {
+    "tested": 16,
+    "individualMinimumLoss": 0,
+    "selectedLoss": 0,
+    "failures": []
+  }
+}

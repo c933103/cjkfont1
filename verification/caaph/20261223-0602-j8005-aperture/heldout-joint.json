@@ -1,0 +1,170 @@
+{
+  "previousHeldout": {
+    "default": {
+      "matchesBaselineJoint": [
+        47,
+        124
+      ],
+      "lossVsBaseline": [
+        [
+          13,
+          [
+            8,
+            24
+          ],
+          500
+        ],
+        [
+          13,
+          [
+            8,
+            24
+          ],
+          700
+        ],
+        [
+          15,
+          [
+            8,
+            24
+          ],
+          500
+        ]
+      ],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        3,
+        3
+      ],
+      "maxPossible": 231
+    },
+    "unhinted": {
+      "matchesBaselineJoint": [
+        53,
+        133
+      ],
+      "lossVsBaseline": [
+        [
+          13,
+          [
+            8,
+            24
+          ],
+          500
+        ]
+      ],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        0,
+        0
+      ],
+      "maxPossible": 231
+    },
+    "light": {
+      "matchesBaselineJoint": [
+        51,
+        135
+      ],
+      "lossVsBaseline": [
+        [
+          13,
+          [
+            8,
+            24
+          ],
+          400
+        ],
+        [
+          13,
+          [
+            8,
+            24
+          ],
+          500
+        ],
+        [
+          13,
+          [
+            8,
+            24
+          ],
+          700
+        ]
+      ],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        0,
+        0
+      ],
+      "maxPossible": 231
+    }
+  },
+  "freshHeldout": {
+    "default": {
+      "matchesBaselineJoint": [
+        50,
+        117
+      ],
+      "lossVsBaseline": [
+        [
+          11,
+          [
+            4,
+            36
+          ],
+          500
+        ]
+      ],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        0,
+        0
+      ],
+      "maxPossible": 231
+    },
+    "unhinted": {
+      "matchesBaselineJoint": [
+        46,
+        122
+      ],
+      "lossVsBaseline": [
+        [
+          11,
+          [
+            44,
+            12
+          ],
+          900
+        ]
+      ],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        0,
+        0
+      ],
+      "maxPossible": 231
+    },
+    "light": {
+      "matchesBaselineJoint": [
+        47,
+        118
+      ],
+      "lossVsBaseline": [
+        [
+          14,
+          [
+            4,
+            36
+          ],
+          400
+        ]
+      ],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        0,
+        0
+      ],
+      "maxPossible": 231
+    }
+  }
+}

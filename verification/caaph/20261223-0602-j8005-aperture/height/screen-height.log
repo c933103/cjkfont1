@@ -1,0 +1,4 @@
+{'weight': 400, 'trials': 340, 'feasibleNew': 274, 'oldCount': 100, 'rejected': {'topology': 66}, 'minimumLossOld': 1, 'minimumLossNew': 1}
+{'weight': 500, 'trials': 340, 'feasibleNew': 137, 'oldCount': 81, 'rejected': {'topology': 33, 'untouched': 170}, 'minimumLossOld': 3, 'minimumLossNew': 1}
+{'weight': 700, 'trials': 340, 'feasibleNew': 0, 'oldCount': 36, 'rejected': {'untouched': 340}, 'minimumLossOld': 2, 'minimumLossNew': None}
+{'weight': 900, 'trials': 340, 'feasibleNew': 0, 'oldCount': 16, 'rejected': {'untouched': 340}, 'minimumLossOld': 0, 'minimumLossNew': None}

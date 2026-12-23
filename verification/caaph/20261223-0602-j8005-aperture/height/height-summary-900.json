@@ -1,0 +1,11 @@
+{
+  "weight": 900,
+  "trials": 340,
+  "feasibleNew": 0,
+  "oldCount": 16,
+  "rejected": {
+    "untouched": 340
+  },
+  "minimumLossOld": 0,
+  "minimumLossNew": null
+}

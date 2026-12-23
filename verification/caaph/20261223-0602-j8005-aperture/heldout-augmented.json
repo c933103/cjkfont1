@@ -1,0 +1,43 @@
+{
+  "thirdIndependent": {
+    "default": {
+      "matchesBaselineJoint": [
+        43,
+        112
+      ],
+      "lossVsBaseline": [],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        6,
+        3
+      ],
+      "maxPossible": 231
+    },
+    "unhinted": {
+      "matchesBaselineJoint": [
+        47,
+        117
+      ],
+      "lossVsBaseline": [],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        0,
+        0
+      ],
+      "maxPossible": 231
+    },
+    "light": {
+      "matchesBaselineJoint": [
+        43,
+        116
+      ],
+      "lossVsBaseline": [],
+      "newNegativeVsBaseline": [],
+      "reversalsBaselineJoint": [
+        6,
+        0
+      ],
+      "maxPossible": 231
+    }
+  }
+}

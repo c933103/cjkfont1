@@ -1,0 +1,101 @@
+{
+  "objective": [
+    0,
+    0,
+    0,
+    -191,
+    24944,
+    120
+  ],
+  "weights": {
+    "400": {
+      "cap": [
+        8,
+        12
+      ],
+      "area": 287386.8829193115,
+      "gap": 98.0,
+      "lost": [],
+      "negative": [],
+      "fresh": [],
+      "sourceHash": "1a8e688152eff59ac4433d1fafc294483de4d301e8a8d1d5986901cccf92577a"
+    },
+    "500": {
+      "cap": [
+        10,
+        14
+      ],
+      "area": 325296.28173828125,
+      "gap": 100.0,
+      "lost": [],
+      "negative": [],
+      "fresh": [],
+      "sourceHash": "e5490a16b5151aecf173935d9a852ace235347e0e830c66f5830b4c7df632126"
+    },
+    "700": {
+      "cap": [
+        18,
+        18
+      ],
+      "area": 357730.46783447266,
+      "gap": 95.0,
+      "lost": [],
+      "negative": [],
+      "fresh": [],
+      "sourceHash": "aa72e1a480020916108a187ba0b1975d4ed817398aee9939486f7a5c6846df98"
+    },
+    "900": {
+      "cap": [
+        20,
+        20
+      ],
+      "area": 366309.0170288086,
+      "gap": 84.0,
+      "lost": [],
+      "negative": [
+        "12/default/0",
+        "12/unhinted/0",
+        "12/light/0",
+        "12/default/1",
+        "12/unhinted/1",
+        "12/light/1",
+        "12/default/2",
+        "12/unhinted/2",
+        "12/light/2",
+        "24/default/0",
+        "24/light/0",
+        "24/default/1",
+        "24/light/1",
+        "24/default/2",
+        "24/light/2",
+        "32/default/0",
+        "32/light/0",
+        "32/default/1",
+        "32/light/1",
+        "32/default/2",
+        "32/light/2"
+      ],
+      "fresh": [
+        "12/unhinted/0",
+        "12/light/0",
+        "12/unhinted/1",
+        "12/light/1",
+        "12/unhinted/2",
+        "12/light/2",
+        "24/default/0",
+        "24/light/0",
+        "24/default/1",
+        "24/light/1",
+        "24/default/2",
+        "24/light/2",
+        "32/default/0",
+        "32/light/0",
+        "32/default/1",
+        "32/light/1",
+        "32/default/2",
+        "32/light/2"
+      ],
+      "sourceHash": "eaa21a4a8336a6a8bb8396fbfa9ec2f9ccad4cb6426cf1db857f493a28174174"
+    }
+  }
+}

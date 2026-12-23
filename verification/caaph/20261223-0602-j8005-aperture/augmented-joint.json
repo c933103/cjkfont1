@@ -1,0 +1,64 @@
+{
+  "objective": [
+    6,
+    0,
+    0,
+    -572,
+    16315,
+    96
+  ],
+  "weights": {
+    "400": {
+      "cap": [
+        10,
+        6
+      ],
+      "area": 288586.8829193115,
+      "gap": 88.0,
+      "lost": [],
+      "negative": [],
+      "fresh": [],
+      "sourceHash": "eb3df427958ed18989ccd08c56c3736c6ef5cc01231e90300a37f2d3742b5439"
+    },
+    "500": {
+      "cap": [
+        6,
+        6
+      ],
+      "area": 329172.28173828125,
+      "gap": 80.0,
+      "lost": [],
+      "negative": [],
+      "fresh": [],
+      "sourceHash": "898c49a4a7e9de13428af4a4365357716cf44c231f20c07738a0c5a1445fcf88"
+    },
+    "700": {
+      "cap": [
+        18,
+        18
+      ],
+      "area": 357730.46783447266,
+      "gap": 95.0,
+      "lost": [],
+      "negative": [],
+      "fresh": [],
+      "sourceHash": "aa72e1a480020916108a187ba0b1975d4ed817398aee9939486f7a5c6846df98"
+    },
+    "900": {
+      "cap": [
+        16,
+        16
+      ],
+      "area": 369862.0170288086,
+      "gap": 82.0,
+      "lost": [],
+      "negative": [
+        "12/default/0",
+        "12/default/1",
+        "12/default/2"
+      ],
+      "fresh": [],
+      "sourceHash": "cd1bdb3999c2abbf25f444a7c760b9cabe5f6e2fccb02da49b93c78f7f06c0f3"
+    }
+  }
+}

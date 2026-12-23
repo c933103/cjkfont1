@@ -1,0 +1,3 @@
+{'weight': 400, 'trials': 300, 'feasibleNew': 300, 'oldCount': 374, 'rejected': {}, 'minimumLossOld': 1, 'minimumLossNew': 1}
+{'weight': 500, 'trials': 150, 'feasibleNew': 147, 'oldCount': 218, 'rejected': {'topology': 3}, 'minimumLossOld': 1, 'minimumLossNew': 7}
+{'weight': 700, 'trials': 150, 'feasibleNew': 105, 'oldCount': 36, 'rejected': {'topology': 45}, 'minimumLossOld': 2, 'minimumLossNew': 0}

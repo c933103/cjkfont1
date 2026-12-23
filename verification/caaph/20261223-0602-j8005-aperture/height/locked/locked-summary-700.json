@@ -1,0 +1,11 @@
+{
+  "weight": 700,
+  "trials": 150,
+  "feasibleNew": 105,
+  "oldCount": 36,
+  "rejected": {
+    "topology": 45
+  },
+  "minimumLossOld": 2,
+  "minimumLossNew": 0
+}
