@@ -59,28 +59,43 @@ For example, [MJ001588](https://moji.or.jp/mojikibansearch/info?MJ%E6%96%87%E5%A
 
 ## Chinese name and title marks — adopted variation-sequence design
 
-The active design replaces the eight experimental Marks v1 private-use scalars with **ten project-specific variation sequences**. No PUA scalar is allocated for Chinese name or title marks in future main or compatibility editions. Existing unrelated legacy/profile PUA assignments are unaffected. Ordinary punctuation without a selector is unchanged (Type-B book title brackets by default).
+The active design replaces the eight experimental Marks v1 private-use scalars with **eleven project-specific variation sequences**. No PUA scalar is allocated for Chinese name or title marks in future main or compatibility editions. Existing unrelated legacy/profile PUA assignments are unaffected. Ship both a conventional default (existing behavior) and an interlinear default (proper-name and Type-A markings without selectors). Explicit selectors override either default.
 
-| Base | VS1 (U+FE00) | VS2 (U+FE01) |
-| --- | --- | --- |
-| U+FF3F ＿ | Proper name opening | Proper name closing |
-| U+300A 《 | Type A opening | Type B opening |
-| U+300B 》 | Type A closing | Type B closing |
-| U+3008 〈 | Type A secondary opening | Type B secondary opening |
-| U+3009 〉 | Type A secondary closing | Type B secondary closing |
+| Base | VS1 (U+FE00) | VS2 (U+FE01) | VS3 (U+FE02) |
+| --- | --- | --- | --- |
+| U+FF3F ＿ | Proper name opening | Proper name closing | Literal fullwidth low line |
+| U+300A 《 | Type A opening | Type B opening | — |
+| U+300B 》 | Type A closing | Type B closing | — |
+| U+3008 〈 | Type A secondary opening | Type B secondary opening | — |
+| U+3009 〉 | Type A secondary closing | Type B secondary closing | — |
 
-These are private, unregistered sequences of existing Unicode variation selectors, not standardized SVS or registered IVS. Before enabling them, check the exact ten pairs against the pinned current UCD, draft targets and every target face's existing cmap format 14. Preserve existing standard and registered mappings; do not silently redefine a conflicting sequence. Unsupported renderers retain the base punctuation when ignoring the selector.
+These are private, unregistered sequences of existing Unicode variation selectors, not standardized SVS or registered IVS. Before enabling them, check the exact eleven pairs against the pinned current UCD, draft targets and every target face's existing cmap format 14. Preserve existing standard and registered mappings; do not silently redefine a conflicting sequence. Unsupported renderers retain the base punctuation when ignoring the selector.
 
 Examples (code point notation; intervening spaces are for readability only):
 - `FF3F FE00 674E 767D FF3F FE01 FF3F FE00 675C 752B FF3F FE01`: two adjacent proper names 李白 and 杜甫.
 - `300A FE00 53F2 8A18 300B FE00`: Type A for 史記.
 - `300A FE01 53F2 8A18 300B FE01`: explicit Type B for 《史記》.
 
+### Two default variants in every applicable release
+
+Ship two separately named, installable variants built from the same outlines, regions, weights, registered variation sequences and legacy profiles. Use the existing family names for **Conventional**; use a distinct provisional `Interlinear` family suffix for the second variant. This is an independent typography choice, not an additional legacy-encoding profile.
+
+| Input without VS | Conventional (existing default) | Interlinear (new default) |
+| --- | --- | --- |
+| U+FF3F paired around a name | Two literal fullwidth low lines | Proper-name delimiters; straight line below/left of the enclosed name |
+| U+300A / U+300B, U+3008 / U+3009 | Type B brackets | Type A underlines (secondary level retained) |
+
+In Interlinear, an unqualified U+FF3F alternates opening/closing within a proper-name span. An unmatched bare U+FF3F should be rendered literally, rather than causing an unbounded line or swallowing following text. In both variants VS1/VS2 have identical explicit meanings regardless of the default. Add U+FF3F VS3 (U+FE02) to force a literal fullwidth low line in either variant; this is needed to override the Interlinear default and is not a new scalar assignment. Explicit delimiters take priority over inferred delimiters. Do not activate a span for explicitly literal underscores. No Unicode or legacy profile differences between the two variants.
+
+### Span length
+
+Prefer propagation without an intrinsic character-count limit within one shaping run. If a bounded implementation is necessary, support spans containing at least **8,192 enclosed characters** (counting Unicode text characters, excluding variation selectors and delimiters) and use 8,192 as the initial implementation cap, not a typographic requirement. Test 1, 2, 8,191, 8,192 and 8,193 enclosed characters for both mark types and both variants. If capped, leave an overlength pair visibly unmarked with its delimiters rather than silently marking an arbitrary prefix, where the shaping engine provides the needed context. Record actual behavior across independently shaped runs separately.
+
 ### Layout implementation and acceptance
 
-Use non-default cmap format 14 entries for explicit delimiter glyphs. Propagate the straight or wavy mark state using contextual GSUB, suppress the Type-A/proper-name delimiter advances, and reuse line-segment glyphs through GSUB/GPOS where possible rather than duplicating character outlines. Initial, medial, final and isolated line segments are internal glyph design IDs, not encoded characters. Select horizontal or vertical segments through the ordinary vertical layout features. Join interior segments; separate adjacent spans at their shared boundary. Explicit Type B must retain visible brackets, including under any future stylistic default selecting Type A. Preserve ordinary unselected brackets and underscores.
+Use non-default cmap format 14 entries for explicit delimiter glyphs. Propagate the straight or wavy mark state using contextual GSUB, suppress the Type-A/proper-name delimiter advances, and reuse line-segment glyphs through GSUB/GPOS where possible rather than duplicating character outlines. Initial, medial, final and isolated line segments are internal glyph design IDs, not encoded characters. Select horizontal or vertical segments through the ordinary vertical layout features. Join interior segments; separate adjacent spans at their shared boundary. Explicit Type B must retain visible brackets in both variants; explicit literal U+FF3F VS3 keeps a visible spacing underscore. Keep unselected brackets and underscores conventional in the Conventional variant and use the new defaults in Interlinear.
 
-Test arbitrary-length spans within the same shaping run, one-character spans, adjacent names and titles, conventional nested title levels, mixed Type A/B, Han IVS/SVS, horizontal and vertical text, different widths, weights and region/style editions. Test line wrapping, tracking, copy/paste and fallback separately. Independently shaped runs cannot share font-only state; do not claim compatibility across such boundaries without evidence. Prototype and exported coverage remain unverified. Treat this as an ordinary OpenType feature addition.
+Test span lengths in both named defaults as specified above, one-character spans, adjacent names and titles, conventional nested title levels, mixed Type A/B, Han IVS/SVS, horizontal and vertical text, different widths, weights and region/style editions. Test line wrapping, tracking, copy/paste and fallback separately. Independently shaped runs cannot share font-only state; do not claim compatibility across such boundaries without evidence. Prototype and exported coverage remain unverified. Treat this as an ordinary OpenType feature addition.
 
 ## CJKFont1 Marks v1 (retired prototype)
 
