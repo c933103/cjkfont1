@@ -1,0 +1,283 @@
+{
+  "reference": {
+    "pdfSHA256": "bb95c874e3b334c92e46d8cdfeb82002490a93bb8d2b4c511a77c0514dd9bf40",
+    "page": 4,
+    "label": "J8087",
+    "selector": "E0102",
+    "clip": [
+      407.5000305175781,
+      517.7749633789062,
+      447.5000305175781,
+      546.7749633789062
+    ],
+    "thresholdTopologies": {
+      "64": [
+        3,
+        3
+      ],
+      "128": [
+        3,
+        3
+      ],
+      "192": [
+        3,
+        3
+      ]
+    }
+  },
+  "components": {
+    "100": {
+      "oldTopology": [
+        3,
+        3
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 0.0,
+      "shiftFontUnits": 0,
+      "guardMargin": 10,
+      "oldArea": 157518.12280273438,
+      "newArea": 157518.12280273438,
+      "upperBounds": [
+        174.0,
+        393.0,
+        950.0,
+        808.0
+      ],
+      "newBounds": [
+        174.0,
+        -65.0,
+        950.0,
+        808.0
+      ],
+      "advanceLsb": [
+        1000,
+        174
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 0.0
+    },
+    "300": {
+      "oldTopology": [
+        3,
+        3
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 0.0,
+      "shiftFontUnits": 0,
+      "guardMargin": 10,
+      "oldArea": 227377.70361328125,
+      "newArea": 227377.70361328125,
+      "upperBounds": [
+        167.0,
+        372.0,
+        957.0,
+        808.0
+      ],
+      "newBounds": [
+        167.0,
+        -85.0,
+        957.0,
+        808.0
+      ],
+      "advanceLsb": [
+        1000,
+        167
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 0.0
+    },
+    "350": {
+      "oldTopology": [
+        2,
+        3
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 36.0,
+      "shiftFontUnits": 14,
+      "guardMargin": 10,
+      "oldArea": 258685.88842773438,
+      "newArea": 258721.88842773438,
+      "upperBounds": [
+        164.0,
+        362.0,
+        960.0,
+        808.0
+      ],
+      "newBounds": [
+        164.0,
+        -95.0,
+        960.0,
+        822.0
+      ],
+      "advanceLsb": [
+        1000,
+        164
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 36.0
+    },
+    "400": {
+      "oldTopology": [
+        2,
+        3
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 420.0,
+      "shiftFontUnits": 32,
+      "guardMargin": 10,
+      "oldArea": 297788.7644042969,
+      "newArea": 298208.7644042969,
+      "upperBounds": [
+        162.0,
+        349.0,
+        961.0,
+        805.0
+      ],
+      "newBounds": [
+        162.0,
+        -105.0,
+        961.0,
+        837.0
+      ],
+      "advanceLsb": [
+        1000,
+        162
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 420.0
+    },
+    "500": {
+      "oldTopology": [
+        2,
+        3
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 1008.0,
+      "shiftFontUnits": 47,
+      "guardMargin": 10,
+      "oldArea": 321423.98446655273,
+      "newArea": 322431.98446655273,
+      "upperBounds": [
+        166.0,
+        338.0,
+        953.0,
+        795.0
+      ],
+      "newBounds": [
+        166.0,
+        -105.0,
+        953.0,
+        842.0
+      ],
+      "advanceLsb": [
+        1000,
+        166
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 1008.0
+    },
+    "700": {
+      "oldTopology": [
+        2,
+        3
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 2730.0,
+      "shiftFontUnits": 76,
+      "guardMargin": 10,
+      "oldArea": 332554.43798828125,
+      "newArea": 335284.43798828125,
+      "upperBounds": [
+        174.0,
+        317.0,
+        933.0,
+        776.0
+      ],
+      "newBounds": [
+        174.0,
+        -106.0,
+        933.0,
+        852.0
+      ],
+      "advanceLsb": [
+        1000,
+        174
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 2730.0
+    },
+    "900": {
+      "oldTopology": [
+        2,
+        4
+      ],
+      "newTopology": [
+        3,
+        3
+      ],
+      "oldIntersection": 4838.139312744141,
+      "shiftFontUnits": 100,
+      "guardMargin": 10,
+      "oldArea": 334131.41076660156,
+      "newArea": 338969.55017089844,
+      "upperBounds": [
+        181.0,
+        299.0,
+        915.0,
+        759.0
+      ],
+      "newBounds": [
+        181.0,
+        -107.0,
+        915.0,
+        859.0
+      ],
+      "advanceLsb": [
+        1000,
+        181
+      ],
+      "feasible": true,
+      "upperContourEnd": 8,
+      "amountAreaLostToOverlap": 4838.139404296875
+    }
+  },
+  "rasterReversals": {
+    "default": {
+      "old": 18,
+      "gap": 9
+    },
+    "unhinted": {
+      "old": 6,
+      "gap": 0
+    },
+    "light": {
+      "old": 18,
+      "gap": 9
+    }
+  },
+  "result": "experimental single-glyph discriminator, not a production correction"
+}

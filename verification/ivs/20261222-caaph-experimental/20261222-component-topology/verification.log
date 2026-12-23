@@ -1,0 +1,56 @@
+{
+  "unaffectedOutlines": 756,
+  "allCmapAndHmtxExact": true,
+  "alternateReferenceTopologyMatches": 0,
+  "rasterReversalDelta": {
+    "default": {
+      "removed": 9,
+      "introduced": 0,
+      "retained": 9
+    },
+    "unhinted": {
+      "removed": 6,
+      "introduced": 0,
+      "retained": 0
+    },
+    "light": {
+      "removed": 9,
+      "introduced": 0,
+      "retained": 9
+    }
+  },
+  "unhintedTopologyBySize": {
+    "12": {
+      "old": 0,
+      "gap": 0
+    },
+    "16": {
+      "old": 0,
+      "gap": 4
+    },
+    "24": {
+      "old": 1,
+      "gap": 5
+    },
+    "32": {
+      "old": 3,
+      "gap": 7
+    },
+    "48": {
+      "old": 6,
+      "gap": 14
+    },
+    "64": {
+      "old": 6,
+      "gap": 17
+    },
+    "96": {
+      "old": 6,
+      "gap": 21
+    },
+    "128": {
+      "old": 6,
+      "gap": 21
+    }
+  }
+}

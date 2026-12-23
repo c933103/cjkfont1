@@ -1,0 +1,328 @@
+{
+  "unaffectedOutlines": 756,
+  "allCmapAndHmtxExact": true,
+  "alternate700900Forms": [
+    {
+      "path": "clearance1533/clearance-3-Sans-700.ttf",
+      "sha256": "84c6881ffe30c81f0ac22badb02db86624cdda3491db6a47be075e97a03b7a69",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "clearance1533/clearance-3-Sans-900.ttf",
+      "sha256": "b523cf8c1bb1ffe8876656da1c3d20fb6dbbc3d351f84ffe4c3cc09319cfad0d",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 387293.1064453125
+    },
+    {
+      "path": "clearance1533/clearance-5-Sans-700.ttf",
+      "sha256": "215311878c46a03b389d6a426a9448f27923123208dc9b1e166d2bb018506ca5",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "clearance1533/clearance-5-Sans-900.ttf",
+      "sha256": "004d9f1c1533f04202a5cd911c1d416f6eb4572c2d66d839d62006e5c29317cd",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 371565.8040161133
+    },
+    {
+      "path": "clearance1533/clearance-7-Sans-700.ttf",
+      "sha256": "8fde0e8b62dd12ebd7d0f67d2ca943ad682bc40cd8eca80a8a7700e5f59df370",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 352286.3910827637
+    },
+    {
+      "path": "clearance1533/clearance-7-Sans-900.ttf",
+      "sha256": "719ea70816310a0485efb24f5888d2e929e2841f4403d4a2a91320432e1e7595",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 353837.3533935547
+    },
+    {
+      "path": "clearance1533/clearance-9-Sans-700.ttf",
+      "sha256": "76b4dee336a4df069170756cbc8fe79da22795a4708d90139a5c5c376d54fcc6",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 332554.43798828125
+    },
+    {
+      "path": "clearance1533/clearance-9-Sans-900.ttf",
+      "sha256": "1fb87b4910fa1066e0c72a6e0c7d20954bc8d6e15e812242b83a2c2d1ace5312",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 334131.41076660156
+    },
+    {
+      "path": "clearance1533/geometry-Sans-900.ttf",
+      "sha256": "7da49f3f212af401568e158129466bd4f59ce225b8a94967f10ec7fde6cdb2e8",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 353837.3533935547
+    },
+    {
+      "path": "clearance1533/respace-5-12-Sans-700.ttf",
+      "sha256": "7763dbafbaaa360668c3a05d6220cbdde8654d2b5a205c333a48f9cf0153cdf5",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "clearance1533/respace-5-12-Sans-900.ttf",
+      "sha256": "e32776cb2907c234194f97533f8c446ae56e067b2a46b8293e862ac0bf7bd22f",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 371824.2466430664
+    },
+    {
+      "path": "clearance1533/respace-5-4-Sans-700.ttf",
+      "sha256": "b618a8c488c4bff5be4702c46d045199a4c1eefb586d24bf257a1f9428af5a36",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "clearance1533/respace-5-4-Sans-900.ttf",
+      "sha256": "87fa8a106f55c9293cc411a31b0fc719f03dc06d30f7eccfdf131139585d7bd8",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 371824.2466430664
+    },
+    {
+      "path": "clearance1533/respace-5-8-Sans-700.ttf",
+      "sha256": "c815367a3e003d893c96a253d861b33dba776a4ecfc3d3a72a19bfdd52856838",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "clearance1533/respace-5-8-Sans-900.ttf",
+      "sha256": "81e0ddb2adfb593b18569d2f3554a07ef566cda200d380a6cc36c92516f65d63",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 371824.2466430664
+    },
+    {
+      "path": "clearance1533/respace-7-12-Sans-700.ttf",
+      "sha256": "b10b45c9dc0dc76414f42664f6bd26ee94801d502a7552f0791039ccb57bdeb5",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 359035.30938720703
+    },
+    {
+      "path": "clearance1533/respace-7-12-Sans-900.ttf",
+      "sha256": "b5f06cc75e064189ede9360fb01093fa8f1db375b1e53b0db5b05a2321b66429",
+      "topology": [
+        2,
+        5
+      ],
+      "area": 350280.5528869629
+    },
+    {
+      "path": "clearance1533/respace-7-4-Sans-700.ttf",
+      "sha256": "35b1181fe6917fd5d6d7af392f8bc80bf9743a093e825297054d4e5c2ce55e1e",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 359035.30938720703
+    },
+    {
+      "path": "clearance1533/respace-7-4-Sans-900.ttf",
+      "sha256": "7cd34bf2f6ce99740122e318744a2dabc5622360c1b22ab8eb761603f6333ca1",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 349801.5260620117
+    },
+    {
+      "path": "clearance1533/respace-7-8-Sans-700.ttf",
+      "sha256": "15424afa97a66a53ef1dc2652226b04f4eb5afe8109a37e943dd19ff69373c99",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 359035.30938720703
+    },
+    {
+      "path": "clearance1533/respace-7-8-Sans-900.ttf",
+      "sha256": "a48202a962e9afd3d3fa5024301c4beb4b801258cf27dc84e8c062258af12cb8",
+      "topology": [
+        2,
+        5
+      ],
+      "area": 350280.5528869629
+    },
+    {
+      "path": "new1507/selected-Sans-700.ttf",
+      "sha256": "abc37fc44220704b8837d0b7a555f368750741cedd12419f0f905c7caf5103fa",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "new1507/selected-Sans-900.ttf",
+      "sha256": "d22dab07d7214476d5eb52f3ef05a629d8be6371f6af9d71cf6028de2a63c37e",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 387747.6064453125
+    },
+    {
+      "path": "qa1630/combined-Sans-900.ttf",
+      "sha256": "4996258787405caa1d6bcb87a72efb0ec6837b5ce817bccefefd30ce036f04f0",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 334131.41076660156
+    },
+    {
+      "path": "qa1630/oblique-5-Sans-700.ttf",
+      "sha256": "80922a4fd9bae73a508a37ce5893af4a56031410821d06ff00dbf0b5d0123770",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 360950.3903808594
+    },
+    {
+      "path": "qa1630/oblique-5-Sans-900.ttf",
+      "sha256": "9c87e7faf069f93edf1226f69511bf27a46304fd68b8d73e7a73d65efc4e9c47",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 371565.8040161133
+    },
+    {
+      "path": "qa1630/oblique-7-Sans-700.ttf",
+      "sha256": "3bbeca553081e35573c6b52acc47a90906f523e6f0bbd4336d7498a8e4ee589c",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 352286.3910827637
+    },
+    {
+      "path": "qa1630/oblique-7-Sans-900.ttf",
+      "sha256": "c6a38e7bd2117b4a9a4353f2213d186ca96887737955533c75f7add18bf4c599",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 353837.3533935547
+    },
+    {
+      "path": "qa1630/oblique-9-Sans-700.ttf",
+      "sha256": "17a7d648eacbb34fcf1ba5b0f04f7c070504c6bbfa8ada1acebaeb77abfa2b1b",
+      "topology": [
+        2,
+        3
+      ],
+      "area": 332554.43798828125
+    },
+    {
+      "path": "qa1630/oblique-9-Sans-900.ttf",
+      "sha256": "0b5f88459fb836c2df34e1eabd390285fe87f53b7329f73d7fff32b7cff4de52",
+      "topology": [
+        2,
+        4
+      ],
+      "area": 334131.41076660156
+    }
+  ],
+  "alternateReferenceTopologyMatches": 0,
+  "rasterReversalDelta": {
+    "default": {
+      "removed": 9,
+      "introduced": 0,
+      "retained": 9
+    },
+    "unhinted": {
+      "removed": 6,
+      "introduced": 0,
+      "retained": 0
+    },
+    "light": {
+      "removed": 9,
+      "introduced": 0,
+      "retained": 9
+    }
+  },
+  "unhintedTopologyBySize": {
+    "12": {
+      "old": 0,
+      "gap": 0
+    },
+    "16": {
+      "old": 0,
+      "gap": 4
+    },
+    "24": {
+      "old": 1,
+      "gap": 5
+    },
+    "32": {
+      "old": 3,
+      "gap": 7
+    },
+    "48": {
+      "old": 6,
+      "gap": 14
+    },
+    "64": {
+      "old": 6,
+      "gap": 17
+    },
+    "96": {
+      "old": 6,
+      "gap": 21
+    },
+    "128": {
+      "old": 6,
+      "gap": 21
+    }
+  }
+}
