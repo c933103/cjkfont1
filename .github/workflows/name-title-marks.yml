@@ -1,0 +1,71 @@
+name: Build Name and Title Mark preview variants
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/name-title-marks.yml'
+      - 'work/marks-v2/**'
+permissions:
+  contents: read
+jobs:
+  marks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [Sans, Serif]
+        weight: [Regular, Bold, Light, Medium, Black]
+        include:
+          - {family: Sans, weight: Thin}
+          - {family: Sans, weight: DemiLight}
+          - {family: Serif, weight: ExtraLight}
+          - {family: Serif, weight: SemiBold}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/marks-v2/
+            /work/unicode/requirements.txt
+            /work/regular/requirements.txt
+            /CJKFont1/Unicode/0.111/SHA256SUMS
+            /CJKFont1/Unicode/0.111/${{ matrix.family }}/CJKFont1Unicode${{ matrix.family }}-${{ matrix.weight }}.ttc
+            /CJKFont1/Unicode/0.111/${{ matrix.family }}/CJKFont1Han${{ matrix.family }}-${{ matrix.weight }}.ttc
+            /${{ matrix.family }}/LICENSE
+            /work/glyphs/extended/*-LICENSE.txt
+            /work/reports/UNICODE-LICENSE.txt
+            /work/mappings/unicode/NOTICE.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r work/unicode/requirements.txt
+      - name: Check standardized variation sequence conflicts
+        run: |
+          curl --fail --retry 3 -o standardized18.txt https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt
+          curl --fail --retry 3 -o standardized-draft.txt https://www.unicode.org/Public/draft/ucd/StandardizedVariants.txt
+      - name: Build and verify both variants without replacing baseline
+        env:
+          FAMILY: ${{ matrix.family }}
+          WEIGHT: ${{ matrix.weight }}
+        run: |
+          set -euo pipefail
+          python work/marks-v2/build_collections.py CJKFont1/Unicode/0.111 "$FAMILY" "$WEIGHT" fonts --ucd standardized18.txt --ucd standardized-draft.txt
+          python - <<'PY'
+          from pathlib import Path
+          import ots
+          for p in Path('fonts').rglob('*.ttc'):
+              result=ots.sanitize(str(p),capture_output=True)
+              print(p,result.stdout.decode(errors='replace') if isinstance(result.stdout,bytes) else result.stdout,flush=True)
+              if result.returncode: raise RuntimeError(result.stderr)
+          PY
+          cp "$FAMILY/LICENSE" "fonts/$FAMILY-LICENSE.txt"
+          cp work/glyphs/extended/*-LICENSE.txt work/reports/UNICODE-LICENSE.txt work/mappings/unicode/NOTICE.txt fonts/
+          cp work/marks-v2/README.md fonts/NAME-TITLE-MARKS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CJKFont1-NTM-preview-${{ matrix.family }}-${{ matrix.weight }}
+          path: fonts/
+          if-no-files-found: error
+          retention-days: 30
