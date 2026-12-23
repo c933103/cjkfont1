@@ -1,6 +1,6 @@
 # CJKFont1 release formats
 
-For names that require a particular glyph, check [PUA and IVS support](../PUA-and-IVS.md) before choosing a download. Keep a base and its variation selector in the same font part. The experimental Chinese name and title marks require the separate CJKFont1 Marks v1 family.
+For names that require a particular glyph, check [PUA and IVS support](../PUA-and-IVS.md) before choosing a download. Keep a base and its variation selector in the same font part. The retired Marks v1 PUA prototype is not the release design. Chinese name and title marks use eleven private variation sequences in both font naming variants of every HK/TC/SC style and every layout-capable release format. See the [universal release policy](../reports/future/name-title-mark-release-policy.json). The ordinary unsuffixed and `Name and Title Mark` defaults are both mandatory in eligible releases; a partially verified preview does not fulfill the full release target. Raw BDF has no OpenType shaping and must be accompanied by both layout-capable variants for the same eligible pixel strike.
 
 The baseline uses 24-bit ISO Open Font Format, fifth edition (OFF5). Each compatibility edition distributes independently named parts. Use the same style and region throughout a font cascade, in ascending part order. Installing a TTC registers the faces it contains. An application may require an explicit fallback list. Install one outline encoding or packaging of a family at a time.
 
