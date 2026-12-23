@@ -1,0 +1,178 @@
+{
+  "J8005-diagonal-thin": {
+    "sha256": "74a3c17039755fe1ce759e98512d8af66f0becf19282af95a4acce383a93e4e3",
+    "raster": {
+      "M8005": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          3
+        ],
+        "topology8Ink4Background": [
+          2,
+          3
+        ],
+        "top3": [
+          "...######...",
+          "...#....#...",
+          "...######..."
+        ],
+        "inkPixels": 61
+      },
+      "J8005-diagonal-thin": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          4,
+          2
+        ],
+        "topology8Ink4Background": [
+          2,
+          2
+        ],
+        "top3": [
+          "....#..#....",
+          "...#....#...",
+          "..########.."
+        ],
+        "inkPixels": 59
+      }
+    },
+    "explicitVariationMappings": {
+      "0xe0106": "v018",
+      "0xe0107": "v019"
+    },
+    "testOnly": true
+  },
+  "J8005-diagonal-stair": {
+    "sha256": "8b51ee239bf6c83e6437d45cc299a9ce8165dbcf71b4de06922ab3e620a524ad",
+    "raster": {
+      "M8005": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          3
+        ],
+        "topology8Ink4Background": [
+          2,
+          3
+        ],
+        "top3": [
+          "...######...",
+          "...#....#...",
+          "...######..."
+        ],
+        "inkPixels": 61
+      },
+      "J8005-diagonal-stair": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          2
+        ],
+        "topology8Ink4Background": [
+          2,
+          2
+        ],
+        "top3": [
+          "....##.#....",
+          "...##..##...",
+          "..########.."
+        ],
+        "inkPixels": 62
+      }
+    },
+    "explicitVariationMappings": {
+      "0xe0106": "v018",
+      "0xe0107": "v019"
+    },
+    "testOnly": true
+  },
+  "J8005-diagonal-mixed": {
+    "sha256": "af064e55c0e9dd7aa55a9a3dfe85b9847e42f33d3c0c2d2cecf4bb7b652b4d63",
+    "raster": {
+      "M8005": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          3
+        ],
+        "topology8Ink4Background": [
+          2,
+          3
+        ],
+        "top3": [
+          "...######...",
+          "...#....#...",
+          "...######..."
+        ],
+        "inkPixels": 61
+      },
+      "J8005-diagonal-mixed": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          2
+        ],
+        "topology8Ink4Background": [
+          2,
+          2
+        ],
+        "top3": [
+          "....#..#....",
+          "...##..##...",
+          "..########.."
+        ],
+        "inkPixels": 61
+      }
+    },
+    "explicitVariationMappings": {
+      "0xe0106": "v018",
+      "0xe0107": "v019"
+    },
+    "testOnly": true
+  },
+  "J8005-separated-bars": {
+    "sha256": "15b5ac578dd3fff474ec9259c9596920e07b849017f38aae7106531a4b6c774f",
+    "raster": {
+      "M8005": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          3
+        ],
+        "topology8Ink4Background": [
+          2,
+          3
+        ],
+        "top3": [
+          "...######...",
+          "...#....#...",
+          "...######..."
+        ],
+        "inkPixels": 61
+      },
+      "J8005-separated-bars": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          2
+        ],
+        "topology8Ink4Background": [
+          2,
+          2
+        ],
+        "top3": [
+          "...#....#...",
+          "..########..",
+          ".....#......"
+        ],
+        "inkPixels": 58
+      }
+    },
+    "explicitVariationMappings": {
+      "0xe0106": "v018",
+      "0xe0107": "v019"
+    },
+    "testOnly": true
+  }
+}

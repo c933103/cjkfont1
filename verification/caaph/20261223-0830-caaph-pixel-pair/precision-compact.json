@@ -1,0 +1,802 @@
+[
+  {
+    "name": "J8005-diagonal-thin",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      },
+      {
+        "key": "J8005-diagonal-thin",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      }
+    ],
+    "multiRun": {
+      "width": 35.99995422363281,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-stair",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      },
+      {
+        "key": "J8005-diagonal-stair",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      }
+    ],
+    "multiRun": {
+      "width": 35.99995422363281,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-mixed",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      },
+      {
+        "key": "J8005-diagonal-mixed",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      }
+    ],
+    "multiRun": {
+      "width": 35.99995422363281,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-bars",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      },
+      {
+        "key": "J8005-separated-bars",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.999984741210938
+      }
+    ],
+    "multiRun": {
+      "width": 35.99995422363281,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-13px-control",
+    "size": 13,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.999984741210938
+      },
+      {
+        "key": "J8005-separated-13px-control",
+        "dpr": 1,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.999984741210938
+      }
+    ],
+    "multiRun": {
+      "width": 38.99995422363281,
+      "expectedWidth": 39,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-thin",
+    "size": 12,
+    "dpr": 1.25,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      },
+      {
+        "key": "J8005-diagonal-thin",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      }
+    ],
+    "multiRun": {
+      "width": 35.977020263671875,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-stair",
+    "size": 12,
+    "dpr": 1.25,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      },
+      {
+        "key": "J8005-diagonal-stair",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      }
+    ],
+    "multiRun": {
+      "width": 35.977020263671875,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-mixed",
+    "size": 12,
+    "dpr": 1.25,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      },
+      {
+        "key": "J8005-diagonal-mixed",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      }
+    ],
+    "multiRun": {
+      "width": 35.977020263671875,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-bars",
+    "size": 12,
+    "dpr": 1.25,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      },
+      {
+        "key": "J8005-separated-bars",
+        "dpr": 1.25,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 11.992340087890625
+      }
+    ],
+    "multiRun": {
+      "width": 35.977020263671875,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-13px-control",
+    "size": 13,
+    "dpr": 1.25,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.25,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.988204956054688
+      },
+      {
+        "key": "J8005-separated-13px-control",
+        "dpr": 1.25,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.988204956054688
+      }
+    ],
+    "multiRun": {
+      "width": 38.96461486816406,
+      "expectedWidth": 39,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-thin",
+    "size": 12,
+    "dpr": 1.5,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-thin",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-stair",
+    "size": 12,
+    "dpr": 1.5,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-stair",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-mixed",
+    "size": 12,
+    "dpr": 1.5,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-mixed",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-bars",
+    "size": 12,
+    "dpr": 1.5,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-separated-bars",
+        "dpr": 1.5,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-13px-control",
+    "size": 13,
+    "dpr": 1.5,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1.5,
+        "size": 13,
+        "differentPixels": 23,
+        "maximumError": 6,
+        "aliasEqual": true,
+        "width": 12.98419189453125
+      },
+      {
+        "key": "J8005-separated-13px-control",
+        "dpr": 1.5,
+        "size": 13,
+        "differentPixels": 24,
+        "maximumError": 6,
+        "aliasEqual": true,
+        "width": 12.98419189453125
+      }
+    ],
+    "multiRun": {
+      "width": 38.95257568359375,
+      "expectedWidth": 39,
+      "maskDiffFromConsecutiveCells": 70
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-thin",
+    "size": 12,
+    "dpr": 2,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      },
+      {
+        "key": "J8005-diagonal-thin",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      }
+    ],
+    "multiRun": {
+      "width": 36.000823974609375,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-stair",
+    "size": 12,
+    "dpr": 2,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      },
+      {
+        "key": "J8005-diagonal-stair",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      }
+    ],
+    "multiRun": {
+      "width": 36.000823974609375,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-mixed",
+    "size": 12,
+    "dpr": 2,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      },
+      {
+        "key": "J8005-diagonal-mixed",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      }
+    ],
+    "multiRun": {
+      "width": 36.000823974609375,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-bars",
+    "size": 12,
+    "dpr": 2,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      },
+      {
+        "key": "J8005-separated-bars",
+        "dpr": 2,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12.000274658203125
+      }
+    ],
+    "multiRun": {
+      "width": 36.000823974609375,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-13px-control",
+    "size": 13,
+    "dpr": 2,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 2,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 13.00030517578125
+      },
+      {
+        "key": "J8005-separated-13px-control",
+        "dpr": 2,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 13.00030517578125
+      }
+    ],
+    "multiRun": {
+      "width": 39.00091552734375,
+      "expectedWidth": 39,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-thin",
+    "size": 12,
+    "dpr": 3,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-thin",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-stair",
+    "size": 12,
+    "dpr": 3,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-stair",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-diagonal-mixed",
+    "size": 12,
+    "dpr": 3,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-mixed",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-bars",
+    "size": 12,
+    "dpr": 3,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-separated-bars",
+        "dpr": 3,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    },
+    "textRendering": "geometricPrecision"
+  },
+  {
+    "name": "J8005-separated-13px-control",
+    "size": 13,
+    "dpr": 3,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 3,
+        "size": 13,
+        "differentPixels": 23,
+        "maximumError": 6,
+        "aliasEqual": true,
+        "width": 12.98419189453125
+      },
+      {
+        "key": "J8005-separated-13px-control",
+        "dpr": 3,
+        "size": 13,
+        "differentPixels": 24,
+        "maximumError": 6,
+        "aliasEqual": true,
+        "width": 12.98419189453125
+      }
+    ],
+    "multiRun": {
+      "width": 38.95257568359375,
+      "expectedWidth": 39,
+      "maskDiffFromConsecutiveCells": 70
+    },
+    "textRendering": "geometricPrecision"
+  }
+]

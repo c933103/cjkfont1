@@ -1,0 +1,157 @@
+[
+  {
+    "name": "J8005-diagonal-thin",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-thin",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    }
+  },
+  {
+    "name": "J8005-diagonal-stair",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-stair",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    }
+  },
+  {
+    "name": "J8005-diagonal-mixed",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-diagonal-mixed",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    }
+  },
+  {
+    "name": "J8005-separated-bars",
+    "size": 12,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      },
+      {
+        "key": "J8005-separated-bars",
+        "dpr": 1,
+        "size": 12,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 12
+      }
+    ],
+    "multiRun": {
+      "width": 36,
+      "expectedWidth": 36,
+      "maskDiffFromConsecutiveCells": 0
+    }
+  },
+  {
+    "name": "J8005-separated-13px-control",
+    "size": 13,
+    "dpr": 1,
+    "pairDistinct": true,
+    "data": [
+      {
+        "key": "M8005",
+        "dpr": 1,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 13
+      },
+      {
+        "key": "J8005-separated-13px-control",
+        "dpr": 1,
+        "size": 13,
+        "differentPixels": 0,
+        "maximumError": 0,
+        "aliasEqual": true,
+        "width": 13
+      }
+    ],
+    "multiRun": {
+      "width": 39,
+      "expectedWidth": 39,
+      "maskDiffFromConsecutiveCells": 0
+    }
+  }
+]

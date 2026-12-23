@@ -1,0 +1,87 @@
+{
+  "private-J8005-diagonal-mixed-12.ttf": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  },
+  "private-J8005-diagonal-stair-12.ttf": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  },
+  "private-J8005-diagonal-thin-12.ttf": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  },
+  "private-J8005-separated-13px-control-13.ttf": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  },
+  "private-J8005-separated-bars-12.ttf": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  }
+}

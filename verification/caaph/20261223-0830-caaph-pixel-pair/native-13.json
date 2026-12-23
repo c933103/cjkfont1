@@ -1,0 +1,46 @@
+{
+  "J8005-separated-13px-control": {
+    "sha256": "bbc449a30f4f5dc7e25db31da01a445b84e91ee4875348bab171f50ed11067b6",
+    "raster": {
+      "M8005": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          3
+        ],
+        "topology8Ink4Background": [
+          2,
+          3
+        ],
+        "top3": [
+          "...#######...",
+          "...#.....#...",
+          "...#######..."
+        ],
+        "inkPixels": 65
+      },
+      "J8005-separated-13px-control": {
+        "exactAlpha": true,
+        "topology4Ink8Background": [
+          2,
+          2
+        ],
+        "topology8Ink4Background": [
+          2,
+          2
+        ],
+        "top3": [
+          "....#...#....",
+          "...##...##...",
+          "..#########.."
+        ],
+        "inkPixels": 64
+      }
+    },
+    "explicitVariationMappings": {
+      "0xe0106": "v018",
+      "0xe0107": "v019"
+    },
+    "testOnly": true
+  }
+}
