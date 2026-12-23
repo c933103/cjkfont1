@@ -1,0 +1,762 @@
+[
+  {
+    "w": 400,
+    "dpr": 1,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 8,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 61,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 48,
+        "controlInk": 48,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 10,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 77,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 71,
+        "controlInk": 71,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 11,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 94,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 90,
+        "controlInk": 90,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 12,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 105,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 72,
+        "controlInk": 72,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 13,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 118,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 100,
+        "controlInk": 100,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 14,
+        "strikeVsOutlinePixels": 47,
+        "ivsVsBasePixels": 136,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 99,
+        "controlInk": 108,
+        "strikeSolid": 25,
+        "controlSolid": 2
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 175,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 136,
+        "controlInk": 136,
+        "strikeSolid": 23,
+        "controlSolid": 23
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 358,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 276,
+        "controlInk": 276,
+        "strikeSolid": 74,
+        "controlSolid": 74
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 500,
+    "dpr": 1,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 8,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 61,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 47,
+        "controlInk": 47,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 10,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 78,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 72,
+        "controlInk": 72,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 11,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 93,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 89,
+        "controlInk": 89,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 12,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 111,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 82,
+        "controlInk": 82,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 13,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 125,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 109,
+        "controlInk": 109,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 14,
+        "strikeVsOutlinePixels": 52,
+        "ivsVsBasePixels": 130,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 101,
+        "controlInk": 119,
+        "strikeSolid": 37,
+        "controlSolid": 13
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 172,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 140,
+        "controlInk": 140,
+        "strikeSolid": 29,
+        "controlSolid": 29
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 358,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 284,
+        "controlInk": 284,
+        "strikeSolid": 77,
+        "controlSolid": 77
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 700,
+    "dpr": 1,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 8,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 61,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 48,
+        "controlInk": 48,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 10,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 78,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 72,
+        "controlInk": 72,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 11,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 102,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 93,
+        "controlInk": 93,
+        "strikeSolid": 1,
+        "controlSolid": 1
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 12,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 116,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 91,
+        "controlInk": 91,
+        "strikeSolid": 3,
+        "controlSolid": 3
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 13,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 138,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 109,
+        "controlInk": 109,
+        "strikeSolid": 1,
+        "controlSolid": 1
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 14,
+        "strikeVsOutlinePixels": 55,
+        "ivsVsBasePixels": 132,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 104,
+        "controlInk": 122,
+        "strikeSolid": 40,
+        "controlSolid": 17
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 186,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 162,
+        "controlInk": 162,
+        "strikeSolid": 42,
+        "controlSolid": 42
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 377,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 307,
+        "controlInk": 307,
+        "strikeSolid": 105,
+        "controlSolid": 105
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 900,
+    "dpr": 1,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 8,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 62,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 48,
+        "controlInk": 48,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 10,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 77,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 71,
+        "controlInk": 71,
+        "strikeSolid": 0,
+        "controlSolid": 0
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 11,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 100,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 88,
+        "controlInk": 88,
+        "strikeSolid": 2,
+        "controlSolid": 2
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 12,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 115,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 88,
+        "controlInk": 88,
+        "strikeSolid": 4,
+        "controlSolid": 4
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 13,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 137,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 107,
+        "controlInk": 107,
+        "strikeSolid": 3,
+        "controlSolid": 3
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 14,
+        "strikeVsOutlinePixels": 58,
+        "ivsVsBasePixels": 131,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 106,
+        "controlInk": 122,
+        "strikeSolid": 45,
+        "controlSolid": 26
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 185,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 161,
+        "controlInk": 161,
+        "strikeSolid": 39,
+        "controlSolid": 39
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 372,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 298,
+        "controlInk": 298,
+        "strikeSolid": 110,
+        "controlSolid": 110
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 400,
+    "dpr": 2,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 175,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 136,
+        "controlInk": 136,
+        "strikeSolid": 23,
+        "controlSolid": 23
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 20,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 262,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 194,
+        "controlInk": 194,
+        "strikeSolid": 42,
+        "controlSolid": 42
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 22,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 309,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 246,
+        "controlInk": 246,
+        "strikeSolid": 67,
+        "controlSolid": 67
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 358,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 276,
+        "controlInk": 276,
+        "strikeSolid": 74,
+        "controlSolid": 74
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 26,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 385,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 288,
+        "controlInk": 288,
+        "strikeSolid": 94,
+        "controlSolid": 94
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 28,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 439,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 315,
+        "controlInk": 315,
+        "strikeSolid": 88,
+        "controlSolid": 88
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 32,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 559,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 418,
+        "controlInk": 418,
+        "strikeSolid": 193,
+        "controlSolid": 193
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 48,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 1110,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 859,
+        "controlInk": 859,
+        "strikeSolid": 492,
+        "controlSolid": 492
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 500,
+    "dpr": 2,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 172,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 140,
+        "controlInk": 140,
+        "strikeSolid": 29,
+        "controlSolid": 29
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 20,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 255,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 217,
+        "controlInk": 217,
+        "strikeSolid": 51,
+        "controlSolid": 51
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 22,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 296,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 263,
+        "controlInk": 263,
+        "strikeSolid": 90,
+        "controlSolid": 90
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 358,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 284,
+        "controlInk": 284,
+        "strikeSolid": 77,
+        "controlSolid": 77
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 26,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 423,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 333,
+        "controlInk": 333,
+        "strikeSolid": 117,
+        "controlSolid": 117
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 28,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 455,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 374,
+        "controlInk": 374,
+        "strikeSolid": 153,
+        "controlSolid": 153
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 32,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 553,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 442,
+        "controlInk": 442,
+        "strikeSolid": 215,
+        "controlSolid": 215
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 48,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 1165,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 944,
+        "controlInk": 944,
+        "strikeSolid": 554,
+        "controlSolid": 554
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 700,
+    "dpr": 2,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 186,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 162,
+        "controlInk": 162,
+        "strikeSolid": 42,
+        "controlSolid": 42
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 20,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 264,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 233,
+        "controlInk": 233,
+        "strikeSolid": 75,
+        "controlSolid": 75
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 22,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 327,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 273,
+        "controlInk": 273,
+        "strikeSolid": 81,
+        "controlSolid": 81
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 377,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 307,
+        "controlInk": 307,
+        "strikeSolid": 105,
+        "controlSolid": 105
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 26,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 435,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 334,
+        "controlInk": 334,
+        "strikeSolid": 122,
+        "controlSolid": 122
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 28,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 466,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 405,
+        "controlInk": 405,
+        "strikeSolid": 173,
+        "controlSolid": 173
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 32,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 585,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 495,
+        "controlInk": 495,
+        "strikeSolid": 242,
+        "controlSolid": 242
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 48,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 1162,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 1029,
+        "controlInk": 1029,
+        "strikeSolid": 627,
+        "controlSolid": 627
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 900,
+    "dpr": 2,
+    "rows": [
+      {
+        "size": 8,
+        "actualPixelSize": 16,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 185,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 161,
+        "controlInk": 161,
+        "strikeSolid": 39,
+        "controlSolid": 39
+      },
+      {
+        "size": 10,
+        "actualPixelSize": 20,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 262,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 233,
+        "controlInk": 233,
+        "strikeSolid": 66,
+        "controlSolid": 66
+      },
+      {
+        "size": 11,
+        "actualPixelSize": 22,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 308,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 268,
+        "controlInk": 268,
+        "strikeSolid": 93,
+        "controlSolid": 93
+      },
+      {
+        "size": 12,
+        "actualPixelSize": 24,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 372,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 298,
+        "controlInk": 298,
+        "strikeSolid": 110,
+        "controlSolid": 110
+      },
+      {
+        "size": 13,
+        "actualPixelSize": 26,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 427,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 363,
+        "controlInk": 363,
+        "strikeSolid": 164,
+        "controlSolid": 164
+      },
+      {
+        "size": 14,
+        "actualPixelSize": 28,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 471,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 384,
+        "controlInk": 384,
+        "strikeSolid": 176,
+        "controlSolid": 176
+      },
+      {
+        "size": 16,
+        "actualPixelSize": 32,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 578,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 510,
+        "controlInk": 510,
+        "strikeSolid": 277,
+        "controlSolid": 277
+      },
+      {
+        "size": 24,
+        "actualPixelSize": 48,
+        "strikeVsOutlinePixels": 0,
+        "ivsVsBasePixels": 1158,
+        "ivsVsAliasPixels": 0,
+        "strikeInk": 1058,
+        "controlInk": 1058,
+        "strikeSolid": 705,
+        "controlSolid": 705
+      }
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,538 @@
+{
+ "400": {
+  "source_sha256": "2ecbad7ce1a0f7e39f52877b1c6e778ec7aa182a795673bc74d3aba66aaf8ce0",
+  "candidate_sha256": "9ac9af87128503cfb1ddb9445de39f268dd247781911eb19b070914b7f94e69a",
+  "rows": {
+   "8": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     4,
+     1
+    ],
+    "candidateTopology": [
+     4,
+     1
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 512,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "10": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     6,
+     0
+    ],
+    "candidateTopology": [
+     6,
+     0
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 640,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "11": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     5,
+     1
+    ],
+    "candidateTopology": [
+     5,
+     1
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 704,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "12": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     3,
+     1
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 768,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "13": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     5,
+     1
+    ],
+    "candidateTopology": [
+     5,
+     1
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 832,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "14": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     3,
+     1
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 896,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "16": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     4,
+     2
+    ],
+    "candidateTopology": [
+     4,
+     2
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 1024,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "24": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 1536,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   }
+  }
+ },
+ "500": {
+  "source_sha256": "26a77bf658c16e548a8c17c0d401578c4d9d637fe6e756a02d19bb3e2f6ac05f",
+  "candidate_sha256": "ec1a00a55bfecd492be4ca0b51e3cab441f45667436963557177f518c19fb242",
+  "rows": {
+   "8": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     0
+    ],
+    "candidateTopology": [
+     2,
+     0
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 512,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "10": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     7,
+     0
+    ],
+    "candidateTopology": [
+     7,
+     0
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 640,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "11": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     5,
+     0
+    ],
+    "candidateTopology": [
+     5,
+     0
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 704,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "12": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     3,
+     1
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 768,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "13": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     4,
+     0
+    ],
+    "candidateTopology": [
+     4,
+     0
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 832,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "14": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     2,
+     1
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 896,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "16": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     5,
+     2
+    ],
+    "candidateTopology": [
+     5,
+     2
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 1024,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "24": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 1536,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   }
+  }
+ },
+ "700": {
+  "source_sha256": "b4844693d2db3dec841035526158191da4b21a88779ea7e413a2ebaadf9318f5",
+  "candidate_sha256": "7c226200a791c725c19502c2a3d33abef92d70a23c2d8039a61f429d7c439e2f",
+  "rows": {
+   "8": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 512,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "10": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     5
+    ],
+    "candidateTopology": [
+     2,
+     5
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 640,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "11": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     3,
+     1
+    ],
+    "candidateTopology": [
+     3,
+     1
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 704,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "12": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     3,
+     1
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 768,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "13": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 832,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "14": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     3,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 896,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "16": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 1024,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "24": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     5
+    ],
+    "candidateTopology": [
+     2,
+     5
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 1536,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   }
+  }
+ },
+ "900": {
+  "source_sha256": "7cdf1cfee279f4c5a6e9458bda6f6a20766e050a47bc77dded1a51efd63d20b1",
+  "candidate_sha256": "266e387b0419b09dfb6f59abc4b8a8fe657726ded43d5e4b50959d5feff92da6",
+  "rows": {
+   "8": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     2,
+     1
+    ],
+    "candidateTopology": [
+     2,
+     1
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 512,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "10": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     1,
+     1
+    ],
+    "candidateTopology": [
+     1,
+     1
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 640,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "11": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     1,
+     2
+    ],
+    "candidateTopology": [
+     1,
+     2
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 704,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "12": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     3,
+     2
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 768,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "13": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     1,
+     5
+    ],
+    "candidateTopology": [
+     1,
+     5
+    ],
+    "candidateLowerCenterlineBands": 3,
+    "advance": 832,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "14": {
+    "strikeUsed": true,
+    "baselineTopology": [
+     2,
+     3
+    ],
+    "candidateTopology": [
+     2,
+     2
+    ],
+    "candidateLowerCenterlineBands": 4,
+    "advance": 896,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 1
+   },
+   "16": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     1,
+     4
+    ],
+    "candidateTopology": [
+     1,
+     4
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 1024,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   },
+   "24": {
+    "strikeUsed": false,
+    "baselineTopology": [
+     1,
+     5
+    ],
+    "candidateTopology": [
+     1,
+     5
+    ],
+    "candidateLowerCenterlineBands": 2,
+    "advance": 1536,
+    "exactNoBitmapOutline": true,
+    "renderFormat": 1651078259,
+    "pixelMode": 2
+   }
+  }
+ }
+}

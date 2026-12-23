@@ -1,0 +1,250 @@
+{
+  "400": {
+    "source_sha256": "1301ce3338a89bc9944b4949045a47fce8b5bd84f82fcae30b2130798a527379",
+    "candidate_sha256": "0c501fb55b9c889523fb56ead8178cb2bbbe7a110aca0664be4d3cc51979dc7b",
+    "rows": {
+      "8": {
+        "baselineTopology": 2,
+        "hintedTopology": 0,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "10": {
+        "baselineTopology": 4,
+        "hintedTopology": 0,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "12": {
+        "baselineTopology": 3,
+        "hintedTopology": 1,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "13": {
+        "baselineTopology": 14,
+        "hintedTopology": 8,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "14": {
+        "baselineTopology": 5,
+        "hintedTopology": 5,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "15": {
+        "baselineTopology": 0,
+        "hintedTopology": 9,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "16": {
+        "baselineTopology": 24,
+        "hintedTopology": 16,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "24": {
+        "baselineTopology": 247,
+        "hintedTopology": 247,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      }
+    }
+  },
+  "500": {
+    "source_sha256": "ef9ce5228a939ab1919ff766ba1e07e3e1a0e84f2c67ed8339c5690e0933280f",
+    "candidate_sha256": "594dfcc939879bcb7e52192f7e39ec1f47f90e86df310f400b44e6a96f279def",
+    "rows": {
+      "8": {
+        "baselineTopology": 31,
+        "hintedTopology": 30,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "10": {
+        "baselineTopology": 14,
+        "hintedTopology": 6,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "12": {
+        "baselineTopology": 0,
+        "hintedTopology": 10,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "13": {
+        "baselineTopology": 16,
+        "hintedTopology": 63,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "14": {
+        "baselineTopology": 55,
+        "hintedTopology": 30,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "15": {
+        "baselineTopology": 28,
+        "hintedTopology": 17,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "16": {
+        "baselineTopology": 58,
+        "hintedTopology": 77,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "24": {
+        "baselineTopology": 219,
+        "hintedTopology": 234,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      }
+    }
+  },
+  "700": {
+    "source_sha256": "9757bbdc20efd0791e41cb7117e97d192399bff7108acd0be5111050ba57fc08",
+    "candidate_sha256": "926f4cf46358ee3d01d91827ed2fccd1883baf10a049d51c47e8ace2c5981757",
+    "rows": {
+      "8": {
+        "baselineTopology": 14,
+        "hintedTopology": 21,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "10": {
+        "baselineTopology": 26,
+        "hintedTopology": 30,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "12": {
+        "baselineTopology": 22,
+        "hintedTopology": 20,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "13": {
+        "baselineTopology": 52,
+        "hintedTopology": 34,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "14": {
+        "baselineTopology": 77,
+        "hintedTopology": 99,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "15": {
+        "baselineTopology": 92,
+        "hintedTopology": 40,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "16": {
+        "baselineTopology": 117,
+        "hintedTopology": 118,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "24": {
+        "baselineTopology": 185,
+        "hintedTopology": 224,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      }
+    }
+  },
+  "900": {
+    "source_sha256": "e72e647315de6dabe88fcc2b45a81989e1eaffa34ce13ed5cdd215cf42b66ca7",
+    "candidate_sha256": "fa7ca1cbb496ba1c7e4d2455ef4d6f3a0af6f0f4ce17260d959fd58f8689aea9",
+    "rows": {
+      "8": {
+        "baselineTopology": 25,
+        "hintedTopology": 22,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "10": {
+        "baselineTopology": 13,
+        "hintedTopology": 14,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "12": {
+        "baselineTopology": 16,
+        "hintedTopology": 8,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "13": {
+        "baselineTopology": 16,
+        "hintedTopology": 12,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "14": {
+        "baselineTopology": 20,
+        "hintedTopology": 67,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "15": {
+        "baselineTopology": 61,
+        "hintedTopology": 8,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "16": {
+        "baselineTopology": 4,
+        "hintedTopology": 2,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      },
+      "24": {
+        "baselineTopology": 96,
+        "hintedTopology": 119,
+        "unchangedNOHINT": 256,
+        "changed": 256,
+        "phases": 256
+      }
+    }
+  }
+}

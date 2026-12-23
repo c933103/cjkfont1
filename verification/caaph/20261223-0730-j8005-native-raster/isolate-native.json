@@ -1,0 +1,330 @@
+{
+  "400": {
+    "8": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "10": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "11": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "12": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "13": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "14": {
+      "baselineBands": 64,
+      "noopBands": 64,
+      "hintBands": 240,
+      "hintVsNoopChanged": 256,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "15": {
+      "baselineBands": 176,
+      "noopBands": 176,
+      "hintBands": 176,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "16": {
+      "baselineBands": 240,
+      "noopBands": 208,
+      "hintBands": 208,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "24": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "32": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    }
+  },
+  "500": {
+    "8": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "10": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "11": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "12": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "13": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "14": {
+      "baselineBands": 0,
+      "noopBands": 80,
+      "hintBands": 240,
+      "hintVsNoopChanged": 256,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "15": {
+      "baselineBands": 192,
+      "noopBands": 176,
+      "hintBands": 176,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "16": {
+      "baselineBands": 208,
+      "noopBands": 192,
+      "hintBands": 192,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "24": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "32": {
+      "baselineBands": 240,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    }
+  },
+  "700": {
+    "8": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "10": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "11": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "12": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "13": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "14": {
+      "baselineBands": 48,
+      "noopBands": 48,
+      "hintBands": 240,
+      "hintVsNoopChanged": 256,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "15": {
+      "baselineBands": 144,
+      "noopBands": 96,
+      "hintBands": 96,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "16": {
+      "baselineBands": 160,
+      "noopBands": 128,
+      "hintBands": 128,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "24": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "32": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    }
+  },
+  "900": {
+    "8": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "10": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "11": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "12": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "13": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 0,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "14": {
+      "baselineBands": 0,
+      "noopBands": 0,
+      "hintBands": 240,
+      "hintVsNoopChanged": 256,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "15": {
+      "baselineBands": 96,
+      "noopBands": 96,
+      "hintBands": 96,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "16": {
+      "baselineBands": 0,
+      "noopBands": 156,
+      "hintBands": 156,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "24": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    },
+    "32": {
+      "baselineBands": 256,
+      "noopBands": 256,
+      "hintBands": 256,
+      "hintVsNoopChanged": 0,
+      "baselineVsNoopChanged": 256,
+      "hintVsBaselineChanged": 256
+    }
+  }
+}

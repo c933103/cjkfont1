@@ -1,0 +1,26 @@
+{
+  "400": {
+    "expectedGlyph": 20,
+    "ordinaryGlyph": 19,
+    "ftVariantIndex": 20,
+    "hbVariantGlyph": 20
+  },
+  "500": {
+    "expectedGlyph": 20,
+    "ordinaryGlyph": 19,
+    "ftVariantIndex": 20,
+    "hbVariantGlyph": 20
+  },
+  "700": {
+    "expectedGlyph": 20,
+    "ordinaryGlyph": 19,
+    "ftVariantIndex": 20,
+    "hbVariantGlyph": 20
+  },
+  "900": {
+    "expectedGlyph": 20,
+    "ordinaryGlyph": 19,
+    "ftVariantIndex": 20,
+    "hbVariantGlyph": 20
+  }
+}

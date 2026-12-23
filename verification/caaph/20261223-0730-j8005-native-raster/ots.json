@@ -1,0 +1,66 @@
+{
+  "strike": {
+    "inputTables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post",
+      "EBDT",
+      "EBLC"
+    ],
+    "outputTables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "glyphInstructions": 0,
+    "stdout": "File sanitized successfully!\n",
+    "stderr": ""
+  },
+  "hint": {
+    "inputTables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "outputTables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "glyphInstructions": 404,
+    "stdout": "File sanitized successfully!\n",
+    "stderr": ""
+  }
+}

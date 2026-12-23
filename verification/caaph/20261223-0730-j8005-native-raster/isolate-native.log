@@ -1,0 +1,4 @@
+400 {'baselineBands': np.int64(64), 'noopBands': np.int64(64), 'hintBands': np.int64(240), 'hintVsNoopChanged': 256, 'baselineVsNoopChanged': 256, 'hintVsBaselineChanged': 256}
+500 {'baselineBands': np.int64(0), 'noopBands': np.int64(80), 'hintBands': np.int64(240), 'hintVsNoopChanged': 256, 'baselineVsNoopChanged': 256, 'hintVsBaselineChanged': 256}
+700 {'baselineBands': np.int64(48), 'noopBands': np.int64(48), 'hintBands': np.int64(240), 'hintVsNoopChanged': 256, 'baselineVsNoopChanged': 256, 'hintVsBaselineChanged': 256}
+900 {'baselineBands': np.int64(0), 'noopBands': np.int64(0), 'hintBands': np.int64(240), 'hintVsNoopChanged': 256, 'baselineVsNoopChanged': 256, 'hintVsBaselineChanged': 256}
