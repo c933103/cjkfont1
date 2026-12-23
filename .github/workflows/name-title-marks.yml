@@ -44,7 +44,7 @@ jobs:
       - name: Check standardized variation sequence conflicts
         run: |
           curl --fail --location --retry 3 -o standardized18.txt https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt
-          curl --fail --location --retry 3 -o standardized-draft.txt https://www.unicode.org/Public/draft/ucd/StandardizedVariants.txt
+          curl --fail --location --retry 3 -o standardized-draft.txt https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/StandardizedVariants.txt
       - name: Build and verify both variants without replacing baseline
         env:
           FAMILY: ${{ matrix.family }}
