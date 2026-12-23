@@ -1,0 +1,44 @@
+{
+  "100": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": false
+  },
+  "300": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": false
+  },
+  "350": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": true
+  },
+  "400": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": true
+  },
+  "500": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": true
+  },
+  "700": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": true
+  },
+  "900": {
+    "unaffected": 109,
+    "cmapSame": true,
+    "hmtxSame": true,
+    "modified": true
+  }
+}
