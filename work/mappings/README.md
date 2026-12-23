@@ -6,7 +6,7 @@ These tables link original records to [unencoded drawings](../glyphs/README.md).
 
 Keep the repertoire, edition, original position and private scalar together. A source position can have several inputs. Different sources may assign unrelated meanings to the same scalar. `standard_references` records comparison evidence. `forms` holds candidate IDs and `vertical` holds explicitly drawn vertical alternatives. A dash means no recorded value. Do not pick the first candidate or fall back to another source.
 
-For example, `U+E76C` links to `g00000134` in [Adobe-GB1](Adobe-GB1.tsv) and `g00003813` in [Adobe-CNS1](Adobe-CNS1.tsv). The standard references are € and 𠠬 respectively. Conversely, three [historical EACC](EACC.tsv) positions for 台 retain separate IDs even when they point to the same candidate drawings. Reassigning a mark requires changing its mapping and encoder checks. The drawings stay unchanged.
+For example, `U+E76C` links to `g00000134` in [Adobe-GB1](Adobe-GB1.tsv) and `g00003813` in [Adobe-CNS1](Adobe-CNS1.tsv). The standard references are € and 𠠬 respectively. Conversely, three [historical EACC](EACC.tsv) positions for 台 retain separate IDs even when they point to the same candidate drawings. The editable punctuation drawings stay unchanged when their encoding changes. The old Marks v1 records are retained for historical inspection only; the active design is [ten private variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design), not private scalars.
 
 ## What the first search covers
 
@@ -15,7 +15,7 @@ For example, `U+E76C` links to `g00000134` in [Adobe-GB1](Adobe-GB1.tsv) and `g0
 | Adobe-GB1, Adobe-CNS1, Adobe-Japan1 | Non-private aliases of the same CID within each [pinned CMap](../../tools/mark_sources.json), then SC, TC and JP respectively | 106, 4,778, 0 |
 | EACC | [2004 reassessment](../reports/future/eacc-2004.tsv) destinations only. Never use the conflicting Adobe-CNS1 aliases for EACC | 233 |
 | CBETA | Direct `unicode` column of the two [pinned tables](../../tools/regional_sources.json). Exclude normalized substitutes and inferred decompositions | 6,481 |
-| Project marks | [Marks v1](Marks.tsv) default horizontal and vertical forms | 8 |
+| Project marks (retired experiment) | [Marks v1](Marks.tsv) historical horizontal and vertical drawing links; excluded from the active release profile | 8 historical |
 
 The EACC and CBETA searches consider the five original Noto faces individually without selecting a regional base. The initial donor search retained a candidate only where both Regular masters supplied a drawing for the same reference and face. Each distinct pair of original donor names received one stable ID. The identifiers persist independently of later source changes. CBETA gaiji are partitioned by ID prefix. The Sanskrit table stays separate for editing.
 
