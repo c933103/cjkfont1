@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "feature": "Name and Title Mark",
+  "eligible_region_ids": ["HK", "TC", "SC"],
+  "scope": "Every current and future font style and every release instance derived from an eligible regional edition, without a style allowlist",
+  "dimensions": ["style", "region", "weight_or_axis", "design_or_strike", "historical_or_language_variant", "compatibility_profile", "format", "subset_or_repertoire"],
+  "required_variants": {
+    "conventional": {"suffix": "", "explicit_variation_sequences": 11, "unselected_punctuation": "conventional"},
+    "marked-default": {"suffix": "Name and Title Mark", "explicit_variation_sequences": 11, "unselected_punctuation": "name-and-title-mark"}
+  },
+  "excluded_regions": "All editions not based on HK, TC or SC; no private feature sequences or default changes",
+  "legacy_pua_allocations": 0,
+  "preview_policy": "An intentionally partial preview must identify its exact verified subset; it cannot satisfy the universal release target.",
+  "non_shaping_formats": "Raw BDF and other representations without the necessary layout tables are supplemental exports, not evidence of feature support. Supply both verified installable layout-capable companions for each eligible design/strike.",
+  "release_gate": "Enumerate all eligible instances from the build inventory, require both variants for every instance and verify each before calling the release complete. An unsupported format or style is an open implementation item, not an exclusion."
+}
