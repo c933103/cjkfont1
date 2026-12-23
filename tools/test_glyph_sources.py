@@ -18,6 +18,8 @@ class GlyphSources(unittest.TestCase):
             with Master(style) as master:
                 index = mapping_index(self.rows, master.sources)
                 selected, counts = plan(index, self.parts)
+                self.assertEqual(dict(selected.get("main", {})), {})
+                self.assertEqual(counts["main"]["unlinked"], 0)
                 self.assertEqual(counts["EACC"]["unresolved"], 63)
                 self.assertEqual(len(selected["CBETA"]), 33907)
                 self.assertEqual(len(selected["JP-GJ"]), 9425)
