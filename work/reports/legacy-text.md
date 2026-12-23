@@ -20,7 +20,7 @@ The draft adds no new candidate scalar in this particular comparison. Some sourc
 
 1. **Direct standard text.** Decode bytes with a versioned converter. Prefer the exact assigned scalar, standardized sequence or registered IVS where glyph evidence permits. Verify each destination, including combining sequences and compatibility forms. Test Big5, CP950, HKSCS, MSCS, GB, KS, KPS, Vietnamese and JIS editions and vendor extensions independently. Even when a whole repertoire has Unicode representations, duplicate encodings may still need provenance.
 2. **Shared Unicode mapping.** If language, historical feature or named face selects the correct glyph, preserve that selection in rich text. Retain a source record for plain-text export whenever several originals share an output. A font cannot reconstruct which input was intended from a collapsed string.
-3. **Existing PUA.** Read the document with its known profile. For unchanged text select one [companion font](#companion-fonts) for the compatible sets used together. For mixed sources bind profiles per span or convert with retained originals. Never infer the profile from a private scalar alone. The [project marks](../PUA-and-IVS.md#collision-and-interchange-policy) are planned for the main release. Reassign them first if a conflict arises.
+3. **Existing PUA.** Read the document with its known profile. For unchanged text select one [companion font](#companion-fonts) for the compatible sets used together. For mixed sources bind profiles per span or convert with retained originals. Never infer the profile from a private scalar alone. Project name/title marks now use [private variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design), not PUA.
 4. **Unencoded or unresolved identity.** Preserve the edition, raw bytes or ID, original character string, reference image and mapping decision. For TRON also preserve the implementation and plane, for dictionaries retain volume, entry and primes. Use an identified glyph or image in archival rendering until a mapping is verified. Consider a new private assignment only if standard selection and source-specific import cannot express a verified distinction. Check all known profiles for collisions, document scope and migration, and leave ambiguous imports unresolved.
 
 The earlier pinned audit found **2,470 distinct conflicting private values**. CNS15 and CBETA overlap at 2,156 values, including U+F0001 for CNS 19-2122 and CB00001. CBETA Sanskrit and DWPI overlap at 314, including U+10504D for SD-B04D and GJ001180. A single global cmap cannot implement both meanings. These comparisons cannot prove a private value is free in every circulated font. No new private codes are assigned here.
@@ -39,7 +39,7 @@ Use the source specifications or documented joint usage to establish which sets 
 
 Each named compatibility edition includes the matching regional Unicode repertoire, variation sequences and layout behavior alongside its private mappings. For example, a document using Japanese GJ needs one JP edition for its ordinary text and its GJ forms. Keep its source-specific forms independent of the language of nearby text. Share outlines and build inputs with the main regional fonts.
 
-The [release plan](future/release-profiles.tsv) groups components by `profile`. Target **five independently selectable compatibility editions** per applicable style. The counts cover distinct private inputs within each profile. They exclude inherited project marks. Several inputs may share one drawing, and one input may need a historical alternate.
+The [release plan](future/release-profiles.tsv) groups components by `profile`. Target **five independently selectable compatibility editions** per applicable style. The counts cover distinct private inputs within each profile. The project name/title marks no longer allocate PUA values. Several inputs may share one drawing, and one input may need a historical alternate.
 
 | Edition | Unicode base | Private values | Sources |
 | --- | --- | ---: | --- |
@@ -68,7 +68,7 @@ To reproduce the comparison, place October's pinned `MapingTables.zip` in `INPUT
 
 ### Main release
 
-- **Name and title marks.** Include the eight [project marks](../PUA-and-IVS.md#collision-and-interchange-policy) directly in applicable main faces after verifying the common allocation and layout. Keep the mark, base and optional selector together. Test zero advances, adjacent spans and both writing directions. Carry the same validated marks into editions based on those faces.
+- **Name and title marks.** Include the ten [project-specific variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design) in applicable main faces after verifying layout and exact pair compatibility. Preserve unselected punctuation, explicit Type B and registered sequences. Carry the feature into editions based on those faces. The old eight PUA assignments are retired.
 
 ### EACC
 
