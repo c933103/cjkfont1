@@ -11,7 +11,7 @@ python -m pip install -r work/unicode/requirements.txt
 python work/marks-v2/build_collections.py CJKFont1/Unicode/0.111 Sans Regular out
 ```
 
-Install both matched TTCs from either `conventional/` or `name-title-mark/`; the latter contains only HK, TC and SC editions. Existing PUA legacy profiles and other font styles will require corresponding source-build integration; no coverage claim is made for them. Source hash mismatches, occupied private variation sequences, glyph capacity overflow, missing expected delimiters or verification failures stop the build. CI also checks the published and draft standardized variant lists and sanitizes the TTCs before uploading candidates.
+Install both matched TTCs from either `conventional/` or `name-title-mark/`; the latter contains only HK, TC and SC editions. The Sans/Serif preview is only the first implementation checkpoint. **Every current and future HK/TC/SC style and release instance requires both variants**, including variable CFF2/TrueType, OFF5, all weights and axes, all historical selections on those bases, all pixel strikes, subsets and eligible compatibility profiles. See the [mandatory release policy](../reports/future/name-title-mark-release-policy.json) and [scope inventory gate](../../tools/check_name_title_mark_release.py). Those other source-build integrations and layout verification remain open; they are not excluded. Raw BDF exports are supplemental and require matching layout-capable counterparts. Source hash mismatches, occupied private variation sequences, glyph capacity overflow, missing expected delimiters or verification failures stop the build. CI also checks the published and draft standardized variant lists and sanitizes the TTCs before uploading candidates.
 
 ## Algorithm
 
