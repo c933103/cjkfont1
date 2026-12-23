@@ -1,0 +1,1334 @@
+{
+  "100": {
+    "baseline": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "ca00811bb63e9a19c40658fdf042392d294f3ab5e3ac2bf01b27ee8bd550d112",
+      "oldExteriorOnlyGap": [
+        87.0,
+        [
+          364.0,
+          -2.0
+        ],
+        [
+          364.0,
+          85.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          55.0,
+          [
+            364.0,
+            30.0
+          ],
+          [
+            364.0,
+            85.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            87.0,
+            [
+              364.0,
+              -2.0
+            ],
+            [
+              364.0,
+              85.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            139.0,
+            [
+              410.3678283691406,
+              373.0
+            ],
+            [
+              410.3678283691406,
+              234.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            55.0,
+            [
+              364.0,
+              30.0
+            ],
+            [
+              364.0,
+              85.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              604.0,
+              341.0
+            ],
+            [
+              604.0,
+              234.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.44,
+        "10": 0.55,
+        "12": 0.66,
+        "16": 0.88,
+        "24": 1.32,
+        "32": 1.76,
+        "64": 3.52
+      },
+      "onePixelPPEM": 18.181818181818183,
+      "outerBounds": [
+        80.0,
+        -33.0,
+        920.0,
+        822.0
+      ],
+      "outerCounterBounds": [
+        226.0,
+        30.0,
+        774.0,
+        341.0
+      ],
+      "innerBounds": [
+        364.0,
+        85.0,
+        636.0,
+        266.0
+      ],
+      "innerCounterBounds": [
+        396.0,
+        148.0,
+        604.0,
+        234.0
+      ]
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "ca00811bb63e9a19c40658fdf042392d294f3ab5e3ac2bf01b27ee8bd550d112",
+      "oldExteriorOnlyGap": [
+        87.0,
+        [
+          364.0,
+          -2.0
+        ],
+        [
+          364.0,
+          85.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          55.0,
+          [
+            364.0,
+            30.0
+          ],
+          [
+            364.0,
+            85.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            87.0,
+            [
+              364.0,
+              -2.0
+            ],
+            [
+              364.0,
+              85.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            139.0,
+            [
+              410.3678283691406,
+              373.0
+            ],
+            [
+              410.3678283691406,
+              234.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            55.0,
+            [
+              364.0,
+              30.0
+            ],
+            [
+              364.0,
+              85.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              604.0,
+              341.0
+            ],
+            [
+              604.0,
+              234.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.44,
+        "10": 0.55,
+        "12": 0.66,
+        "16": 0.88,
+        "24": 1.32,
+        "32": 1.76,
+        "64": 3.52
+      },
+      "onePixelPPEM": 18.181818181818183,
+      "outerBounds": [
+        80.0,
+        -33.0,
+        920.0,
+        822.0
+      ],
+      "outerCounterBounds": [
+        226.0,
+        30.0,
+        774.0,
+        341.0
+      ],
+      "innerBounds": [
+        364.0,
+        85.0,
+        636.0,
+        266.0
+      ],
+      "innerCounterBounds": [
+        396.0,
+        148.0,
+        604.0,
+        234.0
+      ]
+    }
+  },
+  "300": {
+    "baseline": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "a7c6eafda33dce3ce73562052c0ab11790aad689baedf404c41cc459ef94b773",
+      "oldExteriorOnlyGap": [
+        70.0,
+        [
+          356.0,
+          -9.0
+        ],
+        [
+          356.0,
+          61.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          23.0,
+          [
+            356.0,
+            38.0
+          ],
+          [
+            356.0,
+            61.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            70.0,
+            [
+              356.0,
+              -9.0
+            ],
+            [
+              356.0,
+              61.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            155.0,
+            [
+              404.3646240234375,
+              381.0
+            ],
+            [
+              404.3646240234375,
+              226.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            23.0,
+            [
+              356.0,
+              38.0
+            ],
+            [
+              356.0,
+              61.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              596.0,
+              333.0
+            ],
+            [
+              596.0,
+              226.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.184,
+        "10": 0.23,
+        "12": 0.276,
+        "16": 0.368,
+        "24": 0.552,
+        "32": 0.736,
+        "64": 1.472
+      },
+      "onePixelPPEM": 43.47826086956522,
+      "outerBounds": [
+        80.0,
+        -57.0,
+        920.0,
+        828.0
+      ],
+      "outerCounterBounds": [
+        234.0,
+        38.0,
+        766.0,
+        333.0
+      ],
+      "innerBounds": [
+        356.0,
+        61.0,
+        644.0,
+        274.0
+      ],
+      "innerCounterBounds": [
+        404.0,
+        156.0,
+        596.0,
+        226.0
+      ]
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "a7c6eafda33dce3ce73562052c0ab11790aad689baedf404c41cc459ef94b773",
+      "oldExteriorOnlyGap": [
+        70.0,
+        [
+          356.0,
+          -9.0
+        ],
+        [
+          356.0,
+          61.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          23.0,
+          [
+            356.0,
+            38.0
+          ],
+          [
+            356.0,
+            61.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            70.0,
+            [
+              356.0,
+              -9.0
+            ],
+            [
+              356.0,
+              61.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            155.0,
+            [
+              404.3646240234375,
+              381.0
+            ],
+            [
+              404.3646240234375,
+              226.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            23.0,
+            [
+              356.0,
+              38.0
+            ],
+            [
+              356.0,
+              61.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              596.0,
+              333.0
+            ],
+            [
+              596.0,
+              226.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.184,
+        "10": 0.23,
+        "12": 0.276,
+        "16": 0.368,
+        "24": 0.552,
+        "32": 0.736,
+        "64": 1.472
+      },
+      "onePixelPPEM": 43.47826086956522,
+      "outerBounds": [
+        80.0,
+        -57.0,
+        920.0,
+        828.0
+      ],
+      "outerCounterBounds": [
+        234.0,
+        38.0,
+        766.0,
+        333.0
+      ],
+      "innerBounds": [
+        356.0,
+        61.0,
+        644.0,
+        274.0
+      ],
+      "innerCounterBounds": [
+        404.0,
+        156.0,
+        596.0,
+        226.0
+      ]
+    }
+  },
+  "350": {
+    "baseline": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "d0fdb5acc14c1285b94353cfd54220b00f47721b0ccf822c769bc7e886507803",
+      "oldExteriorOnlyGap": [
+        67.0,
+        [
+          355.0,
+          -11.0
+        ],
+        [
+          355.0,
+          56.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          16.0,
+          [
+            355.0,
+            40.0
+          ],
+          [
+            355.0,
+            56.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            67.0,
+            [
+              355.0,
+              -11.0
+            ],
+            [
+              355.0,
+              56.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            157.0,
+            [
+              454.2392883300781,
+              382.0
+            ],
+            [
+              454.2392883300781,
+              225.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            16.0,
+            [
+              355.0,
+              40.0
+            ],
+            [
+              355.0,
+              56.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              595.0,
+              332.0
+            ],
+            [
+              595.0,
+              225.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.128,
+        "10": 0.16,
+        "12": 0.192,
+        "16": 0.256,
+        "24": 0.384,
+        "32": 0.512,
+        "64": 1.024
+      },
+      "onePixelPPEM": 62.5,
+      "outerBounds": [
+        80.0,
+        -62.0,
+        920.0,
+        829.0
+      ],
+      "outerCounterBounds": [
+        235.0,
+        40.0,
+        765.0,
+        332.0
+      ],
+      "innerBounds": [
+        355.0,
+        56.0,
+        645.0,
+        275.0
+      ],
+      "innerCounterBounds": [
+        405.0,
+        158.0,
+        595.0,
+        225.0
+      ]
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "d0fdb5acc14c1285b94353cfd54220b00f47721b0ccf822c769bc7e886507803",
+      "oldExteriorOnlyGap": [
+        67.0,
+        [
+          355.0,
+          -11.0
+        ],
+        [
+          355.0,
+          56.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          16.0,
+          [
+            355.0,
+            40.0
+          ],
+          [
+            355.0,
+            56.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            67.0,
+            [
+              355.0,
+              -11.0
+            ],
+            [
+              355.0,
+              56.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            157.0,
+            [
+              454.2392883300781,
+              382.0
+            ],
+            [
+              454.2392883300781,
+              225.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            16.0,
+            [
+              355.0,
+              40.0
+            ],
+            [
+              355.0,
+              56.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              595.0,
+              332.0
+            ],
+            [
+              595.0,
+              225.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.128,
+        "10": 0.16,
+        "12": 0.192,
+        "16": 0.256,
+        "24": 0.384,
+        "32": 0.512,
+        "64": 1.024
+      },
+      "onePixelPPEM": 62.5,
+      "outerBounds": [
+        80.0,
+        -62.0,
+        920.0,
+        829.0
+      ],
+      "outerCounterBounds": [
+        235.0,
+        40.0,
+        765.0,
+        332.0
+      ],
+      "innerBounds": [
+        355.0,
+        56.0,
+        645.0,
+        275.0
+      ],
+      "innerCounterBounds": [
+        405.0,
+        158.0,
+        595.0,
+        225.0
+      ]
+    }
+  },
+  "400": {
+    "baseline": {
+      "topology": [
+        1,
+        3
+      ],
+      "sourceSHA256": "04eae095dd9c6c0a57db25dd7fc133bd609578571924c9d4d1c6a5a19547e974"
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "7b100cdd2cad486391184bb4338d1e6bd18100f94602dc00a5c4cf343982b5f8",
+      "oldExteriorOnlyGap": [
+        103.0,
+        [
+          590.0,
+          -20.0
+        ],
+        [
+          590.0,
+          83.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          44.0,
+          [
+            590.0,
+            39.0
+          ],
+          [
+            590.0,
+            83.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            103.0,
+            [
+              590.0,
+              -20.0
+            ],
+            [
+              590.0,
+              83.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            167.0,
+            [
+              460.2708435058594,
+              387.0
+            ],
+            [
+              460.2708435058594,
+              220.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            44.0,
+            [
+              590.0,
+              39.0
+            ],
+            [
+              590.0,
+              83.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            107.0,
+            [
+              590.0,
+              327.0
+            ],
+            [
+              590.0,
+              220.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.352,
+        "10": 0.44,
+        "12": 0.528,
+        "16": 0.704,
+        "24": 1.056,
+        "32": 1.408,
+        "64": 2.816
+      },
+      "onePixelPPEM": 22.727272727272727,
+      "outerBounds": [
+        80.0,
+        -74.0,
+        920.0,
+        832.0
+      ],
+      "outerCounterBounds": [
+        240.0,
+        39.0,
+        760.0,
+        327.0
+      ],
+      "innerBounds": [
+        350.0,
+        83.0,
+        650.0,
+        280.0
+      ],
+      "innerCounterBounds": [
+        410.0,
+        152.0,
+        590.0,
+        220.0
+      ]
+    }
+  },
+  "500": {
+    "baseline": {
+      "topology": [
+        1,
+        3
+      ],
+      "sourceSHA256": "d9bbb1f149b711f224d336a9832a88c642f5a592776908ef3b747c45ab08b2b1"
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "8502b3fe87dab1b3cd288569b63d9a1b01bfc900eeb7a2f5ef2cbc9d02ec5371",
+      "oldExteriorOnlyGap": [
+        97.0,
+        [
+          346.0,
+          -19.0
+        ],
+        [
+          346.0,
+          78.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          30.0,
+          [
+            346.0,
+            48.0
+          ],
+          [
+            346.0,
+            78.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            97.0,
+            [
+              346.0,
+              -19.0
+            ],
+            [
+              346.0,
+              78.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            164.0,
+            [
+              586.0,
+              -19.0
+            ],
+            [
+              586.0,
+              145.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            30.0,
+            [
+              346.0,
+              48.0
+            ],
+            [
+              346.0,
+              78.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            97.0,
+            [
+              586.0,
+              48.0
+            ],
+            [
+              586.0,
+              145.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.24,
+        "10": 0.3,
+        "12": 0.36,
+        "16": 0.48,
+        "24": 0.72,
+        "32": 0.96,
+        "64": 1.92
+      },
+      "onePixelPPEM": 33.333333333333336,
+      "outerBounds": [
+        80.0,
+        -87.0,
+        920.0,
+        836.0
+      ],
+      "outerCounterBounds": [
+        244.0,
+        48.0,
+        756.0,
+        323.0
+      ],
+      "innerBounds": [
+        346.0,
+        78.0,
+        654.0,
+        284.0
+      ],
+      "innerCounterBounds": [
+        414.0,
+        145.0,
+        586.0,
+        216.0
+      ]
+    }
+  },
+  "700": {
+    "baseline": {
+      "topology": [
+        1,
+        3
+      ],
+      "sourceSHA256": "02980955e0d6bcf73720a3f39754f876a44b1dcfdbefc421083cce6ac608c04f"
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "495baf3a189f3c3da54a9e64575b1be4a9ccc48be56204e33e3fcb54973486a2",
+      "oldExteriorOnlyGap": [
+        95.0,
+        [
+          387.7012939453125,
+          387.0
+        ],
+        [
+          387.7012939453125,
+          292.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          30.0,
+          [
+            360.0,
+            54.0
+          ],
+          [
+            360.0,
+            84.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            95.0,
+            [
+              387.7012939453125,
+              387.0
+            ],
+            [
+              387.7012939453125,
+              292.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            144.0,
+            [
+              422.0,
+              -18.0
+            ],
+            [
+              422.0,
+              126.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            30.0,
+            [
+              360.0,
+              54.0
+            ],
+            [
+              360.0,
+              84.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            72.0,
+            [
+              422.0,
+              54.0
+            ],
+            [
+              422.0,
+              126.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.24,
+        "10": 0.3,
+        "12": 0.36,
+        "16": 0.48,
+        "24": 0.72,
+        "32": 0.96,
+        "64": 1.92
+      },
+      "onePixelPPEM": 33.333333333333336,
+      "outerBounds": [
+        85.0,
+        -105.0,
+        915.0,
+        836.0
+      ],
+      "outerCounterBounds": [
+        254.0,
+        54.0,
+        745.0,
+        326.0
+      ],
+      "innerBounds": [
+        340.0,
+        84.0,
+        660.0,
+        292.0
+      ],
+      "innerCounterBounds": [
+        422.0,
+        126.0,
+        577.0,
+        221.0
+      ]
+    }
+  },
+  "900": {
+    "baseline": {
+      "topology": [
+        1,
+        3
+      ],
+      "sourceSHA256": "ddb499a5dd05a99b21fc4c1c1cb13af31ea61a50d6f372d53f205a3cc405758c"
+    },
+    "candidate": {
+      "topology": [
+        2,
+        2
+      ],
+      "sourceSHA256": "f5547a5082fc69695b80f5b99eb1aa0a75d388801765dfa93fb53bdfca8bf3e0",
+      "oldExteriorOnlyGap": [
+        82.0,
+        [
+          339.0,
+          -1.0
+        ],
+        [
+          339.0,
+          81.0
+        ]
+      ],
+      "actualInkBoundaryGap": [
+        "outer counter",
+        "inner exterior",
+        [
+          13.0,
+          [
+            339.0,
+            68.0
+          ],
+          [
+            339.0,
+            81.0
+          ]
+        ]
+      ],
+      "pairDistances": [
+        [
+          "outer exterior",
+          "inner exterior",
+          [
+            82.0,
+            [
+              339.0,
+              -1.0
+            ],
+            [
+              339.0,
+              81.0
+            ]
+          ]
+        ],
+        [
+          "outer exterior",
+          "inner counter",
+          [
+            159.0,
+            [
+              480.4789733886719,
+              387.0
+            ],
+            [
+              480.4789733886719,
+              228.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner exterior",
+          [
+            13.0,
+            [
+              339.0,
+              68.0
+            ],
+            [
+              339.0,
+              81.0
+            ]
+          ]
+        ],
+        [
+          "outer counter",
+          "inner counter",
+          [
+            83.0,
+            [
+              464.0,
+              311.0
+            ],
+            [
+              464.0,
+              228.0
+            ]
+          ]
+        ]
+      ],
+      "clearanceAtPPEM": {
+        "8": 0.104,
+        "10": 0.13,
+        "12": 0.156,
+        "16": 0.208,
+        "24": 0.312,
+        "32": 0.416,
+        "64": 0.832
+      },
+      "onePixelPPEM": 76.92307692307692,
+      "outerBounds": [
+        102.0,
+        -106.0,
+        898.0,
+        823.0
+      ],
+      "outerCounterBounds": [
+        272.0,
+        68.0,
+        728.0,
+        328.0
+      ],
+      "innerBounds": [
+        339.0,
+        81.0,
+        660.0,
+        303.0
+      ],
+      "innerCounterBounds": [
+        433.0,
+        180.0,
+        567.0,
+        228.0
+      ]
+    }
+  }
+}

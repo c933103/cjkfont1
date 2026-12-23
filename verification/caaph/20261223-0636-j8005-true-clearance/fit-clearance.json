@@ -1,0 +1,1381 @@
+{
+  "400": {
+    "baseGap": 44.0,
+    "testedGeometryCandidates": 34,
+    "bestWithin40_25": {
+      "lower": 40,
+      "inner": 20,
+      "gap": 64.0,
+      "clearance": {
+        "topology": [
+          2,
+          2
+        ],
+        "sourceSHA256": "3f9924becce48059d7ec4ee7e53c0a1cabbd93223c2a6517a7ed24a8bb142a7b",
+        "oldExteriorOnlyGap": [
+          123.0,
+          [
+            590.0,
+            -60.0
+          ],
+          [
+            590.0,
+            63.0
+          ]
+        ],
+        "actualInkBoundaryGap": [
+          "outer counter",
+          "inner exterior",
+          [
+            64.0,
+            [
+              590.0,
+              -1.0
+            ],
+            [
+              590.0,
+              63.0
+            ]
+          ]
+        ],
+        "pairDistances": [
+          [
+            "outer exterior",
+            "inner exterior",
+            [
+              123.0,
+              [
+                590.0,
+                -60.0
+              ],
+              [
+                590.0,
+                63.0
+              ]
+            ]
+          ],
+          [
+            "outer exterior",
+            "inner counter",
+            [
+              187.0,
+              [
+                460.2708435058594,
+                387.0
+              ],
+              [
+                460.2708435058594,
+                200.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner exterior",
+            [
+              64.0,
+              [
+                590.0,
+                -1.0
+              ],
+              [
+                590.0,
+                63.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner counter",
+            [
+              127.0,
+              [
+                590.0,
+                327.0
+              ],
+              [
+                590.0,
+                200.0
+              ]
+            ]
+          ]
+        ],
+        "clearanceAtPPEM": {
+          "8": 0.512,
+          "10": 0.64,
+          "12": 0.768,
+          "16": 1.024,
+          "24": 1.536,
+          "32": 2.048,
+          "64": 4.096
+        },
+        "onePixelPPEM": 15.625,
+        "outerBounds": [
+          80.0,
+          -74.0,
+          920.0,
+          832.0
+        ],
+        "outerCounterBounds": [
+          240.0,
+          -1.0,
+          760.0,
+          327.0
+        ],
+        "innerBounds": [
+          350.0,
+          63.0,
+          650.0,
+          260.0
+        ],
+        "innerCounterBounds": [
+          410.0,
+          132.0,
+          590.0,
+          200.0
+        ]
+      }
+    },
+    "candidateSHA256": "2ecbad7ce1a0f7e39f52877b1c6e778ec7aa182a795673bc74d3aba66aaf8ce0",
+    "all": [
+      {
+        "lower": 0,
+        "inner": 0,
+        "gap": 44.0
+      },
+      {
+        "lower": 10,
+        "inner": 0,
+        "gap": 47.0
+      },
+      {
+        "lower": 10,
+        "inner": 5,
+        "gap": 49.0
+      },
+      {
+        "lower": 10,
+        "inner": 10,
+        "gap": 44.0
+      },
+      {
+        "lower": 20,
+        "inner": 0,
+        "gap": 47.0
+      },
+      {
+        "lower": 20,
+        "inner": 5,
+        "gap": 52.0
+      },
+      {
+        "lower": 20,
+        "inner": 10,
+        "gap": 54.0
+      },
+      {
+        "lower": 20,
+        "inner": 15,
+        "gap": 49.0
+      },
+      {
+        "lower": 20,
+        "inner": 20,
+        "gap": 44.0
+      },
+      {
+        "lower": 30,
+        "inner": 0,
+        "gap": 47.0
+      },
+      {
+        "lower": 30,
+        "inner": 5,
+        "gap": 52.0
+      },
+      {
+        "lower": 30,
+        "inner": 10,
+        "gap": 57.0
+      },
+      {
+        "lower": 30,
+        "inner": 15,
+        "gap": 59.0
+      },
+      {
+        "lower": 30,
+        "inner": 20,
+        "gap": 54.0
+      },
+      {
+        "lower": 30,
+        "inner": 25,
+        "gap": 49.0
+      },
+      {
+        "lower": 30,
+        "inner": 30,
+        "gap": 44.0
+      },
+      {
+        "lower": 40,
+        "inner": 0,
+        "gap": 47.0
+      },
+      {
+        "lower": 40,
+        "inner": 5,
+        "gap": 52.0
+      },
+      {
+        "lower": 40,
+        "inner": 10,
+        "gap": 57.0
+      },
+      {
+        "lower": 40,
+        "inner": 15,
+        "gap": 62.0
+      },
+      {
+        "lower": 40,
+        "inner": 20,
+        "gap": 64.0
+      },
+      {
+        "lower": 40,
+        "inner": 25,
+        "gap": 59.0
+      },
+      {
+        "lower": 40,
+        "inner": 30,
+        "gap": 54.0
+      },
+      {
+        "lower": 40,
+        "inner": 35,
+        "gap": 49.0
+      },
+      {
+        "lower": 40,
+        "inner": 40,
+        "gap": 44.0
+      },
+      {
+        "lower": 50,
+        "inner": 0,
+        "gap": 47.0
+      },
+      {
+        "lower": 50,
+        "inner": 5,
+        "gap": 52.0
+      },
+      {
+        "lower": 50,
+        "inner": 10,
+        "gap": 57.0
+      },
+      {
+        "lower": 50,
+        "inner": 15,
+        "gap": 62.0
+      },
+      {
+        "lower": 50,
+        "inner": 20,
+        "gap": 67.0
+      },
+      {
+        "lower": 50,
+        "inner": 25,
+        "gap": 69.0
+      },
+      {
+        "lower": 50,
+        "inner": 30,
+        "gap": 64.0
+      },
+      {
+        "lower": 50,
+        "inner": 35,
+        "gap": 59.0
+      },
+      {
+        "lower": 50,
+        "inner": 40,
+        "gap": 54.0
+      }
+    ]
+  },
+  "500": {
+    "baseGap": 30.0,
+    "testedGeometryCandidates": 43,
+    "bestWithin40_25": {
+      "lower": 40,
+      "inner": 15,
+      "gap": 54.0,
+      "clearance": {
+        "topology": [
+          2,
+          2
+        ],
+        "sourceSHA256": "08e8adb801af4bad71145262d2dc05844d68f49f2891647ec88feb12eefc7ea0",
+        "oldExteriorOnlyGap": [
+          122.0,
+          [
+            396.06439208984375,
+            391.0
+          ],
+          [
+            396.06439208984375,
+            269.0
+          ]
+        ],
+        "actualInkBoundaryGap": [
+          "outer counter",
+          "inner exterior",
+          [
+            54.0,
+            [
+              346.0,
+              323.0
+            ],
+            [
+              346.0,
+              269.0
+            ]
+          ]
+        ],
+        "pairDistances": [
+          [
+            "outer exterior",
+            "inner exterior",
+            [
+              122.0,
+              [
+                396.06439208984375,
+                391.0
+              ],
+              [
+                396.06439208984375,
+                269.0
+              ]
+            ]
+          ],
+          [
+            "outer exterior",
+            "inner counter",
+            [
+              189.0,
+              [
+                586.0,
+                -59.0
+              ],
+              [
+                586.0,
+                130.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner exterior",
+            [
+              54.0,
+              [
+                346.0,
+                323.0
+              ],
+              [
+                346.0,
+                269.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner counter",
+            [
+              122.0,
+              [
+                414.0,
+                323.0
+              ],
+              [
+                414.0,
+                201.0
+              ]
+            ]
+          ]
+        ],
+        "clearanceAtPPEM": {
+          "8": 0.432,
+          "10": 0.54,
+          "12": 0.648,
+          "16": 0.864,
+          "24": 1.296,
+          "32": 1.728,
+          "64": 3.456
+        },
+        "onePixelPPEM": 18.51851851851852,
+        "outerBounds": [
+          80.0,
+          -87.0,
+          920.0,
+          836.0
+        ],
+        "outerCounterBounds": [
+          244.0,
+          8.0,
+          756.0,
+          323.0
+        ],
+        "innerBounds": [
+          346.0,
+          63.0,
+          654.0,
+          269.0
+        ],
+        "innerCounterBounds": [
+          414.0,
+          130.0,
+          586.0,
+          201.0
+        ]
+      }
+    },
+    "candidateSHA256": "26a77bf658c16e548a8c17c0d401578c4d9d637fe6e756a02d19bb3e2f6ac05f",
+    "all": [
+      {
+        "lower": 0,
+        "inner": 0,
+        "gap": 30.0
+      },
+      {
+        "lower": 10,
+        "inner": 0,
+        "gap": 39.0
+      },
+      {
+        "lower": 10,
+        "inner": 5,
+        "gap": 35.0
+      },
+      {
+        "lower": 10,
+        "inner": 10,
+        "gap": 30.0
+      },
+      {
+        "lower": 20,
+        "inner": 0,
+        "gap": 39.0
+      },
+      {
+        "lower": 20,
+        "inner": 5,
+        "gap": 44.0
+      },
+      {
+        "lower": 20,
+        "inner": 10,
+        "gap": 40.0
+      },
+      {
+        "lower": 20,
+        "inner": 15,
+        "gap": 35.0
+      },
+      {
+        "lower": 20,
+        "inner": 20,
+        "gap": 30.0
+      },
+      {
+        "lower": 30,
+        "inner": 0,
+        "gap": 39.0
+      },
+      {
+        "lower": 30,
+        "inner": 5,
+        "gap": 44.0
+      },
+      {
+        "lower": 30,
+        "inner": 10,
+        "gap": 49.0
+      },
+      {
+        "lower": 30,
+        "inner": 15,
+        "gap": 45.0
+      },
+      {
+        "lower": 30,
+        "inner": 20,
+        "gap": 40.0
+      },
+      {
+        "lower": 30,
+        "inner": 25,
+        "gap": 35.0
+      },
+      {
+        "lower": 30,
+        "inner": 30,
+        "gap": 30.0
+      },
+      {
+        "lower": 40,
+        "inner": 0,
+        "gap": 39.0
+      },
+      {
+        "lower": 40,
+        "inner": 5,
+        "gap": 44.0
+      },
+      {
+        "lower": 40,
+        "inner": 10,
+        "gap": 49.0
+      },
+      {
+        "lower": 40,
+        "inner": 15,
+        "gap": 54.0
+      },
+      {
+        "lower": 40,
+        "inner": 20,
+        "gap": 50.0
+      },
+      {
+        "lower": 40,
+        "inner": 25,
+        "gap": 45.0
+      },
+      {
+        "lower": 40,
+        "inner": 30,
+        "gap": 40.0
+      },
+      {
+        "lower": 40,
+        "inner": 35,
+        "gap": 35.0
+      },
+      {
+        "lower": 40,
+        "inner": 40,
+        "gap": 30.0
+      },
+      {
+        "lower": 50,
+        "inner": 0,
+        "gap": 39.0
+      },
+      {
+        "lower": 50,
+        "inner": 5,
+        "gap": 44.0
+      },
+      {
+        "lower": 50,
+        "inner": 10,
+        "gap": 49.0
+      },
+      {
+        "lower": 50,
+        "inner": 15,
+        "gap": 54.0
+      },
+      {
+        "lower": 50,
+        "inner": 20,
+        "gap": 59.0
+      },
+      {
+        "lower": 50,
+        "inner": 25,
+        "gap": 55.0
+      },
+      {
+        "lower": 50,
+        "inner": 30,
+        "gap": 50.0
+      },
+      {
+        "lower": 50,
+        "inner": 35,
+        "gap": 45.0
+      },
+      {
+        "lower": 50,
+        "inner": 40,
+        "gap": 40.0
+      },
+      {
+        "lower": 60,
+        "inner": 0,
+        "gap": 39.0
+      },
+      {
+        "lower": 60,
+        "inner": 5,
+        "gap": 44.0
+      },
+      {
+        "lower": 60,
+        "inner": 10,
+        "gap": 49.0
+      },
+      {
+        "lower": 60,
+        "inner": 15,
+        "gap": 54.0
+      },
+      {
+        "lower": 60,
+        "inner": 20,
+        "gap": 59.0
+      },
+      {
+        "lower": 60,
+        "inner": 25,
+        "gap": 64.0
+      },
+      {
+        "lower": 60,
+        "inner": 30,
+        "gap": 60.0
+      },
+      {
+        "lower": 60,
+        "inner": 35,
+        "gap": 55.0
+      },
+      {
+        "lower": 60,
+        "inner": 40,
+        "gap": 50.0
+      }
+    ]
+  },
+  "700": {
+    "baseGap": 30.0,
+    "testedGeometryCandidates": 43,
+    "bestWithin40_25": {
+      "lower": 40,
+      "inner": 20,
+      "gap": 50.0,
+      "clearance": {
+        "topology": [
+          2,
+          2
+        ],
+        "sourceSHA256": "ba3535e9a0e96be754044dd95d8cfd0f791e33f9244ab88b026fb3a65f9f3065",
+        "oldExteriorOnlyGap": [
+          115.0,
+          [
+            387.7012939453125,
+            387.0
+          ],
+          [
+            387.7012939453125,
+            272.0
+          ]
+        ],
+        "actualInkBoundaryGap": [
+          "outer counter",
+          "inner exterior",
+          [
+            50.0,
+            [
+              360.0,
+              14.0
+            ],
+            [
+              360.0,
+              64.0
+            ]
+          ]
+        ],
+        "pairDistances": [
+          [
+            "outer exterior",
+            "inner exterior",
+            [
+              115.0,
+              [
+                387.7012939453125,
+                387.0
+              ],
+              [
+                387.7012939453125,
+                272.0
+              ]
+            ]
+          ],
+          [
+            "outer exterior",
+            "inner counter",
+            [
+              164.0,
+              [
+                422.0,
+                -58.0
+              ],
+              [
+                422.0,
+                106.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner exterior",
+            [
+              50.0,
+              [
+                360.0,
+                14.0
+              ],
+              [
+                360.0,
+                64.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner counter",
+            [
+              92.0,
+              [
+                422.0,
+                14.0
+              ],
+              [
+                422.0,
+                106.0
+              ]
+            ]
+          ]
+        ],
+        "clearanceAtPPEM": {
+          "8": 0.4,
+          "10": 0.5,
+          "12": 0.6,
+          "16": 0.8,
+          "24": 1.2,
+          "32": 1.6,
+          "64": 3.2
+        },
+        "onePixelPPEM": 20.0,
+        "outerBounds": [
+          85.0,
+          -105.0,
+          915.0,
+          836.0
+        ],
+        "outerCounterBounds": [
+          254.0,
+          14.0,
+          745.0,
+          326.0
+        ],
+        "innerBounds": [
+          340.0,
+          64.0,
+          660.0,
+          272.0
+        ],
+        "innerCounterBounds": [
+          422.0,
+          106.0,
+          577.0,
+          201.0
+        ]
+      }
+    },
+    "candidateSHA256": "b4844693d2db3dec841035526158191da4b21a88779ea7e413a2ebaadf9318f5",
+    "all": [
+      {
+        "lower": 0,
+        "inner": 0,
+        "gap": 30.0
+      },
+      {
+        "lower": 10,
+        "inner": 0,
+        "gap": 31.021055468067864
+      },
+      {
+        "lower": 10,
+        "inner": 5,
+        "gap": 35.0
+      },
+      {
+        "lower": 10,
+        "inner": 10,
+        "gap": 30.0
+      },
+      {
+        "lower": 20,
+        "inner": 0,
+        "gap": 31.021055468067864
+      },
+      {
+        "lower": 20,
+        "inner": 5,
+        "gap": 35.901990768987616
+      },
+      {
+        "lower": 20,
+        "inner": 10,
+        "gap": 40.0
+      },
+      {
+        "lower": 20,
+        "inner": 15,
+        "gap": 35.0
+      },
+      {
+        "lower": 20,
+        "inner": 20,
+        "gap": 30.0
+      },
+      {
+        "lower": 30,
+        "inner": 0,
+        "gap": 31.021055468067864
+      },
+      {
+        "lower": 30,
+        "inner": 5,
+        "gap": 35.901990768987616
+      },
+      {
+        "lower": 30,
+        "inner": 10,
+        "gap": 40.78292606990737
+      },
+      {
+        "lower": 30,
+        "inner": 15,
+        "gap": 45.0
+      },
+      {
+        "lower": 30,
+        "inner": 20,
+        "gap": 40.0
+      },
+      {
+        "lower": 30,
+        "inner": 25,
+        "gap": 35.0
+      },
+      {
+        "lower": 30,
+        "inner": 30,
+        "gap": 30.0
+      },
+      {
+        "lower": 40,
+        "inner": 0,
+        "gap": 31.021055468067864
+      },
+      {
+        "lower": 40,
+        "inner": 5,
+        "gap": 35.901990768987616
+      },
+      {
+        "lower": 40,
+        "inner": 10,
+        "gap": 40.78292606990737
+      },
+      {
+        "lower": 40,
+        "inner": 15,
+        "gap": 45.66386137082711
+      },
+      {
+        "lower": 40,
+        "inner": 20,
+        "gap": 50.0
+      },
+      {
+        "lower": 40,
+        "inner": 25,
+        "gap": 45.0
+      },
+      {
+        "lower": 40,
+        "inner": 30,
+        "gap": 40.0
+      },
+      {
+        "lower": 40,
+        "inner": 35,
+        "gap": 35.0
+      },
+      {
+        "lower": 40,
+        "inner": 40,
+        "gap": 30.0
+      },
+      {
+        "lower": 50,
+        "inner": 0,
+        "gap": 31.021055468067864
+      },
+      {
+        "lower": 50,
+        "inner": 5,
+        "gap": 35.901990768987616
+      },
+      {
+        "lower": 50,
+        "inner": 10,
+        "gap": 40.78292606990737
+      },
+      {
+        "lower": 50,
+        "inner": 15,
+        "gap": 45.66386137082711
+      },
+      {
+        "lower": 50,
+        "inner": 20,
+        "gap": 50.54479667174685
+      },
+      {
+        "lower": 50,
+        "inner": 25,
+        "gap": 55.0
+      },
+      {
+        "lower": 50,
+        "inner": 30,
+        "gap": 50.0
+      },
+      {
+        "lower": 50,
+        "inner": 35,
+        "gap": 45.0
+      },
+      {
+        "lower": 50,
+        "inner": 40,
+        "gap": 40.0
+      },
+      {
+        "lower": 60,
+        "inner": 0,
+        "gap": 31.021055468067864
+      },
+      {
+        "lower": 60,
+        "inner": 5,
+        "gap": 35.901990768987616
+      },
+      {
+        "lower": 60,
+        "inner": 10,
+        "gap": 40.78292606990737
+      },
+      {
+        "lower": 60,
+        "inner": 15,
+        "gap": 45.66386137082711
+      },
+      {
+        "lower": 60,
+        "inner": 20,
+        "gap": 50.54479667174685
+      },
+      {
+        "lower": 60,
+        "inner": 25,
+        "gap": 55.42573197266666
+      },
+      {
+        "lower": 60,
+        "inner": 30,
+        "gap": 60.0
+      },
+      {
+        "lower": 60,
+        "inner": 35,
+        "gap": 55.0
+      },
+      {
+        "lower": 60,
+        "inner": 40,
+        "gap": 50.0
+      }
+    ]
+  },
+  "900": {
+    "baseGap": 13.0,
+    "testedGeometryCandidates": 43,
+    "bestWithin40_25": {
+      "lower": 40,
+      "inner": 20,
+      "gap": 33.0,
+      "clearance": {
+        "topology": [
+          2,
+          2
+        ],
+        "sourceSHA256": "0fbfb0f3ab2786f9399755dcf6027993bb02bdb8f27647b6b2a5c0a1858b60d8",
+        "oldExteriorOnlyGap": [
+          102.0,
+          [
+            339.0,
+            -41.0
+          ],
+          [
+            339.0,
+            61.0
+          ]
+        ],
+        "actualInkBoundaryGap": [
+          "outer counter",
+          "inner exterior",
+          [
+            33.0,
+            [
+              339.0,
+              28.0
+            ],
+            [
+              339.0,
+              61.0
+            ]
+          ]
+        ],
+        "pairDistances": [
+          [
+            "outer exterior",
+            "inner exterior",
+            [
+              102.0,
+              [
+                339.0,
+                -41.0
+              ],
+              [
+                339.0,
+                61.0
+              ]
+            ]
+          ],
+          [
+            "outer exterior",
+            "inner counter",
+            [
+              179.0,
+              [
+                480.4789733886719,
+                387.0
+              ],
+              [
+                480.4789733886719,
+                208.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner exterior",
+            [
+              33.0,
+              [
+                339.0,
+                28.0
+              ],
+              [
+                339.0,
+                61.0
+              ]
+            ]
+          ],
+          [
+            "outer counter",
+            "inner counter",
+            [
+              103.0,
+              [
+                464.0,
+                311.0
+              ],
+              [
+                464.0,
+                208.0
+              ]
+            ]
+          ]
+        ],
+        "clearanceAtPPEM": {
+          "8": 0.264,
+          "10": 0.33,
+          "12": 0.396,
+          "16": 0.528,
+          "24": 0.792,
+          "32": 1.056,
+          "64": 2.112
+        },
+        "onePixelPPEM": 30.303030303030305,
+        "outerBounds": [
+          102.0,
+          -106.0,
+          898.0,
+          823.0
+        ],
+        "outerCounterBounds": [
+          272.0,
+          28.0,
+          728.0,
+          328.0
+        ],
+        "innerBounds": [
+          339.0,
+          61.0,
+          660.0,
+          283.0
+        ],
+        "innerCounterBounds": [
+          433.0,
+          160.0,
+          567.0,
+          208.0
+        ]
+      }
+    },
+    "candidateSHA256": "7cdf1cfee279f4c5a6e9458bda6f6a20766e050a47bc77dded1a51efd63d20b1",
+    "all": [
+      {
+        "lower": 0,
+        "inner": 0,
+        "gap": 13.0
+      },
+      {
+        "lower": 10,
+        "inner": 0,
+        "gap": 14.230783782800835
+      },
+      {
+        "lower": 10,
+        "inner": 5,
+        "gap": 18.0
+      },
+      {
+        "lower": 10,
+        "inner": 10,
+        "gap": 13.0
+      },
+      {
+        "lower": 20,
+        "inner": 0,
+        "gap": 14.230783782800835
+      },
+      {
+        "lower": 20,
+        "inner": 5,
+        "gap": 19.122955178838314
+      },
+      {
+        "lower": 20,
+        "inner": 10,
+        "gap": 23.0
+      },
+      {
+        "lower": 20,
+        "inner": 15,
+        "gap": 18.0
+      },
+      {
+        "lower": 20,
+        "inner": 20,
+        "gap": 13.0
+      },
+      {
+        "lower": 30,
+        "inner": 0,
+        "gap": 14.230783782800835
+      },
+      {
+        "lower": 30,
+        "inner": 5,
+        "gap": 19.122955178838314
+      },
+      {
+        "lower": 30,
+        "inner": 10,
+        "gap": 24.015126574875747
+      },
+      {
+        "lower": 30,
+        "inner": 15,
+        "gap": 28.0
+      },
+      {
+        "lower": 30,
+        "inner": 20,
+        "gap": 23.0
+      },
+      {
+        "lower": 30,
+        "inner": 25,
+        "gap": 18.0
+      },
+      {
+        "lower": 30,
+        "inner": 30,
+        "gap": 13.0
+      },
+      {
+        "lower": 40,
+        "inner": 0,
+        "gap": 14.230783782800835
+      },
+      {
+        "lower": 40,
+        "inner": 5,
+        "gap": 19.122955178838314
+      },
+      {
+        "lower": 40,
+        "inner": 10,
+        "gap": 24.015126574875747
+      },
+      {
+        "lower": 40,
+        "inner": 15,
+        "gap": 28.90729797091323
+      },
+      {
+        "lower": 40,
+        "inner": 20,
+        "gap": 33.0
+      },
+      {
+        "lower": 40,
+        "inner": 25,
+        "gap": 28.0
+      },
+      {
+        "lower": 40,
+        "inner": 30,
+        "gap": 23.0
+      },
+      {
+        "lower": 40,
+        "inner": 35,
+        "gap": 18.0
+      },
+      {
+        "lower": 40,
+        "inner": 40,
+        "gap": 13.0
+      },
+      {
+        "lower": 50,
+        "inner": 0,
+        "gap": 14.230783782800835
+      },
+      {
+        "lower": 50,
+        "inner": 5,
+        "gap": 19.122955178838314
+      },
+      {
+        "lower": 50,
+        "inner": 10,
+        "gap": 24.015126574875747
+      },
+      {
+        "lower": 50,
+        "inner": 15,
+        "gap": 28.90729797091323
+      },
+      {
+        "lower": 50,
+        "inner": 20,
+        "gap": 33.79946936695067
+      },
+      {
+        "lower": 50,
+        "inner": 25,
+        "gap": 38.0
+      },
+      {
+        "lower": 50,
+        "inner": 30,
+        "gap": 33.0
+      },
+      {
+        "lower": 50,
+        "inner": 35,
+        "gap": 28.0
+      },
+      {
+        "lower": 50,
+        "inner": 40,
+        "gap": 23.0
+      },
+      {
+        "lower": 60,
+        "inner": 0,
+        "gap": 14.230783782800835
+      },
+      {
+        "lower": 60,
+        "inner": 5,
+        "gap": 19.122955178838314
+      },
+      {
+        "lower": 60,
+        "inner": 10,
+        "gap": 24.015126574875747
+      },
+      {
+        "lower": 60,
+        "inner": 15,
+        "gap": 28.90729797091323
+      },
+      {
+        "lower": 60,
+        "inner": 20,
+        "gap": 33.79946936695067
+      },
+      {
+        "lower": 60,
+        "inner": 25,
+        "gap": 38.69164076298814
+      },
+      {
+        "lower": 60,
+        "inner": 30,
+        "gap": 43.0
+      },
+      {
+        "lower": 60,
+        "inner": 35,
+        "gap": 38.0
+      },
+      {
+        "lower": 60,
+        "inner": 40,
+        "gap": 33.0
+      }
+    ]
+  }
+}
