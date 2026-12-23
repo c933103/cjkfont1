@@ -1,0 +1,4 @@
+350 {'tried': 21, 'accepted': 0, 'priorPool': 27, 'totalPool': 27, 'rejected': {'10unit_clearance': 21}, 'baselineContact': [1412.375, 2652.0, 2652.0, 1637.59033203125]}
+700 {'tried': 240, 'accepted': 240, 'priorPool': 66, 'totalPool': 306, 'rejected': {}, 'baselineContact': [3273.730712890625, 4608.0, 4544.0, 3074.7265014648438]}
+900 {'tried': 192, 'accepted': 84, 'priorPool': 10, 'totalPool': 94, 'rejected': {'10unit_clearance': 108}, 'baselineContact': [4229.828125, 4650.0, 4712.0, 3443.0380859375]}
+(6, 0, 24, 17809, 0, 18952.320587158203, 9.95)

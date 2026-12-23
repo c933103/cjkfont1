@@ -1,0 +1,14 @@
+100 verified 34
+300 verified 34
+700 verified 34
+900 verified 34
+{
+  "verifiedGlyphs": 136,
+  "suspects": 34,
+  "suspectsWithNewPair700": 31,
+  "suspectsWithNewPair900": 34,
+  "newPairCount700": 117,
+  "newPairCount900": 171,
+  "warning": "Flattened stroke-pair overlap is an evidence-ranked screen. Pairwise areas can double count ink; topology and chart geometry must establish intended versus erroneous contacts. No blanket automated shape change."
+}
+[('7167 E0103', 12, 11451.0999), ('5C07 E0106', 9, 8820.0), ('6050 E0106', 9, 7748.5453), ('7240 E0104', 2, 7349.5179), ('555A E0107', 2, 5922.0), ('5036 E0104', 7, 5779.6709), ('753B E0106', 2, 5238.0), ('50D6 E0102', 5, 4959.0), ('7686 E0102', 3, 4806.0), ('592E E0102', 4, 4701.6619)]

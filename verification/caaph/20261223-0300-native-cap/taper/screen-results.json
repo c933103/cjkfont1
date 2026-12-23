@@ -1,0 +1,69 @@
+{
+  "350": {
+    "tried": 33,
+    "accepted": 27,
+    "rejected": {
+      "10unit_clearance": 3,
+      "topology": 3
+    },
+    "baselineContact": [
+      1412.375,
+      2652.0,
+      2652.0
+    ]
+  },
+  "400": {
+    "tried": 33,
+    "accepted": 18,
+    "rejected": {
+      "10unit_clearance": 6,
+      "topology": 9
+    },
+    "baselineContact": [
+      1872.6669921875,
+      3660.0,
+      3660.0
+    ]
+  },
+  "500": {
+    "tried": 33,
+    "accepted": 15,
+    "rejected": {
+      "10unit_clearance": 3,
+      "topology": 15
+    },
+    "baselineContact": [
+      2356.634765625,
+      4422.0,
+      4489.0
+    ]
+  },
+  "700": {
+    "tried": 147,
+    "accepted": 66,
+    "rejected": {
+      "10unit_clearance": 32,
+      "topology": 49
+    },
+    "baselineContact": [
+      3273.730712890625,
+      4608.0,
+      4544.0,
+      3074.7265014648438
+    ]
+  },
+  "900": {
+    "tried": 147,
+    "accepted": 10,
+    "rejected": {
+      "topology": 102,
+      "10unit_clearance": 35
+    },
+    "baselineContact": [
+      4229.828125,
+      4650.0,
+      4712.0,
+      3443.0380859375
+    ]
+  }
+}
