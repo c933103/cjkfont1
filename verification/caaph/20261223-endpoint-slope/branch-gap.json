@@ -1,0 +1,37 @@
+{
+  "100": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 0.0
+  },
+  "300": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 0.0
+  },
+  "350": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 0.0
+  },
+  "400": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 0.0
+  },
+  "500": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 0.0
+  },
+  "700": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 6543.4614
+  },
+  "900": {
+    "baseline": 0.0,
+    "endpoint2": 0.0,
+    "slope": 8704.374
+  }
+}

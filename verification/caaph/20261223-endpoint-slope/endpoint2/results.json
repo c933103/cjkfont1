@@ -1,0 +1,128 @@
+{
+  "100": {
+    "candidates": 0,
+    "selected": "unchanged"
+  },
+  "300": {
+    "candidates": 0,
+    "selected": "unchanged"
+  },
+  "350": {
+    "tried": 42,
+    "candidates": 35,
+    "selected": {
+      "lift": 2.8,
+      "tick": 0,
+      "bar": 2,
+      "lost": [
+        "24/default/2",
+        "24/light/2"
+      ],
+      "highMatches": 18,
+      "area": 257898.41723632812,
+      "oldArea": 258685.88842773438,
+      "topBounds": [
+        808.0,
+        808.0
+      ],
+      "bottomBounds": [
+        -95.0,
+        -95.0
+      ],
+      "sourceHash": "925e987ffcebeb99aa11ef7c9fe133e2619ea6292d7204122a8f332d9b33e551"
+    }
+  },
+  "400": {
+    "tried": 42,
+    "candidates": 35,
+    "selected": {
+      "lift": 6.4,
+      "tick": 0,
+      "bar": 0,
+      "lost": [],
+      "highMatches": 18,
+      "area": 295787.7644042969,
+      "oldArea": 297788.7644042969,
+      "topBounds": [
+        805.0,
+        805.0
+      ],
+      "bottomBounds": [
+        -105.0,
+        -105.0
+      ],
+      "sourceHash": "c39d706fbfe67c828e1d792792c845fad99b441d11add37319538b5d43e03b84"
+    }
+  },
+  "500": {
+    "tried": 42,
+    "candidates": 28,
+    "selected": {
+      "lift": 11.3,
+      "tick": 0,
+      "bar": 0,
+      "lost": [],
+      "highMatches": 18,
+      "area": 318072.0622253418,
+      "oldArea": 321423.98446655273,
+      "topBounds": [
+        795.0,
+        795.0
+      ],
+      "bottomBounds": [
+        -105.0,
+        -105.0
+      ],
+      "sourceHash": "30e43afbb7a7bf54b598f83c393e8d61e5447d672336210ab6359246d89fce5d"
+    }
+  },
+  "700": {
+    "tried": 42,
+    "candidates": 28,
+    "selected": {
+      "lift": 18.2,
+      "tick": 0,
+      "bar": 2,
+      "lost": [
+        "16/default/0",
+        "16/light/0",
+        "16/default/1",
+        "16/default/2"
+      ],
+      "highMatches": 18,
+      "area": 327695.16845703125,
+      "oldArea": 332554.43798828125,
+      "topBounds": [
+        776.0,
+        776.0
+      ],
+      "bottomBounds": [
+        -106.0,
+        -106.0
+      ],
+      "sourceHash": "411f06590414d13a556042eacb31746e2cb151c4d22bbd26823983fd5db87ea0"
+    }
+  },
+  "900": {
+    "tried": 35,
+    "candidates": 21,
+    "selected": {
+      "lift": 24.0,
+      "tick": 0,
+      "bar": 6,
+      "lost": [],
+      "highMatches": 18,
+      "area": 327237.5047607422,
+      "oldArea": 334131.41076660156,
+      "topBounds": [
+        759.0,
+        759.0
+      ],
+      "bottomBounds": [
+        -107.0,
+        -107.0
+      ],
+      "sourceHash": "fc853914b7f1ae8ed341637d2ce649dc584bab491a02265c974732d1ffb440a4"
+    }
+  }
+}

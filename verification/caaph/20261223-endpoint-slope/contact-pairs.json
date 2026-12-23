@@ -1,0 +1,69 @@
+{
+  "100": [],
+  "300": [],
+  "350": [
+    {
+      "upperStroke": 1,
+      "lowerStroke": 6,
+      "intersectionArea": 36.0
+    },
+    {
+      "upperStroke": 1,
+      "lowerStroke": 7,
+      "intersectionArea": 36.0
+    }
+  ],
+  "400": [
+    {
+      "upperStroke": 1,
+      "lowerStroke": 6,
+      "intersectionArea": 420.0
+    },
+    {
+      "upperStroke": 1,
+      "lowerStroke": 7,
+      "intersectionArea": 420.0
+    }
+  ],
+  "500": [
+    {
+      "upperStroke": 1,
+      "lowerStroke": 6,
+      "intersectionArea": 1008.0
+    },
+    {
+      "upperStroke": 1,
+      "lowerStroke": 7,
+      "intersectionArea": 1008.0
+    }
+  ],
+  "700": [
+    {
+      "upperStroke": 1,
+      "lowerStroke": 6,
+      "intersectionArea": 2730.0
+    },
+    {
+      "upperStroke": 1,
+      "lowerStroke": 7,
+      "intersectionArea": 1995.0
+    }
+  ],
+  "900": [
+    {
+      "upperStroke": 1,
+      "lowerStroke": 6,
+      "intersectionArea": 4806.0
+    },
+    {
+      "upperStroke": 1,
+      "lowerStroke": 7,
+      "intersectionArea": 2480.0
+    },
+    {
+      "upperStroke": 2,
+      "lowerStroke": 5,
+      "intersectionArea": 32.1393
+    }
+  ]
+}
