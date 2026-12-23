@@ -1,0 +1,57 @@
+{
+  "sizes": [
+    13,
+    15,
+    18,
+    22,
+    27,
+    37,
+    52,
+    73,
+    84,
+    104,
+    144
+  ],
+  "phases": [
+    [
+      8,
+      24
+    ],
+    [
+      24,
+      56
+    ],
+    [
+      56,
+      8
+    ]
+  ],
+  "modesByKey": {
+    "70CE E0101": {
+      "default": {
+        "baselineMatches": 97,
+        "candidateMatches": 112,
+        "lost": [],
+        "fresh": [],
+        "oldReversals": [],
+        "newReversals": []
+      },
+      "unhinted": {
+        "baselineMatches": 104,
+        "candidateMatches": 117,
+        "lost": [],
+        "fresh": [],
+        "oldReversals": [],
+        "newReversals": []
+      },
+      "light": {
+        "baselineMatches": 102,
+        "candidateMatches": 117,
+        "lost": [],
+        "fresh": [],
+        "oldReversals": [],
+        "newReversals": []
+      }
+    }
+  }
+}
