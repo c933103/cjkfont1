@@ -1,0 +1,5605 @@
+{
+  "summary": {
+    "suspects": 34,
+    "qualifiedThinPartitions": 34,
+    "weightsWithCrossGroupBridges": {
+      "700": 28,
+      "900": 33
+    },
+    "weightsGraphCountMatchesVector": {
+      "700": 33,
+      "900": 34
+    },
+    "singleSeparatedGroupBridge": [
+      {
+        "key": "502A E0102",
+        "label": "J8067",
+        "weight": "900",
+        "reference": [
+          2,
+          2
+        ],
+        "actual": [
+          1,
+          2
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "0:2",
+              39.8328
+            ]
+          ]
+        },
+        "extraInternalCount": 2
+      },
+      {
+        "key": "555A E0107",
+        "label": "J8005",
+        "weight": "700",
+        "reference": [
+          2,
+          2
+        ],
+        "actual": [
+          1,
+          3
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "5:12",
+              3526.0
+            ],
+            [
+              "7:12",
+              3569.0
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "555A E0107",
+        "label": "J8005",
+        "weight": "900",
+        "reference": [
+          2,
+          2
+        ],
+        "actual": [
+          1,
+          3
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "5:12",
+              5922.0
+            ],
+            [
+              "7:12",
+              5859.0
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "5E73 E0105",
+        "label": "J8049",
+        "weight": "900",
+        "reference": [
+          2,
+          0
+        ],
+        "actual": [
+          1,
+          0
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "1:4",
+              308.1802
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "6259 E0101",
+        "label": "J8050",
+        "weight": "700",
+        "reference": [
+          3,
+          0
+        ],
+        "actual": [
+          2,
+          0
+        ],
+        "groupBridge": {
+          "1:2": [
+            [
+              "4:6",
+              747.4551
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "662D E0102",
+        "label": "J8006",
+        "weight": "700",
+        "reference": [
+          2,
+          3
+        ],
+        "actual": [
+          1,
+          4
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "2:5",
+              16.9878
+            ]
+          ]
+        },
+        "extraInternalCount": 2
+      },
+      {
+        "key": "662D E0102",
+        "label": "J8006",
+        "weight": "900",
+        "reference": [
+          2,
+          3
+        ],
+        "actual": [
+          1,
+          7
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "2:5",
+              204.5845
+            ],
+            [
+              "3:5",
+              3.8026
+            ],
+            [
+              "3:9",
+              252.0
+            ],
+            [
+              "4:11",
+              39.0
+            ]
+          ]
+        },
+        "extraInternalCount": 3
+      },
+      {
+        "key": "7396 E0102",
+        "label": "J8107",
+        "weight": "900",
+        "reference": [
+          2,
+          0
+        ],
+        "actual": [
+          1,
+          1
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "1:4",
+              137.5234
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "7409 E0102",
+        "label": "J8106",
+        "weight": "900",
+        "reference": [
+          5,
+          0
+        ],
+        "actual": [
+          4,
+          1
+        ],
+        "groupBridge": {
+          "0:2": [
+            [
+              "3:8",
+              7.9035
+            ]
+          ]
+        },
+        "extraInternalCount": 1
+      },
+      {
+        "key": "7686 E0102",
+        "label": "J8087",
+        "weight": "700",
+        "reference": [
+          3,
+          3
+        ],
+        "actual": [
+          2,
+          3
+        ],
+        "groupBridge": {
+          "0:2": [
+            [
+              "1:6",
+              2730.0
+            ],
+            [
+              "1:7",
+              1995.0
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "7686 E0102",
+        "label": "J8087",
+        "weight": "900",
+        "reference": [
+          3,
+          3
+        ],
+        "actual": [
+          2,
+          4
+        ],
+        "groupBridge": {
+          "0:2": [
+            [
+              "1:6",
+              4806.0
+            ],
+            [
+              "1:7",
+              2480.0
+            ],
+            [
+              "2:5",
+              32.1393
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "7E23 E0104",
+        "label": "J8125",
+        "weight": "700",
+        "reference": [
+          6,
+          3
+        ],
+        "actual": [
+          5,
+          4
+        ],
+        "groupBridge": {
+          "0:2": [
+            [
+              "2:8",
+              56.0002
+            ],
+            [
+              "5:8",
+              208.8887
+            ],
+            [
+              "6:8",
+              4.4833
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "8A18 E0104",
+        "label": "J8031",
+        "weight": "700",
+        "reference": [
+          6,
+          2
+        ],
+        "actual": [
+          5,
+          2
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "0:1",
+              840.0
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "8A18 E0104",
+        "label": "J8031",
+        "weight": "900",
+        "reference": [
+          6,
+          2
+        ],
+        "actual": [
+          5,
+          2
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "0:1",
+              1105.4375
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "8A18 E0105",
+        "label": "J8139",
+        "weight": "700",
+        "reference": [
+          6,
+          1
+        ],
+        "actual": [
+          5,
+          1
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "0:1",
+              840.0
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "8A18 E0105",
+        "label": "J8139",
+        "weight": "900",
+        "reference": [
+          6,
+          1
+        ],
+        "actual": [
+          5,
+          1
+        ],
+        "groupBridge": {
+          "0:1": [
+            [
+              "0:1",
+              1105.4375
+            ]
+          ]
+        },
+        "extraInternalCount": 0
+      },
+      {
+        "key": "8BAF E0101",
+        "label": "K8006",
+        "weight": "700",
+        "reference": [
+          3,
+          0
+        ],
+        "actual": [
+          2,
+          2
+        ],
+        "groupBridge": {
+          "1:2": [
+            [
+              "3:7",
+              150.8074
+            ]
+          ]
+        },
+        "extraInternalCount": 2
+      }
+    ],
+    "caution": "Graph uses positive pairwise stroke overlap, not contour touching or multiple contours within one stroke. Equal count and stable partition are necessary screening conditions, not proof of shape fidelity. Internal new contacts can create/destroy counters without changing foreground component count; evaluate independently against the reference."
+  },
+  "rows": [
+    {
+      "key": "3AB4 E0103",
+      "label": "J8083",
+      "reference": [
+        5,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "1:3": [
+              [
+                "1:5",
+                213.231
+              ]
+            ],
+            "1:4": [
+              [
+                "3:7",
+                805.0
+              ]
+            ],
+            "2:4": [
+              [
+                "4:7",
+                178.834
+              ]
+            ]
+          },
+          "withinGroup": {
+            "2:3": 230.0483
+          },
+          "heavyGroups": [
+            [
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "1:3": [
+              [
+                "1:5",
+                470.9385
+              ]
+            ],
+            "1:4": [
+              [
+                "3:7",
+                2963.05
+              ]
+            ],
+            "2:4": [
+              [
+                "4:7",
+                1254.9287
+              ]
+            ],
+            "3:4": [
+              [
+                "5:7",
+                17.0157
+              ]
+            ]
+          },
+          "withinGroup": {
+            "2:3": 4510.5713
+          },
+          "heavyGroups": [
+            [
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "actualTopology": [
+            2,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        }
+      }
+    },
+    {
+      "key": "4E9B E0102",
+      "label": "J8063",
+      "reference": [
+        4,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "3:5",
+                68.5072
+              ]
+            ],
+            "0:2": [
+              [
+                "3:6",
+                327.472
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "3:5",
+                465.8864
+              ]
+            ],
+            "0:2": [
+              [
+                "3:6",
+                1095.6196
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "5026 E0105",
+      "label": "I8002",
+      "reference": [
+        5,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "1:2": [
+              [
+                "2:4",
+                60.2999
+              ]
+            ],
+            "2:3": [
+              [
+                "5:8",
+                0.9484
+              ]
+            ],
+            "2:4": [
+              [
+                "6:9",
+                91.6523
+              ],
+              [
+                "7:9",
+                525.3752
+              ]
+            ],
+            "3:4": [
+              [
+                "8:9",
+                141.1763
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            2,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "1:6",
+                27.0312
+              ]
+            ],
+            "1:2": [
+              [
+                "2:4",
+                443.5447
+              ],
+              [
+                "2:6",
+                82.9486
+              ]
+            ],
+            "2:3": [
+              [
+                "5:8",
+                213.1392
+              ]
+            ],
+            "2:4": [
+              [
+                "6:9",
+                502.9111
+              ],
+              [
+                "7:9",
+                1723.5388
+              ]
+            ],
+            "3:4": [
+              [
+                "8:9",
+                557.1365
+              ]
+            ]
+          },
+          "withinGroup": {
+            "9:11": 84.4632
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        }
+      }
+    },
+    {
+      "key": "502A E0102",
+      "label": "J8067",
+      "reference": [
+        2,
+        2
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {},
+          "withinGroup": {
+            "3:8": 622.9784,
+            "3:9": 1620.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            2,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 0
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                39.8328
+              ]
+            ]
+          },
+          "withinGroup": {
+            "3:8": 1421.0106,
+            "3:9": 3193.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            1,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "5036 E0104",
+      "label": "J8105",
+      "reference": [
+        4,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                133.1011
+              ],
+              [
+                "0:3",
+                133.1011
+              ]
+            ],
+            "0:2": [
+              [
+                "1:8",
+                33.5408
+              ]
+            ],
+            "1:2": [
+              [
+                "2:8",
+                1043.6154
+              ],
+              [
+                "7:8",
+                1234.0369
+              ]
+            ],
+            "1:3": [
+              [
+                "4:9",
+                1178.0286
+              ],
+              [
+                "7:9",
+                3267.5171
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                1040.9702
+              ],
+              [
+                "0:3",
+                1040.9702
+              ]
+            ],
+            "0:2": [
+              [
+                "1:8",
+                420.8589
+              ]
+            ],
+            "1:2": [
+              [
+                "2:8",
+                2586.4299
+              ],
+              [
+                "7:8",
+                2739.4458
+              ]
+            ],
+            "1:3": [
+              [
+                "4:9",
+                3343.4352
+              ],
+              [
+                "7:9",
+                5779.6709
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        }
+      }
+    },
+    {
+      "key": "50D6 E0102",
+      "label": "J8118",
+      "reference": [
+        4,
+        2
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                210.9277
+              ]
+            ],
+            "2:3": [
+              [
+                "5:9",
+                3040.0
+              ],
+              [
+                "7:9",
+                3080.0
+              ],
+              [
+                "8:10",
+                616.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            2,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                533.3164
+              ],
+              [
+                "0:4",
+                12.25
+              ]
+            ],
+            "2:3": [
+              [
+                "5:9",
+                4959.0
+              ],
+              [
+                "7:9",
+                4959.0
+              ],
+              [
+                "8:10",
+                602.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            2,
+            5
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "555A E0107",
+      "label": "J8005",
+      "reference": [
+        2,
+        2
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "5:12",
+                3526.0
+              ],
+              [
+                "7:12",
+                3569.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "actualTopology": [
+            1,
+            3
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "5:12",
+                5922.0
+              ],
+              [
+                "7:12",
+                5859.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "actualTopology": [
+            1,
+            3
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "559A E0102",
+      "label": "J8015",
+      "reference": [
+        3,
+        5
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14,
+          15
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14,
+          15
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:4",
+                26.28
+              ]
+            ],
+            "1:2": [
+              [
+                "7:13",
+                1326.0
+              ],
+              [
+                "9:13",
+                1309.0
+              ],
+              [
+                "10:14",
+                69.3396
+              ],
+              [
+                "11:14",
+                28.2024
+              ],
+              [
+                "12:14",
+                311.1782
+              ]
+            ]
+          },
+          "withinGroup": {
+            "6:11": 236.2637,
+            "14:15": 549.1756
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          ],
+          "actualTopology": [
+            1,
+            7
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:4",
+                268.7998
+              ]
+            ],
+            "1:2": [
+              [
+                "7:13",
+                2240.0
+              ],
+              [
+                "9:13",
+                2268.0
+              ],
+              [
+                "10:14",
+                154.211
+              ],
+              [
+                "11:14",
+                73.7765
+              ],
+              [
+                "12:14",
+                963.5949
+              ]
+            ]
+          },
+          "withinGroup": {
+            "6:11": 624.0001,
+            "14:15": 1288.7197
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          ],
+          "actualTopology": [
+            1,
+            7
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "592E E0102",
+      "label": "J8116",
+      "reference": [
+        3,
+        2
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "4:5",
+                261.6182
+              ]
+            ],
+            "0:2": [
+              [
+                "4:6",
+                1823.7055
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            1,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "0:6",
+                390.271
+              ],
+              [
+                "3:6",
+                18.6318
+              ],
+              [
+                "4:6",
+                4701.6619
+              ]
+            ],
+            "0:1": [
+              [
+                "4:5",
+                1501.7598
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            1,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "5BA7 E0101",
+      "label": "J8068",
+      "reference": [
+        4,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                729.4028
+              ]
+            ],
+            "1:2": [
+              [
+                "1:4",
+                37.7998
+              ]
+            ],
+            "1:3": [
+              [
+                "3:6",
+                525.2725
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "actualTopology": [
+            1,
+            3
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                921.991
+              ]
+            ],
+            "1:2": [
+              [
+                "1:4",
+                396.821
+              ]
+            ],
+            "1:3": [
+              [
+                "3:6",
+                624.6537
+              ]
+            ]
+          },
+          "withinGroup": {
+            "9:12": 990.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        }
+      }
+    },
+    {
+      "key": "5C07 E0106",
+      "label": "G8003",
+      "reference": [
+        7,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "1:2": [
+              [
+                "5:6",
+                1026.6875
+              ]
+            ],
+            "1:3": [
+              [
+                "5:7",
+                1175.7955
+              ]
+            ],
+            "1:4": [
+              [
+                "5:8",
+                479.1556
+              ]
+            ],
+            "3:4": [
+              [
+                "7:8",
+                9.1945
+              ]
+            ],
+            "5:6": [
+              [
+                "9:11",
+                2397.6384
+              ]
+            ]
+          },
+          "withinGroup": {
+            "1:2": 5148.0,
+            "2:4": 3219.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              5,
+              6,
+              7,
+              8
+            ],
+            [
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            3,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        },
+        "900": {
+          "crossGroup": {
+            "0:5": [
+              [
+                "1:9",
+                1160.0
+              ]
+            ],
+            "0:2": [
+              [
+                "3:6",
+                121.7627
+              ]
+            ],
+            "1:2": [
+              [
+                "5:6",
+                2677.2024
+              ]
+            ],
+            "1:3": [
+              [
+                "5:7",
+                2898.5962
+              ]
+            ],
+            "1:4": [
+              [
+                "5:8",
+                1727.882
+              ]
+            ],
+            "3:4": [
+              [
+                "7:8",
+                775.921
+              ]
+            ],
+            "5:6": [
+              [
+                "9:11",
+                4759.2588
+              ]
+            ]
+          },
+          "withinGroup": {
+            "1:2": 8820.0,
+            "2:4": 4641.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            1,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 6
+        }
+      }
+    },
+    {
+      "key": "5E73 E0105",
+      "label": "J8049",
+      "reference": [
+        2,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {},
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 0
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "1:4",
+                308.1802
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "actualTopology": [
+            1,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "6050 E0106",
+      "label": "J8058",
+      "reference": [
+        6,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:3",
+                3898.1483
+              ]
+            ],
+            "1:3": [
+              [
+                "3:7",
+                11.2099
+              ]
+            ],
+            "1:4": [
+              [
+                "3:8",
+                2758.6448
+              ]
+            ],
+            "3:5": [
+              [
+                "7:9",
+                0.7515
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              9
+            ],
+            [
+              6
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:3",
+                1287.0
+              ],
+              [
+                "0:4",
+                990.0
+              ],
+              [
+                "1:3",
+                5.5172
+              ],
+              [
+                "2:3",
+                7748.5453
+              ]
+            ],
+            "1:3": [
+              [
+                "3:7",
+                265.8569
+              ]
+            ],
+            "1:4": [
+              [
+                "3:8",
+                4890.3061
+              ]
+            ],
+            "1:5": [
+              [
+                "5:9",
+                516.8068
+              ]
+            ],
+            "3:4": [
+              [
+                "7:8",
+                224.7776
+              ]
+            ],
+            "3:5": [
+              [
+                "7:9",
+                586.495
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              9
+            ],
+            [
+              6
+            ]
+          ],
+          "actualTopology": [
+            2,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        }
+      }
+    },
+    {
+      "key": "6259 E0101",
+      "label": "J8050",
+      "reference": [
+        3,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "1:2": [
+              [
+                "4:6",
+                747.4551
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "1:4",
+                145.192
+              ],
+              [
+                "2:5",
+                0.1676
+              ]
+            ],
+            "1:2": [
+              [
+                "3:6",
+                135.4379
+              ],
+              [
+                "4:6",
+                2200.7886
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            1,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "6372 E0105",
+      "label": "I8003",
+      "reference": [
+        4,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "3:5",
+                28.0804
+              ]
+            ],
+            "0:3": [
+              [
+                "7:10",
+                105.4239
+              ],
+              [
+                "8:10",
+                582.375
+              ]
+            ],
+            "2:3": [
+              [
+                "9:10",
+                73.1237
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "actualTopology": [
+            1,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "3:5",
+                348.5771
+              ],
+              [
+                "3:7",
+                190.2279
+              ]
+            ],
+            "0:2": [
+              [
+                "6:9",
+                64.3342
+              ]
+            ],
+            "0:3": [
+              [
+                "7:10",
+                525.0156
+              ],
+              [
+                "8:10",
+                1447.9324
+              ]
+            ],
+            "2:3": [
+              [
+                "9:10",
+                379.1514
+              ]
+            ]
+          },
+          "withinGroup": {
+            "10:12": 22.2869
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        }
+      }
+    },
+    {
+      "key": "63DB E0102",
+      "label": "J8021",
+      "reference": [
+        3,
+        4
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:3",
+                295.749
+              ],
+              [
+                "2:3",
+                338.6309
+              ],
+              [
+                "2:6",
+                397.2646
+              ],
+              [
+                "2:11",
+                362.5623
+              ]
+            ],
+            "1:2": [
+              [
+                "6:12",
+                1680.0
+              ],
+              [
+                "8:12",
+                1680.0
+              ],
+              [
+                "9:13",
+                79.2476
+              ],
+              [
+                "10:13",
+                29.577
+              ],
+              [
+                "11:13",
+                363.5553
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:10": 229.8163,
+            "13:14": 491.2411
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            1,
+            8
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:3",
+                800.3328
+              ],
+              [
+                "0:6",
+                86.0
+              ],
+              [
+                "0:7",
+                282.0
+              ],
+              [
+                "2:3",
+                569.4905
+              ],
+              [
+                "2:6",
+                691.917
+              ],
+              [
+                "2:11",
+                866.8042
+              ]
+            ],
+            "1:2": [
+              [
+                "6:12",
+                3060.0
+              ],
+              [
+                "8:12",
+                3060.0
+              ],
+              [
+                "9:13",
+                221.8139
+              ],
+              [
+                "10:13",
+                132.3423
+              ],
+              [
+                "11:13",
+                1116.7099
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:10": 736.0002,
+            "13:14": 1214.638
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            1,
+            9
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "6620 E0102",
+      "label": "J8113",
+      "reference": [
+        4,
+        4
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:9",
+                1568.0
+              ]
+            ],
+            "0:2": [
+              [
+                "2:10",
+                1242.8111
+              ]
+            ],
+            "1:3": [
+              [
+                "5:11",
+                3.0
+              ],
+              [
+                "9:11",
+                476.625
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:9",
+                2565.0
+              ],
+              [
+                "3:9",
+                182.0
+              ]
+            ],
+            "0:2": [
+              [
+                "2:10",
+                2507.3301
+              ]
+            ],
+            "1:3": [
+              [
+                "5:11",
+                349.519
+              ],
+              [
+                "8:11",
+                56.3273
+              ],
+              [
+                "9:11",
+                1876.8335
+              ]
+            ],
+            "1:2": [
+              [
+                "6:10",
+                2.7161
+              ],
+              [
+                "9:10",
+                250.7834
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            1,
+            5
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        }
+      }
+    },
+    {
+      "key": "662D E0102",
+      "label": "J8006",
+      "reference": [
+        2,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:5",
+                16.9878
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:8": 65.3889,
+            "5:9": 65.3889
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            1,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:5",
+                204.5845
+              ],
+              [
+                "3:5",
+                3.8026
+              ],
+              [
+                "3:9",
+                252.0
+              ],
+              [
+                "4:11",
+                39.0
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:8": 256.1304,
+            "5:9": 576.293,
+            "7:10": 80.0332
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            1,
+            7
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "69B4 E0102",
+      "label": "J8016",
+      "reference": [
+        4,
+        4
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "3:5",
+                23.603
+              ],
+              [
+                "3:7",
+                1.1236
+              ]
+            ],
+            "1:3": [
+              [
+                "7:11",
+                159.4116
+              ]
+            ]
+          },
+          "withinGroup": {
+            "2:3": 19.9799,
+            "5:7": 1943.1737
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "actualTopology": [
+            2,
+            6
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:5",
+                534.0
+              ],
+              [
+                "3:5",
+                613.0359
+              ],
+              [
+                "3:7",
+                68.0703
+              ]
+            ],
+            "1:2": [
+              [
+                "4:8",
+                25.1809
+              ]
+            ],
+            "1:3": [
+              [
+                "5:11",
+                225.0
+              ],
+              [
+                "7:11",
+                488.8457
+              ]
+            ]
+          },
+          "withinGroup": {
+            "2:3": 287.2311,
+            "5:7": 3586.7881
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          ],
+          "actualTopology": [
+            1,
+            6
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        }
+      }
+    },
+    {
+      "key": "70CE E0101",
+      "label": "J8117",
+      "reference": [
+        4,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {},
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            4,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 0
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "2:6",
+                6.7747
+              ]
+            ],
+            "1:3": [
+              [
+                "5:7",
+                343.1685
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              6
+            ],
+            [
+              3,
+              4,
+              5,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            2,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "7167 E0102",
+      "label": "J8025",
+      "reference": [
+        6,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "0:12",
+                153.2015
+              ]
+            ],
+            "0:3": [
+              [
+                "2:13",
+                951.004
+              ]
+            ],
+            "1:4": [
+              [
+                "8:14",
+                234.9927
+              ]
+            ],
+            "1:5": [
+              [
+                "10:15",
+                282.6428
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:8": 35.2395,
+            "5:9": 35.2395
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              12,
+              13
+            ],
+            [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              14,
+              15
+            ]
+          ],
+          "actualTopology": [
+            2,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "0:12",
+                864.7514
+              ]
+            ],
+            "0:3": [
+              [
+                "2:13",
+                2930.5494
+              ]
+            ],
+            "1:4": [
+              [
+                "8:14",
+                864.5678
+              ]
+            ],
+            "1:5": [
+              [
+                "10:15",
+                1744.1553
+              ],
+              [
+                "11:15",
+                1.0278
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:8": 282.3428,
+            "5:9": 282.3428
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              12,
+              13
+            ],
+            [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              14,
+              15
+            ]
+          ],
+          "actualTopology": [
+            2,
+            5
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        }
+      }
+    },
+    {
+      "key": "7167 E0103",
+      "label": "J8059",
+      "reference": [
+        8,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:4": [
+              [
+                "0:11",
+                2477.1857
+              ]
+            ],
+            "0:5": [
+              [
+                "2:12",
+                6686.5813
+              ]
+            ],
+            "2:3": [
+              [
+                "6:8",
+                421.1665
+              ]
+            ],
+            "3:6": [
+              [
+                "7:13",
+                2501.028
+              ],
+              [
+                "10:13",
+                36.6702
+              ]
+            ],
+            "3:7": [
+              [
+                "9:14",
+                4858.439
+              ],
+              [
+                "10:14",
+                191.3882
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              11,
+              12
+            ],
+            [
+              5
+            ],
+            [
+              6,
+              7,
+              8,
+              9,
+              10,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            3,
+            5
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 5
+        },
+        "900": {
+          "crossGroup": {
+            "0:4": [
+              [
+                "0:11",
+                6221.9265
+              ]
+            ],
+            "0:1": [
+              [
+                "1:5",
+                17.0872
+              ],
+              [
+                "2:5",
+                4.2719
+              ]
+            ],
+            "0:5": [
+              [
+                "2:12",
+                10720.9036
+              ],
+              [
+                "4:12",
+                48.2831
+              ]
+            ],
+            "2:3": [
+              [
+                "6:8",
+                1430.2744
+              ],
+              [
+                "6:9",
+                488.9097
+              ]
+            ],
+            "3:5": [
+              [
+                "7:12",
+                1026.9375
+              ]
+            ],
+            "3:6": [
+              [
+                "7:13",
+                4551.2161
+              ],
+              [
+                "10:13",
+                629.0117
+              ]
+            ],
+            "3:7": [
+              [
+                "9:14",
+                11451.0999
+              ],
+              [
+                "10:14",
+                1081.2932
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            1,
+            3
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 7
+        }
+      }
+    },
+    {
+      "key": "7240 E0104",
+      "label": "J8043",
+      "reference": [
+        3,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                3028.1477
+              ]
+            ],
+            "1:2": [
+              [
+                "2:5",
+                1691.1167
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            1,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:2",
+                7349.5179
+              ]
+            ],
+            "1:2": [
+              [
+                "2:5",
+                4044.8071
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            1,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "7396 E0102",
+      "label": "J8107",
+      "reference": [
+        2,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {},
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "actualTopology": [
+            1,
+            0
+          ],
+          "graphCountMatchesVector": false,
+          "bridgesResolvedBaselineLoss": 0
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "1:4",
+                137.5234
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "actualTopology": [
+            1,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "7409 E0102",
+      "label": "J8106",
+      "reference": [
+        5,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {},
+          "withinGroup": {
+            "4:7": 662.9744
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ]
+          ],
+          "actualTopology": [
+            5,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 0
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "3:8",
+                7.9035
+              ]
+            ]
+          },
+          "withinGroup": {
+            "4:7": 1991.8013
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              8
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ]
+          ],
+          "actualTopology": [
+            4,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "753B E0106",
+      "label": "J8114",
+      "reference": [
+        1,
+        4
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {},
+          "withinGroup": {
+            "1:8": 3150.0,
+            "3:8": 3150.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            1,
+            6
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 0
+        },
+        "900": {
+          "crossGroup": {},
+          "withinGroup": {
+            "1:8": 5238.0,
+            "3:8": 4232.0
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "actualTopology": [
+            1,
+            6
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 0
+        }
+      }
+    },
+    {
+      "key": "7686 E0102",
+      "label": "J8087",
+      "reference": [
+        3,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "1:6",
+                2730.0
+              ],
+              [
+                "1:7",
+                1995.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "actualTopology": [
+            2,
+            3
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "1:6",
+                4806.0
+              ],
+              [
+                "1:7",
+                2480.0
+              ],
+              [
+                "2:5",
+                32.1393
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "actualTopology": [
+            2,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "7D43 E0102",
+      "label": "J8084",
+      "reference": [
+        6,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:3": [
+              [
+                "4:7",
+                36.6779
+              ]
+            ],
+            "3:5": [
+              [
+                "7:11",
+                135.8356
+              ]
+            ],
+            "4:5": [
+              [
+                "8:9",
+                90.4363
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "actualTopology": [
+            3,
+            0
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 3
+        },
+        "900": {
+          "crossGroup": {
+            "0:5": [
+              [
+                "2:9",
+                26.6143
+              ]
+            ],
+            "0:3": [
+              [
+                "3:7",
+                6.472
+              ],
+              [
+                "4:7",
+                110.2728
+              ]
+            ],
+            "1:2": [
+              [
+                "5:6",
+                2.619
+              ]
+            ],
+            "3:5": [
+              [
+                "7:11",
+                570.0165
+              ]
+            ],
+            "4:5": [
+              [
+                "8:9",
+                477.145
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "actualTopology": [
+            2,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 4
+        }
+      }
+    },
+    {
+      "key": "7E23 E0104",
+      "label": "J8125",
+      "reference": [
+        6,
+        3
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "2:8",
+                56.0002
+              ],
+              [
+                "5:8",
+                208.8887
+              ],
+              [
+                "6:8",
+                4.4833
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            [
+              7
+            ],
+            [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            [
+              16
+            ],
+            [
+              17
+            ]
+          ],
+          "actualTopology": [
+            5,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "2:8",
+                485.7834
+              ],
+              [
+                "5:8",
+                658.4951
+              ],
+              [
+                "6:8",
+                136.3442
+              ]
+            ],
+            "3:5": [
+              [
+                "15:17",
+                65.3948
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            [
+              7
+            ],
+            [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              17
+            ],
+            [
+              16
+            ]
+          ],
+          "actualTopology": [
+            4,
+            4
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "812B E0104",
+      "label": "J8022",
+      "reference": [
+        4,
+        2
+      ],
+      "thinGroups100": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:5",
+                39.0188
+              ]
+            ],
+            "0:3": [
+              [
+                "2:10",
+                356.6665
+              ]
+            ]
+          },
+          "withinGroup": {
+            "8:11": 406.4165
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              6
+            ]
+          ],
+          "actualTopology": [
+            2,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "2:5",
+                462.0234
+              ],
+              [
+                "3:5",
+                68.1816
+              ]
+            ],
+            "0:3": [
+              [
+                "2:10",
+                1030.1262
+              ]
+            ]
+          },
+          "withinGroup": {
+            "8:11": 1556.4688
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              6
+            ]
+          ],
+          "actualTopology": [
+            2,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "8A18 E0104",
+      "label": "J8031",
+      "reference": [
+        6,
+        2
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:1",
+                840.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            5,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:1",
+                1105.4375
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            5,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "8A18 E0105",
+      "label": "J8139",
+      "reference": [
+        6,
+        1
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:1",
+                840.0
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            5,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:1",
+                1105.4375
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "actualTopology": [
+            5,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        }
+      }
+    },
+    {
+      "key": "8BAF E0101",
+      "label": "K8006",
+      "reference": [
+        3,
+        0
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "1:2": [
+              [
+                "3:7",
+                150.8074
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:6": 279.6952,
+            "5:7": 1065.2076
+          },
+          "heavyGroups": [
+            [
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "actualTopology": [
+            2,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 1
+        },
+        "900": {
+          "crossGroup": {
+            "0:2": [
+              [
+                "0:4",
+                210.4854
+              ]
+            ],
+            "1:2": [
+              [
+                "3:7",
+                377.7803
+              ]
+            ]
+          },
+          "withinGroup": {
+            "5:6": 1637.7455,
+            "5:7": 2518.6414
+          },
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "actualTopology": [
+            1,
+            2
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 2
+        }
+      }
+    },
+    {
+      "key": "30654 E0100",
+      "label": "J0002",
+      "reference": [
+        8,
+        1
+      ],
+      "thinGroups100": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ]
+      ],
+      "thinGroups300": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ]
+      ],
+      "stableAndCountMatches": true,
+      "byWeight": {
+        "700": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:1",
+                392.739
+              ]
+            ],
+            "0:2": [
+              [
+                "0:2",
+                368.2598
+              ]
+            ],
+            "4:6": [
+              [
+                "4:10",
+                234.9373
+              ]
+            ],
+            "4:5": [
+              [
+                "5:8",
+                83.7256
+              ]
+            ],
+            "4:7": [
+              [
+                "5:13",
+                1288.3754
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            3,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 5
+        },
+        "900": {
+          "crossGroup": {
+            "0:1": [
+              [
+                "0:1",
+                930.9307
+              ]
+            ],
+            "0:2": [
+              [
+                "0:2",
+                925.4133
+              ]
+            ],
+            "0:3": [
+              [
+                "0:3",
+                87.7031
+              ]
+            ],
+            "4:6": [
+              [
+                "4:10",
+                448.8712
+              ]
+            ],
+            "4:5": [
+              [
+                "5:8",
+                621.3201
+              ]
+            ],
+            "4:7": [
+              [
+                "5:13",
+                2262.019
+              ]
+            ]
+          },
+          "withinGroup": {},
+          "heavyGroups": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "actualTopology": [
+            2,
+            1
+          ],
+          "graphCountMatchesVector": true,
+          "bridgesResolvedBaselineLoss": 6
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "phaseInput": {
+    "root-map.json": "c38939e49157a19b667084c6d56a6fdf8511252cff35d921b1bc9a5c9d76c42e",
+    "calibration.json": "a1b071f5cad9c8930bb1218e185ac4e3fe8112cdc1347fd7cbd178486a9e27f0",
+    "constrained-style.json": "f2d18268ebca4501fdcc5501734e7d617fe765f9360d56c9676237a6479b6370",
+    "combined-verification.json": "bcfaf326da030be762ee4da471faa61b47c5a473a88cfee21742ce634e6280bc",
+    "strokes.tsv": "c097c5c78200629a89e3f6a2363863f8ca2cbedddc5209dc3fb63008e726003d",
+    "combined-Sans-100.ttf": "ca00811bb63e9a19c40658fdf042392d294f3ab5e3ac2bf01b27ee8bd550d112",
+    "combined-Sans-300.ttf": "a7c6eafda33dce3ce73562052c0ab11790aad689baedf404c41cc459ef94b773",
+    "combined-Sans-350.ttf": "d0fdb5acc14c1285b94353cfd54220b00f47721b0ccf822c769bc7e886507803",
+    "combined-Sans-400.ttf": "04eae095dd9c6c0a57db25dd7fc133bd609578571924c9d4d1c6a5a19547e974",
+    "combined-Sans-500.ttf": "d9bbb1f149b711f224d336a9832a88c642f5a592776908ef3b747c45ab08b2b1",
+    "combined-Sans-700.ttf": "02980955e0d6bcf73720a3f39754f876a44b1dcfdbefc421083cce6ac608c04f",
+    "combined-Sans-900.ttf": "ddb499a5dd05a99b21fc4c1c1cb13af31ea61a50d6f372d53f205a3cc405758c"
+  },
+  "prior": {
+    "gapfix/private-candidate-900.ttf": "9b499980fd772c4ea4612ce5ff2c5536d845950a557f6605949028e759842abc"
+  },
+  "audit": {
+    "native-topology-audit.json": "b6b5aba4a5da4a202cd0c103d3ff9057577cfa6817f68cd8d3f2020842f17a6c",
+    "new-contacts.json": "e018cd0d23d7c0dd41af03c5a469eca5d9104a7fb42c7db0b9d7c46afd3efb1d"
+  }
+}

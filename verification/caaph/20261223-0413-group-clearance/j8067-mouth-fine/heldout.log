@@ -1,0 +1,62 @@
+{
+  "default": {
+    "matchesBaselineTerminalOnlyRefined": [
+      124,
+      134,
+      139
+    ],
+    "blackMatches": [
+      0,
+      15
+    ],
+    "lossVsBaseline": [],
+    "lossVsTerminalOnly": [],
+    "newNegativeVsBaseline": [],
+    "newNegativeVsTerminalOnly": [],
+    "reversalsBaselineTerminalOnlyRefined": [
+      0,
+      0,
+      0
+    ]
+  },
+  "unhinted": {
+    "matchesBaselineTerminalOnlyRefined": [
+      126,
+      136,
+      139
+    ],
+    "blackMatches": [
+      0,
+      13
+    ],
+    "lossVsBaseline": [],
+    "lossVsTerminalOnly": [],
+    "newNegativeVsBaseline": [],
+    "newNegativeVsTerminalOnly": [],
+    "reversalsBaselineTerminalOnlyRefined": [
+      0,
+      0,
+      0
+    ]
+  },
+  "light": {
+    "matchesBaselineTerminalOnlyRefined": [
+      122,
+      131,
+      135
+    ],
+    "blackMatches": [
+      1,
+      14
+    ],
+    "lossVsBaseline": [],
+    "lossVsTerminalOnly": [],
+    "newNegativeVsBaseline": [],
+    "newNegativeVsTerminalOnly": [],
+    "reversalsBaselineTerminalOnlyRefined": [
+      0,
+      0,
+      0
+    ]
+  }
+}
