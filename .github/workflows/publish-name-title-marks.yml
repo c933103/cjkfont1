@@ -1,0 +1,76 @@
+name: Publish verified Name and Title Mark prerelease
+on:
+  workflow_run:
+    workflows: [Build Name and Title Mark preview variants]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: name-title-mark-preview-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: CJKFont1-NTM-preview-*
+          path: candidates
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Check complete matrix and package the two font variants
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import csv
+          expected={f'CJKFont1-NTM-preview-{family}-{weight}' for family,weights in {'Sans':('Thin','Light','DemiLight','Regular','Medium','Bold','Black'),'Serif':('ExtraLight','Light','Regular','Medium','SemiBold','Bold','Black')}.items() for weight in weights}
+          root=Path('candidates');dirs={p.name:p for p in root.iterdir() if p.is_dir()};assert dirs.keys()==expected,dirs.keys()
+          dist=Path('dist');dist.mkdir()
+          for name,p in sorted(dirs.items()):
+              records=list(csv.DictReader((p/'VERIFICATION.tsv').open(),delimiter='\t'))
+              assert len(records)==4 and sum(int(r['active_faces'])>0 for r in records)==2 and sum(int(r['shape_checks'])>0 for r in records)==2
+              expected_names={r['file'] for r in records};assert {str(f.relative_to(p)) for f in p.rglob('*.ttc')}==expected_names
+              checks={f:h for h,f in (row.split() for row in (p/'SHA256SUMS').read_text().splitlines())};assert checks.keys()==expected_names
+              for f,h in checks.items():assert sha256((p/f).read_bytes()).hexdigest()==h,(name,f)
+              for mode in ('conventional','name-title-mark'):
+                  files=sorted((p/mode).glob('*.ttc'));assert len(files)==2
+                  out=dist/f'{name}-{mode}.zip'
+                  with ZipFile(out,'w',ZIP_DEFLATED) as z:
+                      for f in files:z.write(f,f.name)
+                      for f in sorted(p.glob('*.txt')):z.write(f,f.name)
+                      z.writestr('SHA256SUMS',''.join(f'{checks[f.relative_to(p).as_posix()]}  {f.name}\n' for f in files))
+                      z.writestr('VERIFICATION.tsv',(p/'VERIFICATION.tsv').read_text())
+          (dist/'SHA256SUMS').write_text(''.join(f'{sha256(f.read_bytes()).hexdigest()}  {f.name}\n' for f in sorted(dist.glob('*.zip'))))
+          assert len(list(dist.glob('*.zip')))==28
+          PY
+      - name: Publish new prerelease without modifying any previous version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          tag=v0.111-ntm-preview1
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Preview already exists; refuse to replace it.'
+            exit 1
+          fi
+          cat > notes.md <<EOF
+          First **Name and Title Mark** prerelease derived from the immutable Unicode 0.111 preview. Source: $SOURCE; verified candidate run: https://github.com/$GH_REPO/actions/runs/$RUN_ID.
+
+          Two variants per weight: ordinary names with explicit VS marks (HK/TC/SC only), and Name and Title Mark with the same explicit overrides and new default punctuation (HK/TC/SC only). Install both TTCs in the selected ZIP. The new variant contains no other regional faces. No new PUA assignments.
+
+          Current limitation: full-em marked spans within an uninterrupted shaping run. Mixed-width spans, font fallback/independent runs, other styles, compatibility profiles and desktop/mobile interoperability are not verified by this prerelease. This is not a stable publication and does not replace 0.111.
+          EOF
+          gh release create "$tag" dist/* --target "$SOURCE" --prerelease --title 'CJKFont1 Name and Title Mark preview 1 (Unicode 0.111)' --notes-file notes.md
+          gh release view "$tag" --json url,assets,isPrerelease
