@@ -68,7 +68,7 @@ To reproduce the comparison, place October's pinned `MapingTables.zip` in `INPUT
 
 ### Main release
 
-- **Name and title marks.** Include the eleven [project-specific variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design) only in HK, TC (Taiwan) and SC (mainland China) main faces after verifying layout and exact pair compatibility. Ship the two explicitly feature-named variants (`Marks` and `Marks Interlinear`) only for these regions and explicitly based compatibility editions. JP-GJ and other non-eligible regions omit the feature. Both preserve identical explicit selectors, including explicit literal underscore and Type B, and all registered sequences. Prefer unbounded same-run spans; if necessary support 8,192 characters before the cap. The old eight PUA assignments are retired.
+- **Name and title marks.** Include the eleven [project-specific variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design) only in HK, TC (Taiwan) and SC (mainland China) main faces after verifying layout and exact pair compatibility. Ship the two explicitly feature-named variants (`Name and Title Marks VS` and `Name and Title Marks Default`) only for these regions and explicitly based compatibility editions. JP-GJ and other non-eligible regions omit the feature. Both preserve identical explicit selectors, including explicit literal underscore and Type B, and all registered sequences. Prefer unbounded same-run spans; if necessary support 8,192 characters before the cap. The old eight PUA assignments are retired.
 
 ### EACC
 
