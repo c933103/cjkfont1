@@ -59,7 +59,7 @@ For example, [MJ001588](https://moji.or.jp/mojikibansearch/info?MJ%E6%96%87%E5%A
 
 ## Chinese name and title marks — adopted variation-sequence design
 
-The active design replaces the eight experimental Marks v1 private-use scalars with **eleven project-specific variation sequences**. No PUA scalar is allocated for Chinese name or title marks in future main or compatibility editions. Existing unrelated legacy/profile PUA assignments are unaffected. Ship both a conventional default (existing behavior) and an interlinear default (proper-name and Type-A markings without selectors). Explicit selectors override either default.
+The active design replaces the eight experimental Marks v1 private-use scalars with **eleven project-specific variation sequences**. No PUA scalar is allocated for Chinese name or title marks in future main or compatibility editions. Existing unrelated legacy/profile PUA assignments are unaffected. Support the feature only in Hong Kong, Taiwan and mainland China editions (repository region IDs HK, TC and SC respectively). Ship both a conventional default (existing behavior) and an interlinear default (proper-name and Type-A markings without selectors) for these editions only. Explicit selectors override either default. Other regional editions omit these private variation sequences and contextual feature.
 
 | Base | VS1 (U+FE00) | VS2 (U+FE01) | VS3 (U+FE02) |
 | --- | --- | --- | --- |
@@ -76,9 +76,11 @@ Examples (code point notation; intervening spaces are for readability only):
 - `300A FE00 53F2 8A18 300B FE00`: Type A for 史記.
 - `300A FE01 53F2 8A18 300B FE01`: explicit Type B for 《史記》.
 
-### Two default variants in every applicable release
+### Regional eligibility and two named default variants
 
-Ship two separately named, installable variants built from the same outlines, regions, weights, registered variation sequences and legacy profiles. Use the existing family names for **Conventional**; use a distinct provisional `Interlinear` family suffix for the second variant. This is an independent typography choice, not an additional legacy-encoding profile.
+Only HK (Hong Kong), TC (Taiwan), and SC (mainland China) editions receive the feature and the two supporting releases. JP, JP-GJ, KR, -KX, SG/MY if separately offered, Vietnamese and other regional editions must neither include the eleven project-specific variation sequences nor change ordinary punctuation defaults. Eligibility follows the named edition, not shared outlines, script, inferred language or a mere change of language tag. TW-CNS and SC-GB may inherit the feature because they explicitly use the Taiwan and mainland China bases; other compatibility profiles may do so only if explicitly based on one of the three eligible editions.
+
+Ship two separately named installable variants built from the same outlines, weights, regional and registered variation sequences, and eligible legacy profiles. **Both supporting names visibly indicate the feature.** Adopt the provisional naming suffixes `Marks` for the conventional default and `Marks Interlinear` for the new default. For example, family names `CJKFont1 Sans HK Marks` and `CJKFont1 Sans HK Marks Interlinear`; substitute TC or SC and the appropriate style. The names must be distinct in package filenames and font family, full, typographic family and PostScript names, so they can be installed side by side. Keep existing ordinary names for unsupported existing releases; do not silently retrofit the feature into indistinguishably named fonts. This remains an independent typography choice, not an additional legacy-encoding profile.
 
 | Input without VS | Conventional (existing default) | Interlinear (new default) |
 | --- | --- | --- |
