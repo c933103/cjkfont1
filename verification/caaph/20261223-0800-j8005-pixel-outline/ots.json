@@ -1,0 +1,53 @@
+{
+  "8": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  },
+  "10": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  },
+  "12": {
+    "tables": [
+      "GlyphOrder",
+      "head",
+      "hhea",
+      "maxp",
+      "OS/2",
+      "hmtx",
+      "cmap",
+      "loca",
+      "glyf",
+      "name",
+      "post"
+    ],
+    "stderr": "",
+    "stdout": "File sanitized successfully!\n"
+  }
+}

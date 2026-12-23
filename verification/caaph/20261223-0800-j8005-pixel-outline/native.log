@@ -1,0 +1,71 @@
+{
+  "8": {
+    "grid": [
+      "..#..#..",
+      ".######.",
+      "...#....",
+      ".######.",
+      ".#....#.",
+      ".#.##.#.",
+      ".#....#.",
+      ".######."
+    ],
+    "expectedTopology": [
+      2,
+      1
+    ],
+    "nativeExact": true,
+    "bitmapTop": 7,
+    "bitmapLeft": 1,
+    "glyphSha256": "2795fe590168bf62704c44fdce24dc9c01a236d7282a70b082edda33344f79c2",
+    "candidateStatus": "rejected form: missing inner counter"
+  },
+  "10": {
+    "grid": [
+      "..#...#...",
+      ".########.",
+      "....#.....",
+      ".########.",
+      ".#......#.",
+      ".#.####.#.",
+      ".#.#..#.#.",
+      ".#.####.#.",
+      ".#......#.",
+      ".########."
+    ],
+    "expectedTopology": [
+      2,
+      2
+    ],
+    "nativeExact": true,
+    "bitmapTop": 9,
+    "bitmapLeft": 1,
+    "glyphSha256": "fceb98baefeae2b5c63456dda9fe5f7628386e186d2777c36a832840f0e89acc",
+    "candidateStatus": "rejected form: upper crossbar omitted"
+  },
+  "12": {
+    "grid": [
+      "...#...#....",
+      "..########..",
+      "......#.....",
+      ".##########.",
+      ".....#......",
+      "..########..",
+      "..#......#..",
+      "..#.####.#..",
+      "..#.#..#.#..",
+      "..#.####.#..",
+      "..#......#..",
+      "..########.."
+    ],
+    "expectedTopology": [
+      2,
+      2
+    ],
+    "nativeExact": true,
+    "bitmapTop": 11,
+    "bitmapLeft": 1,
+    "glyphSha256": "a8c6cceb87357598097772feacbc1c98418efa043e3cf611a3b07b30ddc31c69",
+    "candidateStatus": "12ppem optical candidate only"
+  }
+}
