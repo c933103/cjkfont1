@@ -1,6 +1,7 @@
 """Check complete release inventory (style/weight/format-neutral; no style allowlist).
 
-Input JSON: {"instances": [{"style": ..., "region": ..., "weight_or_axis": ...,
+Independent planned inventory JSON: {"instances": [rows with all dimensions and layout_capable]}
+Produced inventory JSON: {"instances": [{"style": ..., "region": ..., "weight_or_axis": ...,
  ... each other policy dimension..., "layout_capable": true, "outputs": {
  "conventional": {"files": [...], "verified": true},
  "marked-default": {"files": [...], "verified": true}}}]}
@@ -19,7 +20,7 @@ MODES=('conventional','marked-default')
 def key(row):
     return tuple(row[d] for d in DIMS)
 
-def validate(data,root):
+def validate(data,root,planned):
     rows=data['instances'];assert rows,'empty release inventory'
     seen=set();errors=[]
     for row in rows:
@@ -37,6 +38,17 @@ def validate(data,root):
         if eligible and set(out.get('conventional',{}).get('files',[])) & set(out.get('marked-default',{}).get('files',[])):
             errors.append(f'variants reuse same package: {k}')
         if not eligible and 'marked-default' in out:errors.append(f'noneligible marked-default: {k}')
+    expected={}
+    for row in planned['instances']:
+        k=key(row)
+        if k in expected:errors.append(f'duplicate planned instance: {k}')
+        expected[k]=row['layout_capable']
+    if not expected:errors.append('empty planned inventory')
+    actual={key(r):r['layout_capable'] for r in rows}
+    for k in expected.keys()-actual.keys():errors.append(f'planned instance omitted: {k}')
+    for k in actual.keys()-expected.keys():errors.append(f'unplanned instance: {k}')
+    for k in expected.keys() & actual.keys():
+        if expected[k] is not actual[k]:errors.append(f'layout capability changed: {k}')
     for row in rows:
         if row['region'] not in REGIONS or row['layout_capable']:continue
         if not any(r['layout_capable'] and all(row[d]==r[d] for d in DIMS if d!='format') for r in rows):
@@ -44,7 +56,7 @@ def validate(data,root):
     return errors
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('inventory',type=Path);p.add_argument('root',type=Path);a=p.parse_args();errors=validate(json.loads(a.inventory.read_text()),a.root)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('inventory',type=Path);p.add_argument('root',type=Path);p.add_argument('--planned',required=True,type=Path,help='independent build plan, generated before builds');a=p.parse_args();errors=validate(json.loads(a.inventory.read_text()),a.root,json.loads(a.planned.read_text()))
     if errors:raise SystemExit('\n'.join(errors))
     print('PASS: both verified variants cover every eligible release instance')
 
