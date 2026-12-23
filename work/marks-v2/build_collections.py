@@ -57,6 +57,9 @@ def build(source,out):
                 else:
                     assert pairs(a)==pairs(b) and a.getBestCmap()==b.getBestCmap()
                     assert a['maxp'].numGlyphs==b['maxp'].numGlyphs
+                    # Renaming an alternate multipart face necessarily changes CFF metadata.
+                    # Compare against an independently renamed source, not the old name bytes.
+                    if marked:rename(a)
                     for tag in ('GSUB','GPOS','GDEF','CFF ','glyf','hmtx','vmtx','VORG'):
                         if tag in a:assert a.getTableData(tag)==b.getTableData(tag),(source,i,tag)
                 if marked:assert region(b) in REGIONS and b['name'].getDebugName(6).endswith('-NTM')
