@@ -72,7 +72,7 @@ class Glyphs:
                 p = T2CharStringPen(width, None); draw(p)
                 cs = p.getCharString(priv, f['CFF '].cff.GlobalSubrs)
             else:
-                p = TTGlyphPen(None); draw(p); glyph = p.glyph()
+                p = TTGlyphPen(None); draw(p); glyph = p.glyph(); glyph.recalcBounds(f['glyf'])
         if self.cff:
             if self.strings.charStringsAreIndexed:
                 self.strings.charStrings[name] = len(self.strings.charStringsIndex)
