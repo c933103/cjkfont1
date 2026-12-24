@@ -1,0 +1,755 @@
+[
+  {
+    "label": "chrome159",
+    "version": "159.0.8154.112",
+    "dpr": 1,
+    "canvas": [
+      {
+        "font": "outline.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "outline.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      }
+    ],
+    "dom": [
+      {
+        "font": "outline.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 393
+      },
+      {
+        "font": "multi1.ttf",
+        "total": 3,
+        "exact": 3,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.woff2",
+        "total": 3,
+        "exact": 3,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.ttf",
+        "total": 3,
+        "exact": 3,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.woff2",
+        "total": 3,
+        "exact": 3,
+        "differingPixels": 0
+      }
+    ],
+    "identicalFormatPairs": 48,
+    "totalFormatPairs": 48
+  },
+  {
+    "label": "chrome159",
+    "version": "159.0.8154.112",
+    "dpr": 1.25,
+    "canvas": [
+      {
+        "font": "outline.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 779
+      },
+      {
+        "font": "outline.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 7,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 10,
+        "exactColor": 10,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 84
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 8,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 10,
+        "exactColor": 10,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 84
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 8,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 10,
+        "exactColor": 10,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 84
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 8,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 10,
+        "exactColor": 10,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 84
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 8,
+        "blank": 0,
+        "differingPixels": 0
+      }
+    ],
+    "dom": [],
+    "identicalFormatPairs": 48,
+    "totalFormatPairs": 48
+  },
+  {
+    "label": "chrome159",
+    "version": "159.0.8154.112",
+    "dpr": 1.5,
+    "canvas": [
+      {
+        "font": "outline.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 778
+      },
+      {
+        "font": "outline.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 7,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 7,
+        "blank": 0,
+        "differingPixels": 268
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 7,
+        "blank": 0,
+        "differingPixels": 268
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 7,
+        "blank": 0,
+        "differingPixels": 268
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 4,
+        "blank": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 4,
+        "exactColor": 4,
+        "exactAdvance": 7,
+        "blank": 0,
+        "differingPixels": 268
+      }
+    ],
+    "dom": [],
+    "identicalFormatPairs": 48,
+    "totalFormatPairs": 48
+  },
+  {
+    "label": "chrome159",
+    "version": "159.0.8154.112",
+    "dpr": 2,
+    "canvas": [
+      {
+        "font": "outline.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "outline.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 12,
+        "exactColor": 12,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 0
+      }
+    ],
+    "dom": [],
+    "identicalFormatPairs": 48,
+    "totalFormatPairs": 48
+  },
+  {
+    "label": "chrome143",
+    "version": "143.0.7499.4",
+    "dpr": 1,
+    "canvas": [
+      {
+        "font": "outline.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "outline.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 786
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 12,
+        "differingPixels": 572
+      }
+    ],
+    "dom": [
+      {
+        "font": "outline.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 393
+      },
+      {
+        "font": "multi1.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi1.woff2",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi8.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 286
+      },
+      {
+        "font": "multi8.woff2",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 286
+      }
+    ],
+    "identicalFormatPairs": 48,
+    "totalFormatPairs": 48
+  },
+  {
+    "label": "firefox157",
+    "version": "157.0",
+    "dpr": 1,
+    "canvas": [
+      {
+        "font": "outline.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "outline.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi1.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi1.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi8.ttf",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "auto",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      },
+      {
+        "font": "multi8.woff2",
+        "precision": "geometricPrecision",
+        "total": 12,
+        "exact": 0,
+        "exactColor": 0,
+        "exactAdvance": 12,
+        "blank": 0,
+        "differingPixels": 788
+      }
+    ],
+    "dom": [
+      {
+        "font": "outline.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 394
+      },
+      {
+        "font": "multi1.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 394
+      },
+      {
+        "font": "multi1.woff2",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 394
+      },
+      {
+        "font": "multi8.ttf",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 394
+      },
+      {
+        "font": "multi8.woff2",
+        "total": 3,
+        "exact": 0,
+        "differingPixels": 394
+      }
+    ],
+    "identicalFormatPairs": 48,
+    "totalFormatPairs": 48
+  }
+]
