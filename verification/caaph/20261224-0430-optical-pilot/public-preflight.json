@@ -1,0 +1,15 @@
+{
+  "scope": "automated technical preflight only; no readers and no recognition outcomes",
+  "forms": 8,
+  "trialsPerForm": 20,
+  "nativeSizePixelExact": 160,
+  "nativeSizePixelMismatch": [],
+  "controlExportRecords": 160,
+  "dpr2Blocked": true,
+  "radicalConditionsBalanced": 8,
+  "variantConditionsBalanced": 5,
+  "browser": "Chrome for Testing headless shell 159",
+  "pilotSha256": "8632416560564643b34f041f442a54a79a87cc5438435746490bb0bc38064186",
+  "privateArchiveSha256": "44b7aec3064021135a5fe501f92820af4ec2cd4ac9901792aeae086782c0c011",
+  "published": "protocol and aggregate preflight only; no reference crops, trial key, identifying response data, or reader claims"
+}
