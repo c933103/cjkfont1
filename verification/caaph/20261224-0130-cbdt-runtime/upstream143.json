@@ -1,0 +1,105 @@
+{
+  "browser": "143.0.7499.4",
+  "responses": [
+    [
+      "cbdt-alpha-rendering.html",
+      200
+    ],
+    [
+      "cbdt_fmt1.ttf",
+      200
+    ],
+    [
+      "cbdt_fmt2.ttf",
+      200
+    ],
+    [
+      "cbdt_fmt6.ttf",
+      200
+    ],
+    [
+      "cbdt_fmt7.ttf",
+      200
+    ]
+  ],
+  "errors": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ],
+  "result": [
+    {
+      "format": 1,
+      "loaded": true,
+      "status": "loaded",
+      "width": 102,
+      "masks": [
+        {
+          "col": "#000",
+          "nonzero": 0,
+          "colors": {}
+        },
+        {
+          "col": "#f00",
+          "nonzero": 0,
+          "colors": {}
+        }
+      ]
+    },
+    {
+      "format": 2,
+      "loaded": true,
+      "status": "loaded",
+      "width": 102,
+      "masks": [
+        {
+          "col": "#000",
+          "nonzero": 0,
+          "colors": {}
+        },
+        {
+          "col": "#f00",
+          "nonzero": 0,
+          "colors": {}
+        }
+      ]
+    },
+    {
+      "format": 6,
+      "loaded": true,
+      "status": "loaded",
+      "width": 102,
+      "masks": [
+        {
+          "col": "#000",
+          "nonzero": 0,
+          "colors": {}
+        },
+        {
+          "col": "#f00",
+          "nonzero": 0,
+          "colors": {}
+        }
+      ]
+    },
+    {
+      "format": 7,
+      "loaded": true,
+      "status": "loaded",
+      "width": 102,
+      "masks": [
+        {
+          "col": "#000",
+          "nonzero": 0,
+          "colors": {}
+        },
+        {
+          "col": "#f00",
+          "nonzero": 0,
+          "colors": {}
+        }
+      ]
+    }
+  ]
+}

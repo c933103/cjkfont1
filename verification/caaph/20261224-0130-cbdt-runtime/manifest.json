@@ -1,0 +1,78 @@
+{
+  "upstream_commit": "5ae7e0adc53e8715cf48775a4e60dcac800a187a",
+  "original_public_patterns_commit": "30160082f93619fb08b9b263579e7b2839efbf86",
+  "files": {
+    "upstream/fast/text/cbdt-alpha-rendering.html": {
+      "bytes": 1797,
+      "sha256": "c2a0c9ddcc135deb5e1b65cc829c2619d66c3db88afaafcdee6d87e33537ceab"
+    },
+    "upstream/fast/text/cbdt-alpha-rendering-expected.png": {
+      "bytes": 10347,
+      "sha256": "cdbe4f8e3e03b4edb88ca368fffae9c0fb5ae92554b62cef5a6f00a03463d580"
+    },
+    "upstream/third_party/CbdtAlpha/cbdt_fmt1.ttf": {
+      "bytes": 34868,
+      "sha256": "51d8d3d30d4780b9268256bde268677b5f2077e7292d558c686b9e2e198030f0"
+    },
+    "upstream/third_party/CbdtAlpha/cbdt_fmt2.ttf": {
+      "bytes": 34868,
+      "sha256": "7d45b98379324dce544ce13c1b0760f3d4be8ea8e8a742b1a22303c8927abfdd"
+    },
+    "upstream/third_party/CbdtAlpha/cbdt_fmt6.ttf": {
+      "bytes": 34892,
+      "sha256": "737caedcb0967bc2bd32bf29489c4a6605e97cbf90ba4e85642b12d6aa573eb6"
+    },
+    "upstream/third_party/CbdtAlpha/cbdt_fmt7.ttf": {
+      "bytes": 34892,
+      "sha256": "b964ea40decb2828ebbdbcdeb2e61b70f8306cf7e196dcbff73784c3b0741a5e"
+    },
+    "patterns-12.json": {
+      "bytes": 1347,
+      "sha256": "d41e3a433614809f7a9bdb3df60fa840c0acf7475cc10c64a453bff312d9bfa2"
+    },
+    "outline.ttf": {
+      "bytes": 812,
+      "sha256": "29ec53635938c0fa4401a9720833b2d9d01032e4280662fcc836914859615b4c"
+    },
+    "cbdt1.ttf": {
+      "bytes": 1056,
+      "sha256": "1c2e9556d5b3a5cc274761ed099efc755a2c10f11b29bf52d746c0c59579eaf7"
+    },
+    "cbdt8.ttf": {
+      "bytes": 1536,
+      "sha256": "134a1d9fd30b6f476fa53d10d34c19da957e113b89cd10416e7bf228dfd85e64"
+    },
+    "ebdt1.ttf": {
+      "bytes": 1056,
+      "sha256": "8f0ced0f7cd3c8d6bacb1a477b96bbfcdd3d05208f323ddde8a04c7ac69bc2c7"
+    },
+    "ebdt8.ttf": {
+      "bytes": 1536,
+      "sha256": "7e0c52f261baae7670d39c003e6bf81ab0b39344c8f362453244bd375bdb6dfe"
+    },
+    "actual143.png": {
+      "bytes": 2726,
+      "sha256": "16f534c3de235367cd9b1182657145621a00412439f25b34833b345c7544b4a7"
+    },
+    "actual.png": {
+      "bytes": 10294,
+      "sha256": "f5d8bfa90438b357bd2430e7f1e9ecd21444bdb8c419cf7d893bc5153465f091"
+    },
+    "small-dom-143.png": {
+      "bytes": 613,
+      "sha256": "475d0016ad61df842a5bfaa0900cc39ba76fb4e506eb2194cc0c179424a388c2"
+    },
+    "small-dom-159.png": {
+      "bytes": 775,
+      "sha256": "64a49e1b1e20882ec1906bc011bfc77b05fe7b93845f0a5d696af1ee0f682ca4"
+    },
+    "chrome159.zip": {
+      "bytes": 131970436,
+      "sha256": "698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802"
+    }
+  },
+  "baseline_differences": {
+    "143.0.7499.4": 11372,
+    "159.0.8154.112": 0
+  }
+}
