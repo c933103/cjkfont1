@@ -1,0 +1,11 @@
+shared TTC, separate faces accepted old True native True checks 216
+wrong conventional face index old True native False checks 108
+wrong marked face despite genuine package old True native False checks 160
+claimed verification on placeholder old True native False checks 108
+changed bytes digest rejected old True native False checks 108
+source face not independently planned old True native False checks 108
+two distinct styles same source face old True native False checks 108
+marked font assigned conventional mode old True native False checks 108
+correct names and hashes but wrong default behavior old True native False checks 160
+hidden noneligible face in otherwise valid marked TTC old True native False checks 216
+variable source axis not falsely qualified old True native False checks 108

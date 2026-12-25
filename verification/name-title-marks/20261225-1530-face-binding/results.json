@@ -1,0 +1,828 @@
+[
+  {
+    "case": "shared TTC, separate faces accepted",
+    "old_scope_pass": true,
+    "native_pass": true,
+    "errors": [],
+    "receipts": [
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 0,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 0,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "wrong conventional face index",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('Unlisted', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): ValueError: duplicate output face attribution",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [0, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [0]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 0,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 0,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "wrong marked face despite genuine package",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('Unlisted', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): ValueError: duplicate output face attribution",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [0]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 0,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 0,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "claimed verification on placeholder",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('RegularKai', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): TTLibError: Not a TrueType or OpenType font (not enough data)",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [1, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "changed bytes digest rejected",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('RegularKai', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): ValueError: package digest mismatch",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [1, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "source face not independently planned",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('RegularKai', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): KeyError: 'source_faces'",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [1, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "two distinct styles same source face",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('Unlisted', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): ValueError: duplicate output face attribution",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [0, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [0]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 0,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 0,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "marked font assigned conventional mode",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('RegularKai', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): ValueError: source/output face identity mismatch",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [1, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "correct names and hashes but wrong default behavior",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('RegularKai', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): AssertionError: ('\u300a\u7532\u4e59\u300b', False, True)",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 0,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "hidden noneligible face in otherwise valid marked TTC",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "unbound package faces: extra-face.ttc: expected [0, 1, 2], got [0, 1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 0,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "RegularKai",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 0,
+        "output_sha256": "bf5ffc767b097155481bfc04b24fe0352ee06b0d261a675fe3c85b8f8eb1ffbc",
+        "output_face": 0,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "bf5ffc767b097155481bfc04b24fe0352ee06b0d261a675fe3c85b8f8eb1ffbc",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  },
+  {
+    "case": "variable source axis not falsely qualified",
+    "old_scope_pass": true,
+    "native_pass": false,
+    "errors": [
+      "('RegularKai', 'HK', 'Regular', 'static', 'default', 'standard', 'TTC', 'full'): ValueError: variable-axis substitution acceptance not qualified",
+      "unbound package faces: fixture.ttc: expected [0, 1, 2], got [1, 2]",
+      "unbound package faces: fixture-NameAndTitleMark.ttc: expected [0, 1], got [1]"
+    ],
+    "receipts": [
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 1,
+        "checks": 52
+      },
+      {
+        "instance": [
+          "Unlisted",
+          "HK",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "marked-default",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 1,
+        "output_sha256": "1032e418fc76bdf1241e7a7ce5630d84a22845d2c77c3cfcb81162925c374aaa",
+        "output_face": 1,
+        "checks": 56
+      },
+      {
+        "instance": [
+          "Other",
+          "JP",
+          "Regular",
+          "static",
+          "default",
+          "standard",
+          "TTC",
+          "full"
+        ],
+        "mode": "conventional",
+        "source_sha256": "8c24ae8d9f2c24ce008adaaa61f55bb3c216382f44fc9a6c5fc56f6acfbda304",
+        "source_face": 2,
+        "output_sha256": "60109300e1d98b602a3c0b50754e853d5ccd6e4768445c2702130a1fdb48d16a",
+        "output_face": 2,
+        "checks": 0
+      }
+    ]
+  }
+]

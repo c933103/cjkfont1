@@ -1,0 +1,59 @@
+{
+  "errors": [],
+  "receipts": [
+    {
+      "instance": [
+        "RegularKai",
+        "SC",
+        "Regular",
+        "static",
+        "default",
+        "standard",
+        "TTC",
+        "full"
+      ],
+      "mode": "conventional",
+      "source_sha256": "8f96a53bbfdd8a0efc6930ca6b7e33f8df7be968371d4d230cdc523ca44c4435",
+      "source_face": 0,
+      "output_sha256": "1f3120e07f2f2957b25f9b6dc266d915c4dd7bff677c3c2b953e46c6482fac2c",
+      "output_face": 0,
+      "checks": 52
+    },
+    {
+      "instance": [
+        "RegularKai",
+        "SC",
+        "Regular",
+        "static",
+        "default",
+        "standard",
+        "TTC",
+        "full"
+      ],
+      "mode": "marked-default",
+      "source_sha256": "8f96a53bbfdd8a0efc6930ca6b7e33f8df7be968371d4d230cdc523ca44c4435",
+      "source_face": 0,
+      "output_sha256": "d4d6220692d1bff75b9a767ed2d6aaf82ae466cb0c6c976bbc045177de6c4407",
+      "output_face": 0,
+      "checks": 56
+    },
+    {
+      "instance": [
+        "Other",
+        "JP",
+        "Regular",
+        "static",
+        "default",
+        "standard",
+        "TTC",
+        "full"
+      ],
+      "mode": "conventional",
+      "source_sha256": "8f96a53bbfdd8a0efc6930ca6b7e33f8df7be968371d4d230cdc523ca44c4435",
+      "source_face": 1,
+      "output_sha256": "1f3120e07f2f2957b25f9b6dc266d915c4dd7bff677c3c2b953e46c6482fac2c",
+      "output_face": 1,
+      "checks": 0
+    }
+  ]
+}
