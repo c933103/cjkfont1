@@ -1,0 +1,30 @@
+{
+  "native": {
+    "count": 120,
+    "checks": 972,
+    "active_receipts": 18
+  },
+  "cid": {
+    "fd_array_count_tested": 18,
+    "global_subr_count_tested": 18,
+    "global_subr_bytes_tested": 34206,
+    "fd_matrix_tested": 324,
+    "fd_private_values_tested": 324,
+    "local_subr_count_tested": 324,
+    "local_subr_bytes_tested": 800826,
+    "overall_font_matrix_tested": 18,
+    "glyph_charstring_bytes_tested": 1143474,
+    "glyph_fdselect_tested": 1143474,
+    "glyph_h_metrics_tested": 1143474,
+    "glyph_v_metrics_tested": 1143474,
+    "glyph_v_origin_tested": 1143474
+  },
+  "pango": {
+    "Pango rendered cases": 810,
+    "explicit normal cross-edition pixel parity": 135,
+    "same-face intended marked cases": 81,
+    "cross-run silent conventional rendering": 324,
+    "multipart fallback failures": 243,
+    "same face but mixed-script failures": 81
+  }
+}
