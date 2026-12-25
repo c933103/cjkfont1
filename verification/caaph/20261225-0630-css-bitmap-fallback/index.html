@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face {font-family:Gated1;src:url(cbdt1.ttf?gated1) tech(color-CBDT),url(grid.ttf?gated1-fallback) format("truetype")}
+@font-face {font-family:Gated8;src:url(cbdt8.ttf?gated8) tech(color-CBDT),url(grid.ttf?gated8-fallback) format("truetype")}
+@font-face {font-family:Direct1;src:url(cbdt1.ttf?direct1) format("truetype")}
+@font-face {font-family:Direct8;src:url(cbdt8.ttf?direct8) format("truetype")}
+@font-face {font-family:Grid;src:url(grid.ttf?grid) format("truetype")}
+@font-face {font-family:Outline;src:url(outline.ttf?outline) format("truetype")}
+</style>
+<body><script>
+(async()=>{
+ const patterns=await (await fetch('synthetic-patterns.json')).json();
+ const faces=['Gated1','Gated8','Direct1','Direct8','Grid','Outline'], results=[];
+ const glyphs=[['M','\u555a\u{e0106}'],['J','\u555a\u{e0107}'],['sentinel','\ue014']];
+ for (const face of faces) {
+  let loadError;
+  try{await document.fonts.load('12px '+face,'\u555a\u{e0106}\u555a\u{e0107}\ue014')}catch(e){loadError=String(e)}
+  const c=document.createElement('canvas');c.width=60;c.height=40;
+  const x=c.getContext('2d',{willReadFrequently:true});x.font='12px '+face;x.textBaseline='alphabetic';
+  let observations=[];
+  for(let [name,s] of glyphs)for(let color of ['#000000','#c02040']){
+   x.clearRect(0,0,60,40);x.fillStyle=color;x.fillText(s,8,20);
+   const img=x.getImageData(8,10,12,12).data,alpha=[],rgb={};
+   for(let i=0;i<img.length;i+=4){alpha.push(img[i+3]);if(img[i+3]){let k=[img[i],img[i+1],img[i+2]].join(',');rgb[k]=(rgb[k]||0)+1}}
+   const expected=patterns[name].flatMap(r=>[...r].map(c=>c==='#'?255:0));
+   let totalInk=0; const full=x.getImageData(0,0,60,40).data;
+   for(let i=3;i<full.length;i+=4)if(full[i])totalInk++;
+   observations.push({name,color,width:x.measureText(s).width,ink:alpha.filter(v=>v).length,totalInk,expectedInk:expected.filter(v=>v).length,different:alpha.filter((v,i)=>v!==expected[i]).length,rgb,alpha})
+  }
+  results.push({face,loadError,observations})
+ }
+ const adaptive=[];
+ for(const candidate of ['Direct1','Direct8']){
+  const witness=results.find(x=>x.face===candidate).observations.find(o=>o.name==='sentinel'&&o.color==='#000000');
+  const selected=witness.different===0&&witness.totalInk===witness.expectedInk&&witness.width===12?candidate:'Grid';
+  const c=document.createElement('canvas');c.width=60;c.height=40;
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.font='12px '+selected;ctx.textBaseline='alphabetic';
+  const observations=[];
+  for(let [name,s] of glyphs)for(let color of ['#000000','#c02040']){
+   ctx.clearRect(0,0,60,40);ctx.fillStyle=color;ctx.fillText(s,8,20);
+   const alpha=Array.from(ctx.getImageData(8,10,12,12).data).filter((_,i)=>i%4===3),expected=patterns[name].flatMap(r=>[...r].map(c=>c==='#'?255:0));
+   const totalInk=Array.from(ctx.getImageData(0,0,60,40).data).filter((v,i)=>i%4===3&&v>0).length;
+   observations.push({name,color,width:ctx.measureText(s).width,expectedInk:expected.filter(v=>v).length,different:alpha.filter((v,i)=>v!==expected[i]).length,totalInk});
+  }
+  adaptive.push({candidate,selected,observations});
+ }
+ const result={adaptive,ua:navigator.userAgent,dpr:devicePixelRatio,supports:CSS.supports('font-tech(color-CBDT)'),rules:[...document.styleSheets[0].cssRules].map(r=>r.cssText),urls:performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname+new URL(e.name).search),results};
+ await fetch('/results',{method:'POST',body:JSON.stringify(result)});document.title='done';
+})().catch(e=>fetch('/results',{method:'POST',body:JSON.stringify({error:String(e),stack:e.stack})}))
+</script>
