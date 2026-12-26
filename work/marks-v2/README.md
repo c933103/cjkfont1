@@ -45,11 +45,45 @@ the base grapheme. Input offsets are Unicode code points, not UTF-16 units.
    pairing in GSUB. Shape each font run independently, also splitting at changes
    in mark coverage. No synthetic delimiters enter the document.
 3. Place HarfBuzz clusters using their actual advances. The sample breaker wraps
-   between clusters. A host with its own line layout can call `decorate` on its
-   final placements. Each span gets one fragment per occupied line, including
+   between clusters. A host with its own line layout can call `decorate(placements, vertical=vertical)`
+   on its final placements. Each span gets one fragment per occupied line, including
    the tracking between its clusters. Trim only the outer ends by up to 0.07 em.
    Draw straight lines for names and waves for titles below horizontal text or
    to the left of top-to-bottom text. See [the SVG renderer](demo_layout_marks.py).
+
+### Mixed weights, sizes and slant
+
+Use one HarfBuzz font per style. Pass a positive `Run.size` ratio relative to
+the paragraph size. The default is 1. This example assumes 16 px body text and
+uses a 24 px bold middle character with a synthetic 12° slant.
+
+```python
+from math import radians, tan
+import uharfbuzz as hb
+from layout_marks import Run, layout
+
+# regular and bold are the selected HK hb.Font objects.
+middle = hb.Font(bold.face)
+middle.synthetic_slant = tan(radians(12))
+runs = [Run("＿\ufe00司", regular), Run("馬", middle, size=24/16), Run("遷＿\ufe01", regular)]
+paragraph = layout(runs, region="HK")
+```
+
+Advances and glyph positions use paragraph em before line breaking. Paint each
+outline at its run size. HarfBuzz applies the synthetic shear once. The layout
+centres it around the Han cell. An actual italic font can be supplied directly,
+though the preview tests use synthetic slant.
+
+Each line fragment has a single `depth` below the baseline or left of the column
+centre. The renderer uses a 0.032 em stroke and title waves with 0.032 em
+amplitude and 0.5 em wavelength. These stay constant across the span. The
+prototype reserves 0.06 em between the ink bounds and the nearest mark edge,
+moving the entire fragment outward when necessary. Inner marks are positioned
+first so enclosing marks can clear them as well. Wrapped fragments are measured
+independently. The host remains responsible for space between lines or columns.
+
+[Cross-run proof](proofs/cross-run.svg) · [Mixed weights](proofs/mixed-weight.svg) ·
+[Size and slant](proofs/size-and-slant.svg)
 
 ### Reproduce
 
@@ -58,12 +92,18 @@ From the repository root, use the unpacked [Sans Regular preview from run
 (artifact `CJKFont1-NTM-preview-Sans-Regular`), or use this directory's
 `build_collections.py` with the pinned Sans Regular pair to regenerate it.
 Set `PREVIEW` to the directory containing both variant subdirectories.
+For the mixed-style checks also unpack `CJKFont1-NTM-preview-Sans-Bold` from
+the same run to `BOLD`, or rebuild the corresponding Bold pair.
 
 ```sh
 python -m pip install -r work/marks-v2/requirements-layout.txt
 (cd "$PREVIEW" && sha256sum -c SHA256SUMS)
 python work/marks-v2/test_layout_marks.py "$PREVIEW"
-python work/marks-v2/demo_layout_marks.py "$PREVIEW" proof.svg
+(cd "$BOLD" && sha256sum -c SHA256SUMS)
+python work/marks-v2/test_mixed_styles.py "$PREVIEW" "$BOLD"
+mkdir -p out
+python work/marks-v2/demo_layout_marks.py "$PREVIEW" out/cross-run.svg
+python work/marks-v2/demo_mixed_styles.py "$PREVIEW" "$BOLD" out
 ```
 
 The [regression suite](test_layout_marks.py) reproduces the native failure and
@@ -81,8 +121,14 @@ adjacency, nesting, proportional advances, wrapping, tracking and excluded
 regions. HK length tests cover 1, 2, 8,191, 8,192 and 8,193 enclosed characters
 for all three mark kinds in both directions and defaults.
 
-This is a same-size, single-direction prototype. The caller supplies run
+The [mixed-style tests](test_mixed_styles.py) cover 54 Regular → Bold → Regular
+cases and 216 size and synthetic slant cases. They check glyph outlines,
+advances, mark continuity, stroke width and clearance across the three regions,
+both defaults and both directions. Additional checks combine nested titles,
+a slanted Bold run, Part 3 fallback, tracking and wrapping.
+
+This is a single-direction prototype. The caller supplies run
 boundaries and fonts. It does not implement bidi reordering, language-specific
-line-breaking rules, optical collision avoidance or editor selection. Use
+line-breaking rules, general glyph collision avoidance or editor selection. Use
 `Paragraph.source` for lossless source recovery. The SVG is a visual proof made
 of paths. Desktop and mobile integration and other release instances remain open.

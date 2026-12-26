@@ -15,7 +15,8 @@ PAIRS = (("＿\ufe00", "＿\ufe01", "name"), ("《\ufe00", "》\ufe00", "primary
 
 def raw(runs, vertical):
     advance = ink = 0
-    for s, f in runs:
+    for run in runs:
+        s, f = run.text, run.font
         buf = hb.Buffer()
         buf.add_str(s)
         buf.guess_segment_properties()
@@ -23,7 +24,7 @@ def raw(runs, vertical):
         hb.shape(f, buf)
         for info, p in zip(buf.glyph_infos, buf.glyph_positions):
             length = -p.y_advance if vertical else p.x_advance
-            advance += length / f.face.upem
+            advance += run.size * length / f.scale[int(vertical)]
             if not length and f.get_glyph_extents(info.codepoint).width:
                 ink += 1
     return advance, ink

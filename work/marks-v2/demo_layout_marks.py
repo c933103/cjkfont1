@@ -6,22 +6,24 @@ import sys
 import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 
-from layout_marks import Run, layout
+from layout_marks import AMPLITUDE, STROKE, Run, layout
 
 
 INK = "#142942"
 TEAL = "#007b73"
 
 
-def faces(root, region, marked):
+def faces(root, region, marked, weight="Regular"):
     folder = root / ("name-title-mark" if marked else "conventional")
     family = "CJKFont1 Unicode Sans " + region + (" Name and Title Mark" if marked else "")
     for kind, part in (("Unicode", 1), ("Han", 3)):
-        path, = folder.glob(f"CJKFont1{kind}Sans-Regular*.ttc")
+        path, = folder.glob(f"CJKFont1{kind}Sans-{weight}*.ttc")
         blob = hb.Blob.from_file_path(str(path))
         for i in range(hb.Face(blob).count):
             face = hb.Face(blob, i)
             if face.get_name(1) == f"{family} Part {part}":
+                if face.get_name(2) != weight:
+                    raise ValueError(f"unexpected style in {path}")
                 yield hb.Font(face)
                 break
         else:
@@ -34,37 +36,37 @@ def mark_path(fragment, vertical):
     trim = min(.07, (f.end - f.start) / 4)
     start = f.start + trim * f.first
     end = f.end - trim * f.last
-    level = .194 + .09 * (f.span.kind == "primary")
     wave = f.span.kind != "name"
     steps = max(1, ceil((end - start) * 32)) if wave else 1
     points = []
     for i in range(steps + 1):
         pos = start + (end - start) * i / steps
-        depth = level - (.032 * sin(4 * pi * (pos - f.start)) if wave else 0)
-        x, y = (-.38 - depth, pos) if vertical else (pos, depth)
+        depth = f.depth - (AMPLITUDE * sin(4 * pi * (pos - f.start)) if wave else 0)
+        x, y = (-depth, pos) if vertical else (pos, depth)
         points.append(f"{x:.5f},{y:.5f}")
     return "M" + " L".join(points)
 
 
-def render(runs, x, y, em, *, vertical=False, native=False, **options):
+def render(runs, x, y, em, *, vertical=False, native=False, highlight=True, region="HK", **options):
     # In native mode keep the exact same font runs, but skip paragraph parsing
     # and isolation, leaving the preview's OpenType lookups in sole control.
-    result = layout(runs, region=None if native else "HK", vertical=vertical, **options)
+    result = layout(runs, region=None if native else region, vertical=vertical, **options)
+    pitch = 1.65 * max(1, max((r.size for r in runs), default=1))
     paths = [f'<g transform="translate({x} {y}) scale({em})">']
     for c, line, pos in result.placements:
-        font = runs[c.run].font
+        font, size = runs[c.run].font, runs[c.run].size
         sx, sy = font.scale
-        color = TEAL if font != runs[0].font else INK
-        left, top = (-1.65 * line, pos) if vertical else (pos, 1.65 * line)
+        color = TEAL if highlight and font != runs[0].font else INK
+        left, top = (-pitch * line, pos) if vertical else (pos, pitch * line)
         for gid, dx, dy in c.glyphs:
             pen = SVGPathPen(None)
             font.draw_glyph_with_pen(gid, pen)
-            paths.append(f'<path transform="translate({left+dx} {top+dy}) scale({1/sx} {-1/sy})" '
+            paths.append(f'<path transform="translate({left+dx} {top+dy}) scale({size/sx} {-size/sy})" '
                          f'fill="{color}" d="{pen.getCommands()}"/>')
     for frag in result.fragments:
-        offset = (-1.65 * frag.line, 0) if vertical else (0, 1.65 * frag.line)
+        offset = (-pitch * frag.line, 0) if vertical else (0, pitch * frag.line)
         paths.append(f'<path transform="translate({offset[0]} {offset[1]})" '
-                     f'stroke="{INK}" stroke-width=".032" fill="none" '
+                     f'stroke="{INK}" stroke-width="{STROKE}" fill="none" '
                      f'd="{mark_path(frag, vertical)}"/>')
     return "".join(paths) + "</g>"
 
