@@ -4,7 +4,7 @@
 
 ## Strict Sans Mono release goal
 
-**Adopted for a future release.** Provide a selectable 1:2 grid alongside the inherited Sans Mono spacing. Adapt existing glyphs, adjust their outlines and spacing, and create new monospace drawings wherever a character needs one. A character already present in the cmap can need a completely new drawing. The [matrix](release-matrix.md#width-choices) covers Regular 400, Bold 700, the 400–700 axis, all applicable regions, profiles and punctuation defaults. Keep the 0.113 files unchanged.
+**Adopted for a future release.** Replace the inherited placeholder with a single redesigned 1:2 Sans Mono. Reuse its planned selections. Preserve earlier releases as archives and document line reflow when users upgrade. Adapt existing glyphs, adjust their outlines and spacing, and create new monospace drawings wherever a character needs one. A character already present in the cmap can need a completely new drawing. The [matrix](release-matrix.md#width-choices) covers Regular 400, Bold 700, the 400–700 axis, all applicable regions, profiles and punctuation defaults. Keep the 0.113 files unchanged.
 
 Start from the CJK family's designs. The original [Noto CJK](https://github.com/notofonts/noto-cjk/tree/Sans2.004/Sans) Mono selection changes which glyphs 95 printable ASCII codes (including space) and six other codes select. Its default Greek, Cyrillic and Hangul advances still match the ordinary Sans design. In the 0.113 Regular and Bold comparison, all 44,810 inherited nominal advances per selection matched the corresponding source. MO and KX used HK as the metric reference. This comparison covers advances only.
 
@@ -17,6 +17,10 @@ Treat standalone Noto Sans Mono as a separate design reference. Review the [exis
 | Attached marks, selectors and joining controls | No independent cell. Preserve positioning and the total of the shaped cluster. |
 | Ambiguous characters, emoji, ligatures and complex scripts | Specify the application width policy and test complete runs. Include wide ambiguous settings, explicit wide/halfwidth forms, emoji presentation and joined sequences. |
 
+The [comparison of Korean monospace fonts](korean-mono.md) supports two cells for each Hangul block and one for U+0020. Inspect the actual ink width separately. A 1,000-unit advance permits wider bearings, new drawings or a combination of the two.
+
+For vertical text, keep full-em upright CJK steps and use the [regional forms](regional-spacing.md#ordinary-text-defaults) for each direction. Apply the horizontal grid within sideways runs. Disable prose compression in both directions. Check caret positions and native vertical metrics independently.
+
 ### Release checks
 
 1. **Inventory and draw.** Classify inherited and new forms as reusable, needing adjustment, or needing new artwork. Keep stable [form IDs](../../glyphs/README.md), editable masters, provenance and separate mapping records. Check wide letters such as W, Ω and Ж and narrow letters such as i and ι together. Fit strokes, counters, bearings and anchors optically. Simply changing the advance or scaling the outline horizontally does not establish a finished design.
@@ -24,9 +28,9 @@ Treat standalone Noto Sans Mono as a separate design reference. Review the [exis
 3. **Shape and measure.** Retain the [full repertoire and variant targets](../unicode-targets.md). Exercise Greek accents, localized Cyrillic, kana voicing, joining, IVS, emoji and the eleven explicit project pairs where applicable. Prevent default kerning, tracking, contextual compression and proportional features from breaking the grid. A selector can move punctuation ink within the same two cells. Verify horizontal column boundaries separately from vertical metrics.
 4. **Validate the exported fonts.** Compare every selection against the declared width policy, including axis intermediates, part boundaries and fallback. Check clipping, mark collisions, column totals, caret movement and wrapping in editors and terminals. Test ambiguous-width policies explicitly. Record failures per application and script. Publish coverage, artwork review and grid results separately.
 
-## Ordinary text choices under review
+## Ordinary text defaults
 
-The [regional spacing study](regional-spacing.md) distinguishes advances, mark placement and layout. Test selectable proportional kana in every regional edition, with a separate trial for punctuation. Keep ordinary Korean prose and Hanja-heavy Korean in the trial alongside Korean editions of Classical Chinese. Test JP and JP-N with identical spacing. Check historical faces against their own sources.
+Use the [regional table](regional-spacing.md#ordinary-text-defaults) for ordinary horizontal and vertical text. Keep the grid exclusive to Mono. Test the kana option separately from punctuation and retain the same spacing policy for JP and JP-N. Check historical faces against their own sources.
 
 A P suffix alone does not say which characters change. Compare [MS Gothic](https://learn.microsoft.com/en-us/typography/font-list/ms-gothic) with [MS PGothic](https://learn.microsoft.com/en-us/typography/font-list/ms-pgothic), Taiwan's MingLiU and PMingLiU, and Korea's GulimChe and Gulim. A family can vary Latin advances while keeping its East Asian text on a grid. For CJKFont1, define the affected scripts and punctuation explicitly.
 
@@ -49,10 +53,10 @@ The existing `palt` setting narrows both kana and punctuation. In Sans JP it tak
 
 The table gives isolated advances. In a shaped run, pair kerning already shortens the six-kana Serif sample to 5,960 units. See the [Regular and Bold run totals](../spacing-runs-0113.tsv) before using isolated values to predict line length.
 
-## Implementation trials for text
+## Implementation checks for text
 
 1. Compare the current default with proportional kana applied only to kana runs. Include small kana, long sound marks, voicing marks, iteration marks and mixed-script boundaries. Keep the current full-em vertical default during the horizontal trial.
-2. Compare [OpenType chws](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae#chws) and its vertical counterpart with application-level spacing. Adjust the same space only once. Test [palt and pwid](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt) independently. Check ruby, line breaks, vertical text and manuscript grids. Assess a preset P family if applications cannot select the preferred spacing.
+2. Compare [OpenType chws](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae#chws) and its vertical counterpart with application-level spacing. Adjust the same space only once. Test [palt and pwid](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt) independently. Check ruby, line breaks, vertical text and manuscript grids. Document application support for the kana option. No separate P family is planned.
 
 ## Reproduce
 

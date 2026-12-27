@@ -33,7 +33,95 @@ class FutureTargets(unittest.TestCase):
                       for r in "JP JP-N KR SC TC HK MO KX".split())
         self.assertEqual((goal["phase"], goal["unit"]), ("engineering", "primary static selections"))
         self.assertEqual((int(goal["low"]), int(goal["high"])), (2 * primary, 2 * primary))
-        self.assertIn(f"**{(12 + 12 + 2 + 2) * primary} primary static selections**", matrix)
+        self.assertEqual(primary, 12)
+        self.assertIn(f"**{(12 + 12 + 2) * primary} primary static selections**", matrix)
+        self.assertIn("Replacing the placeholder adds **zero**", matrix)
+        self.assertNotIn("336 primary static selections", matrix)
+
+    def test_ordinary_text_defaults(self):
+        policy = list(rows("text-defaults.tsv"))
+        by_region = {r["edition"]: r for r in policy}
+        self.assertEqual(len(policy), 8)
+        self.assertEqual(set(by_region), set("JP JP-N KR SC TC HK MO KX".split()))
+        self.assertEqual(by_region["SC"]["covers"], "CN SG MY")
+        for region, r in by_region.items():
+            corner = region in {"JP", "JP-N", "KR", "SC"}
+            self.assertEqual(r["horizontal_marks"], "lower left" if corner else "centre")
+            self.assertEqual(r["vertical_marks"], "upper right" if corner else "centre")
+            for axis in ("horizontal", "vertical"):
+                self.assertEqual(r[axis + "_kana"], "full em")
+                self.assertEqual(r[axis + "_spacing"] == "preserve", region in {"KR", "TC", "MO", "KX"})
+            if region in {"HK", "JP", "JP-N", "SC"}:
+                self.assertIn("line", r["horizontal_spacing"])
+                self.assertIn("column", r["vertical_spacing"])
+        for key in ("horizontal_spacing", "vertical_spacing"):
+            self.assertEqual(by_region["JP"][key], by_region["JP-N"][key])
+        self.assertIn("half-em", by_region["SC"]["horizontal_spacing"])
+        self.assertNotIn("half-em", by_region["SC"]["vertical_spacing"])
+
+    def test_korean_mono_references(self):
+        seen = set()
+        for r in rows("../korean-mono.tsv"):
+            name, weight = r["font"], r["weight"]
+            self.assertNotIn((name, weight), seen)
+            seen.add((name, weight))
+            em = int(r["upem"])
+            preview = name.startswith("CJKFont1")
+            self.assertEqual((r["ascii_count"], r["modern_count"]), ("95", "11172"))
+            self.assertEqual(int(r["space"]), em // 2)
+            self.assertEqual(r["space"], r["ascii_width"])
+            self.assertEqual(int(r["modern_width"]), 920 if preview else em)
+            self.assertEqual(r["wide_marks"].split(), [str(em)] * 4)
+            self.assertEqual(int(r["vertical_metrics"]), int(preview))
+            self.assertEqual(int(r["library_ko"]), 5100 if preview else 11 * em // 2)
+            self.assertEqual(int(r["sentence_ko"]), 12040 if preview else 13 * em)
+            if name.startswith(("D2Coding", "Galmuri", "CJKFont1")):
+                self.assertGreater(int(r["han_basic"]), 0)
+                self.assertEqual(int(r["han_width"]), em)
+                self.assertEqual(int(r["library_hanja"]), 11 * em // 2)
+                self.assertEqual(int(r["sentence_mixed"]), 12760 if preview else 13 * em)
+            else:
+                self.assertEqual((r["han_basic"], r["han_compat"]), ("0", "0"))
+                self.assertEqual((r["han_width"], r["library_hanja"], r["sentence_mixed"]), ("-", "-", "-"))
+            if name.startswith("D2Coding"):
+                self.assertEqual((r["han_basic"], r["han_compat"]), ("4620", "268"))
+                self.assertEqual((r["omega"], r["zhe"]), ("500", "500"))
+                self.assertEqual(r["hangul_ink_median"], "820" if weight == "Regular" else "832")
+        two_weights = {"CJKFont1 Sans Mono KR 0.113", "D2Coding 1.3.2", "D2Coding 1.4.0",
+                       "Nanum Gothic Coding 2.5"}
+        regular_only = {"NeoDunggeunmo Code 1.601", *(f"Galmuri Mono {s} 2.40.4" for s in (7, 9, 11))}
+        self.assertEqual(seen, {(n, "Regular") for n in two_weights | regular_only}
+                         | {(n, "Bold") for n in two_weights})
+
+    def test_directional_marks_and_spaces(self):
+        keys = ("style", "weight", "region", "default")
+        samples = {tuple(r[k] for k in keys): r for r in rows("../spacing-runs-0113.tsv")}
+        measured = defaultdict(dict)
+        for r in rows("../direction-0113.tsv"):
+            key = tuple(r[k] for k in keys)
+            direction = r["direction"]
+            self.assertNotIn(direction, measured[key])
+            measured[key][direction] = r
+            self.assertEqual(r["ideographic_space"], "1000")
+            self.assertEqual(r["marks"], ".,。，、．：；！？「」")
+            for field in ("gids", "advances", "ink_x", "ink_y"):
+                self.assertEqual(len(r[field].split()), len(r["marks"]))
+            self.assertEqual(r["advances"].split()[2:], ["1000"] * 10)
+            if direction == "ttb":
+                self.assertEqual(r["word_space"], "1000")
+                self.assertEqual(r["advances"].split()[:2], ["1000", "1000"])
+                if r["region"] in {"SC", "KR"}:
+                    self.assertGreater(min(map(int, r["ink_x"].split()[6:10])), 650)
+            elif r["region"] == "KR":
+                self.assertEqual(r["word_space"], samples[key]["ko_space"])
+                self.assertEqual(r["advances"].split()[:2], [samples[key]["ko_period"], samples[key]["ko_comma"]])
+        self.assertEqual(set(measured), set(samples))
+        for key, both in measured.items():
+            self.assertEqual(set(both), {"ltr", "ttb"})
+            h, v = both["ltr"], both["ttb"]
+            changes = "".join(c for c, a, b in zip(h["marks"], h["gids"].split(), v["gids"].split()) if a != b)
+            expected = {"JP": "。，、．：「」", "KR": "。，、．：；！？「」", "SC": "。，、．：；！？「」"}
+            self.assertEqual(changes, expected.get(key[2], "「」"), key)
 
     def test_spacing_runs(self):
         selections = set()
