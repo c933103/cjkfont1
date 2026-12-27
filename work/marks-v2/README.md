@@ -2,25 +2,11 @@
 
 This is the first implementation of the adopted [eleven private variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design). It does not encode the eight retired Marks v1 PUA scalars. Existing ordinary family names retain conventional punctuation and explicit VS support in HK/TC/SC; the new default uses the exact `Name and Title Mark` suffix. Other regional faces retain their original maps and layout.
 
-## Published previews
+## Unicode 0.113
 
-[Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) has 28 ZIPs. Each ZIP includes the two matching TTCs for a single weight and punctuation default. [Installation instructions](../../CJKFont1/Unicode/README.md) describe how to select the four parts. [Compact Sans Regular](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1) has one ZIP per region with independent OTF files.
+[Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) has 28 ZIPs. Each ZIP includes the two matching TTCs for a single weight and punctuation default. [Installation instructions](../../CJKFont1/Unicode/README.md) describe how to select the four parts.
 
 The [0.113 verification run](https://github.com/c933103/cjkfont1/actions/runs/52117628769) checked all 112 style, weight and region combinations. The separate layout prototype passed 54 weight changes, 216 size and synthetic slant cases, 144 multipart render cases and 12 mixed cases. These tests cover the example renderer. Independent shaping runs in other applications require support from the application.
-
-## Installable Compact fonts
-
-[Compact Sans Regular](COMPACT.md) combines all nominal mappings from
-Parts 1 and 2 of the 0.111 Sans Regular build in one OpenType face per
-region, with both punctuation defaults for HK, TC and SC. The two extra test characters used in the
-four-part example bring the count to 45,172. Each OTF works independently.
-The [builder](build_compact.py) and [verifier](verify_compact.py) run at
-build time only. Mark drawing happens inside the font.
-
-This avoids a font switch for covered text. If an application splits a
-span into separate shaping buffers, each buffer can still see only its
-own delimiters. The optional application experiments below demonstrate
-behaviour outside the font's control.
 
 ## Running the preview build
 

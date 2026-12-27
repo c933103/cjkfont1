@@ -1,5 +1,0 @@
-Seven separate regional ZIPs, each containing standalone OpenType fonts derived from Unicode 0.111 Sans Regular. Install the OTF for the region and punctuation default you need. Select MO for Macau, HK for Hong Kong and SC for simplified Chinese in Singapore and Malaysia.
-
-HK, TC and SC include both the conventional and Name and Title Mark families. JP, KR, KX and MO include only the conventional family. The repertoire is 45,172 nominal characters per face, covering Parts 1 and 2 plus U+20000 and U+30000. Use the multipart fonts for broader coverage.
-
-The compact design avoids font fallback within the included repertoire. Name and title spans need full-em cells in one shaping run. A font alone cannot join separate runs created by weight, italics, size or fallback changes. This experimental preview does not certify desktop or mobile application interoperability.
