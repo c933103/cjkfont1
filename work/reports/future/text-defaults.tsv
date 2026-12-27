@@ -1,0 +1,9 @@
+edition	covers	horizontal_marks	vertical_marks	horizontal_spacing	vertical_spacing	horizontal_kana	vertical_kana
+JP	JP	lower left	upper right	Japanese pairs and line edges	Japanese pairs and column edges	full em	full em
+JP-N	JP-N	lower left	upper right	Japanese pairs and line edges	Japanese pairs and column edges	full em	full em
+KR	KR	lower left	upper right	preserve	preserve	full em	full em
+TC	TW	centre	centre	preserve	preserve	full em	full em
+HK	HK	centre	centre	centred pairs and line edges	centred pairs and column edges	full em	full em
+MO	MO	centre	centre	preserve	preserve	full em	full em
+SC	CN SG MY	lower left	upper right	pairs and half-em line ends	pairs and column edges	full em	full em
+KX	KX	centre	centre	preserve	preserve	full em	full em

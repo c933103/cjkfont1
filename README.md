@@ -20,7 +20,7 @@ Read the [installation guide](CJKFont1/Unicode/README.md) and [base verification
 
 ## Coverage priorities
 
-The [strict Sans Mono release goal](work/reports/future/widths.md#strict-sans-mono-release-goal) includes adjusting existing drawings and creating new monospace forms for characters already covered. The current preview retains the upstream widths. See the [Korean, Chinese and Japanese spacing study](work/reports/future/regional-spacing.md) for the separate text defaults under review.
+The [redesigned Sans Mono](work/reports/future/widths.md#strict-sans-mono-release-goal) will replace the current placeholder once its drawings and 1:2 grid pass review. Existing previews remain available. Ordinary Sans and Serif follow [regional defaults for horizontal and vertical text](work/reports/future/regional-spacing.md#ordinary-text-defaults). The [Korean font comparison](work/reports/future/korean-mono.md) explains the different Hangul advances in prose and code.
 
 Each static Sans, Sans Mono and Serif edition covers the project's 102,999 Unicode 18 Han scalars, including all 42,720 in Extension B. Tests include HKSCS, MSCS, IICore, the Noto CJK union, 29,642 registered IVS and 1,063 standardized pairs in Unicode 0.113. Regional drawing review and Kangxi verification remain open.
 

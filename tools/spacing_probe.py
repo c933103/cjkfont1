@@ -35,6 +35,10 @@ SYLLABLES = "".join(map(chr, range(0xAC00, 0xD7A4)))
 JAMO = unicodedata.normalize("NFD", SYLLABLES)
 ID = "style weight region default"
 MARK_COLUMNS = ID + " language script direction selector marks first_gid mark_gids advances ink_x ink_y"
+DIRECTION_MARKS = ".,。，、．：；！？「」"
+DIRECTION_COLUMNS = ID + (
+    " language script direction word_space ideographic_space marks gids advances ink_x ink_y"
+)
 RUN_COLUMNS = ID + (
     " modern_count modern_ltr modern_ttb nfd_equal archaic_ltr"
     " ko_space ko_period ko_comma ko_library ko_hanja_library unspaced_library"
@@ -66,6 +70,32 @@ def advance(p, direction):
     return p.x_advance if direction == "ltr" else -p.y_advance
 
 
+def midpoint(font, gid, p, vertical):
+    # Bounding-box midpoint in a 1000-unit em, x rightward, y downward.
+    e = font.get_glyph_extents(gid)
+    return (round((500 if vertical else 0) + p.x_offset + e.x_bearing + e.width / 2),
+            round((0 if vertical else 880) - p.y_offset - e.y_bearing - e.height / 2))
+
+
+def directions(font, key):
+    lang = LANG[key[2]]
+    script, left, right = ("Hang", "한", "글") if key[2] == "KR" else ("Hani", "漢", "字")
+    for direction in ("ltr", "ttb"):
+        gids, widths, xs, ys = [], [], [], []
+        for char in " \u3000" + DIRECTION_MARKS:
+            ids, positions = shape(font, left + char + right, script, lang, direction)
+            _, gid, _ = ids
+            p = positions[1]
+            widths.append(advance(p, direction))
+            if char in DIRECTION_MARKS:
+                x, y = midpoint(font, gid, p, direction == "ttb")
+                gids.append(gid)
+                xs.append(x)
+                ys.append(y)
+        yield (*key, lang, script, direction, *widths[:2], DIRECTION_MARKS,
+               join(gids), join(widths[2:]), join(xs), join(ys))
+
+
 def punctuation(font, key):
     region = key[2]
     contexts = [(LANG[region], "Hani")]
@@ -86,12 +116,11 @@ def punctuation(font, key):
                     ids, pos = shape(font, left + mark + selector + right, script, lang, direction)
                     first, gid, _ = ids  # selector must be consumed
                     p = pos[1]
-                    e = font.get_glyph_extents(gid)
+                    x, y = midpoint(font, gid, p, vertical)
                     gids.append(gid)
                     widths.append(advance(p, direction))
-                    # Bounding-box midpoint in a 1000-unit em, x rightward, y downward.
-                    xs.append(round((500 if vertical else 0) + p.x_offset + e.x_bearing + e.width / 2))
-                    ys.append(round((0 if vertical else 880) - p.y_offset - e.y_bearing - e.height / 2))
+                    xs.append(x)
+                    ys.append(y)
                 yield (*key, lang, script, direction, f"{ord(selector):04X}" if selector else "base",
                        MARKS, first, join(gids), join(widths), join(xs), join(ys))
 
@@ -164,14 +193,16 @@ def faces(path, digest):
 
 
 def audit(folder, output):
-    marks, samples = [], []
+    marks, samples, axes = [], [], []
     for name, digest in ARCHIVES.items():
         for font, key in faces(folder / name, digest):
             marks.extend(punctuation(font, key))
+            axes.extend(directions(font, key))
             samples.append(runs(font, key))
             del font
     for filename, header, rows in (("punctuation-0113.tsv", MARK_COLUMNS, marks),
-                                   ("spacing-runs-0113.tsv", RUN_COLUMNS, samples)):
+                                   ("spacing-runs-0113.tsv", RUN_COLUMNS, samples),
+                                   ("direction-0113.tsv", DIRECTION_COLUMNS, axes)):
         with (output / filename).open("w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f, delimiter="\t", lineterminator="\n")
             writer.writerow(header.split())
