@@ -16,7 +16,7 @@ Choose a family, weight and punctuation default. Install **both TTCs from the sa
 
 Select MO for Macau and HK for Hong Kong. SC serves simplified Chinese in Singapore and Malaysia. HK, MO, TC and SC support both punctuation defaults. A complete name or title needs one shaping run for font-only rendering. A change in weight, slant, size or fallback can split the run. The [optional paragraph layout example](work/marks-v2/README.md#optional-application-experiment) handles changes across runs.
 
-Read the [installation guide](CJKFont1/Unicode/README.md), [base verification report](work/unicode/README.md) and [release matrix](work/reports/future/release-matrix.md). The earlier [Unicode 0.111 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) remain available. Part membership changed in 0.113. Replace all four parts together.
+Read the [installation guide](CJKFont1/Unicode/README.md) and [base verification report](work/unicode/README.md). The [release matrix](work/reports/future/release-matrix.md) lists [weights by style](work/reports/future/release-matrix.md#weights-by-style), [file formats](work/reports/future/release-matrix.md#font-file-formats) and [release method](work/reports/future/release-matrix.md#release-method). The earlier [Unicode 0.111 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) remain available. Part membership changed in 0.113. Replace all four parts together.
 
 ## Coverage priorities
 
