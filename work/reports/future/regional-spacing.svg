@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 930 884" width="930" height="884" font-family="DejaVu Sans, sans-serif">
+<title>Regional punctuation and Korean word spaces in CJKFont1 Sans Regular</title>
+<rect width="930" height="884" fill="#fff"/>
+<text x="32" y="43" fill="#152944" font-size="27" font-weight="700">Where the mark sits inside one em</text>
+<text x="32" y="73" fill="#152944" font-size="16" font-weight="400">CJKFont1 0.113 preview 2  /  Sans Regular  /  Conventional  /  1,000 units per em</text>
+<text x="32" y="119" fill="#152944" font-size="16" font-weight="700">Face and language</text>
+<text x="266" y="119" fill="#152944" font-size="16" font-weight="700">Han</text>
+<text x="355" y="119" fill="#152944" font-size="16" font-weight="700">Horizontal</text>
+<text x="363" y="145" fill="#152944" font-size="15" font-weight="400">3002</text>
+<text x="428" y="145" fill="#152944" font-size="15" font-weight="400">FF0C</text>
+<text x="493" y="145" fill="#152944" font-size="15" font-weight="400">3001</text>
+<text x="558" y="145" fill="#152944" font-size="15" font-weight="400">FF0E</text>
+<text x="645" y="119" fill="#152944" font-size="16" font-weight="700">Vertical</text>
+<text x="653" y="145" fill="#152944" font-size="15" font-weight="400">3002</text>
+<text x="718" y="145" fill="#152944" font-size="15" font-weight="400">FF0C</text>
+<text x="783" y="145" fill="#152944" font-size="15" font-weight="400">3001</text>
+<text x="848" y="145" fill="#152944" font-size="15" font-weight="400">FF0E</text>
+<text x="32" y="195" fill="#152944" font-size="19" font-weight="400">KR   ko</text>
+<rect x="255" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g0" d="M89 777C150 747 223 699 259 663L303 725C267 760 192 804 132 831L89 777ZM38 507C100 480 174 435 210 402L253 463C216 496 141 539 80 563L38 507ZM65 -21 131 -67C182 26 242 151 287 256L228 301C179 188 112 56 65 -21ZM451 843V767H305V707H451V585H581V539H354V345H581V297V289H342V230H577C574 207 569 185 561 163H298V104H526C484 52 410 7 281 -23C296 -38 315 -66 324 -81C485 -38 569 28 612 104H622C680 6 783 -56 925 -82C934 -62 954 -35 970 -20C848 -3 753 38 698 104H951V163H637C644 185 648 207 651 230H905V289H654V296V345H893V539H654V585H784V707H950V767H784V843H713V767H518V843H451ZM713 707V638H518V707H713ZM422 487H581V399H422V487ZM654 487H821V399H654V487Z"/></defs>
+<use xlink:href="#g0" fill="#10253c" transform="translate(255 210.04) scale(0.058 -0.058)"/>
+<rect x="355" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g1" d="M194 244C111 244 42 176 42 92C42 7 111 -61 194 -61C279 -61 347 7 347 92C347 176 279 244 194 244ZM194 -10C139 -10 93 35 93 92C93 147 139 193 194 193C251 193 296 147 296 92C296 35 251 -10 194 -10Z"/></defs>
+<use xlink:href="#g1" fill="#10253c" transform="translate(355 210.04) scale(0.058 -0.058)"/>
+<rect x="420" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g2" d="M157 -107C262 -70 330 12 330 120C330 190 300 235 245 235C204 235 169 210 169 163C169 116 203 92 244 92L261 94C256 25 212 -22 135 -54L157 -107Z"/></defs>
+<use xlink:href="#g2" fill="#10253c" transform="translate(420 210.04) scale(0.058 -0.058)"/>
+<rect x="485" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g3" d="M273 -56 341 2C279 75 189 166 117 224L52 167C123 109 209 23 273 -56Z"/></defs>
+<use xlink:href="#g3" fill="#10253c" transform="translate(485 210.04) scale(0.058 -0.058)"/>
+<rect x="550" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g4" d="M239 4C282 4 318 37 318 83C318 128 282 161 239 161C196 161 160 128 160 83C160 37 196 4 239 4Z"/></defs>
+<use xlink:href="#g4" fill="#10253c" transform="translate(550 210.04) scale(0.058 -0.058)"/>
+<rect x="645" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g5" d="M803 815C720 815 653 747 653 665C653 582 720 515 803 515C886 515 953 582 953 665C953 747 886 815 803 815ZM803 565C748 565 703 609 703 665C703 720 748 764 803 764C858 764 902 720 902 665C902 609 858 565 803 565Z"/></defs>
+<use xlink:href="#g5" fill="#10253c" transform="translate(645 210.04) scale(0.058 -0.058)"/>
+<rect x="710" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g6" d="M678 534C783 571 851 653 851 761C851 831 821 876 766 876C725 876 690 851 690 804C690 757 724 733 765 733L782 735C777 666 733 619 656 587L678 534Z"/></defs>
+<use xlink:href="#g6" fill="#10253c" transform="translate(710 210.04) scale(0.058 -0.058)"/>
+<rect x="775" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g7" d="M880 549 946 606C885 678 796 767 726 824L662 768C732 711 816 627 880 549Z"/></defs>
+<use xlink:href="#g7" fill="#10253c" transform="translate(775 210.04) scale(0.058 -0.058)"/>
+<rect x="840" y="159" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g8" d="M761 614C804 614 840 647 840 693C840 738 804 771 761 771C718 771 682 738 682 693C682 647 718 614 761 614Z"/></defs>
+<use xlink:href="#g8" fill="#10253c" transform="translate(840 210.04) scale(0.058 -0.058)"/>
+<text x="32" y="260" fill="#152944" font-size="19" font-weight="400">KR   ko   + FE01</text>
+<rect x="255" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g0" fill="#10253c" transform="translate(255 275.04) scale(0.058 -0.058)"/>
+<rect x="355" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g9" d="M503 531C420 531 351 463 351 379C351 295 420 227 503 227C587 227 655 295 655 379C655 463 587 531 503 531ZM503 278C448 278 402 323 402 379C402 435 448 480 503 480C559 480 604 435 604 379C604 323 559 278 503 278Z"/></defs>
+<use xlink:href="#g9" fill="#10253c" transform="translate(355 275.04) scale(0.058 -0.058)"/>
+<rect x="420" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g10" d="M418 188C523 225 591 307 591 415C591 485 561 530 506 530C465 530 430 505 430 458C430 411 464 387 505 387L522 389C517 320 473 273 396 241L418 188Z"/></defs>
+<use xlink:href="#g10" fill="#10253c" transform="translate(420 275.04) scale(0.058 -0.058)"/>
+<rect x="485" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g11" d="M577 235 645 292C583 366 492 456 421 514L356 457C427 399 512 314 577 235Z"/></defs>
+<use xlink:href="#g11" fill="#10253c" transform="translate(485 275.04) scale(0.058 -0.058)"/>
+<rect x="550" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g12" d="M500 310C543 310 579 343 579 389C579 434 543 467 500 467C457 467 421 434 421 389C421 343 457 310 500 310Z"/></defs>
+<use xlink:href="#g12" fill="#10253c" transform="translate(550 275.04) scale(0.058 -0.058)"/>
+<rect x="645" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g9" fill="#10253c" transform="translate(645 275.04) scale(0.058 -0.058)"/>
+<rect x="710" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g10" fill="#10253c" transform="translate(710 275.04) scale(0.058 -0.058)"/>
+<rect x="775" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g11" fill="#10253c" transform="translate(775 275.04) scale(0.058 -0.058)"/>
+<rect x="840" y="224" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g12" fill="#10253c" transform="translate(840 275.04) scale(0.058 -0.058)"/>
+<text x="32" y="325" fill="#152944" font-size="19" font-weight="400">KR   lzh-KR</text>
+<rect x="255" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g13" d="M90 780C145 742 212 686 243 647L292 698C260 735 192 789 138 824L90 780ZM40 507C98 477 170 428 206 395L250 450C214 482 140 528 83 556L40 507ZM70 -16 134 -61C184 27 242 142 286 241L230 285C182 179 117 56 70 -16ZM650 46C741 11 858 -43 917 -80L951 -21C890 14 772 65 684 96L650 46ZM425 843V767H300V707H425V585H582V539H344V352H582V292H336V233H580C578 210 574 188 567 166H290V107H536C496 52 420 5 281 -24C296 -39 315 -66 324 -82C495 -41 579 27 619 107H952V166H640C646 188 649 210 651 233H908V292H653V352H892V539H653V585H803V707H934V767H803V843H728V767H497V843H425ZM728 707V638H497V707H728ZM413 487H582V406H413V487ZM653 487H820V406H653V487Z"/></defs>
+<use xlink:href="#g13" fill="#10253c" transform="translate(255 340.04) scale(0.058 -0.058)"/>
+<rect x="355" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g9" fill="#10253c" transform="translate(355 340.04) scale(0.058 -0.058)"/>
+<rect x="420" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g10" fill="#10253c" transform="translate(420 340.04) scale(0.058 -0.058)"/>
+<rect x="485" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g11" fill="#10253c" transform="translate(485 340.04) scale(0.058 -0.058)"/>
+<rect x="550" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g12" fill="#10253c" transform="translate(550 340.04) scale(0.058 -0.058)"/>
+<rect x="645" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g9" fill="#10253c" transform="translate(645 340.04) scale(0.058 -0.058)"/>
+<rect x="710" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g10" fill="#10253c" transform="translate(710 340.04) scale(0.058 -0.058)"/>
+<rect x="775" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g11" fill="#10253c" transform="translate(775 340.04) scale(0.058 -0.058)"/>
+<rect x="840" y="289" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g12" fill="#10253c" transform="translate(840 340.04) scale(0.058 -0.058)"/>
+<text x="32" y="390" fill="#152944" font-size="19" font-weight="400">JP   ja</text>
+<rect x="255" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g14" d="M89 777C150 747 223 699 259 663L303 725C267 760 192 804 132 831L89 777ZM38 507C100 480 174 435 210 402L253 463C216 496 141 539 80 563L38 507ZM65 -21 131 -67C182 26 242 151 287 256L228 301C179 188 112 56 65 -21ZM702 840V753H537V840H467V753H306V690H467V618H537V690H702V618H773V690H949V753H773V840H702ZM337 312V252H580C578 229 573 206 565 183H295V121H531C489 64 412 13 274 -24C289 -39 309 -65 318 -82C486 -31 572 41 615 121H620C676 18 779 -50 917 -81C927 -61 948 -33 964 -18C845 1 751 49 697 121H956V183H640C646 206 650 229 653 252H914V312H655V379H888V596H361V379H583V312H337ZM428 540H583V435H428V540ZM655 540H818V435H655V540Z"/></defs>
+<use xlink:href="#g14" fill="#10253c" transform="translate(255 405.04) scale(0.058 -0.058)"/>
+<rect x="355" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g1" fill="#10253c" transform="translate(355 405.04) scale(0.058 -0.058)"/>
+<rect x="420" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g2" fill="#10253c" transform="translate(420 405.04) scale(0.058 -0.058)"/>
+<rect x="485" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g3" fill="#10253c" transform="translate(485 405.04) scale(0.058 -0.058)"/>
+<rect x="550" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g4" fill="#10253c" transform="translate(550 405.04) scale(0.058 -0.058)"/>
+<rect x="645" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g5" fill="#10253c" transform="translate(645 405.04) scale(0.058 -0.058)"/>
+<rect x="710" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g6" fill="#10253c" transform="translate(710 405.04) scale(0.058 -0.058)"/>
+<rect x="775" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g7" fill="#10253c" transform="translate(775 405.04) scale(0.058 -0.058)"/>
+<rect x="840" y="354" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g8" fill="#10253c" transform="translate(840 405.04) scale(0.058 -0.058)"/>
+<text x="32" y="455" fill="#152944" font-size="19" font-weight="400">SC   zh-CN</text>
+<rect x="255" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g0" fill="#10253c" transform="translate(255 470.04) scale(0.058 -0.058)"/>
+<rect x="355" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g1" fill="#10253c" transform="translate(355 470.04) scale(0.058 -0.058)"/>
+<rect x="420" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g2" fill="#10253c" transform="translate(420 470.04) scale(0.058 -0.058)"/>
+<rect x="485" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g3" fill="#10253c" transform="translate(485 470.04) scale(0.058 -0.058)"/>
+<rect x="550" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g4" fill="#10253c" transform="translate(550 470.04) scale(0.058 -0.058)"/>
+<rect x="645" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g5" fill="#10253c" transform="translate(645 470.04) scale(0.058 -0.058)"/>
+<rect x="710" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g6" fill="#10253c" transform="translate(710 470.04) scale(0.058 -0.058)"/>
+<rect x="775" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g7" fill="#10253c" transform="translate(775 470.04) scale(0.058 -0.058)"/>
+<rect x="840" y="419" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g8" fill="#10253c" transform="translate(840 470.04) scale(0.058 -0.058)"/>
+<text x="32" y="520" fill="#152944" font-size="19" font-weight="400">HK   zh-HK</text>
+<rect x="255" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g13" fill="#10253c" transform="translate(255 535.04) scale(0.058 -0.058)"/>
+<rect x="355" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g9" fill="#10253c" transform="translate(355 535.04) scale(0.058 -0.058)"/>
+<rect x="420" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g10" fill="#10253c" transform="translate(420 535.04) scale(0.058 -0.058)"/>
+<rect x="485" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g11" fill="#10253c" transform="translate(485 535.04) scale(0.058 -0.058)"/>
+<rect x="550" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g12" fill="#10253c" transform="translate(550 535.04) scale(0.058 -0.058)"/>
+<rect x="645" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g9" fill="#10253c" transform="translate(645 535.04) scale(0.058 -0.058)"/>
+<rect x="710" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g10" fill="#10253c" transform="translate(710 535.04) scale(0.058 -0.058)"/>
+<rect x="775" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g11" fill="#10253c" transform="translate(775 535.04) scale(0.058 -0.058)"/>
+<rect x="840" y="484" width="58" height="58" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g12" fill="#10253c" transform="translate(840 535.04) scale(0.058 -0.058)"/>
+<text x="32" y="577" fill="#152944" font-size="17" font-weight="400">FE01 centres the four marks and leaves the Korean Han form in place.</text>
+<text x="32" y="627" fill="#152944" font-size="24" font-weight="700">Five characters and a word boundary</text>
+<text x="32" y="656" fill="#152944" font-size="16" font-weight="400">Orange shows an explicit U+0020 space (280 units). Boxes follow the actual advances.</text>
+<text x="32" y="714" fill="#152944" font-size="18" font-weight="400">KR   Hangul</text>
+<rect x="255" y="680" width="47.84" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g15" d="M533 807V-31H610V396H738V-78H817V827H738V464H610V807H533ZM82 717V145H141C277 145 368 149 476 172L468 241C370 220 285 216 165 215V649H418V717H82Z"/></defs>
+<use xlink:href="#g15" fill="#10253c" transform="translate(255 725.76) scale(0.052 -0.052)"/>
+<rect x="302.84" y="680" width="47.84" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g16" d="M319 617C190 617 102 553 102 454C102 355 190 291 319 291C448 291 535 355 535 454C535 553 448 617 319 617ZM319 553C401 553 456 514 456 454C456 394 401 356 319 356C237 356 182 394 182 454C182 514 237 553 319 553ZM164 212V144H669V-78H752V212H164ZM278 831V731H52V664H586V731H361V831H278ZM669 827V261H752V508H885V577H752V827H669Z"/></defs>
+<use xlink:href="#g16" fill="#10253c" transform="translate(302.84 725.76) scale(0.052 -0.052)"/>
+<rect x="350.68" y="680" width="14.56" height="52" fill="#ffca7a" stroke="#aebfd1"/>
+<rect x="365.24" y="680" width="47.84" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g17" d="M154 754V337H417V105H50V36H870V105H499V337H775V404H237V686H766V754H154Z"/></defs>
+<use xlink:href="#g17" fill="#10253c" transform="translate(365.24 725.76) scale(0.052 -0.052)"/>
+<rect x="413.08" y="680" width="47.84" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g18" d="M712 827V520H502V452H712V-79H794V827H712ZM283 749V587C283 420 182 246 49 180L101 113C203 168 287 282 326 416C366 289 448 182 550 129L600 196C469 258 367 423 367 587V749H283Z"/></defs>
+<use xlink:href="#g18" fill="#10253c" transform="translate(413.08 725.76) scale(0.052 -0.052)"/>
+<rect x="460.92" y="680" width="47.84" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g19" d="M99 757V688H466C466 631 463 555 442 449L524 441C547 559 547 650 547 709V757H99ZM53 290C212 290 428 294 615 326L610 387C518 374 416 367 317 363V555H235V360C167 358 101 358 44 358L53 290ZM670 827V146H754V463H883V533H754V827H670ZM182 208V-58H783V10H265V208H182Z"/></defs>
+<use xlink:href="#g19" fill="#10253c" transform="translate(460.92 725.76) scale(0.052 -0.052)"/>
+<text x="646" y="714" fill="#152944" font-size="19" font-weight="700">4,880 units</text>
+<text x="32" y="776" fill="#152944" font-size="18" font-weight="400">KR   Hanja</text>
+<rect x="255" y="742" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g20" d="M461 839C460 760 461 659 446 553H62V476H433C393 286 293 92 43 -16C64 -32 88 -59 100 -78C344 34 452 226 501 419C579 191 708 14 902 -78C915 -56 939 -25 958 -8C764 73 633 255 563 476H942V553H526C540 658 541 758 542 839H461Z"/></defs>
+<use xlink:href="#g20" fill="#10253c" transform="translate(255 787.76) scale(0.052 -0.052)"/>
+<rect x="307" y="742" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g21" d="M463 235V180H62V117H463V0C463 -12 458 -16 442 -17C427 -17 369 -18 309 -16C319 -34 329 -60 333 -80C414 -80 465 -80 496 -70C528 -60 537 -41 537 -2V117H939V180H537V191C616 224 702 272 763 322L719 360L702 356H239V299H628C592 276 550 253 509 235H463ZM637 589V538H784L778 482H225L222 538H365V589H219L215 644H361V696H212L209 740C261 751 323 768 369 789L330 831C294 818 238 798 188 784L135 797L155 482H75V299H147V424H854V299H929V482H850C859 571 868 701 873 802H638V750H799L796 696H642V644H792L788 589H637ZM397 788C418 777 439 765 461 751C432 731 400 713 369 698C382 689 403 671 412 661C442 677 474 698 504 721C527 704 548 687 562 673L600 709C586 723 566 739 544 754C565 773 584 794 599 814L547 830C534 814 519 798 501 783C479 796 456 809 434 820L397 788ZM404 618C424 607 445 594 466 580C436 559 404 540 371 524C385 516 406 497 415 487C446 504 479 525 510 549C534 531 556 513 570 497L611 533C596 548 574 566 550 583C573 604 593 626 610 649L556 665C543 647 526 629 507 612C485 626 463 639 442 650L404 618Z"/></defs>
+<use xlink:href="#g21" fill="#10253c" transform="translate(307 787.76) scale(0.052 -0.052)"/>
+<rect x="359" y="742" width="14.56" height="52" fill="#ffca7a" stroke="#aebfd1"/>
+<rect x="373.56" y="742" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g22" d="M362 644H634V578H362V644ZM328 349H668V126H328V349ZM268 396V79H731V396H268ZM439 267H555V208H439V267ZM392 307V169H605V307H392ZM200 487V440H802V487H529V533H699V688H300V533H464V487H200ZM82 799V-79H153V-39H847V-79H920V799H82ZM153 24V736H847V24H153Z"/></defs>
+<use xlink:href="#g22" fill="#10253c" transform="translate(373.56 787.76) scale(0.052 -0.052)"/>
+<rect x="425.56" y="742" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g23" d="M257 67H752V3H257V67ZM257 116V177H752V116H257ZM184 229V-83H257V-50H752V-81H827V229H184ZM55 333V276H945V333H534V391H878V442H534V498H822V608H945V664H822V771H534V842H459V771H162V721H459V664H57V608H459V548H151V498H459V442H123V391H459V333H55ZM534 721H748V664H534V721ZM534 548V608H748V548H534Z"/></defs>
+<use xlink:href="#g23" fill="#10253c" transform="translate(425.56 787.76) scale(0.052 -0.052)"/>
+<rect x="477.56" y="742" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g24" d="M653 839V728H450V563H510V-80H579V-28H848V-75H919V245H579V329H875V574H519V666H879V563H951V728H728V839H653ZM579 38V181H848V38H579ZM579 512H804V391H579V512ZM210 840C176 763 110 667 18 595C34 586 55 565 66 550C104 581 137 615 166 649V605H361V659H174C209 701 237 743 258 780C313 730 372 655 403 610L450 661C416 712 344 787 285 840H210ZM165 376H346V308H165V376ZM165 428V494H346V428H165ZM100 547V-79H165V0H429V60H165V128H414V188H165V255H409V547H100Z"/></defs>
+<use xlink:href="#g24" fill="#10253c" transform="translate(477.56 787.76) scale(0.052 -0.052)"/>
+<text x="646" y="776" fill="#152944" font-size="19" font-weight="700">5,280 units</text>
+<text x="32" y="838" fill="#152944" font-size="18" font-weight="400">TC   Chinese</text>
+<rect x="255" y="804" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g20" fill="#10253c" transform="translate(255 849.76) scale(0.052 -0.052)"/>
+<rect x="307" y="804" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g25" d="M473 223V180H53V116H473V2C473 -11 469 -15 453 -15C437 -16 380 -16 318 -14C328 -33 340 -58 344 -77C424 -77 474 -78 506 -68C538 -57 546 -39 546 0V116H948V180H546V197C626 229 711 274 772 321L728 360L712 356H239V299H632C584 270 525 242 473 223ZM135 782 155 482H75V299H147V424H854V299H929V482H850C859 571 868 701 873 802H639V750H799L796 696H644V644H792L788 589H639V538H784L778 482H225L222 538H362V589H219L215 644H357V696H212L209 747C261 756 320 768 364 785L330 831C279 816 193 792 135 782ZM386 618C410 606 435 592 459 577C429 556 396 537 364 522C376 513 397 492 406 482C439 500 473 522 505 548C534 527 560 507 578 490L618 527C600 544 574 563 545 582C568 603 588 624 604 646L551 662C537 644 520 626 501 610C475 625 448 639 424 650L386 618ZM389 785C412 775 436 762 460 749C432 729 401 711 371 696C384 688 405 669 414 660C444 676 476 697 506 721C534 703 559 685 576 669L615 706C597 721 573 738 546 755C567 774 586 795 601 816L548 831C535 814 519 797 501 781C476 795 450 808 427 819L389 785Z"/></defs>
+<use xlink:href="#g25" fill="#10253c" transform="translate(307 849.76) scale(0.052 -0.052)"/>
+<rect x="359" y="804" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g22" fill="#10253c" transform="translate(359 849.76) scale(0.052 -0.052)"/>
+<rect x="411" y="804" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<use xlink:href="#g23" fill="#10253c" transform="translate(411 849.76) scale(0.052 -0.052)"/>
+<rect x="463" y="804" width="52" height="52" fill="#f3f7fc" stroke="#aebfd1"/>
+<defs><path id="g26" d="M169 652V598H339V652H169ZM494 572V-78H560V-34H838V-74H905V236H560V320H860V572H494ZM560 31V172H838V31H560ZM560 510H796V382H560V510ZM624 819C639 790 656 754 667 725H430V562H492V662H881V562H944V725H712L741 739C730 768 708 812 689 845L624 819ZM319 344V257H164V344H319ZM319 400H164V480H319V400ZM88 -79C105 -65 134 -51 331 30C346 0 358 -28 367 -49L422 -21C401 29 355 115 318 179L266 158L306 82L164 28V199H386V537H98V42C98 5 77 -8 62 -15C73 -31 84 -62 88 -79ZM240 848C194 763 112 684 32 634C43 618 61 582 66 568C130 611 195 673 246 741C298 708 359 666 391 640L426 698C392 722 332 761 281 792L301 826L240 848Z"/></defs>
+<use xlink:href="#g26" fill="#10253c" transform="translate(463 849.76) scale(0.052 -0.052)"/>
+<text x="646" y="838" fill="#152944" font-size="19" font-weight="700">5,000 units</text>
+</svg>

@@ -20,6 +20,8 @@ Read the [installation guide](CJKFont1/Unicode/README.md) and [base verification
 
 ## Coverage priorities
 
+The [strict Sans Mono release goal](work/reports/future/widths.md#strict-sans-mono-release-goal) includes adjusting existing drawings and creating new monospace forms for characters already covered. The current preview retains the upstream widths. See the [Korean, Chinese and Japanese spacing study](work/reports/future/regional-spacing.md) for the separate text defaults under review.
+
 Each static Sans, Sans Mono and Serif edition covers the project's 102,999 Unicode 18 Han scalars, including all 42,720 in Extension B. Tests include HKSCS, MSCS, IICore, the Noto CJK union, 29,642 registered IVS and 1,063 standardized pairs in Unicode 0.113. Regional drawing review and Kangxi verification remain open.
 
 The [full Unicode target](work/reports/unicode-targets.md#full-unicode-target) covers all 172,808 Unicode 18 characters, all variation and presentation sequences, every registered IVS and all regional and historical forms. Track Unicode 19 draft additions separately. The [0.113 Regular audit](work/reports/full-unicode-0113-gaps.tsv) lists 54,647 missing text characters by block. It separates the target from the [original Regular measurements](work/reports/target-regular.tsv). The [legacy text assessment](work/reports/legacy-text.md) covers conversion, conflicting private assignments and [regional compatibility editions](work/reports/legacy-text.md#regional-release-targets).

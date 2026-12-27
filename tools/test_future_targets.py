@@ -21,6 +21,99 @@ def expand(ranges):
 
 
 class FutureTargets(unittest.TestCase):
+    def test_strict_mono_goal(self):
+        goals = [r for r in rows("targets.tsv") if r["key"] == "mono-grid"]
+        goal, = goals
+        matrix = (DATA / "release-matrix.md").read_text(encoding="utf-8")
+        table = matrix.split("## Outline styles × editions")[1].split("### Private-use")[0]
+        header, _, *styles = [[v.strip() for v in line.strip("|").split("|")]
+                              for line in table.splitlines() if line.startswith("|")]
+        mono, = [row for row in styles if row[0] == "Sans Mono"]
+        primary = sum(len(mono[header.index(r)].split("+"))
+                      for r in "JP JP-N KR SC TC HK MO KX".split())
+        self.assertEqual((goal["phase"], goal["unit"]), ("engineering", "primary static selections"))
+        self.assertEqual((int(goal["low"]), int(goal["high"])), (2 * primary, 2 * primary))
+        self.assertIn(f"**{(12 + 12 + 2 + 2) * primary} primary static selections**", matrix)
+
+    def test_spacing_runs(self):
+        selections = set()
+        for r in rows("../spacing-runs-0113.tsv"):
+            style, weight, region, mode = (r[k] for k in ("style", "weight", "region", "default"))
+            selection = style, weight, region, mode
+            self.assertNotIn(selection, selections)
+            selections.add(selection)
+            h, s = {"Sans": (920, 280), "Serif": (966, 310), "Sans Mono": (920, 500)}[style]
+            p = int(r["ko_period"])
+            self.assertEqual(r["ko_comma"], r["ko_period"])
+            self.assertEqual((r["nfd_equal"], r["modern_count"]), ("1", "11172"))
+            for col, expected in {
+                "modern_ltr": h, "modern_ttb": 1000, "archaic_ltr": h, "ko_space": s,
+                "ko_library": 5*h+s, "ko_hanja_library": 5000+s, "unspaced_library": 5000,
+                "ko_hangul": 12*h+s+p, "ko_mixed": 9000+3*h+s+p, "ko_hanmun": 9000+s+p,
+                "ko_student": 8*h+2*s+p, "ko_mixed_student": 4000+4*h+2*s+p,
+                "tc_student": 6000, "jp_student": 8980 if style == "Serif" else 9000,
+                "jp_no_kern": 9000, "ko_ascii": 2000+p, "ko_wide": 3000,
+                "ko_ascii_spaced": 2000+p+s, "ko_wide_spaced": 3000+s,
+                "kana": 5960 if style == "Serif" else 6000, "kana_no_kern": 6000,
+                "kana_v": 6000, "single": 3000, "single_halt": 2500, "single_chws": 3000,
+                "single_palt": 3000 if style == "Sans Mono" else 2500,
+                "sequence": 5000, "sequence_v": 5000, "sequence_chws": 5000, "sequence_vchw": 5000,
+                "sequence_palt": 5000 if style == "Sans Mono" else 3500,
+                "sequence_vpal": 5000 if style == "Sans Mono" else 3500,
+            }.items():
+                self.assertEqual(int(r[col]), expected, (selection, col))
+            self.assertEqual(r["kana"], r["kana_pwid"])
+            self.assertEqual(r["kana"] == r["kana_palt"], style == "Sans Mono")
+            self.assertEqual(r["kana_v"] == r["kana_vpal"], style == "Sans Mono")
+        self.assertEqual(selections, {(style, weight, region, mode)
+                         for style in ("Sans", "Serif", "Sans Mono") for weight in ("Regular", "Bold")
+                         for mode, regions in (("conventional", "JP KR SC TC MO HK KX"),
+                                               ("name-title-mark", "SC TC MO HK"))
+                         for region in regions.split()})
+
+    def test_punctuation_position_and_selectors(self):
+        contexts = {
+            "KR": ["ko", "ko-Hani", "lzh", "lzh-KR", "zh-TW"],
+            "SC": ["zh-CN", "zh-SG", "zh-MY"], "HK": ["zh-HK"], "MO": ["zh-MO"],
+            "TC": ["zh-TW"], "JP": ["ja"], "KX": ["und"],
+        }
+        keys = ("style", "weight", "region", "default")
+        expected = set()
+        for sample in rows("../spacing-runs-0113.tsv"):
+            region = sample["region"]
+            for language in contexts[region]:
+                for script in (("Hani", "Hang") if language == "ko" else ("Hani",)):
+                    for direction in ("ltr", "ttb"):
+                        expected.add((*[sample[k] for k in keys], language, script, direction))
+        seen = defaultdict(dict)
+        for r in rows("../punctuation-0113.tsv"):
+            context = tuple(r[k] for k in (*keys, "language", "script", "direction"))
+            sel = r["selector"]
+            self.assertNotIn(sel, seen[context])
+            self.assertEqual(r["marks"], "。，、．")
+            self.assertEqual(r["advances"], "1000 1000 1000 1000")
+            for field in ("mark_gids", "ink_x", "ink_y"):
+                self.assertEqual(len(r[field].split()), 4)
+                self.assertGreater(min(map(int, r[field].split())), 0)
+            centered = r["language"] in {"zh-HK", "zh-MO", "zh-TW", "lzh", "lzh-KR", "und"}
+            xy = tuple(zip(map(int, r["ink_x"].split()), map(int, r["ink_y"].split())))
+            for x, y in xy:
+                if sel == "FE01" or (sel == "base" and centered):
+                    self.assertTrue(400 < x < 600 and 400 < y < 600, context)
+                elif r["direction"] == "ltr":
+                    self.assertTrue(x < 350 and y > 650, context)
+                else:
+                    self.assertTrue(x > 650 and y < 350, context)
+            seen[context][sel] = int(r["first_gid"])
+        self.assertEqual(set(seen), expected)
+        for context, first in seen.items():
+            self.assertEqual(set(first), {"base", "FE00", "FE01"})
+            self.assertEqual(len(set(first.values())), 1)
+            self.assertGreater(first["base"], 0)
+            if context[2] == "KR" and context[4:6] == ("ko", "Hani"):
+                other = seen[(*context[:4], "lzh-KR", *context[5:])]
+                self.assertNotEqual(first["base"], other["base"])
+
     def test_regular_width_samples(self):
         seen = defaultdict(set)
         for r in rows("../widths-0113.tsv"):
