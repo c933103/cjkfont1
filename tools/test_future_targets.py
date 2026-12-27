@@ -147,6 +147,18 @@ class FutureTargets(unittest.TestCase):
         self.assertEqual(Counter(sources.values()), {"MA": 42, "MB": 17, "MC": 1, "MD": 15})
         self.assertEqual(Counter(sources[b] for b in variants), {"MA": 46, "MB": 17, "MC": 1, "MD": 15})
 
+    def test_macau_release_examples(self):
+        # Check the inputs for the visual review, independent of compiled glyph IDs.
+        examples = {(r["reference"], r["scalar"], r["base"], r["selector"])
+                    for r in rows("../../mappings/unicode/mscs.tsv")
+                    if r["base"] in {"237C2", "8534"}}
+        self.assertEqual(examples, {
+            ("MA-FCF0", "237C2", "237C2", "E0100"),
+            ("ME-237C2-001", "-", "237C2", "E0101"),
+            ("MA-8F77", "8534", "8534", "E0103"),
+            ("ME-8534-001", "-", "8534", "E0104"),
+        })
+
     def test_release_matrix(self):
         # Check each edition against the policy independently of packaging.
         import json
@@ -158,12 +170,16 @@ class FutureTargets(unittest.TestCase):
         table = doc.split("## Outline styles × editions")[1].split("### Private-use")[0]
         header, _, *styles = [[cell.strip() for cell in line.strip("|").split("|")]
                               for line in table.splitlines() if line.startswith("|")]
-        self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "KX", *bases])
+        self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "MO", "KX", *bases])
         self.assertCountEqual([row[0] for row in styles], [
             "Sans", "Serif", "Sans Mono", "Regular Kai", "Maru Gothic", "POP", "Ballpoint handwriting"
         ])
         for row in styles:
             self.assertEqual(len(row), len(header))
+            self.assertEqual(row[header.index("MO")], "C")
+            firm = sum(len(c.split("+")) for c in row[1:] if not c.endswith(" (P)"))
+            provisional = sum(len(c.split("+")) for c in row[1:] if c.endswith(" (P)"))
+            self.assertEqual((firm, provisional), (15, 4), row[0])
             for edition, cell in zip(header[1:], row[1:]):
                 expected = "C+M" if bases.get(edition, edition) in eligible else "C"
                 if edition in ("CBETA", "EACC"):

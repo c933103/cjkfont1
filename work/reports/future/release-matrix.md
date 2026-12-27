@@ -6,17 +6,17 @@ Use each row to plan a style and each column to select an edition. These are tar
 
 **C** means one conventional default. **C+M** means both the unsuffixed conventional family and the family suffixed `Name and Title Mark`. Both must support the same eleven explicit VS overrides. **P** indicates a provisional Taiwan base for both versions.
 
-| Style | JP | JP-GJ | KR | SC | SC-GB | TC | TW-CNS | CBETA | EACC | HK | KX |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sans | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
-| Serif | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
-| Sans Mono | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
-| Regular Kai | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
-| Maru Gothic | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
-| POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
-| Ballpoint handwriting | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C |
+| Style | JP | JP-GJ | KR | SC | SC-GB | TC | TW-CNS | CBETA | EACC | HK | MO | KX |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sans | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| Serif | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| Sans Mono | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| Regular Kai | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| Maru Gothic | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| Ballpoint handwriting | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
 
-For a full modern row, the six base editions give **9 defaults**. The five PUA profiles give **9 more**, including four provisional defaults. That is **14 firm + 4 provisional**. MO, SG and MY remain [open decisions](#regional-decisions-under-review) outside these totals. Do not multiply this by six JIS checkpoints.
+The seven base editions give **10 defaults** per full modern row. HK, SC and TC each have two. JP, KR, MO and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **15 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). [SG and MY](#singapore-and-malaysia) remain outside the totals pending evidence of a distinct default. Do not multiply by the six JIS checkpoints.
 
 The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) reserves eight modern styles and three with region-specific applicability. The eighth modern assignment among Cursive, Kanteiryū, Kointai and Clerical is unresolved. Keep all four styles in design scope. Apply the full row to the eighth once identified. For the other three, use the same column rules for each applicable base. No speculative regional builds are scheduled here.
 
@@ -62,17 +62,21 @@ These private BCP 47 examples require an explicit mapping to the named face in a
 
 Defer expansion into regional pixel editions. Preserve the current HK work. Any HK, TC or SC strike that ships requires both verified layout-capable defaults. A raw BDF alone cannot implement contextual marks.
 
-## Regional decisions under review
+## Regional release decisions
 
 | Region | Verified external evidence | Release decision |
 | --- | --- | --- |
-| MO compared with HK | HKSCS-2016 and MSCS-2020 show different base forms for at least U+237C2 and U+8534. | Preserve the registered sequences and test the two plain-character selections separately. Packaging remains open. |
+| MO compared with HK | HKSCS-2016 and MSCS-2020 show different base forms for at least U+237C2 and U+8534. | Include MO as a separate regional release in every full modern row. |
 | SG compared with SC | The Singapore teaching list includes 花 and 两. The historical Singapore form guidance for 花 agrees with the three-stroke grass component in the mainland reference. | Assess modern Singapore print defaults separately. |
 | MY compared with SC | Malaysia's KSSR teaching table lists 花 and 两 at seven strokes each, consistent with the mainland reference on this measure. | Assess modern Malaysian print defaults separately. |
 
 The total number of differing defaults remains unknown. For a proposed difference, cite the same Unicode input, script/style, source edition and exact chart location on both sides. Separate explicit variants, character choice, stroke order, design details and plain-character defaults. Record missing evidence separately from verified matches. Test fonts against the results only after establishing the expected form.
 
 ### Macau and Hong Kong
+
+**Release MO separately.** A reader selecting the Macau face must get the Macau form for plain text without adding a language tag or a variation selector. A shared HK default would give the wrong reference form for at least the two inputs below. Offering only an alternate through IVS would require changing the text.
+
+Give MO its own family or selectable face for each applicable style, weight and format, including inside collections. MO has one conventional default under the [mark policy](name-title-mark-release-policy.json). It has no separate PUA profile. Preserve standard MSARG sequences in both HK and MO.
 
 #### Plain-character differences in the printed charts
 
@@ -83,7 +87,9 @@ MSCS §1.1.3.3 explicitly associates the bare code point and the indicated base 
 | 𣟂 U+237C2 | [H-FCF0, PDF p. 56](https://www.ccli.gov.hk/doc/e_hkscs_2016.pdf#page=56) has a dot inside the lower-right hook. | [MA-FCF0, printed p. 15](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf#page=17) omits that dot. The plain form matches E0100. [Appendix §2.3, row 40](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf#page=30) shows the dotted alternative with E0101. |
 | 蔴 U+8534 | [H-8F77, PDF p. 43](https://www.ccli.gov.hk/doc/e_hkscs_2016.pdf#page=43) uses two 木 forms inside 广. | [MA-8F77, printed p. 14](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf#page=16) uses the paired 𣏟 form inside 广. The plain form matches E0103. |
 
-As a control, the same two pages for U+8534 show matching base structure for 衆 U+8846 (H-8FBC and MA-8FBC) despite two registered Macau alternatives. Test the unselected forms independently of IVS in each applicable style. Keep explicit selections stable across language changes.
+**Release check.** Compare both bare inputs in HK and MO with language tagging off. Then shape U+237C2 with U+E0100 and U+E0101 and U+8534 with U+E0103 and U+E0104. Each explicit sequence must keep its registered form in both faces, even when the default changes.
+
+As a control, the same two pages for U+8534 show matching base structure for 衆 U+8846 (H-8FBC and MA-8FBC) despite two registered Macau alternatives.
 
 #### Repertoire and registered variants
 
@@ -104,6 +110,27 @@ The [Hong Kong reference](https://www.ccli.gov.hk/tc/download/reference_glyphs.h
 
 ### Singapore and Malaysia
 
+**Keep SG and MY under review separately.** The sources below leave open whether SG, MY and SC ever require different print forms for the same bare code point. Revisit either edition when a reference pair shows a different plain form in a comparable style.
+
+#### Repertoire comparison
+
+The comparison uses the curriculum rows in [Eiso Chan’s IRG N2841, tables SG and MY](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=12). This individual contribution compiles different curricula and years. Its tables do not prescribe national print defaults.
+
+| Curriculum rows | Distinct code points | Shared | Only in this list |
+| --- | ---: | ---: | ---: |
+| SG0, Singapore | 1,815 | 1,773 | 42 |
+| MY0, [Malaysia](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=57) | 2,561 | 1,773 | 788 |
+
+To reproduce, group the rows labelled SG0 and MY0 by their UCS value, intersect the sets and compare the RS (radical and residual stroke) fields. All 1,773 shared entries have matching RS values. Different drawings can share the same RS value. Exclude the older source submissions and the UCS source rows from these counts.
+
+#### Source records checked separately
+
+- **Singapore.** [IRG meeting 67, item 4.10](https://unicode.org/irg/docs/n2935-ScheduleAgenda.html) records acceptance of a separate Singapore source property on 26 June 2026. [N2926, proposal (3)](https://www.unicode.org/irg/docs/n2926-SGSource.pdf) proposes moving the original GS-2151 drawing from U+48B4 䢴 to U+9097 邗 after an [earlier glyph correction](https://www.unicode.org/L2/L2022/22054-irgn2545-u48b4g-glyph.pdf). The source change concerns two different characters. It provides no reason to substitute a different default at U+48B4 in an SG face.
+- **Malaysia.** The [Malaysian council's N1418, p. 4](https://www.unicode.org/irg/docs/n1418-MalaysiaActivityReport.pdf#page=4) lists 13 local characters missing from two dictionaries. For example, the crab character ⿰虫寻 appears as U+2B2BB in both [MY1](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=101) and [SG1, RW9232](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=47). Both entries establish a coverage need. Neither prescribes a different default for that scalar.
+- A [Malaysian account of school practice](https://www.orientaldaily.com.my/news/lunjian/2024/10/23/688126) reports alignment with mainland component and stroke-order rules. It also distinguishes textbook Kai from Ming. Compare like styles before treating a difference as regional.
+
+#### Teaching and historical sources
+
 - [Singapore MOE, 2024 Primary 1, lesson 7](https://www.moe.gov.sg/-/media/files/primary/syllabus/2024-character-list-primary-one-chinese.pdf) establishes teaching repertoire. A [historical account of Singapore's 1976 form table](https://huayuqiao.clshk.hk/articles/xieshiya/Simplified/5_XinJiaPoHanZiGuiFan-XP.htm) describes the three-stroke grass component in 花.
 - [Malaysian Ministry of Education, KSSR Bahasa Cina SJK(C), mirrored curriculum](https://asiemodel.net/wp-content/uploads/2022/08/3-DSKP-KSSR-SEMAKAN-2017-BAHASA-CINA-TAHUN-2.pdf#page=44), Year 1 character list, seven-stroke row. See also the [Year 1 writing list](https://fliphtml5.com/fndla/bvpw/03_DSKP_KSSR_Tahun_1_Bahasa_Cina_SJKC_08122016/44/).
 - [GF 0023–2020](https://jw.beijing.gov.cn/language/bzgf/202105/P020210512414220837538.pdf), entries 0665 (花, 1223235) and 0697 (两, 1253434), is the mainland stroke-order reference. A shared stroke count cannot settle a print-form comparison.
@@ -111,7 +138,7 @@ The [Hong Kong reference](https://www.ccli.gov.hk/tc/download/reference_glyphs.h
 
 ### Implementation checks
 
-The [0.111 preview](../../unicode/README.md) includes MO in Sans, Serif and Sans Mono. This records past builds only. The comparison script measures compiled outlines and shaping and has no role in deciding which regions need releases. The registry test verifies sequence and source IDs independently of the fonts. Glyph fidelity needs separate visual review.
+The [0.111 preview](../../unicode/README.md) includes MO in Sans, Serif and Sans Mono. This records past builds only. The comparison script measures compiled outlines and shaping and has no role in deciding which regions need releases. The offline tests check sequence IDs, the two MO base mappings and the per-row edition counts independently of the fonts. Glyph fidelity needs separate visual review.
 
 ```sh
 python tools/test_future_targets.py
