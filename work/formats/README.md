@@ -4,6 +4,8 @@ For [weights by style](../reports/future/release-matrix.md#weights-by-style), [f
 
 For names that require a particular glyph, check [PUA and IVS support](../PUA-and-IVS.md) before choosing a download. Keep a base and its variation selector in the same font part. The retired Marks v1 PUA prototype is not the release design. Chinese name and title marks use eleven private variation sequences in both font naming variants of every HK/MO/TC/SC style and every layout-capable release format. See the [universal release policy](../reports/future/name-title-mark-release-policy.json). The ordinary unsuffixed and `Name and Title Mark` defaults are both mandatory in eligible releases; a partially verified preview does not fulfill the full release target. Raw BDF has no OpenType shaping and must be accompanied by both layout-capable variants for the same eligible pixel strike.
 
+The [Sans and Serif weight plan](../reports/future/release-matrix.md#sans-and-serif-weight-targets) calls for 12 static cuts per family and a full variable range of 50–950. The ranges below describe earlier builds. Sans Mono remains at 400–700.
+
 The baseline uses 24-bit ISO Open Font Format, fifth edition (OFF5). Each compatibility edition distributes independently named parts. Use the same style and region throughout a font cascade, in ascending part order. Installing a TTC registers the faces it contains. An application may require an explicit fallback list. Install one outline encoding or packaging of a family at a time.
 
 | Deployment | Files in this development release |

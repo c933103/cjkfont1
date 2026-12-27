@@ -12,11 +12,36 @@ Choose MO in either package for Macau. Both editions support all eleven explicit
 
 ## Weights by style
 
+### Sans and Serif weight targets
+
+Both proportional families target **12 static weights each** and a continuous `wght` range of **50–950** with the same 12 named instances. Regular 400 remains the default. Sans Mono keeps Regular 400 and Bold 700.
+
+Each row is required for both families. **Preview** means a static cut is in 0.113 preview 2. **In range** means the earlier variable master covers the coordinate, but the static cut still needs building and checking. **Extend** means the coordinate falls outside that master's range.
+
+| Weight | Sans | Serif |
+| ---: | --- | --- |
+| 50 | Extend | Extend |
+| 100 | Preview | Extend |
+| 200 | In range | Preview |
+| 300 | Preview | Preview |
+| 350 | Preview | In range |
+| 400 | Preview | Preview |
+| 500 | Preview | Preview |
+| 600 | In range | Preview |
+| 700 | Preview | Preview |
+| 800 | In range | In range |
+| 900 | Preview | Preview |
+| 950 | Extend | Extend |
+
+This adds **five static cuts per family**. Draw and check new endpoint masters at 50 and 950 for both families. Check Serif 100 against the new light end. Verify stroke continuity at the light end and open counters at the heavy end, including dense Han characters.
+
+Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. At the current seven-region scope, each proportional family will have 12 × 11 = **132 selections**. With the 22 Sans Mono selections, the target is **286** before adding private-use profiles. Under the current packaging method this would take 24 family and weight builds and 48 ZIPs.
+
 ### Published outlines
 
 The static names below match the [0.113 build inventory](../../../tools/preview_inventory.py). Numbers follow the project's [weight map](../../formats/variable.py). The last column describes the full variable masters used in [earlier releases](../../noto-regions/README.md). **Preview 2 ships static TTCs only.**
 
-| Style | Static weights in 0.113 preview 2 | Defaults in preview 2 | Full variable `wght` range |
+| Style | Static weights in 0.113 preview 2 | Defaults in preview 2 | Earlier variable `wght` range |
 | --- | --- | ---: | --- |
 | Sans | Thin 100, Light 300, DemiLight 350, Regular 400, Medium 500, Bold 700, Black 900 | 7 × 11 = 77 | 100–900 |
 | Serif | ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700, Black 900 | 7 × 11 = 77 | 200–900 |
@@ -119,7 +144,7 @@ The [format guide](../../formats/README.md) describes existing exports. The tabl
 | Variable compatibility | CFF2 `.otf` and TrueType `.ttf` with `glyf` and `gvar` | Full language-specific parts and regional subsets in each outline encoding. Choose one encoding. |
 | Variable collections | `.otf.ttc` and `.ttf.ttc` | Collect the variable parts and faces separately for each encoding. |
 | Google Fonts-style files | Regional `[wght].ttf` | A regional variable TTF for proportional Sans or Serif. Catalog submission is separate. |
-| Android | Variable TrueType `.ttc` and compressed collection `.woff2` | Regional proportional Sans and Serif collections restricted to 400–900. Preserve the narrower Mono range in its own variable files. |
+| Android | Variable TrueType `.ttc` and compressed collection `.woff2` | The existing Android subset covers 400–900 in Sans and Serif. Distribute the full 50–950 range separately. Preserve the narrower Mono range in its own variable files. |
 | Native pixel | Monochrome `.bdf` and `.ttf` with EBDT/EBLC | Separate native drawings at 8, 10 and 12 px. Supply matching installable outlines, OFF5, CFF parts and collections from the same grids. |
 
 For HK, MO, TC, SC and profiles based on them, provide conventional and Name and Title Mark versions of each layout-capable output, including subsets and variable fonts. Keep their family names distinct. Distribute each private-use profile under its own name and keep it out of automatic fallback. Pair any native BDF with both installable variants for the same eligible design and size. The [pixel regional assessment](#pixel-designs--formats) remains deferred.
