@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/name-title-marks.yml'
-      - 'work/marks-v2/**'
+      - 'work/marks-v2/build_collections.py'
+      - 'work/marks-v2/name_title_marks.py'
+      - 'work/marks-v2/verify_marks.py'
 permissions:
   contents: read
 jobs:

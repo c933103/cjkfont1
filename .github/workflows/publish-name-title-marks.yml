@@ -62,8 +62,8 @@ jobs:
           set -euo pipefail
           tag=v0.111-ntm-preview1
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo 'Preview already exists; refuse to replace it.'
-            exit 1
+            echo 'Preview already exists. Keep the immutable release.'
+            exit 0
           fi
           cat > notes.md <<EOF
           First **Name and Title Mark** prerelease derived from the immutable Unicode 0.111 preview. Source: $SOURCE; verified candidate run: https://github.com/$GH_REPO/actions/runs/$RUN_ID.

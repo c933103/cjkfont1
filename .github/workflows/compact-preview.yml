@@ -1,0 +1,77 @@
+name: Release Compact Sans Regular preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/compact-preview.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: compact-sans-release
+jobs:
+  build:
+    if: github.repository == 'c933103/cjkfont1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /work/marks-v2/
+            /work/glyphs/extended/*-LICENSE.txt
+            /work/reports/UNICODE-LICENSE.txt
+            /work/mappings/unicode/NOTICE.txt
+            /CJKFont1/Unicode/0.111/Sans/*-Regular.ttc
+            /Sans/LICENSE
+            /tools/
+            /.github/compact-preview.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify the ten standalone fonts
+        run: |
+          set -euo pipefail
+          python -m pip install -r work/marks-v2/requirements-layout.txt opentype-sanitizer==9.2.0
+          python tools/preview_inventory.py compact out
+          python work/marks-v2/test_synthetic.py
+          python work/marks-v2/build_compact.py CJKFont1/Unicode/0.111/Sans out --extra '𠀀𰀀'
+          python work/marks-v2/verify_compact.py CJKFont1/Unicode/0.111/Sans out --extra '𠀀𰀀' | tee out/VERIFICATION.txt
+          python tools/preview_inventory.py compact out --check
+          mkdir dist
+          cp out/{PLAN,INVENTORY}.json out/VERIFICATION.txt dist/
+          cp work/marks-v2/COMPACT.md out/README.md
+          cp Sans/LICENSE out/Sans-LICENSE.txt
+          cp work/glyphs/extended/*-LICENSE.txt work/reports/UNICODE-LICENSE.txt work/mappings/unicode/NOTICE.txt out/
+          for region in JP KR SC TC HK KX MO; do
+            (cd out && sha256sum *Sans"$region"-*.otf > SHA256SUMS &&
+              zip -q "../dist/CJKFont1-Compact-0.111-Sans-$region-Regular.zip" *Sans"$region"-*.otf *.txt README.md SHA256SUMS)
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-verified
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/publish_font_preview.sh
+            /.github/compact-preview.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-verified
+          path: dist
+      - name: Publish the verified font packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp .github/compact-preview.txt notes.md
+          bash tools/publish_font_preview.sh v0.111-compact-preview1 'CJKFont1 Compact Sans Regular preview 1'
