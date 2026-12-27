@@ -9,3 +9,5 @@ Choose one family, weight and punctuation default. Install both TTCs in your cho
 The fonts handle full-em marks within one shaping run. Switching parts, weights, slants or sizes can split a span. The optional layout example in work/marks-v2 handles such changes at paragraph level. It is not installed by the fonts. No private-use profiles, variable fonts, historical seal faces or pixel builds are included in this preview.
 
 [Release matrix](https://github.com/c933103/cjkfont1/blob/main/work/reports/future/release-matrix.md) · [Base build](https://github.com/c933103/cjkfont1/actions/runs/52113573241) · [Mapping review](https://github.com/c933103/cjkfont1/tree/main/work/mappings/unicode)
+
+[Verified package jobs](https://github.com/c933103/cjkfont1/actions/runs/52114327538) · The public files use these 14 pairs after a separate layout and inventory check.
