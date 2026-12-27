@@ -66,13 +66,26 @@ Defer expansion into regional pixel editions. Preserve the current HK work. Any 
 
 | Region | Verified external evidence | Release decision |
 | --- | --- | --- |
-| MO compared with HK | Macau registers 79 variants on 75 bases. Of these, 46 variants correspond to 42 HKSCS bases. | Preserve the registered sequences. The need for a distinct default face remains open. |
+| MO compared with HK | HKSCS-2016 and MSCS-2020 show different base forms for at least U+237C2 and U+8534. | Preserve the registered sequences and test the two plain-character selections separately. Packaging remains open. |
 | SG compared with SC | The Singapore teaching list includes 花 and 两. The historical Singapore form guidance for 花 agrees with the three-stroke grass component in the mainland reference. | Assess modern Singapore print defaults separately. |
 | MY compared with SC | Malaysia's KSSR teaching table lists 花 and 两 at seven strokes each, consistent with the mainland reference on this measure. | Assess modern Malaysian print defaults separately. |
 
-**The number of required default changes is unknown for all three comparisons.** For a proposed difference, cite the same Unicode input, script/style, source edition and exact chart location on both sides. Separate explicit variants, character choice, stroke order, design details and plain-character defaults. Record missing evidence separately from verified matches. Test fonts against the results only after establishing the expected form.
+The total number of differing defaults remains unknown. For a proposed difference, cite the same Unicode input, script/style, source edition and exact chart location on both sides. Separate explicit variants, character choice, stroke order, design details and plain-character defaults. Record missing evidence separately from verified matches. Test fonts against the results only after establishing the expected form.
 
 ### Macau and Hong Kong
+
+#### Plain-character differences in the printed charts
+
+MSCS §1.1.3.3 explicitly associates the bare code point and the indicated base IVS with one drawing. Compare that drawing with the HKSCS character chart. These examples establish different reference defaults for the same input, without prescribing every commercial font's design.
+
+| Plain input | Hong Kong, HKSCS-2016 | Macau, MSCS-2020 |
+| --- | --- | --- |
+| 𣟂 U+237C2 | [H-FCF0, PDF p. 56](https://www.ccli.gov.hk/doc/e_hkscs_2016.pdf#page=56) has a dot inside the lower-right hook. | [MA-FCF0, printed p. 15](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf#page=17) omits that dot. The plain form matches E0100. [Appendix §2.3, row 40](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf#page=30) shows the dotted alternative with E0101. |
+| 蔴 U+8534 | [H-8F77, PDF p. 43](https://www.ccli.gov.hk/doc/e_hkscs_2016.pdf#page=43) uses two 木 forms inside 广. | [MA-8F77, printed p. 14](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf#page=16) uses the paired 𣏟 form inside 广. The plain form matches E0103. |
+
+As a control, the same two pages for U+8534 show matching base structure for 衆 U+8846 (H-8FBC and MA-8FBC) despite two registered Macau alternatives. Test the unselected forms independently of IVS in each applicable style. Keep explicit selections stable across language changes.
+
+#### Repertoire and registered variants
 
 The [Macau government's September 2026 report](https://www.unicode.org/irg/docs/n2938-MacaoSARActivityReport.pdf) counts 443 MSCS entries, including 427 Han entries and 16 symbols. The [2020 table](https://www.unicode.org/ivd/msarg/MSCS-2020_zh.pdf) is an earlier 442-entry edition. Use its appendix for the registered forms, along with the [Unicode MSARG registry](https://www.unicode.org/ivd/msarg/MSARG_20201106_154.txt) and [identifier definitions](https://unicode.org/ivd/pri/pri418/). Group registered sequences by Unicode base and the identifier of its base record.
 
