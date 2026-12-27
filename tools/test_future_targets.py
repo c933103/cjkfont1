@@ -120,6 +120,33 @@ class FutureTargets(unittest.TestCase):
         for name, entries in expected.items():
             self.assertCountEqual(editions[name], entries, name)
 
+    def test_msarg_registry(self):
+        # External reference: https://www.unicode.org/ivd/msarg/MSARG_20201106_154.txt
+        # Fingerprint sorted, stripped non-comment registry lines joined by LF
+        # without a trailing LF. MSARG combines MB1 and MB2 into MB.
+        from hashlib import sha256
+        import re
+
+        records = []
+        sources = {}
+        variants = []
+        for r in rows("../../mappings/unicode/mscs.tsv"):
+            if not r["selector"].startswith("E01"):
+                continue
+            name = re.sub("^MB[12]-", "MB-", r["reference"]).replace("-", "_")
+            base = r["base"]
+            records.append(f'{base} {r["selector"]}; MSARG; {name}')
+            if name.startswith("ME_"):
+                variants.append(base)
+            else:
+                self.assertNotIn(base, sources)
+                sources[base] = name[:2]
+        digest = sha256("\n".join(sorted(records)).encode("ascii")).hexdigest()
+        self.assertEqual(digest, "a7cce0bd805d116d26855786458e7acc662545f6e21eb3beb77374d06406e759")
+        self.assertEqual(set(variants), set(sources))
+        self.assertEqual(Counter(sources.values()), {"MA": 42, "MB": 17, "MC": 1, "MD": 15})
+        self.assertEqual(Counter(sources[b] for b in variants), {"MA": 46, "MB": 17, "MC": 1, "MD": 15})
+
     def test_release_matrix(self):
         # Check each edition against the policy independently of packaging.
         import json
@@ -131,7 +158,7 @@ class FutureTargets(unittest.TestCase):
         table = doc.split("## Outline styles × editions")[1].split("### Private-use")[0]
         header, _, *styles = [[cell.strip() for cell in line.strip("|").split("|")]
                               for line in table.splitlines() if line.startswith("|")]
-        self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "KX", "MO", *bases])
+        self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "KX", *bases])
         self.assertCountEqual([row[0] for row in styles], [
             "Sans", "Serif", "Sans Mono", "Regular Kai", "Maru Gothic", "POP", "Ballpoint handwriting"
         ])
@@ -141,8 +168,6 @@ class FutureTargets(unittest.TestCase):
                 expected = "C+M" if bases.get(edition, edition) in eligible else "C"
                 if edition in ("CBETA", "EACC"):
                     expected += " (P)"
-                if edition == "MO":
-                    expected = "Preview" if row[0] in ("Sans", "Serif", "Sans Mono") else "—"
                 self.assertEqual(cell, expected, (row[0], edition))
         seal = doc.split("## Seal script × historical defaults")[1].split("## Pixel designs")[0]
         tags = [line.split("`")[1] for line in seal.splitlines() if line.startswith("| ") and "zh-x-" in line]
