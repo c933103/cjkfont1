@@ -2,7 +2,13 @@
 
 This is the first implementation of the adopted [eleven private variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design). It does not encode the eight retired Marks v1 PUA scalars. Existing ordinary family names retain conventional punctuation and explicit VS support in HK/TC/SC; the new default uses the exact `Name and Title Mark` suffix. Other regional faces retain their original maps and layout.
 
-## Installable font prototype
+## Published previews
+
+[Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) has 28 ZIPs. Each ZIP includes the two matching TTCs for a single weight and punctuation default. [Installation instructions](../../CJKFont1/Unicode/README.md) describe how to select the four parts. [Compact Sans Regular](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1) has one ZIP per region with independent OTF files.
+
+The [0.113 verification run](https://github.com/c933103/cjkfont1/actions/runs/52117628769) checked all 112 style, weight and region combinations. The separate layout prototype passed 54 weight changes, 216 size and synthetic slant cases, 144 multipart render cases and 12 mixed cases. These tests cover the example renderer. Independent shaping runs in other applications require support from the application.
+
+## Installable Compact fonts
 
 [Compact Sans Regular](COMPACT.md) combines all nominal mappings from
 Parts 1 and 2 of the 0.111 Sans Regular build in one OpenType face per
@@ -18,7 +24,7 @@ behaviour outside the font's control.
 
 ## Running the preview build
 
-The dedicated [Name and Title Mark workflow](../../.github/workflows/name-title-marks.yml) consumes the pinned 0.111 Unicode/Han TTC pair for every Sans/Serif weight. It produces candidates, not a replacement for the immutable 0.111 release. For local builds from a checkout:
+The [0.113 build workflow](../../.github/workflows/build-unicode-ntm-preview.yml) uses the pinned 0.113 base artifacts. The earlier [Name and Title Mark workflow](../../.github/workflows/name-title-marks.yml) consumes the pinned 0.111 Unicode/Han TTC pair for every Sans/Serif weight. It produces candidates, not a replacement for the immutable 0.111 release. For local builds from a checkout:
 
 ```
 python -m pip install -r work/unicode/requirements.txt
@@ -35,7 +41,7 @@ The cmap format 14 entries distinguish explicit starts, ends, Type B brackets an
 
 - Local execution using a subset and a full-cmap subset of upstream Noto CJK HK Regular: 108 shape/metric checks across both variants on the full-cmap subset. Includes one/two characters, 8,191/8,192/8,193 characters, boundaries, nested titles, explicit overrides and both directions. The local upstream font is not the pinned CJKFont1 0.111 release. A 4-face collection fixture (HK/TC/SC/JP labels on upstream subset outlines) passed 324 checks with JP unchanged. The production collections must pass their own checks.
 - The font-only implementation marks full-em cells, including the existing explicitly selected full-em IVS glyphs. It does not yet mark titles containing proportional-width characters, does not join spans across independent shaping runs (including multipart fallback), and has not yet passed desktop/mobile application interoperability or production release verification. A complete font-only span requires both delimiters in one shaping run. No fixed 8,192 cap is imposed.
-- Preview verification samples existing IVS shaping and verifies all previous cmap pair records are preserved. It checks the supported regions and both named font variants separately. Old ordinary glyphs must retain IDs and unmodified regions must retain layout tables. Release publication remains gated on evidence; this workflow uploads build candidates rather than modifying a released font version.
+- Preview verification samples existing IVS shaping and verifies all previous cmap pair records are preserved. It checks the supported regions and both named font variants separately. Old ordinary glyphs must retain IDs and unmodified regions must retain layout tables. [Publication](../../.github/workflows/unicode-ntm-preview.yml) checks the complete set of weight packages and the separate application-level examples.
 
 ## Cross-run layout prototype
 
@@ -150,13 +156,13 @@ of paths. Desktop and mobile integration and other release instances remain open
 ## Optional application experiment
 
 [render_marks.py](render_marks.py) is an offline command-line renderer for
-the [0.111 Name and Title Mark preview](https://github.com/c933103/cjkfont1/releases/tag/v0.111-ntm-preview1).
+the [Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) and [0.111](https://github.com/c933103/cjkfont1/releases/tag/v0.111-ntm-preview1) Name and Title Mark previews. Keep each version in a separate directory.
 It selects Parts 1–4 automatically. It produces standalone SVGs that display
 without the fonts installed. Applications that shape text without this layout
 step still have the single-run limitation.
 
 Run these commands in `work/marks-v2` with Python 3.12. Place
-[CJKFont1-NTM-preview-Sans-Regular-name-title-mark.zip](https://github.com/c933103/cjkfont1/releases/download/v0.111-ntm-preview1/CJKFont1-NTM-preview-Sans-Regular-name-title-mark.zip)
+[CJKFont1-0.113-Sans-Regular-name-title-mark.zip](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-name-title-mark.zip)
 in a directory called `fonts`. The ZIP may also be extracted there.
 
 ```sh
