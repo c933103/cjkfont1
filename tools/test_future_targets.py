@@ -159,6 +159,26 @@ class FutureTargets(unittest.TestCase):
             ("ME-8534-001", "-", "8534", "E0104"),
         })
 
+    def test_sans_serif_weight_targets(self):
+        doc = (DATA / "release-matrix.md").read_text(encoding="utf-8")
+        section = doc.split("### Sans and Serif weight targets", 1)[1].split("\n### ", 1)[0]
+        table = list(csv.reader((line for line in section.splitlines() if line.startswith("|")),
+                                delimiter="|", skipinitialspace=True))
+        header, _, *entries = [[c.strip() for c in row[1:-1]] for row in table]
+        self.assertEqual(header, ["Weight", "Sans", "Serif"])
+        weights = sorted([*range(100, 901, 100), 50, 350, 950])
+        self.assertEqual([int(row[0]) for row in entries], weights)
+        preview = {
+            "Sans": {100, 300, 350, 400, 500, 700, 900},
+            "Serif": {200, 300, 400, 500, 600, 700, 900},
+        }
+        for value, sans, serif in entries:
+            weight = int(value)
+            for family, cell in (("Sans", sans), ("Serif", serif)):
+                cuts = preview[family]
+                expected = "In range" if min(cuts) <= weight <= max(cuts) else "Extend"
+                self.assertEqual(cell, "Preview" if weight in cuts else expected, (family, weight))
+
     def test_release_matrix(self):
         # Check each edition against the policy independently of packaging.
         import json
