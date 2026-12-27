@@ -8,6 +8,10 @@ The [expanded original regional editions](work/noto-regions/README.md) cover JP,
 
 The [component-fit audit](work/qa/README.md) records per-glyph geometry findings in the released regional editions and the checks applied to future builds.
 
+## Unicode 0.113 release candidate
+
+The [build and verification report](work/unicode/README.md) covers 29,642 registered IVS and 1,063 standardized variation sequences per edition. The 0.113 part assignments differ from 0.111. Keep all four parts from one build together. The source audit tracks remaining artwork review separately from sequence coverage.
+
 ## Unicode 0.111 preview
 
 [Sans Regular ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/CJKFont1-Unicode-0.111-Sans-Regular.zip) · [Serif Regular ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/CJKFont1-Unicode-0.111-Serif-Regular.zip) · [All 14 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) · [Individual TTCs in this repository](CJKFont1/Unicode/0.111/)

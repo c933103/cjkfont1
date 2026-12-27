@@ -27,7 +27,7 @@ def main(folder):
     with (data / "mappings/unicode/mscs.tsv").open() as f:
         defaults = {int(r["scalar"], 16) for r in csv.DictReader(f, delimiter="\t")
                     if r["scalar"] != "-" and r["form"] != "-"}
-    with (data / "unicode/coverage.tsv").open() as f:
+    with (data.parent / "CJKFont1/Unicode/0.111/coverage.tsv").open() as f:
         sums = next(r for r in csv.DictReader(f, delimiter="\t")
                     if (r["family"], r["weight"]) == ("Sans", "Regular"))
     with (data / "reports/targets-18.0.0.tsv").open() as f:

@@ -93,6 +93,34 @@ def macao():
     return defaults, variants
 
 
+@cache
+def symbols():
+    return {
+        (int(r["base"], 16), int(r["selector"], 16)): r
+        for r in rows(MAP / "symbols.tsv")
+    }
+
+
+@cache
+def corrections():
+    return {
+        (int(r["base"], 16), int(r["selector"], 16)): (
+            r["chosen"] if r["chosen"].startswith("g0") else int(r["chosen"], 16)
+        )
+        for r in rows(MAP / "jis-chart.tsv")
+        if r["chosen"] != r["donor"]
+    }
+
+
+@cache
+def sans_overrides():
+    return {
+        (int(r["base"], 16), int(r["selector"], 16)): r["Sans_override"]
+        for r in rows(MAP / "jis-chart.tsv")
+        if r["Sans_override"] != "-"
+    }
+
+
 def resolve(fonts, family):
     # Resolve default UVS entries in their *own* face first. None in one
     # format 14 table is not a portable reference to a regional drawing.
@@ -126,7 +154,12 @@ def resolve(fonts, family):
         assert ((c, v) in ivd()["Hanyo-Denshi"]) == (r["HD"] != "-")
         if r["evidence"][0].isdigit():
             assert jp[c, old] == fonts[0].get_nominal_glyph(c)
-        link(pairs, (c, v), jp[c, old])
+        if isinstance(corrections().get((c, v)), str):
+            continue
+        if family == "Sans" and (c, v) in sans_overrides():
+            link(pairs, (c, v), sans_overrides()[c, v])
+        else:
+            link(pairs, (c, v), jp[c, corrections().get((c, v), old)])
     for r in rows(MAP / "hk.tsv"):
         link(forms, int(r["base"], 16), r["form"])
     defaults, variants = macao()
@@ -159,6 +192,11 @@ def resolve(fonts, family):
             if key[1] < 0xE0100 and key not in result:
                 assert forms[compat[key]] == form
                 link(result, key, form)
+        for p, r in symbols().items():
+            if r["form"].startswith("g0"):
+                continue
+            key = r["mono"] if len(by_face) >= 5 and r["mono"] != "-" else r["form"]
+            link(result, p, key)
         assert retained.items() <= result.items()
         assert all(c in forms or font.get_nominal_glyph(c) for c, v in result)
         if by_face:
@@ -170,7 +208,13 @@ def resolve(fonts, family):
 def partition(source, pairs, family):
     core = expand((MAP / "iicore.txt").read_text())
     assert len(core) == 9810 and core <= source
-    owners = ({c for c, _ in pairs} | set(macao()[0])) & source
+    # Reserve Part 1 for the original standardized bases and regional
+    # anchors. Other IVS follow their base into Parts 2–4.
+    owners = (
+        {c for c, v in pairs if v < 0xE0100}
+        | set(macao()[0])
+        | {c for c, v in macao()[1]}
+    ) & source
     # Keep every unmodified non-Han run, including Hangul, in one part.
     main = (source - target("Han")) | core | owners | set(kx(family))
     # Keep the named compatibility characters with their canonical bases.
