@@ -4,7 +4,7 @@ JP-GJ	Adobe-Japan1	7	5	regional-edition	JP	named
 TW-CNS	CNS	2026-10-28+2026-03-18	20680	regional-edition	TC	named
 TW-CNS	Adobe-CNS1	7	4818	regional-edition	TC	named
 SC-GB	Adobe-GB1	6	106	regional-edition	SC	named
-CBETA	CBETA	7b5c279	33907	regional-edition	undecided	named
-EACC	EACC	MARC-8	61	regional-edition	undecided	named
-EACC	EACC	retired-2004	235	regional-edition	undecided	named
+CBETA	CBETA	7b5c279	33907	regional-edition	TC	named
+EACC	EACC	MARC-8	61	regional-edition	TC	named
+EACC	EACC	retired-2004	235	regional-edition	TC	named
 main	Marks	VS-v2	0	main	inherited	direct-after-validation
