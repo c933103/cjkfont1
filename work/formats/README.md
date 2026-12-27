@@ -6,6 +6,8 @@ For names that require a particular glyph, check [PUA and IVS support](../PUA-an
 
 The [Sans and Serif weight plan](../reports/future/release-matrix.md#sans-and-serif-weight-targets) calls for 12 static cuts per family and a full variable range of 50–950. The ranges below describe earlier builds. Sans Mono remains at 400–700. Condensed is a separate planned style with its own width and weight decisions pending.
 
+For future [Japanese releases](../reports/future/release-matrix.md#japanese-defaults), offer separate JP (JIS90) and JP-N (JIS2004) selections for the same repertoire. Include both in conventional collections and keep the chosen label throughout a multipart fallback list.
+
 The baseline uses 24-bit ISO Open Font Format, fifth edition (OFF5). Each compatibility edition distributes independently named parts. Use the same style and region throughout a font cascade, in ascending part order. Installing a TTC registers the faces it contains. An application may require an explicit fallback list. Install one outline encoding or packaging of a family at a time.
 
 | Deployment | Files in this development release |

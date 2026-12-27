@@ -194,6 +194,16 @@ class FutureTargets(unittest.TestCase):
         self.assertEqual([(r[0], r[1]) for r in table("## Pixel designs × formats")],
                          [(f"{n} px", "Regular 400") for n in (8, 10, 12)])
 
+    def test_japanese_defaults(self):
+        doc = (DATA / "release-matrix.md").read_text(encoding="utf-8")
+        section = doc.split("### Japanese defaults", 1)[1].split("\n### ", 1)[0]
+        rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                for line in section.splitlines() if line.startswith("|")][2:]
+        self.assertEqual([(r[0], r[1].split()[0]) for r in rows],
+                         [("JP", "JIS90"), ("JP-N", "JIS2004")])
+        self.assertIn("`jp04`", rows[0][3])
+        self.assertIn("`jp90`", rows[1][3])
+
     def test_release_matrix(self):
         # Check each edition against the policy independently of packaging.
         import json
@@ -205,7 +215,7 @@ class FutureTargets(unittest.TestCase):
         table = doc.split("## Outline styles × editions")[1].split("### Private-use")[0]
         header, _, *styles = [[cell.strip() for cell in line.strip("|").split("|")]
                               for line in table.splitlines() if line.startswith("|")]
-        self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "MO", "KX", *bases])
+        self.assertCountEqual(header[1:], ["JP", "JP-N", "KR", "SC", "TC", "HK", "MO", "KX", *bases])
         self.assertCountEqual([row[0] for row in styles], [
             "Sans", "Serif", "Sans Mono", "Condensed", "Regular Kai", "Maru Gothic", "POP", "Ballpoint handwriting"
         ])
@@ -214,7 +224,7 @@ class FutureTargets(unittest.TestCase):
             self.assertEqual(row[header.index("MO")], "C+M")
             firm = sum(len(c.split("+")) for c in row[1:] if not c.endswith(" (P)"))
             provisional = sum(len(c.split("+")) for c in row[1:] if c.endswith(" (P)"))
-            self.assertEqual((firm, provisional), (16, 4), row[0])
+            self.assertEqual((firm, provisional), (17, 4), row[0])
             for edition, cell in zip(header[1:], row[1:]):
                 expected = "C+M" if bases.get(edition, edition) in eligible else "C"
                 if edition in ("CBETA", "EACC"):
