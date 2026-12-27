@@ -39,15 +39,15 @@ Use the source specifications or documented joint usage to establish which sets 
 
 Each named compatibility edition includes the matching regional Unicode repertoire, variation sequences and layout behavior alongside its private mappings. For example, a document using Japanese GJ needs one JP edition for its ordinary text and its GJ forms. Keep its source-specific forms independent of the language of nearby text. Share outlines and build inputs with the main regional fonts.
 
-The [release plan](future/release-profiles.tsv) groups components by `profile`. Target **five independently selectable compatibility editions** per applicable style. The counts cover distinct private inputs within each profile. The project name/title marks no longer allocate PUA values. Several inputs may share one drawing, and one input may need a historical alternate.
+See the [style × edition matrix](future/release-matrix.md) for both punctuation defaults on TW-CNS, SC-GB, CBETA and EACC. Each profile uses only its own PUA assignments. The [release plan](future/release-profiles.tsv) groups components by `profile`. Target **five independently selectable compatibility editions** per applicable style. The counts cover distinct private inputs within each profile. The project name/title marks no longer allocate PUA values. Several inputs may share one drawing, and one input may need a historical alternate.
 
 | Edition | Unicode base | Private values | Sources |
 | --- | --- | ---: | --- |
 | JP-GJ | JP only | 9,425 | 9,420 GJ including compatible DWPI positions and five Adobe-Japan1 AAT codes |
 | TW-CNS | Taiwan (TC) only | 25,498 | 20,680 Taiwan CNS values across March and October 2026 plus 4,818 Adobe-CNS1 values |
 | SC-GB | SC only | 106 | Adobe-GB1 |
-| CBETA | Undecided, test TC first | 33,907 | CB gaiji, SD and RJ |
-| EACC | Undecided | 296 | 61 current and 235 retired EACC private assignments |
+| CBETA | Taiwan (TC), provisional | 33,907 | CB gaiji, SD and RJ |
+| EACC | Taiwan (TC), provisional | 296 | 61 current and 235 retired EACC private assignments |
 
 Use the [pinned Adobe UTF-32 CMaps](../../tools/mark_sources.json) for source identification. The [five Apple compatibility codes](https://github.com/adobe-type-tools/Adobe-Japan1) require separate shaping checks. Keep registered Adobe-Japan1 IVS in the Unicode repertoire. All 106 Adobe-GB1 private inputs have standard aliases in that CMap and conflict with Adobe-CNS1. For example, `U+E76C` shares a CID with `U+20AC` in UniGB and with `U+2082C` in UniCNS. Compare aliases within each collection. CID numbers are local to a collection.
 
@@ -72,7 +72,7 @@ To reproduce the comparison, place October's pinned `MapingTables.zip` in `INPUT
 
 ### EACC
 
-Give **EACC its own named edition** for library records. Its regional Unicode base remains open. Keep EACC meanings out of the default fonts, SC-GB, JP-GJ, TW-CNS and CBETA. Zero overlap with Adobe-GB1 does not establish joint usage. Bind EACC explicitly to a document or span. Keep this edition out of automatic fallback.
+Give **EACC its own named edition** for library records. Use Taiwan (TC) provisionally for the surrounding Unicode text. Keep EACC meanings out of the default fonts, SC-GB, JP-GJ, TW-CNS and CBETA. Zero overlap with Adobe-GB1 does not establish joint usage. Bind EACC explicitly to a document or span. Keep this edition out of automatic fallback.
 
 | EACC source | Distinct private inputs | Handling |
 | --- | ---: | --- |
@@ -85,7 +85,7 @@ All 296 values overlap Adobe-CNS1. Its private mappings are separate from Taiwan
 
 ### CBETA
 
-Try Taiwan (TC) for surrounding Unicode text. [CBETA's older Word guide](https://www.cbeta-org-tw.cbeta.org/format/whelp6.htm) uses PMingLiU as the default. Its [supplemental font](https://cbeta.org/post/30218) covers missing characters and does not establish a regional base. Compare ordinary text with CBETA editions before committing to the base. Preserve CBETA's documented forms regardless of the chosen region.
+Plan on Taiwan (TC) provisionally for surrounding Unicode text. [CBETA's older Word guide](https://www.cbeta-org-tw.cbeta.org/format/whelp6.htm) uses PMingLiU as the default. Its [supplemental font](https://cbeta.org/post/30218) covers missing characters and does not establish a regional base. Compare ordinary text with CBETA editions before committing to the base. Preserve CBETA's documented forms regardless of the chosen region.
 
 [CBETA's combined database](https://github.com/cbeta-org/cbeta_gaiji/tree/7b5c279ab4f7cc40e7e9268fb6dadd0d3ed01802) defines coordinated private assignments in two files. Target **one CBETA edition** for the following sets.
 

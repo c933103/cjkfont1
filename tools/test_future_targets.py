@@ -112,13 +112,44 @@ class FutureTargets(unittest.TestCase):
             "JP-GJ": [("GJ", "2026-08-18", "JP", 9420), ("Adobe-Japan1", "7", "JP", 5)],
             "TW-CNS": [("CNS", "2026-10-28+2026-03-18", "TC", 20680), ("Adobe-CNS1", "7", "TC", 4818)],
             "SC-GB": [("Adobe-GB1", "6", "SC", 106)],
-            "CBETA": [("CBETA", "7b5c279", "undecided", 33907)],
-            "EACC": [("EACC", "MARC-8", "undecided", 61), ("EACC", "retired-2004", "undecided", 235)],
-            "main": [("Marks", "v1", "inherited", 8)],
+            "CBETA": [("CBETA", "7b5c279", "TC", 33907)],
+            "EACC": [("EACC", "MARC-8", "TC", 61), ("EACC", "retired-2004", "TC", 235)],
+            "main": [("Marks", "VS-v2", "inherited", 0)],
         }
         self.assertEqual(set(editions), set(expected))
         for name, entries in expected.items():
             self.assertCountEqual(editions[name], entries, name)
+
+    def test_release_matrix(self):
+        # Check each edition against the policy independently of packaging.
+        import json
+        policy = json.loads((DATA / "name-title-mark-release-policy.json").read_text(encoding="utf-8"))
+        eligible = set(policy["eligible_region_ids"])
+        bases = {r["profile"]: r["unicode_base"] for r in rows("release-profiles.tsv")
+                 if r["profile"] != "main"}
+        doc = (DATA / "release-matrix.md").read_text(encoding="utf-8")
+        table = doc.split("## Outline styles × editions")[1].split("### Private-use")[0]
+        header, _, *styles = [[cell.strip() for cell in line.strip("|").split("|")]
+                              for line in table.splitlines() if line.startswith("|")]
+        self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "KX", "MO", *bases])
+        self.assertCountEqual([row[0] for row in styles], [
+            "Sans", "Serif", "Sans Mono", "Regular Kai", "Maru Gothic", "POP", "Ballpoint handwriting"
+        ])
+        for row in styles:
+            self.assertEqual(len(row), len(header))
+            for edition, cell in zip(header[1:], row[1:]):
+                expected = "C+M" if bases.get(edition, edition) in eligible else "C"
+                if edition in ("CBETA", "EACC"):
+                    expected += " (P)"
+                if edition == "MO":
+                    expected = "Preview" if row[0] in ("Sans", "Serif", "Sans Mono") else "—"
+                self.assertEqual(cell, expected, (row[0], edition))
+        seal = doc.split("## Seal script × historical defaults")[1].split("## Pixel designs")[0]
+        tags = [line.split("`")[1] for line in seal.splitlines() if line.startswith("| ") and "zh-x-" in line]
+        self.assertEqual(len(tags), 9)
+        self.assertEqual(len(set(tags)), 9)
+        self.assertEqual(seal.count("| Yes |"), 1)
+        self.assertIn("| Qin-standard Small Seal | Yes |", seal)
 
     def test_eacc_archive(self):
         retired = list(rows("eacc-2004.tsv"))
