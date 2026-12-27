@@ -16,7 +16,7 @@ Use each row to plan a style and each column to select an edition. These are tar
 | POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
 | Ballpoint handwriting | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
 
-The seven base editions give **10 defaults** per full modern row. HK, SC and TC each have two. JP, KR, MO and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **15 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). [SG and MY](#singapore-and-malaysia) remain outside the totals pending evidence of a distinct default. Do not multiply by the six JIS checkpoints.
+The seven base editions give **10 defaults** per full modern row. HK, SC and TC each have two. JP, KR, MO and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **15 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). Use SC for [SG and MY](#singapore-and-malaysia) without additional editions. Do not multiply by the six JIS checkpoints.
 
 The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) reserves eight modern styles and three with region-specific applicability. The eighth modern assignment among Cursive, Kanteiryū, Kointai and Clerical is unresolved. Keep all four styles in design scope. Apply the full row to the eighth once identified. For the other three, use the same column rules for each applicable base. No speculative regional builds are scheduled here.
 
@@ -67,10 +67,10 @@ Defer expansion into regional pixel editions. Preserve the current HK work. Any 
 | Region | Verified external evidence | Release decision |
 | --- | --- | --- |
 | MO compared with HK | HKSCS-2016 and MSCS-2020 show different base forms for at least U+237C2 and U+8534. | Include MO as a separate regional release in every full modern row. |
-| SG compared with SC | The Singapore teaching list includes 花 and 两. The historical Singapore form guidance for 花 agrees with the three-stroke grass component in the mainland reference. | Assess modern Singapore print defaults separately. |
-| MY compared with SC | Malaysia's KSSR teaching table lists 花 and 两 at seven strokes each, consistent with the mainland reference on this measure. | Assess modern Malaysian print defaults separately. |
+| SG compared with SC | The sole shared SG/G entry in the pinned Unicode draft has matching source forms. | Use SC. |
+| MY compared with SC | Malaysia has no Unicode source column. The published samples below show no distinct Malaysian default. | Use SC. |
 
-The total number of differing defaults remains unknown. For a proposed difference, cite the same Unicode input, script/style, source edition and exact chart location on both sides. Separate explicit variants, character choice, stroke order, design details and plain-character defaults. Record missing evidence separately from verified matches. Test fonts against the results only after establishing the expected form.
+For a proposed difference, cite the same Unicode input, script/style, source edition and exact chart location on both sides. Separate explicit variants, character choice, stroke order, design details and plain-character defaults. Record missing evidence separately from verified matches. Test fonts against the results only after establishing the expected form.
 
 ### Macau and Hong Kong
 
@@ -110,31 +110,44 @@ The [Hong Kong reference](https://www.ccli.gov.hk/tc/download/reference_glyphs.h
 
 ### Singapore and Malaysia
 
-**Keep SG and MY under review separately.** The sources below leave open whether SG, MY and SC ever require different print forms for the same bare code point. Revisit either edition when a reference pair shows a different plain form in a comparable style.
+**Use the SC edition for simplified Chinese in Singapore and Malaysia.** Neither gets a separate default, a combined SG–MY family or an extra release slot. Keep both regions’ character coverage and explicit variant requirements. The existing SC conventional and Name and Title Mark editions serve both. This project decision does not claim that every local typeface is identical.
 
-#### Repertoire comparison
+#### What the Unicode charts distinguish
 
-The comparison uses the curriculum rows in [Eiso Chan’s IRG N2841, tables SG and MY](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=12). This individual contribution compiles different curricula and years. Its tables do not prescribe national print defaults.
+Unicode can show multiple reference glyphs for one scalar. The [source properties](https://www.unicode.org/reports/tr38/) record where a character was submitted. [Chapter 18](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/) explains Han unification and [Chapter 24](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-24/) explains the role of representative glyphs. A source column can show a matching drawing. An absent column gives no local drawing to compare.
 
-| Curriculum rows | Distinct code points | Shared | Only in this list |
-| --- | ---: | ---: | ---: |
-| SG0, Singapore | 1,815 | 1,773 | 42 |
-| MY0, [Malaysia](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=57) | 2,561 | 1,773 | 788 |
+| Source comparison | Result of checking the source files and drawings |
+| --- | --- |
+| HK and MO | Unicode 18 has separate H and M records for both [Macau examples](#macau-and-hong-kong). The differences in the published local charts justify the split. |
+| SG in Unicode 18 | 225 GS-prefixed references sit inside the G property. No separate SG column exists in this edition. |
+| SG in the Unicode 19 draft | 226 SG records. The same 225 carry over with the same source suffix. Only U+9097 邗 has both SG and G records. The original Singapore drawing and mainland drawing both use 干 on the left and 阝 on the right. |
+| MY | No Malaysian source property in the [IRG source register](https://unicode.org/irg/prefixes.html). M means Macao. The lack of a Malaysian column cannot establish a match with SC. |
 
-To reproduce, group the rows labelled SG0 and MY0 by their UCS value, intersect the sets and compare the RS (radical and residual stroke) fields. All 1,773 shared entries have matching RS values. Different drawings can share the same RS value. Exclude the older source submissions and the UCS source rows from these counts.
+For U+9097, compare **SG-2151** (formerly GS-2151) with **G0-5A75**. [IRG N2545, p. 1](https://www.unicode.org/L2/L2022/22054-irgn2545-u48b4g-glyph.pdf#page=1) prints both reference drawings under their earlier assignments. [N2926, item 3](https://www.unicode.org/irg/docs/n2926-SGSource.pdf) identifies the original Singapore drawing to move. Unicode 18 already gives U+48B4 䢴 the distinct reference GKX-1268.18. Keep those characters separate. [IRG meeting 67, item 4.10](https://unicode.org/irg/docs/n2935-ScheduleAgenda.html) records acceptance of the Singapore source for the next edition.
 
-#### Source records checked separately
+Reproduce the source comparison with [Unicode’s pinned tables](https://github.com/unicode-org/unicodetools/tree/243a758f24ad7d9a900235c580d3ac97de8668e8/unicodetools/data/ucd) at `243a758f24ad7d9a900235c580d3ac97de8668e8`. Run `python tools/audit_irg_defaults.py /path/to/unicodetools/unicodetools/data/ucd`. The [script](../../../tools/audit_irg_defaults.py) identifies comparable records. The visual findings come from the linked pages.
 
-- **Singapore.** [IRG meeting 67, item 4.10](https://unicode.org/irg/docs/n2935-ScheduleAgenda.html) records acceptance of a separate Singapore source property on 26 June 2026. [N2926, proposal (3)](https://www.unicode.org/irg/docs/n2926-SGSource.pdf) proposes moving the original GS-2151 drawing from U+48B4 䢴 to U+9097 邗 after an [earlier glyph correction](https://www.unicode.org/L2/L2022/22054-irgn2545-u48b4g-glyph.pdf). The source change concerns two different characters. It provides no reason to substitute a different default at U+48B4 in an SG face.
-- **Malaysia.** The [Malaysian council's N1418, p. 4](https://www.unicode.org/irg/docs/n1418-MalaysiaActivityReport.pdf#page=4) lists 13 local characters missing from two dictionaries. For example, the crab character ⿰虫寻 appears as U+2B2BB in both [MY1](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=101) and [SG1, RW9232](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=47). Both entries establish a coverage need. Neither prescribes a different default for that scalar.
-- A [Malaysian account of school practice](https://www.orientaldaily.com.my/news/lunjian/2024/10/23/688126) reports alignment with mainland component and stroke-order rules. It also distinguishes textbook Kai from Ming. Compare like styles before treating a difference as regional.
+#### Printed examples checked for the same input
 
-#### Teaching and historical sources
+The table compares component shapes visible in the printed pages. The mainland column identifies entries in the [2011 Chinese curriculum, Appendix 5](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf). The Singapore column gives lesson and item in [Punggol Cove Primary School’s 5A Foundation Chinese list](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf). The Malaysian forms appear in the [Ministry of Education’s Year 1 KSSR draft, printed p. 14](https://www.jiazong.com.my/images/KSSR/2011_first_year_syllabus_subjects/First_Year_Chinese.pdf#page=18), except where noted. These examples show usage. They do not define national font requirements or resolve fine differences between Kai and Song.
 
-- [Singapore MOE, 2024 Primary 1, lesson 7](https://www.moe.gov.sg/-/media/files/primary/syllabus/2024-character-list-primary-one-chinese.pdf) establishes teaching repertoire. A [historical account of Singapore's 1976 form table](https://huayuqiao.clshk.hk/articles/xieshiya/Simplified/5_XinJiaPoHanZiGuiFan-XP.htm) describes the three-stroke grass component in 花.
-- [Malaysian Ministry of Education, KSSR Bahasa Cina SJK(C), mirrored curriculum](https://asiemodel.net/wp-content/uploads/2022/08/3-DSKP-KSSR-SEMAKAN-2017-BAHASA-CINA-TAHUN-2.pdf#page=44), Year 1 character list, seven-stroke row. See also the [Year 1 writing list](https://fliphtml5.com/fndla/bvpw/03_DSKP_KSSR_Tahun_1_Bahasa_Cina_SJKC_08122016/44/).
-- [GF 0023–2020](https://jw.beijing.gov.cn/language/bzgf/202105/P020210512414220837538.pdf), entries 0665 (花, 1223235) and 0697 (两, 1253434), is the mainland stroke-order reference. A shared stroke count cannot settle a print-form comparison.
-- [L2/26-014](https://www.unicode.org/L2/L2026/26014-singapore-malaysia-ideographs.pdf) draws 55 Singapore and one Malaysian form from historical sources. [UTC decision 186-C16](https://unicode.org/L2/L2026/26003.htm#186-C16) accepted UTC-03604 through UTC-03659 as FutureWS U-source records. Keep those in repertoire research separately from modern defaults.
+| Input | Mainland entry | Singapore lesson/item | Malaysian example | Structure visible in each cited sample |
+| --- | --- | --- | --- | --- |
+| 青 U+9752 | [1463](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=63) | [4/7](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf#page=2) | Year 1 | 月-shaped lower part with two internal horizontal strokes |
+| 清 U+6E05 | [1467](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=63) | [2/10](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf#page=1) | Year 1 | Same lower part in 青 beside 氵 |
+| 睛 U+775B | [899](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=58) | [2/3](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf#page=1) | Year 1 | Same lower part in 青 beside 目 |
+| 请 U+8BF7 | [1471](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=64) | [5/4](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf#page=2) | Year 1 | Same lower part in 青 beside 讠 |
+| 菜 U+83DC | [151](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=51) | [4/7](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf#page=2) | Year 1 | A continuous horizontal across the grass component above 采 |
+| 这 U+8FD9 | [2355](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=72) | [1/13](https://www.punggolcovepri.moe.edu.sg/files/5A%20FCL%20.pdf#page=1) | Year 1 | One dot on the movement component beside 文 |
+| 递 U+9012 | [355](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=53) | — | [Year 6, printed p. 24](https://skorminda.com/wp-content/uploads/2020/07/DSKP-KSSR-Bahasa-Cina-SJK-Tahun-6.pdf#page=34) | One dot on the movement component beside 弟 |
+
+#### Local character coverage
+
+Singapore’s [1976 form guidance, as described in a historical account](https://huayuqiao.clshk.hk/articles/xieshiya/Simplified/5_XinJiaPoHanZiGuiFan-XP.htm), also illustrates the joined grass component in 花, visible in [mainland entry 704](https://oss.simiyun.cn/upload/20221115/8f722fdd4df148ef97f1aa5b0bd225a1.pdf#page=56) and the Malaysian Year 1 list above.
+
+The [Malaysian council’s N1418, p. 4](https://www.unicode.org/irg/docs/n1418-MalaysiaActivityReport.pdf#page=4) lists 13 characters and describes a crab character using the components 虫 and 寻. [N2841, SG1](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=47) and [MY1](https://www.unicode.org/irg/docs/n2841-SGMYIdeographs.pdf#page=101) show U+2B2BB 𫊻 with that structure. The [Unicode 18 chart, p. 2768](https://www.unicode.org/Public/18.0.0/charts/PDF/U2A700.pdf#page=40) shows only GCH-5285.14 at that scalar. The glyph also has 虫 on the left and 寻 on the right. This is an example of local use that the chart does not label separately.
+
+[L2/26-014](https://www.unicode.org/L2/L2026/26014-singapore-malaysia-ideographs.pdf) draws 55 Singapore and one Malaysian form from historical sources. [UTC decision 186-C16](https://unicode.org/L2/L2026/26003.htm#186-C16) accepted UTC-03604 through UTC-03659 as FutureWS U-source records. Keep those in repertoire research separately from modern defaults.
 
 ### Implementation checks
 
