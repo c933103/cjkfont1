@@ -1,12 +1,12 @@
 """Render the actual Sans Regular preview as paths, with and without layout."""
-from math import ceil, pi, sin
 from pathlib import Path
 import sys
 
 import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 
-from layout_marks import AMPLITUDE, STROKE, Run, layout
+from layout_marks import STROKE, Run, layout
+from marks_svg import mark_path
 
 
 INK = "#142942"
@@ -28,23 +28,6 @@ def faces(root, region, marked, weight="Regular"):
                 break
         else:
             raise ValueError(f"missing {family} part {part}")
-
-
-def mark_path(fragment, vertical):
-    """Use Marks v2 geometry in em. Trim only true span ends, never run seams."""
-    f = fragment
-    trim = min(.07, (f.end - f.start) / 4)
-    start = f.start + trim * f.first
-    end = f.end - trim * f.last
-    wave = f.span.kind != "name"
-    steps = max(1, ceil((end - start) * 32)) if wave else 1
-    points = []
-    for i in range(steps + 1):
-        pos = start + (end - start) * i / steps
-        depth = f.depth - (AMPLITUDE * sin(4 * pi * (pos - f.start)) if wave else 0)
-        x, y = (-depth, pos) if vertical else (pos, depth)
-        points.append(f"{x:.5f},{y:.5f}")
-    return "M" + " L".join(points)
 
 
 def render(runs, x, y, em, *, vertical=False, native=False, highlight=True, region="HK", **options):
