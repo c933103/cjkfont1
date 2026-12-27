@@ -14,6 +14,8 @@ In the HK study, the two horizontals above 口 distinguish 吉 from 𠮷. At 8 p
 
 ## Art and release formats
 
+Release exactly one weight at each size, Regular (400). All exports use that weight. There is no variable weight axis.
+
 Each grid feeds both the native bitmap files (BDF and embedded EBDT/EBLC strikes) and the installable outline editions. The outlines trace the occupied cells of that same drawing. The [exporter](../bitmap.py) selects each native strike in FreeType and compares its pixels, baseline and advance against the grid.
 
-The current HK study covers 十, 吉 and 𠮷. The full design calls for a drawing at every target size, including for rare characters. Review JP, KR, SC, TC, HK and KX distinctions for each glyph on each grid, using pixel-preserving enlargement to inspect small differences. [Project tracker](https://github.com/c933103/cjkfont1/issues/1)
+The current HK study covers 十, 吉 and 𠮷. The full design calls for a drawing at every target size, including for rare characters. Assess regional distinctions separately on each grid before scheduling regional editions. Use pixel-preserving enlargement to inspect small differences. [Project tracker](https://github.com/c933103/cjkfont1/issues/1)

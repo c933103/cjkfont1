@@ -179,6 +179,21 @@ class FutureTargets(unittest.TestCase):
                 expected = "In range" if min(cuts) <= weight <= max(cuts) else "Extend"
                 self.assertEqual(cell, "Preview" if weight in cuts else expected, (family, weight))
 
+    def test_pixel_weights_and_condensed(self):
+        doc = (DATA / "release-matrix.md").read_text(encoding="utf-8")
+
+        def table(heading):
+            section = doc.split(heading, 1)[1].split("\n## ", 1)[0]
+            return [[cell.strip() for cell in line.strip("|").split("|")]
+                    for line in section.splitlines() if line.startswith("|")][2:]
+
+        styles = table("### Other styles and designs")
+        self.assertEqual(sum(row[0] == "Condensed" for row in styles), 1)
+        self.assertEqual([(r[0], r[1]) for r in styles if r[0].startswith("Pixel ")],
+                         [(f"Pixel {n} px", "Regular 400 only") for n in (8, 10, 12)])
+        self.assertEqual([(r[0], r[1]) for r in table("## Pixel designs × formats")],
+                         [(f"{n} px", "Regular 400") for n in (8, 10, 12)])
+
     def test_release_matrix(self):
         # Check each edition against the policy independently of packaging.
         import json
@@ -192,7 +207,7 @@ class FutureTargets(unittest.TestCase):
                               for line in table.splitlines() if line.startswith("|")]
         self.assertCountEqual(header[1:], ["JP", "KR", "SC", "TC", "HK", "MO", "KX", *bases])
         self.assertCountEqual([row[0] for row in styles], [
-            "Sans", "Serif", "Sans Mono", "Regular Kai", "Maru Gothic", "POP", "Ballpoint handwriting"
+            "Sans", "Serif", "Sans Mono", "Condensed", "Regular Kai", "Maru Gothic", "POP", "Ballpoint handwriting"
         ])
         for row in styles:
             self.assertEqual(len(row), len(header))

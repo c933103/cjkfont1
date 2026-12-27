@@ -35,7 +35,7 @@ Each row is required for both families. **Preview** means a static cut is in 0.1
 
 This adds **five static cuts per family**. Draw and check new endpoint masters at 50 and 950 for both families. Check Serif 100 against the new light end. Verify stroke continuity at the light end and open counters at the heavy end, including dense Han characters.
 
-Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. At the current seven-region scope, each proportional family will have 12 × 11 = **132 selections**. With the 22 Sans Mono selections, the target is **286** before adding private-use profiles. Under the current packaging method this would take 24 family and weight builds and 48 ZIPs.
+Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. At the current seven-region scope, each proportional family will have 12 × 11 = **132 selections**. Counting Sans, Serif and the 22 Sans Mono selections together gives **286** before adding private-use profiles. Under the current packaging method this would take 24 family and weight builds and 48 ZIPs.
 
 ### Published outlines
 
@@ -57,6 +57,7 @@ The [Kai studies](../../regular/README.md#regular-kai) and [pixel specimens](../
 
 | Style | Documented weight status | Weight development and release |
 | --- | --- | --- |
+| Condensed | Weights and width undecided | Develop a separate narrow design. Check stroke spacing, counters in dense Han, punctuation and vertical text at the intended width. |
 | Regular Kai | Regular study | Compare a heavier master with Regular at brush joins. Check interpolation before offering a variable family. |
 | Maru Gothic | No named weights set | Compare light, regular and bold drawings for consistent round terminals and open counters. |
 | POP | No named weights set | Test a reference display weight and a heavier cut for legibility in dense characters. |
@@ -66,11 +67,11 @@ The [Kai studies](../../regular/README.md#regular-kai) and [pixel specimens](../
 | Kointai | No named weights set | Compare stroke thickness independently of the broken edges of the impression. |
 | Clerical | No named weights set | Check horizontal flares and stroke contrast across lighter and heavier drawings. |
 | Seal script | No named weights set | Assess stroke width within each of the nine historical faces. A change of tradition is a separate face. |
-| Pixel 8 px | Regular specimen | Review any heavier drawing on the 8 × 8 grid, especially one-cell gaps. |
-| Pixel 10 px | Regular specimen | Redraw and verify each proposed weight on the 10 × 10 grid. |
-| Pixel 12 px | Regular specimen | Redraw and verify each proposed weight on the 12 × 12 grid. |
+| Pixel 8 px | Regular 400 only | One drawing per glyph on the 8 × 8 grid, shared by the bitmap and outline exports. |
+| Pixel 10 px | Regular 400 only | One drawing per glyph on the 10 × 10 grid, shared by the bitmap and outline exports. |
+| Pixel 12 px | Regular 400 only | One drawing per glyph on the 12 × 12 grid, shared by the bitmap and outline exports. |
 
-Publish a static cut when its drawings are ready. Add a continuous `wght` axis when compatible masters and intermediate shapes pass review. Synthetic bold or slant in a layout test does not establish a released weight or italic face.
+For multiweight outline styles, publish each static cut when its drawings are ready. Add a continuous `wght` axis when compatible masters and intermediate shapes pass review. Synthetic bold or slant in a layout test does not establish a released weight or italic face.
 
 ## Outline styles × editions
 
@@ -81,6 +82,7 @@ Publish a static cut when its drawings are ready. Add a continuous `wght` axis w
 | Sans | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 | Serif | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 | Sans Mono | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Condensed | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 | Regular Kai | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 | Maru Gothic | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 | POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
@@ -88,7 +90,9 @@ Publish a static cut when its drawings are ready. Add a continuous `wght` axis w
 
 The seven base editions give **11 defaults** per full modern row. HK, MO, SC and TC each have two. JP, KR and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **16 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). Use SC for [SG and MY](#singapore-and-malaysia) without additional editions. Do not multiply by the six JIS checkpoints.
 
-The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) reserves eight modern styles and three with region-specific applicability. The eighth modern assignment among Cursive, Kanteiryū, Kointai and Clerical is unresolved. Keep all four styles in design scope. Apply the full row to the eighth once identified. For the other three, use the same column rules for each applicable base. No speculative regional builds are scheduled here.
+**Condensed** is an additional modern outline style with its own named releases. It follows the full edition row above. The 12-weight plan applies only to Sans and Serif. Condensed will be counted in package totals once its weights are set.
+
+The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) now covers nine modern styles and three with region-specific applicability. Eight modern styles are listed above. One of Cursive, Kanteiryū, Kointai and Clerical will also use the full row. Which one remains undecided. The other three follow the same rules for each applicable region.
 
 ### Private-use mappings and punctuation
 
@@ -124,11 +128,13 @@ These private BCP 47 examples require an explicit mapping to the named face in a
 
 ## Pixel designs × formats
 
-| Native design | BDF | Installable bitmap companion |
-| --- | --- | --- |
-| 8 px | 8 px strike | TrueType with 8 px EBDT/EBLC |
-| 10 px | 10 px strike | TrueType with 10 px EBDT/EBLC |
-| 12 px | 12 px strike | TrueType with 12 px EBDT/EBLC |
+Each size has **one static weight, Regular (400)**, with no variable weight axis. The three sizes are independent designs. File formats and punctuation defaults share the same weight.
+
+| Native design | Weight | BDF | Installable bitmap companion |
+| --- | --- | --- | --- |
+| 8 px | Regular 400 | 8 px strike | TrueType with 8 px EBDT/EBLC |
+| 10 px | Regular 400 | 10 px strike | TrueType with 10 px EBDT/EBLC |
+| 12 px | Regular 400 | 12 px strike | TrueType with 12 px EBDT/EBLC |
 
 Defer expansion into regional pixel editions. Preserve the current HK work. Any HK, MO, TC or SC strike that ships requires both verified layout-capable defaults. A raw BDF alone cannot implement contextual marks.
 
