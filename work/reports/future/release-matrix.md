@@ -2,11 +2,11 @@
 
 Choose a [style and weight](#weights-by-style), an [edition and punctuation default](#outline-styles--editions), then a [font format](#font-file-formats). The [release method](#release-method) explains what goes into each download. One edition can span several files, and one collection can contain many faces.
 
-[Current downloads](../../../CJKFont1/Unicode/README.md) · [Historical seal faces](#seal-script--historical-defaults) · [Pixel sizes](#pixel-designs--formats) · [Regional decisions](#regional-release-decisions)
+[Current downloads](../../../CJKFont1/Unicode/README.md) · [Historical seal faces](#seal-script--historical-defaults) · [Pixel sizes](#pixel-designs--formats) · [JP and JP-N](#japanese-defaults) · [Regional decisions](#regional-release-decisions)
 
 ## Published Unicode 0.113 preview 2
 
-[Unicode 0.113 preview 2](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview2) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and four additional Name and Title Mark defaults. The 28 ZIPs cover 176 selections.
+[Unicode 0.113 preview 2](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview2) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and four additional Name and Title Mark defaults. The 28 ZIPs cover 176 selections. This preview has one JP selection. The [JP and JP-N split](#japanese-defaults) is planned for a future release.
 
 Choose MO in either package for Macau. Both editions support all eleven explicit mark sequences. Both preserve Macau glyph defaults and registered MSARG variants. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
 
@@ -35,7 +35,7 @@ Each row is required for both families. **Preview** means a static cut is in 0.1
 
 This adds **five static cuts per family**. Draw and check new endpoint masters at 50 and 950 for both families. Check Serif 100 against the new light end. Verify stroke continuity at the light end and open counters at the heavy end, including dense Han characters.
 
-Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. At the current seven-region scope, each proportional family will have 12 × 11 = **132 selections**. Counting Sans, Serif and the 22 Sans Mono selections together gives **286** before adding private-use profiles. Under the current packaging method this would take 24 family and weight builds and 48 ZIPs.
+Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. With JP and JP-N selectable separately, Sans and Serif each target 12 weights × 12 defaults = **144 selections**. Sans Mono adds 2 × 12 = **24**, giving **312 selections** before private-use profiles. With both Japanese faces in each conventional collection, the plan still calls for 24 family and weight builds and 48 ZIPs.
 
 ### Published outlines
 
@@ -77,18 +77,18 @@ For multiweight outline styles, publish each static cut when its drawings are re
 
 **C** means one conventional default. **C+M** means both the unsuffixed conventional family and the family suffixed `Name and Title Mark`. Both must support the same eleven explicit VS overrides. **P** indicates a provisional Taiwan base for both versions.
 
-| Style | JP | JP-GJ | KR | SC | SC-GB | TC | TW-CNS | CBETA | EACC | HK | MO | KX |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sans | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| Serif | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| Sans Mono | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| Condensed | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| Regular Kai | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| Maru Gothic | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
-| Ballpoint handwriting | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Style | JP | JP-N | JP-GJ | KR | SC | SC-GB | TC | TW-CNS | CBETA | EACC | HK | MO | KX |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sans | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Serif | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Sans Mono | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Condensed | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Regular Kai | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Maru Gothic | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| POP | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Ballpoint handwriting | C | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 
-The seven base editions give **11 defaults** per full modern row. HK, MO, SC and TC each have two. JP, KR and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **16 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). Use SC for [SG and MY](#singapore-and-malaysia) without additional editions. Do not multiply by the six JIS checkpoints.
+The eight base editions give **12 defaults** per full modern row. HK, MO, SC and TC each have two. [JP and JP-N](#japanese-defaults), KR and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **17 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). Use SC for [SG and MY](#singapore-and-malaysia) without additional editions.
 
 **Condensed** is an additional modern outline style with its own named releases. It follows the full edition row above. The 12-weight plan applies only to Sans and Serif. Condensed will be counted in package totals once its weights are set.
 
@@ -106,7 +106,7 @@ The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) now covers nin
 
 Use [profile source rows](release-profiles.tsv) and the [mapping rules](../legacy-text.md#regional-release-targets). TW-CNS, CBETA and EACC inherit Taiwan's ordinary forms independently. Never merge their PUA mappings. EACC includes 61 current and 235 retired assignments. CBETA includes gaiji, Siddham and Rañjanā. The mark feature consumes zero PUA positions.
 
-Apply the [two-default rule](name-title-mark-release-policy.json) to every HK, MO, TC or SC instance, including new styles, eligible historical faces, subsets, variable axes, weights and all layout-capable [formats](../../formats/README.md). Other bases omit the private mark sequences. Keep historical JIS choices selectable in applicable Japanese-capable styles. Audit the editions separately and supply named faces only where selection requires them. Preserve explicit IVS.
+Apply the [two-default rule](name-title-mark-release-policy.json) to every HK, MO, TC or SC instance, including new styles, eligible historical faces, subsets, variable axes, weights and all layout-capable [formats](../../formats/README.md). Other bases omit the private mark sequences. JP and JP-N both use conventional punctuation. JP-GJ remains a single, independently named private-use profile based on JP.
 
 ## Seal script × historical defaults
 
@@ -182,11 +182,27 @@ Older `.tar.xz` and `.ttc.xz` downloads require extraction before installation.
 
 | Region | Verified external evidence | Release decision |
 | --- | --- | --- |
+| JP and JP-N | [Japanese fontmakers distinguish the two defaults](#japanese-defaults) for the same text. | Ship JIS90 as JP and JIS2004 as JP-N. |
 | MO compared with HK | HKSCS-2016 and MSCS-2020 show different base forms for at least U+237C2 and U+8534. | Include MO as a separate regional release in every full modern row. |
 | SG compared with SC | The sole shared SG/G entry in the pinned Unicode draft has matching source forms. | Use SC. |
 | MY compared with SC | Malaysia has no Unicode source column. The published samples below show no distinct Malaysian default. | Use SC. |
 
 For a proposed difference, cite the same Unicode input, script/style, source edition and exact chart location on both sides. Separate explicit variants, character choice, stroke order, design details and plain-character defaults. Record missing evidence separately from verified matches. Test fonts against the results only after establishing the expected form.
+
+### Japanese defaults
+
+Release **JP** and **JP-N** as two separately selectable Japanese faces for every style that offers JP. Both use the same Unicode repertoire. Selecting the face changes the default drawing for plain text without requiring a variation selector, language tag or OpenType feature.
+
+| Face | Default for plain text | Example for 辻 (U+8FBB) | Optional switch |
+| --- | --- | --- | --- |
+| JP | JIS90 | One dot on 辶 | `jp04` for JIS2004 |
+| JP-N | JIS2004 (JIS X 0213:2004) | Two dots on 辶 | `jp90` for JIS90 |
+
+The **N** suffix follows the naming convention documented by [SCREEN for Hiragino](https://hiragino.screen.co.jp/support/faq/117) and [Morisawa](https://www.morisawa.co.jp/culture/dictionary/1901). Audit all [168 revised example glyphs](https://www.morisawa.co.jp/culture/dictionary/1952), including 辻 and 葛. Record which drawings differ by style and which can be shared. Track the ten added characters separately from changes to existing defaults.
+
+- **Packaging.** Give each face distinct family and PostScript names at every applicable weight, in variable builds, subsets and multipart exports. Keep all parts of the selected edition together. Collections may contain both faces. Use the same JP or JP-N label across all parts and file formats.
+- **Verification.** Compare both defaults against the [Japan Patent Office list of changed positions](https://www.pcinfo.jpo.go.jp/site/3_support/3_attention/03_09.html) and the JIS references in horizontal and vertical text. Check explicit IVS in both faces and preserve the requested glyph when language or historical features change. Test `jp90` and `jp04` in both directions where supported. Keep JIS78, JIS83, JIS2000 and the 2012 revision as separate audit checkpoints without automatically adding four more releases.
+- **Upgrade.** Audit the earlier JP default before migrating it. Record any changes for existing documents in the release notes. The JP label on older downloads alone does not establish JIS90 coverage.
 
 ### Macau and Hong Kong
 
