@@ -8,6 +8,8 @@ punctuation without the private marks. There is no runtime companion app.
 
 ## Installation
 
+[Download one of the seven regional ZIPs](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1). The [release checks](https://github.com/c933103/cjkfont1/actions/runs/52113995670) cover ten OTFs.
+
 Extract the ZIP and install the OTF files you want. Either default works
 on its own. The family names are separate from the multipart releases.
 

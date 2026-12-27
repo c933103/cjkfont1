@@ -1,12 +1,27 @@
 # CJKFont1 Unicode downloads
 
+## [Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) with Name and Title Marks
+
 Choose a family and weight, then install **both** collections. The Unicode TTC provides Parts 1 and 2. The Han TTC provides Parts 3 and 4. Use the same version for all four parts. Sans Regular and Bold also include Sans Mono.
+
+Use the conventional ZIP for JP, KR, SC, TC, HK, MO or KX. The Name and Title Mark ZIP has HK, TC and SC only. Choose matching parts, for example `CJKFont1 Unicode Sans HK Name and Title Mark Part 1` through `Part 4`. Updated part assignments require a complete replacement of any earlier Unicode version. See [how the marks work](../../work/marks-v2/README.md).
+
+| Family | Conventional | Name and Title Mark |
+| --- | --- | --- |
+| Sans Regular | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-conventional.zip) | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-name-title-mark.zip) |
+| Serif Regular | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Serif-Regular-conventional.zip) | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Serif-Regular-name-title-mark.zip) |
+
+[All weights and inventories](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) · [ZIP checksums](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/SHA256SUMS) · [Standalone Compact OTFs](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1)
+
+## Archived Unicode base preview
 
 | Preview | Individual TTCs | Paired ZIPs | Checks |
 | --- | --- | --- | --- |
 | [0.111](0.111/INSTALL.txt) | [Sans](0.111/Sans/) · [Serif](0.111/Serif/) | [All 14 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) | [TTC SHA-256](0.111/SHA256SUMS) · [ZIP SHA-256](https://github.com/c933103/cjkfont1/releases/download/v0.111-unicode/SHA256SUMS) · [Coverage](0.111/coverage.tsv) |
 
 ## Publishing a verified preview
+
+The [paired build](../../.github/workflows/build-unicode-ntm-preview.yml) checks the source build and adds the eligible punctuation defaults. The [publication workflow](../../.github/workflows/unicode-ntm-preview.yml) verifies those exact packages before upload. Its public ZIPs have their own hashes. The procedure below is for preserving unmodified base collections.
 
 1. Update the version, [source files](../../work/unicode/) and per-weight coverage report. Run [Build and verify Unicode base fonts](../../.github/workflows/unicode-base.yml) on `main` and wait for all 14 builds to pass.
 2. While the build artifacts are available, update [unicode-publication.json](../../.github/unicode-publication.json) on `main`. Set `version` to the new version string, `run` to the numeric Actions run ID and `source` to the full commit SHA that produced it.
