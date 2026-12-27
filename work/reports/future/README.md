@@ -12,7 +12,7 @@ The [regional plan](../legacy-text.md#regional-release-targets) groups the rows 
 
 ## Order and scale
 
-1. Complete the [standard repertoire](../unicode-targets.md) first. Include all relevant Unicode 18 scalars, the separately identified Unicode 19 preview, standardized sequences, every registered IVS and all applicable regional and historical forms. Route already encoded portions of every legacy collection here. Preserve explicit selector requests.
+1. Complete the [standard repertoire](../unicode-targets.md) first. Include all Unicode 18 scripts and symbols across every plane, the separately identified Unicode 19 preview, standardized sequences, text and emoji presentation, every registered IVS and all applicable regional and historical forms. Route already encoded portions of every legacy collection here. Preserve explicit selector requests.
 2. Resolve the remaining forms and support source-specific input across the [regional inventories](../regional-targets.tsv). Start with the published [Japanese administrative set](../japanese-admin.md), CNS, CBETA, the library tables and the named dictionary collections. Include whole forms missing from registered sequences, historical editions and distinctions merged by converters. Extend the samples to the complete documented sources.
 3. Cover the grouped forms in Japan's family-register interchange system beyond MJ+, retaining individual source IDs and the official grouping.
 4. Preserve the pre-grouping forms and any verified local differences among the entries accepted under MJ. Obtain original charts, fonts or facsimiles before drawing. Preserve a link to the original document when exact vendor appearance matters. Report missing reference material explicitly.

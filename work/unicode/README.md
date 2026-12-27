@@ -1,12 +1,12 @@
 # CJKFont1 Unicode 0.113 development build
 
-This build adds the remaining **1,359 registered IVS** and **45 standardized sequences** to 0.112. Every registered pair in the pinned target now has a mapping. Design review is still in progress. The nominal repertoire is unchanged. The [previous 0.111 release](../../CJKFont1/Unicode/0.111/) remains available. See the [build workflow](../../.github/workflows/unicode-base.yml) and [publication procedure](../../CJKFont1/Unicode/README.md#publishing-a-verified-preview).
+This build adds the remaining **1,359 registered IVS** and **45 standardized sequences** to 0.112. Every registered IVS and every standardized pair in the earlier selection now has a mapping. See the [full Unicode audit](../reports/unicode-targets.md#gap-from-unicode-0113-preview-2) for remaining work. Design review is still in progress. The nominal repertoire is unchanged. The [previous 0.111 release](../../CJKFont1/Unicode/0.111/) remains available. See the [build workflow](../../.github/workflows/unicode-base.yml) and [publication procedure](../../CJKFont1/Unicode/README.md#publishing-a-verified-preview).
 
 **Install both collections for one family and weight. Use four matching names in order.** For example, install `CJKFont1UnicodeSans-Regular.ttc` and `CJKFont1HanSans-Regular.ttc` and list `CJKFont1 Unicode Sans HK Part 1` through `CJKFont1 Unicode Sans HK Part 4`. Single-family applications can pick unrelated fallback fonts. See [installation](INSTALL.txt) and [per-weight measurements and SHA-256 digests](coverage.tsv).
 
 ## Measured repertoire
 
-The 14 weight builds produce 112 editions across JP, KR, SC, TC, HK, KX and MO. Sans and Serif each have seven weights. Sans Regular and Bold also include Sans Mono. Each edition maps **117,729 of 143,448 target text scalars** plus U+00AD as a layout control. All 102,999 Han scalars in the [Unicode 18 target](../reports/unicode-targets.md) remain covered. The remaining 25,719 target scalars are outside the Han group. Draft characters, private profiles and native bitmap designs remain separate.
+The 14 weight builds produce 112 editions across JP, KR, SC, TC, HK, KX and MO. Sans and Serif each have seven weights. Sans Regular and Bold also include Sans Mono. Each edition maps **117,729 of 143,448 earlier target text scalars** plus U+00AD as a layout control. All 102,999 Han scalars in the [Unicode 18 target](../reports/unicode-targets.md) remain covered. The earlier selection lacks 25,719 text mappings. The expanded target raises that gap to 54,647 in Regular. Draft characters, private profiles and native bitmap designs remain separate.
 
 | Inventory | Passed in each edition | How coverage is checked |
 | --- | ---: | --- |
@@ -40,7 +40,7 @@ The four parts have disjoint nominal mappings. Each selector stays with its base
 
 ## Variation coverage
 
-The [2026-08-03 IVD](https://www.unicode.org/ivd/data/2026-08-03/) contains 29,642 distinct pairs. All are encoded in each edition. The Unicode 18 standardized sequences are counted separately. Emoji presentation is outside this inventory.
+The [2026-08-03 IVD](https://www.unicode.org/ivd/data/2026-08-03/) contains 29,642 distinct pairs. All are encoded in each edition. The Unicode 18 standardized sequences are counted separately. The table below uses the earlier CJK scope. The [full selector audit](../reports/full-unicode-0113-pairs.tsv) includes all scripts and both emoji presentation selectors.
 
 | Inventory | 0.111 | 0.112 | Added | 0.113 | Missing |
 | --- | ---: | ---: | ---: | ---: | ---: |

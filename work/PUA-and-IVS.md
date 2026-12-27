@@ -14,7 +14,7 @@ Choose a font by the text you need to preserve. A Han character count alone cann
 
 ## Regular source counts
 
-An IVS consists of an ideograph followed by a variation selector from VS17–VS256. Check the exact pair against the [Ideographic Variation Database](https://www.unicode.org/ivd/) for its registered collection and meaning. Standardized variation sequences (SVS) use VS1–VS16. The table groups font entries by selector range. It counts distinct pairs, including those that explicitly select the default glyph. It does not certify complete coverage of any registry.
+An IVS consists of an ideograph followed by a variation selector from VS17–VS256. Check the exact pair against the [Ideographic Variation Database](https://www.unicode.org/ivd/) for its registered collection and meaning. The [full Unicode inventory](reports/unicode-targets.md#full-unicode-target) includes standardized sequences using general variation selectors and Mongolian free variation selectors. Count VS15 text and VS16 emoji presentation separately. The table groups font entries by selector range. It counts distinct pairs, including those that explicitly select the default glyph. It does not certify complete coverage of any registry.
 
 These are **per-face** measurements of the original [Sans and Sans Mono](../Sans/OTC/NotoSansCJK-Regular.ttc) and [Serif](../Serif/OTC/NotoSerifCJK-Regular.ttc) collections. The three Regular designs give the same counts for each regional default.
 

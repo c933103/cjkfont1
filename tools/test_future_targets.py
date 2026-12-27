@@ -21,9 +21,32 @@ def expand(ranges):
 
 
 class FutureTargets(unittest.TestCase):
+    def test_regular_width_samples(self):
+        seen = defaultdict(set)
+        for r in rows("../widths-0113.tsv"):
+            name, group = r["selection"], r["group"]
+            self.assertNotIn(group, seen[name])
+            seen[name].add(group)
+            self.assertEqual(r["upem"], "1000")
+            for column in ("default", "palt", "pwid", "halt", "region_default"):
+                self.assertEqual(len(r[column].split()), len(r["sample"]))
+            if group in ("Han", "kana", "CJK"):
+                self.assertEqual(set(r["default"].split()), {"1000"})
+            if group == "kana":
+                self.assertEqual(r["default"] == r["palt"], " Mono " in name)
+            if group == "Hangul":
+                self.assertEqual(r["all_Hangul_unique"], "966" if " Serif " in name else "920")
+            if group == "Cyrillic":
+                self.assertEqual([r[k + "_changes"] for k in ("bg", "sr", "mk")], ["0"] * 3)
+            if " Mono " in name and group in ("Greek", "Cyrillic"):
+                self.assertEqual(len(set(r["default"].split())), 2)
+        self.assertEqual(len(seen), 33)
+        for groups in seen.values():
+            self.assertEqual(groups, {"Latin", "Greek", "Cyrillic", "Han", "kana", "CJK", "Hangul", "ASCII"})
+
     def test_standard_first(self):
         goals = {r["key"]: r for r in rows("targets.tsv")}
-        target = next(r for r in rows("../targets-dev.tsv") if r["group"] == "text")
+        target = next(r for r in rows("../full-unicode-dev.tsv") if r["group"] == "text")
         text = set(expand(target["inclusive_hex_ranges"]))
         self.assertEqual(len(text), int(goals["standard"]["low"]))
         self.assertFalse(any(map(private, text)))
@@ -35,6 +58,60 @@ class FutureTargets(unittest.TestCase):
                  for r in rows("gj.tsv") if r["Hanyo_Denshi_IVS"] != "-"}
         self.assertEqual(len(links), 75)
         self.assertTrue(links <= pairs)
+
+    def test_full_unicode_counts(self):
+        prior = set()
+        for version, total, svs in (("18.0.0", 172376, 1437), ("dev", 174427, 1445)):
+            groups = {}
+            for r in rows(f"../full-unicode-{version}.tsv"):
+                key = r["group"], r["selector"]
+                self.assertNotIn(key, groups)
+                values = set(expand(r["inclusive_hex_ranges"]))
+                self.assertEqual(len(values), int(r["count"]))
+                groups[key] = values
+            text, layout, controls = (groups[key, "-"] for key in ("text", "layout", "controls"))
+            self.assertEqual((len(text), len(layout), len(controls)), (total, 432, 65))
+            self.assertEqual(len(text | layout | controls), total + 432 + 65)
+            self.assertFalse(any(private(cp) or 0xD800 <= cp <= 0xDFFF or
+                                 0xFDD0 <= cp <= 0xFDEF or cp % 65536 >= 65534
+                                 for cp in text | layout | controls))
+            self.assertTrue(prior <= text)
+            prior = text
+            self.assertTrue({0x180B, 0x180C, 0x180D, 0x180F, 0xFE0F, 0xE01EF} <= layout)
+            self.assertTrue({0x0627, 0x0915, 0x13000, 0x1D11E, 0x1F600, 0x3D000} <= text)
+            self.assertEqual(sum(len(v) for (k, _), v in groups.items() if k == "SVS"), svs)
+            self.assertEqual(groups["presentation", "FE0E"], groups["presentation", "FE0F"])
+            self.assertEqual(len(groups["presentation", "FE0E"]), 371)
+            for (_, selector), bases in groups.items():
+                if selector != "-":
+                    self.assertIn(int(selector, 16), layout)
+                    self.assertTrue(bases <= text)
+
+    def test_full_unicode_gaps(self):
+        stable = {(r["group"], r["selector"]): set(expand(r["inclusive_hex_ranges"]))
+                  for r in rows("../full-unicode-18.0.0.tsv")}
+        missing = set()
+        mapped = 0
+        for r in rows("../full-unicode-0113-gaps.tsv"):
+            gap = set(expand(r["missing_ranges"]))
+            self.assertEqual(len(gap), int(r["missing"]))
+            self.assertEqual(int(r["target"]), int(r["mapped"]) + len(gap))
+            self.assertTrue(missing.isdisjoint(gap))
+            missing.update(gap)
+            mapped += int(r["mapped"])
+        self.assertEqual((mapped, len(missing)), (117729, 54647))
+        self.assertTrue(missing <= stable["text", "-"])
+        self.assertEqual(sum(cp < 65536 for cp in missing), 13168)
+        counts = Counter()
+        for r in rows("../full-unicode-0113-pairs.tsv"):
+            gap = set(expand(r["missing_base_ranges"]))
+            target = stable[r["group"], r["selector"]]
+            self.assertEqual(len(gap), int(r["missing"]))
+            self.assertEqual(len(target), int(r["target"]))
+            self.assertEqual(len(target - gap), int(r["mapped"]))
+            self.assertEqual(gap, target & missing if r["group"] == "SVS" else target)
+            counts[r["group"]] += len(gap)
+        self.assertEqual(counts, {"SVS": 374, "presentation": 742})
 
     def test_japanese_editions(self):
         gj = list(rows("gj.tsv"))
