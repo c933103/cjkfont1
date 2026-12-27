@@ -22,9 +22,11 @@ The [language and glyph checks](../unicode-targets.md#language-and-glyph-variant
 
 ## Width choices
 
-The [width study](widths.md) compares 33 actual Regular selections. Sans and Serif already combine proportional Latin, Greek and Cyrillic with full-em Han and kana. The existing `palt` option narrows both kana and punctuation. Sans Mono needs further work to align Greek, Cyrillic and Hangul on its grid.
+**Adopted release goal.** Provide a separately selectable [strict Sans Mono grid](widths.md#strict-sans-mono-release-goal). Adapt and adjust existing glyphs and draw new monospace forms, including for characters already encoded. Use a 500-unit cell with two cells for Han, fullwidth kana, fullwidth punctuation and composed Hangul syllables. Keep the inherited Sans Mono widths available for compatibility. Track the grid as a width choice within the Sans Mono row. The final menu name and packaging remain open.
 
-**Proposal for review.** Keep mixed widths for ordinary text. Offer proportional kana across regions, test Japanese punctuation spacing in context and use Korean conventions in KR. Evaluate a strict fixed-grid option through Sans Mono first. No new P or fixed-width editions are counted below. The provisional marker in the table refers only to the base for CBETA and EACC.
+Apply the same edition matrix to both width choices. Include Regular 400, Bold 700 and the 400–700 variable target. Test intermediate weights, localized forms, variations, both eligible punctuation defaults and every applicable private profile. Keep the full Unicode target for each complete edition. Check [cluster widths and artwork](widths.md#release-checks) before claiming grid support.
+
+**Text defaults under review.** The [regional study](regional-spacing.md) measures 66 Regular and Bold selections. Test proportional kana by run in every region. Evaluate punctuation placement, contextual spacing and line breaks separately for JP and JP-N, KR and Chinese editions. No extra P family is scheduled. The P marker in the edition table refers to provisional Taiwan bases for CBETA and EACC.
 
 ## Weights by style
 
@@ -51,7 +53,7 @@ Each row is required for both families. **Preview** means a static cut is in 0.1
 
 This adds **five static cuts per family**. Draw and check new endpoint masters at 50 and 950 for both families. Check Serif 100 against the new light end. Verify stroke continuity at the light end and open counters at the heavy end, including dense Han characters.
 
-Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. With JP and JP-N selectable separately, Sans and Serif each target 12 weights × 12 defaults = **144 selections**. Sans Mono adds 2 × 12 = **24**, giving **312 selections** before private-use profiles. With both Japanese faces in each conventional collection, the plan still calls for 24 family and weight builds and 48 ZIPs.
+Apply every weight to the [applicable editions](#outline-styles--editions), including the separate private-use profiles and both punctuation defaults for eligible regions. With JP and JP-N selectable separately, Sans and Serif each target 12 weights × 12 defaults = **144 selections**. The inherited Sans Mono option adds 2 × 12 = **24**, giving **312 selections**. The strict grid adds another **24** for **336 primary static selections** across these families. Private-use profiles are separate. Each Mono width choice also targets 2 × 9 = 18 private selections, eight of them provisional. The earlier packaging estimate of 24 family and weight builds and 48 ZIPs assumes the Mono faces share the Sans downloads. Recheck file size, part capacity and packaging for the new drawings.
 
 ### Published outlines
 
@@ -189,7 +191,7 @@ Older `.tar.xz` and `.ttc.xz` downloads require extraction before installation.
 
 **How to publish a version**
 
-1. **Define the contents.** Compare full editions with the [complete Unicode inventory](../full-unicode-18.0.0.tsv). Keep editable drawings, character mappings and release profiles separate. List each style, weight or axis, edition, punctuation default, subset, strike and format in the build plan. Identify previews and their omissions explicitly.
+1. **Define the contents.** Compare full editions with the [complete Unicode inventory](../full-unicode-18.0.0.tsv). Keep editable drawings, character mappings and release profiles separate. List each style, width choice, weight or axis, edition, punctuation default, subset, strike and format in the build plan. Identify previews and their omissions explicitly.
 2. **Build and check.** Build from a recorded commit. Verify coverage, registered selectors, default glyphs, mark behavior, names and fallback order in the exported files. Check variable instances between named weights and compare native bitmap strikes with their grids. Reconcile the outputs with the [release policy](name-title-mark-release-policy.json).
 3. **Preserve the fonts.** Store versioned font files, notices, coverage and checksums in the parent repository. The [Unicode base procedure](../../../CJKFont1/Unicode/README.md#publishing-a-verified-preview) and [0.111 directory](../../../CJKFont1/Unicode/0.111/) show how base collections are archived. For 0.113 preview 2, the [paired preview workflow](../../../.github/workflows/unicode-ntm-preview.yml) publishes its ZIPs as release assets. Temporary Actions artifacts alone do not fulfill the archive requirement.
 4. **Publish and verify.** Attach installable packages, licenses, installation instructions, the plan, inventory and checksums to a versioned GitHub Release. Check uploaded files against local SHA-256 hashes before publishing. Use a new tag for revised files. Link the verified downloads and remaining limitations from the release page.

@@ -11,3 +11,4 @@ grouped	3	candidate checks	114964	126731	Replace the first GJ cohort with roughl
 ungrouped	4	candidate checks	214964	226731	Replace the first GJ cohort with roughly 150000 pre-grouping records
 expanded	2	candidate checks	126505	126505	Separate sensitivity case adding general variants, IRG 2024 and Sawndip samples
 design-capacity	engineering	total glyph slots per major typeface	300000	500000	Exercise storage, build and packaging at both sizes with room for expansion
+mono-grid	engineering	primary static selections	24	24	Strict Sans Mono 400 and 700 across 12 defaults, adapting or redrawing existing glyphs and creating new forms. Count private profiles and variable releases separately.
