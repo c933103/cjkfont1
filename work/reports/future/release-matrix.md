@@ -2,11 +2,11 @@
 
 Use each row to plan a style and each column to select an edition. These are targets per applicable weight or variable build before packaging. Counts describe selectable defaults. A collection can contain many defaults and an edition can span several files. For what is downloadable, see the [download guide](../../../CJKFont1/Unicode/README.md).
 
-## Published Unicode 0.113 preview
+## Published Unicode 0.113 preview 2
 
-[Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and three additional Name and Title Mark defaults. The 28 ZIPs cover 160 selections.
+[Unicode 0.113 preview 2](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview2) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and four additional Name and Title Mark defaults. The 28 ZIPs cover 176 selections.
 
-Preview 1 includes MO in the conventional package only. Preview 2 adds MO to the Name and Title Mark package and enables explicit overrides in both. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
+Choose MO in either package for Macau. Both editions support all eleven explicit mark sequences. Both preserve Macau glyph defaults and registered MSARG variants. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
 
 ## Outline styles × editions
 
