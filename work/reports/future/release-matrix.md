@@ -1,12 +1,51 @@
 # CJKFont1 release matrix
 
-Use each row to plan a style and each column to select an edition. These are targets per applicable weight or variable build before packaging. Counts describe selectable defaults. A collection can contain many defaults and an edition can span several files. For what is downloadable, see the [download guide](../../../CJKFont1/Unicode/README.md).
+Choose a [style and weight](#weights-by-style), an [edition and punctuation default](#outline-styles--editions), then a [font format](#font-file-formats). The [release method](#release-method) explains what goes into each download. One edition can span several files, and one collection can contain many faces.
+
+[Current downloads](../../../CJKFont1/Unicode/README.md) · [Historical seal faces](#seal-script--historical-defaults) · [Pixel sizes](#pixel-designs--formats) · [Regional decisions](#regional-release-decisions)
 
 ## Published Unicode 0.113 preview 2
 
 [Unicode 0.113 preview 2](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview2) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and four additional Name and Title Mark defaults. The 28 ZIPs cover 176 selections.
 
 Choose MO in either package for Macau. Both editions support all eleven explicit mark sequences. Both preserve Macau glyph defaults and registered MSARG variants. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
+
+## Weights by style
+
+### Published outlines
+
+The static names below match the [0.113 build inventory](../../../tools/preview_inventory.py). Numbers follow the project's [weight map](../../formats/variable.py). The last column describes the full variable masters used in [earlier releases](../../noto-regions/README.md). **Preview 2 ships static TTCs only.**
+
+| Style | Static weights in 0.113 preview 2 | Defaults in preview 2 | Full variable `wght` range |
+| --- | --- | ---: | --- |
+| Sans | Thin 100, Light 300, DemiLight 350, Regular 400, Medium 500, Bold 700, Black 900 | 7 × 11 = 77 | 100–900 |
+| Serif | ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700, Black 900 | 7 × 11 = 77 | 200–900 |
+| Sans Mono | Regular 400, Bold 700 | 2 × 11 = 22 | 400–700 |
+
+For example, **Serif SemiBold** has its own ZIP for each punctuation default. **Sans Mono Bold** is inside the corresponding Sans Bold ZIP. The [14 builds](../../unicode/coverage.tsv) give 16 style and weight combinations, 112 regional faces before adding the 64 marked defaults, and 176 selections in total. There are 28 ZIPs because each build ships two packages. Each ZIP contains a **Unicode TTC** with CFF outlines for Parts 1–2 and a **Han TTC** with TrueType outlines for Parts 3–4.
+
+The [earlier variable builds](../../formats/README.md) cover their own repertoires. In particular, the original HK Serif additions have Regular artwork. Each static weight inherits the applicable edition row below. For a variable font, preserve those choices throughout the axis, including between named weights. Keep the same weight range in both punctuation defaults of a given distribution. The Android range below is a separate packaging choice.
+
+### Other styles and designs
+
+The [Kai studies](../../regular/README.md#regular-kai) and [pixel specimens](../../formats/grids/README.md) have Regular drawings. For styles without released artwork, the last column proposes what to compare before naming weights. **These trials do not add weights to the release count.** A reference weight may be visually heavy in a display design.
+
+| Style | Documented weight status | Weight development and release |
+| --- | --- | --- |
+| Regular Kai | Regular study | Compare a heavier master with Regular at brush joins. Check interpolation before offering a variable family. |
+| Maru Gothic | No named weights set | Compare light, regular and bold drawings for consistent round terminals and open counters. |
+| POP | No named weights set | Test a reference display weight and a heavier cut for legibility in dense characters. |
+| Ballpoint handwriting | No named weights set | Compare fine and broad pen strokes while preserving joins and pen lifts. |
+| Cursive | No named weights set | Check stroke contrast and connected strokes against exemplars at each proposed weight. |
+| Kanteiryū | No named weights set | Start with the characteristic heavy drawing. Check that a lighter cut preserves its proportions. |
+| Kointai | No named weights set | Compare stroke thickness independently of the broken edges of the impression. |
+| Clerical | No named weights set | Check horizontal flares and stroke contrast across lighter and heavier drawings. |
+| Seal script | No named weights set | Assess stroke width within each of the nine historical faces. A change of tradition is a separate face. |
+| Pixel 8 px | Regular specimen | Review any heavier drawing on the 8 × 8 grid, especially one-cell gaps. |
+| Pixel 10 px | Regular specimen | Redraw and verify each proposed weight on the 10 × 10 grid. |
+| Pixel 12 px | Regular specimen | Redraw and verify each proposed weight on the 12 × 12 grid. |
+
+Publish a static cut when its drawings are ready. Add a continuous `wght` axis when compatible masters and intermediate shapes pass review. Synthetic bold or slant in a layout test does not establish a released weight or italic face.
 
 ## Outline styles × editions
 
@@ -67,6 +106,46 @@ These private BCP 47 examples require an explicit mapping to the named face in a
 | 12 px | 12 px strike | TrueType with 12 px EBDT/EBLC |
 
 Defer expansion into regional pixel editions. Preserve the current HK work. Any HK, MO, TC or SC strike that ships requires both verified layout-capable defaults. A raw BDF alone cannot implement contextual marks.
+
+## Font file formats
+
+The [format guide](../../formats/README.md) describes existing exports. The table gives the targets for every applicable style and edition as artwork becomes available. A regional default chooses glyph forms. A regional subset also reduces character coverage.
+
+| Distribution | Font files | What one download provides |
+| --- | --- | --- |
+| Full static baseline | 24-bit OFF5 `.ttf` | One complete face per style, weight and edition for engines with OFF5 support. |
+| Static compatibility | CFF `.otf` | Separately named parts of the full language-specific face, or a smaller regional subset. |
+| Static collections | OpenType collection `.ttc` | A per-weight OTC groups regions and parts. A Super OTC groups all available weights of the design. |
+| Variable compatibility | CFF2 `.otf` and TrueType `.ttf` with `glyf` and `gvar` | Full language-specific parts and regional subsets in each outline encoding. Choose one encoding. |
+| Variable collections | `.otf.ttc` and `.ttf.ttc` | Collect the variable parts and faces separately for each encoding. |
+| Google Fonts-style files | Regional `[wght].ttf` | A regional variable TTF for proportional Sans or Serif. Catalog submission is separate. |
+| Android | Variable TrueType `.ttc` and compressed collection `.woff2` | Regional proportional Sans and Serif collections restricted to 400–900. Preserve the narrower Mono range in its own variable files. |
+| Native pixel | Monochrome `.bdf` and `.ttf` with EBDT/EBLC | Separate native drawings at 8, 10 and 12 px. Supply matching installable outlines, OFF5, CFF parts and collections from the same grids. |
+
+For HK, MO, TC, SC and profiles based on them, provide conventional and Name and Title Mark versions of each layout-capable output, including subsets and variable fonts. Keep their family names distinct. Distribute each private-use profile under its own name and keep it out of automatic fallback. Pair any native BDF with both installable variants for the same eligible design and size. The [pixel regional assessment](#pixel-designs--formats) remains deferred.
+
+### Which releases contain these formats?
+
+| Release | Available packages |
+| --- | --- |
+| [0.113 preview 2](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview2) | Paired static TTCs with both punctuation choices for the eligible regions. Coverage and limitations are in the [build report](../../unicode/README.md). |
+| [0.103](https://github.com/c933103/cjkfont1/releases/tag/v0.103) | Earlier JP, KR, SC, TC and HK Sans, Serif and Sans Mono releases with OFF5, compatibility parts, collections and variable files. See the [archive guide](../../noto-regions/README.md) for the proportional mobile packages. |
+| [0.102](https://github.com/c933103/cjkfont1/releases/tag/v0.102) | Earlier HK Serif, KX, Kai studies and pixel specimens. The [format guide](../../formats/README.md) identifies the limited repertoires and weights. |
+
+## Release method
+
+**Current downloads.** On [GitHub Releases](https://github.com/c933103/cjkfont1/releases), select the version, family, weight and punctuation default. For 0.113 preview 2, use `CJKFont1-0.113-{Sans|Serif}-{weight}-{conventional|name-title-mark}.zip`. Select the region in the application.
+
+**Macau example.** For Sans Bold with automatic marks, download [Sans Bold Name and Title Mark](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview2/CJKFont1-0.113-Sans-Bold-name-title-mark.zip). Install both TTCs and choose `CJKFont1 Unicode Sans MO Name and Title Mark Part 1` through `Part 4` in order. Replace the pair together.
+
+Older `.tar.xz` and `.ttc.xz` downloads require extraction before installation.
+
+**How to publish a version**
+
+1. **Define the contents.** Keep editable drawings, character mappings and release profiles separate. List each style, weight or axis, edition, punctuation default, subset, strike and format in the build plan. Identify previews and their omissions explicitly.
+2. **Build and check.** Build from a recorded commit. Verify coverage, registered selectors, default glyphs, mark behavior, names and fallback order in the exported files. Check variable instances between named weights and compare native bitmap strikes with their grids. Reconcile the outputs with the [release policy](name-title-mark-release-policy.json).
+3. **Preserve the fonts.** Store versioned font files, notices, coverage and checksums in the parent repository. The [Unicode base procedure](../../../CJKFont1/Unicode/README.md#publishing-a-verified-preview) and [0.111 directory](../../../CJKFont1/Unicode/0.111/) show how base collections are archived. For 0.113 preview 2, the [paired preview workflow](../../../.github/workflows/unicode-ntm-preview.yml) publishes its ZIPs as release assets. Temporary Actions artifacts alone do not fulfill the archive requirement.
+4. **Publish and verify.** Attach installable packages, licenses, installation instructions, the plan, inventory and checksums to a versioned GitHub Release. Check uploaded files against local SHA-256 hashes before publishing. Use a new tag for revised files. Link the verified downloads and remaining limitations from the release page.
 
 ## Regional release decisions
 
