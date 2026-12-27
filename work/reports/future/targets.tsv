@@ -1,5 +1,10 @@
 key	phase	unit	low	high	selection
-standard	1	text scalars	143959	143959	Unicode 18 plus the pinned 19 preview
+standard	1	text scalars	174427	174427	Full Unicode 18 and separately identified pinned 19 preview
+stable	1	text scalars	172376	172376	All Unicode 18 scripts and symbols, including supplementary planes
+layout	1	contextual scalars	432	432	Format characters, separators and all variation selectors
+controls	1	control codes	65	65	C0, DEL and C1 handled by the text system
+standardized	1	SVS pairs	1437	1445	Full Unicode 18 list and pinned draft respectively
+presentation	1	presentation pairs	742	742	371 text requests and 371 emoji requests
 registered	1	IVS pairs	29642	29642	All distinct pairs, across applicable regional and historical forms
 named	2	candidate checks	74139	85906	Named sources, including both GJ cohorts
 grouped	3	candidate checks	114964	126731	Replace the first GJ cohort with roughly 50000 non-MJ groups

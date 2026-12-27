@@ -33,10 +33,13 @@ EXTRA = {
 SELECTORS = set(range(0xFE00, 0xFE10)) | set(range(0xE0100, 0xE01F0))
 
 
-def inputs(cache, offline):
+def inputs(cache, offline, names=None):
     cache.mkdir(parents=True, exist_ok=True)
     files = {}
-    for name, digest in LOCK["sha256"].items():
+    if names is None:
+        names = LOCK["sha256"]
+    for name in names:
+        digest = LOCK["sha256"][name]
         path = cache / digest
         if not path.exists() and not offline:
             url = (f"https://www.unicode.org/ivd/data/{LOCK['ivd']}/{name}"

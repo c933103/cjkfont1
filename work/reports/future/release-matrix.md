@@ -10,11 +10,27 @@ Choose a [style and weight](#weights-by-style), an [edition and punctuation defa
 
 Choose MO in either package for Macau. Both editions support all eleven explicit mark sequences. Both preserve Macau glyph defaults and registered MSARG variants. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
 
+## Full Unicode coverage
+
+Target [every Unicode 18 script and symbol](../unicode-targets.md#full-unicode-target) in each complete edition across its distributed parts. Keep the Unicode 19 draft in a separate preview. Apply the same target to the planned styles, all weights, JP and JP-N, both punctuation defaults where applicable and each native pixel size. Regional subsets must state their narrower coverage. Private-use editions preserve the underlying standard repertoire.
+
+The full target has **172,376 text scalars and 432 contextual characters**. Check all 1,437 standardized pairs, 742 text and emoji presentation pairs and 29,642 registered IVS separately. Verify complex scripts and emoji sequences in context. The [0.113 Regular text gaps](../full-unicode-0113-gaps.tsv) and [missing selector mappings](../full-unicode-0113-pairs.tsv) track outstanding work. The current four-part arrangement describes preview 2. Recheck part capacity and shaping dependencies as coverage grows.
+
+### Script variants
+
+The [language and glyph checks](../unicode-targets.md#language-and-glyph-variants) cover Greek, Cyrillic and other scripts in every edition. A regional Han default must allow each run to select its own language. Include localized and stylistic forms, combining sequences and separately encoded alternatives alongside selector mappings.
+
+## Width choices
+
+The [width study](widths.md) compares 33 actual Regular selections. Sans and Serif already combine proportional Latin, Greek and Cyrillic with full-em Han and kana. The existing `palt` option narrows both kana and punctuation. Sans Mono needs further work to align Greek, Cyrillic and Hangul on its grid.
+
+**Proposal for review.** Keep mixed widths for ordinary text. Offer proportional kana across regions, test Japanese punctuation spacing in context and use Korean conventions in KR. Evaluate a strict fixed-grid option through Sans Mono first. No new P or fixed-width editions are counted below. The provisional marker in the table refers only to the base for CBETA and EACC.
+
 ## Weights by style
 
 ### Sans and Serif weight targets
 
-Both proportional families target **12 static weights each** and a continuous `wght` range of **50–950** with the same 12 named instances. Regular 400 remains the default. Sans Mono keeps Regular 400 and Bold 700.
+Both mixed-width families target **12 static weights each** and a continuous `wght` range of **50–950** with the same 12 named instances. Regular 400 remains the default. Sans Mono keeps Regular 400 and Bold 700.
 
 Each row is required for both families. **Preview** means a static cut is in 0.113 preview 2. **In range** means the earlier variable master covers the coordinate, but the static cut still needs building and checking. **Extend** means the coordinate falls outside that master's range.
 
@@ -173,7 +189,7 @@ Older `.tar.xz` and `.ttc.xz` downloads require extraction before installation.
 
 **How to publish a version**
 
-1. **Define the contents.** Keep editable drawings, character mappings and release profiles separate. List each style, weight or axis, edition, punctuation default, subset, strike and format in the build plan. Identify previews and their omissions explicitly.
+1. **Define the contents.** Compare full editions with the [complete Unicode inventory](../full-unicode-18.0.0.tsv). Keep editable drawings, character mappings and release profiles separate. List each style, weight or axis, edition, punctuation default, subset, strike and format in the build plan. Identify previews and their omissions explicitly.
 2. **Build and check.** Build from a recorded commit. Verify coverage, registered selectors, default glyphs, mark behavior, names and fallback order in the exported files. Check variable instances between named weights and compare native bitmap strikes with their grids. Reconcile the outputs with the [release policy](name-title-mark-release-policy.json).
 3. **Preserve the fonts.** Store versioned font files, notices, coverage and checksums in the parent repository. The [Unicode base procedure](../../../CJKFont1/Unicode/README.md#publishing-a-verified-preview) and [0.111 directory](../../../CJKFont1/Unicode/0.111/) show how base collections are archived. For 0.113 preview 2, the [paired preview workflow](../../../.github/workflows/unicode-ntm-preview.yml) publishes its ZIPs as release assets. Temporary Actions artifacts alone do not fulfill the archive requirement.
 4. **Publish and verify.** Attach installable packages, licenses, installation instructions, the plan, inventory and checksums to a versioned GitHub Release. Check uploaded files against local SHA-256 hashes before publishing. Use a new tag for revised files. Link the verified downloads and remaining limitations from the release page.
