@@ -44,7 +44,8 @@ def collections(root, family, weight, marked):
     variant = "name-title-mark" if marked else "conventional"
     suffix = "-NameAndTitleMark" if marked else ""
     names = [f"CJKFont1{kind}{family}-{weight}{suffix}.ttc" for kind in ("Unicode", "Han")]
-    archive = root / f"CJKFont1-NTM-preview-{family}-{weight}-{variant}.zip"
+    version = "0.113" if any(root.glob("CJKFont1-0.113-*.zip")) else "NTM-preview"
+    archive = root / f"CJKFont1-{version}-{family}-{weight}-{variant}.zip"
     if archive.is_file():
         with ZipFile(archive) as z:
             checks = {name: digest for digest, name in
