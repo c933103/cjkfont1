@@ -1,0 +1,72 @@
+name: Build verified Unicode 0.113 mark editions
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency: unicode-ntm-0113
+jobs:
+  plan:
+    if: github.repository == 'c933103/cjkfont1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Confirm the exact successful source run and prepare release inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/52113573241 > source.json
+          jq -e '.head_sha == "44563dff90668b34b83d186264b0601e8bdee74d" and .conclusion == "success" and .event == "push" and .head_branch == "main" and .workflow_id == 454465704' source.json
+          python3 tools/preview_inventory.py unicode plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unicode-0113-plan
+          path: plan/PLAN.json
+  package:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [Sans, Serif]
+        weight: [Regular, Bold, Light, Medium, Black]
+        include:
+          - {family: Sans, weight: Thin}
+          - {family: Sans, weight: DemiLight}
+          - {family: Serif, weight: ExtraLight}
+          - {family: Serif, weight: SemiBold}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /work/marks-v2/
+            /work/unicode/coverage.tsv
+            /.github/unicode-ntm-preview.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52113573241
+          name: CJKFont1-Unicode-${{ matrix.family }}-${{ matrix.weight }}
+          path: inputs/${{ matrix.family }}
+      - name: Verify source hashes and check both named editions
+        run: |
+          set -euo pipefail
+          python -m pip install fonttools==4.61.1 uharfbuzz==0.57.0 opentype-sanitizer==9.2.0
+          curl -fsSL --retry 3 -o standardized18.txt https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt
+          curl -fsSL --retry 3 -o standardized-draft.txt https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/StandardizedVariants.txt
+          python tools/package_unicode_marks.py "${{ matrix.family }}" "${{ matrix.weight }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pair-${{ matrix.family }}-${{ matrix.weight }}
+          path: packages/
+          compression-level: 0
+          if-no-files-found: error
