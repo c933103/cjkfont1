@@ -2,7 +2,7 @@
 
 Adds the eleven documented private sequences without allocating PUA characters.
 Works on complete full-em spans within one shaping run; refuses glyph overflow
-and conflicting pre-existing UVS entries. The caller must select HK/TC/SC.
+and conflicting pre-existing UVS entries. The caller must select HK/MO/TC/SC.
 """
 from copy import deepcopy
 from math import sin, pi
@@ -17,7 +17,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.boundsPen import BoundsPen
 
-REGIONS = ('HK', 'TC', 'SC')
+REGIONS = ('HK', 'MO', 'TC', 'SC')
 UNDERSCORE = 0xFF3F
 PAIRS = ((0x300A, 0x300B), (0x3008, 0x3009))
 BASES = (UNDERSCORE,) + tuple(c for pair in PAIRS for c in pair)

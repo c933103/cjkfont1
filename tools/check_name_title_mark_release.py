@@ -13,7 +13,7 @@ substitution correctness; run actual per-face/axis layout verification first.
 import argparse,json
 from pathlib import Path
 
-REGIONS={'HK','TC','SC'}
+REGIONS={'HK','MO','TC','SC'}
 DIMS=('style','region','weight_or_axis','design_or_strike','historical_or_language_variant','compatibility_profile','format','subset_or_repertoire')
 MODES=('conventional','marked-default')
 

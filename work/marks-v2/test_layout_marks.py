@@ -116,16 +116,36 @@ def long_cases(font, marked, vertical):
             assert len(result.placements) == n and m.end == n
 
 
+def check_macau(font, marked, vertical):
+    # Keep both MSARG plain forms and explicit alternates inside marked text.
+    for base, selector in ((0x237C2, 0xE0100), (0x8534, 0xE0103)):
+        plain = font.get_nominal_glyph(base)
+        alternate = font.get_variation_glyph(base, selector + 1)
+        assert plain and alternate and plain != alternate
+        assert plain == font.get_variation_glyph(base, selector)
+        text = chr(base) * 2 + chr(selector) + chr(base) + chr(selector + 1)
+        for op, cl, kind in PAIRS:
+            if marked:
+                op, cl = op[0], cl[0]
+            runs = [Run(op + text[:2], font), Run(text[2:] + cl, font)]
+            result = layout(runs, region="MO", marked=marked, vertical=vertical)
+            frag, = result.fragments
+            assert frag.span.kind == kind
+            assert [p.cluster.glyphs[0].gid for p in result.placements] == [plain, plain, alternate]
+
+
 def main(root):
     for region, marked in product(REGIONS, (False, True)):
         font, han = faces(root, region, marked)
         for vertical in (False, True):
             check(font, han, region, marked, vertical)
+            if region == "MO":
+                check_macau(font, marked, vertical)
             if region == "HK":
                 long_cases(font, marked, vertical)
             print("PASS", region, "marked" if marked else "conventional",
                   "TTB" if vertical else "LTR")
-    for region in ("JP", "KR", "KX", "MO"):
+    for region in ("JP", "KR", "KX"):
         font, _ = faces(root, region, False)
         result = layout([Run("＿\ufe00甲", font), Run("乙＿\ufe01", font)],
                         region=region, marked=True)

@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 import ots
 import uharfbuzz as hb
-from preview_inventory import WEIGHTS, BASES
+from preview_inventory import WEIGHTS, BASES, REGIONS as EXPECTED_REGIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKS = ROOT / "work/marks-v2"
@@ -49,6 +49,7 @@ def check_faces(path, family, weight, marked):
 
 
 def package(family, weight):
+    assert set(REGIONS) == EXPECTED_REGIONS == {"HK", "MO", "TC", "SC"}
     assert weight in WEIGHTS[family]
     with (ROOT / "work/unicode/coverage.tsv").open() as f:
         row, = [r for r in csv.DictReader(f, delimiter="\t")
@@ -84,7 +85,7 @@ def package(family, weight):
                 check_faces(path, family, weight, marked)
                 record, = [r for r in checks if r["file"] == mode + "/" + path.name]
                 if "Unicode" in path.name:
-                    assert int(record["active_faces"]) == 3 * (int(row["editions"]) // 7)
+                    assert int(record["active_faces"]) == len(REGIONS) * (int(row["editions"]) // len(BASES))
                     assert int(record["shape_checks"]) > 0
                 z.write(path, path.name)
             for notice in sorted(src.glob("*.txt")):
@@ -94,7 +95,8 @@ def package(family, weight):
             if marked:
                 note = note.replace("-Regular.ttc", "-Regular-NameAndTitleMark.ttc")
                 note = note.replace("HK Part ", "HK Name and Title Mark Part ")
-                note = note.replace("JP, KR, SC, TC, HK, KX and MO", "HK, TC and SC")
+                note = note.replace("JP, KR, SC, TC, HK, KX and MO", "HK, MO, TC and SC")
+            note += "\nMacau: select MO" + (" Name and Title Mark" if marked else "") + " Parts 1–4 from this preview 2 package.\n"
             z.writestr("INSTALL.txt", note)
             z.write(".github/unicode-ntm-preview.txt", "RELEASE.txt")
             z.write(out / "VERIFICATION.tsv", "VERIFICATION.tsv")
