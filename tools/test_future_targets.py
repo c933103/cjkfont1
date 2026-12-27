@@ -176,10 +176,10 @@ class FutureTargets(unittest.TestCase):
         ])
         for row in styles:
             self.assertEqual(len(row), len(header))
-            self.assertEqual(row[header.index("MO")], "C")
+            self.assertEqual(row[header.index("MO")], "C+M")
             firm = sum(len(c.split("+")) for c in row[1:] if not c.endswith(" (P)"))
             provisional = sum(len(c.split("+")) for c in row[1:] if c.endswith(" (P)"))
-            self.assertEqual((firm, provisional), (15, 4), row[0])
+            self.assertEqual((firm, provisional), (16, 4), row[0])
             for edition, cell in zip(header[1:], row[1:]):
                 expected = "C+M" if bases.get(edition, edition) in eligible else "C"
                 if edition in ("CBETA", "EACC"):

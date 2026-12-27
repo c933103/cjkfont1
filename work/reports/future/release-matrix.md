@@ -6,7 +6,7 @@ Use each row to plan a style and each column to select an edition. These are tar
 
 [Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and three additional Name and Title Mark defaults. The 28 ZIPs cover 160 selections.
 
-Choose MO in the conventional package for Macau. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
+Preview 1 includes MO in the conventional package only. Preview 2 adds MO to the Name and Title Mark package and enables explicit overrides in both. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
 
 ## Outline styles × editions
 
@@ -14,15 +14,15 @@ Choose MO in the conventional package for Macau. Use SC for simplified Chinese i
 
 | Style | JP | JP-GJ | KR | SC | SC-GB | TC | TW-CNS | CBETA | EACC | HK | MO | KX |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sans | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
-| Serif | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
-| Sans Mono | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
-| Regular Kai | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
-| Maru Gothic | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
-| POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
-| Ballpoint handwriting | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C | C |
+| Sans | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Serif | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Sans Mono | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Regular Kai | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Maru Gothic | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| POP | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
+| Ballpoint handwriting | C | C | C | C+M | C+M | C+M | C+M | C+M (P) | C+M (P) | C+M | C+M | C |
 
-The seven base editions give **10 defaults** per full modern row. HK, SC and TC each have two. JP, KR, MO and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **15 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). Use SC for [SG and MY](#singapore-and-malaysia) without additional editions. Do not multiply by the six JIS checkpoints.
+The seven base editions give **11 defaults** per full modern row. HK, MO, SC and TC each have two. JP, KR and KX each have one. The five PUA profiles add **9 defaults**, four provisional. That gives **16 firm + 4 provisional** per row. [Plan MO separately from HK](#macau-and-hong-kong). Use SC for [SG and MY](#singapore-and-malaysia) without additional editions. Do not multiply by the six JIS checkpoints.
 
 The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) reserves eight modern styles and three with region-specific applicability. The eighth modern assignment among Cursive, Kanteiryū, Kointai and Clerical is unresolved. Keep all four styles in design scope. Apply the full row to the eighth once identified. For the other three, use the same column rules for each applicable base. No speculative regional builds are scheduled here.
 
@@ -38,7 +38,7 @@ The [scope tracker](https://github.com/c933103/cjkfont1/issues/1) reserves eight
 
 Use [profile source rows](release-profiles.tsv) and the [mapping rules](../legacy-text.md#regional-release-targets). TW-CNS, CBETA and EACC inherit Taiwan's ordinary forms independently. Never merge their PUA mappings. EACC includes 61 current and 235 retired assignments. CBETA includes gaiji, Siddham and Rañjanā. The mark feature consumes zero PUA positions.
 
-Apply the [two-default rule](name-title-mark-release-policy.json) to every HK, TC or SC instance, including new styles, eligible historical faces, subsets, variable axes, weights and all layout-capable [formats](../../formats/README.md). Other bases omit the private mark sequences. Keep historical JIS choices selectable in applicable Japanese-capable styles. Audit the editions separately and supply named faces only where selection requires them. Preserve explicit IVS.
+Apply the [two-default rule](name-title-mark-release-policy.json) to every HK, MO, TC or SC instance, including new styles, eligible historical faces, subsets, variable axes, weights and all layout-capable [formats](../../formats/README.md). Other bases omit the private mark sequences. Keep historical JIS choices selectable in applicable Japanese-capable styles. Audit the editions separately and supply named faces only where selection requires them. Preserve explicit IVS.
 
 ## Seal script × historical defaults
 
@@ -66,7 +66,7 @@ These private BCP 47 examples require an explicit mapping to the named face in a
 | 10 px | 10 px strike | TrueType with 10 px EBDT/EBLC |
 | 12 px | 12 px strike | TrueType with 12 px EBDT/EBLC |
 
-Defer expansion into regional pixel editions. Preserve the current HK work. Any HK, TC or SC strike that ships requires both verified layout-capable defaults. A raw BDF alone cannot implement contextual marks.
+Defer expansion into regional pixel editions. Preserve the current HK work. Any HK, MO, TC or SC strike that ships requires both verified layout-capable defaults. A raw BDF alone cannot implement contextual marks.
 
 ## Regional release decisions
 
@@ -82,7 +82,7 @@ For a proposed difference, cite the same Unicode input, script/style, source edi
 
 **Release MO separately.** A reader selecting the Macau face must get the Macau form for plain text without adding a language tag or a variation selector. A shared HK default would give the wrong reference form for at least the two inputs below. Offering only an alternate through IVS would require changing the text.
 
-Give MO its own family or selectable face for each applicable style, weight and format, including inside collections. MO has one conventional default under the [mark policy](name-title-mark-release-policy.json). It has no separate PUA profile. Preserve standard MSARG sequences in both HK and MO.
+Give MO its own family or selectable face for each applicable style, weight and format, including inside collections. Provide both conventional and `Name and Title Mark` defaults under the [mark policy](name-title-mark-release-policy.json). Both must retain the same Macau Han forms. It has no separate PUA profile. Preserve standard MSARG sequences in both HK and MO.
 
 #### Plain-character differences in the printed charts
 

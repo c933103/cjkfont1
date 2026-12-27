@@ -1,13 +1,13 @@
-CJKFont1 Unicode 0.113 with Name and Title Marks
+CJKFont1 Unicode 0.113 with Name and Title Marks · preview 2
+
+Macau (MO) now has both punctuation defaults in every included style and weight. Both retain Macau glyph defaults and explicit MSARG variants. Replace both TTCs together when upgrading from preview 1.
 
 Choose one family, weight and punctuation default. Install both TTCs in your chosen ZIP, replacing older versions of the same family. Use Parts 1–4 from that ZIP in order. Part membership changed since 0.111. Do not mix versions.
 
 * Conventional includes JP, KR, SC, TC, HK, MO and KX. Choose MO directly for Macau. Choose SC for simplified Chinese in Singapore and Malaysia.
-* Name and Title Mark includes HK, TC and SC. It activates bare delimiters. These regions support the same eleven explicit mark pairs in both editions.
+* Name and Title Mark includes HK, MO, TC and SC. It activates bare delimiters. These regions support the same eleven explicit mark pairs in both editions.
 * Sans and Serif each have seven weights. Sans Regular and Bold include Sans Mono. Each regional edition covers 102,999 Han characters, 29,642 registered IVS and 1,063 standardized pairs in the pinned target. The coverage figures describe mappings. Review of individual drawings is ongoing.
 
 The fonts handle full-em marks within one shaping run. Switching parts, weights, slants or sizes can split a span. The optional layout example in work/marks-v2 handles such changes at paragraph level. It is not installed by the fonts. No private-use profiles, variable fonts, historical seal faces or pixel builds are included in this preview.
 
 [Release matrix](https://github.com/c933103/cjkfont1/blob/main/work/reports/future/release-matrix.md) · [Base build](https://github.com/c933103/cjkfont1/actions/runs/52113573241) · [Mapping review](https://github.com/c933103/cjkfont1/tree/main/work/mappings/unicode)
-
-[Verified package jobs](https://github.com/c933103/cjkfont1/actions/runs/52114327538) · The public files use these 14 pairs after a separate layout and inventory check.

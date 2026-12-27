@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse
 import json
-from check_name_title_mark_release import validate
+from check_name_title_mark_release import REGIONS, validate
 
 BASES = ("JP", "KR", "SC", "TC", "HK", "KX", "MO")
 WEIGHTS = {"Sans": ("Thin", "Light", "DemiLight", "Regular", "Medium", "Bold", "Black"),
@@ -48,7 +48,7 @@ def main():
             family = instance["style"].split()[0]
             wt = instance["weight_or_axis"]
             mode = "name-title-mark" if marked else "conventional"
-            if marked and region not in ("HK", "TC", "SC"):
+            if marked and region not in REGIONS:
                 continue
             names = [f"CJKFont1-0.113-{family}-{wt}-{mode}.zip"]
             if all((root / name).is_file() for name in names):

@@ -9,7 +9,10 @@ permissions:
   actions: read
 concurrency: unicode-ntm-0113
 jobs:
+  build:
+    uses: ./.github/workflows/build-unicode-ntm-preview.yml
   verify:
+    needs: build
     if: github.repository == 'c933103/cjkfont1' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -19,28 +22,16 @@ jobs:
           sparse-checkout: |
             tools
             work/marks-v2
-      - name: Confirm the source and all fourteen completed package jobs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api repos/$GITHUB_REPOSITORY/actions/runs/52114327538 > run.json
-          jq -e '.head_sha == "55a3372fbb9b9ea9ffe9313b4a413ec3864955e9" and .event == "push" and .head_branch == "main"' run.json
-          gh api repos/$GITHUB_REPOSITORY/actions/runs/52114327538/jobs > jobs.json
-          jq -e '[.jobs[] | select(.name | startswith("package (")) | select(.conclusion == "success")] | length == 14' jobs.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 52114327538
           pattern: pair-*
           merge-multiple: true
           path: dist
       - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 52114327538
           name: unicode-0113-plan
           path: dist
       - name: Verify release inventory, cross-run and mixed-style examples
@@ -60,7 +51,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: unicode-0113-inventory
-          path: dist/*.json
+          path: dist/INVENTORY.json
   publish:
     needs: verify
     runs-on: ubuntu-latest
@@ -77,8 +68,6 @@ jobs:
             /.github/unicode-ntm-preview.txt
       - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 52114327538
           pattern: pair-*
           merge-multiple: true
           path: dist
@@ -93,4 +82,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cp .github/unicode-ntm-preview.txt notes.md
-          bash tools/publish_font_preview.sh v0.113-ntm-preview1 'CJKFont1 Unicode 0.113 with Name and Title Marks preview 1'
+          bash tools/publish_font_preview.sh v0.113-ntm-preview2 'CJKFont1 Unicode 0.113 with Name and Title Marks preview 2'

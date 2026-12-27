@@ -1,10 +1,11 @@
 name: Build verified Unicode 0.113 mark editions
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
   actions: read
-concurrency: unicode-ntm-0113
+concurrency: build-unicode-ntm-0113
 jobs:
   plan:
     if: github.repository == 'c933103/cjkfont1' && github.ref == 'refs/heads/main'
