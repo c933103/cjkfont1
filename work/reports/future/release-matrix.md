@@ -2,14 +2,11 @@
 
 Use each row to plan a style and each column to select an edition. These are targets per applicable weight or variable build before packaging. Counts describe selectable defaults. A collection can contain many defaults and an edition can span several files. For what is downloadable, see the [download guide](../../../CJKFont1/Unicode/README.md).
 
-## Published previews
+## Published Unicode 0.113 preview
 
-| Release | Included rows | Base defaults shipped | PUA profiles shipped |
-| --- | --- | --- | --- |
-| [Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) | Sans and Serif at seven weights each, Sans Mono at Regular and Bold | Ten per style and weight across 28 ZIPs | None |
-| [Compact Sans Regular](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1) | Standalone OTF subset at one weight | Ten in seven regional ZIPs | None |
+[Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) ships Sans and Serif at seven weights each. Sans Regular and Bold include Sans Mono. Each style and weight has seven regional faces and three additional Name and Title Mark defaults. The 28 ZIPs cover 160 selections.
 
-Both releases include MO as a separate choice and use SC for SG and MY. The 0.113 collections bundle MO with the conventional faces. Compact provides its own MO archive. Variable fonts, other styles, historical selections, private profiles and pixel strikes have separate targets below.
+Choose MO in the conventional package for Macau. Use SC for simplified Chinese in Singapore and Malaysia. Variable fonts, additional styles, historical selections, private profiles and pixel strikes have separate targets below.
 
 ## Outline styles × editions
 

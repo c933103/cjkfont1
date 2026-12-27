@@ -11,7 +11,7 @@ Use the conventional ZIP for JP, KR, SC, TC, HK, MO or KX. The Name and Title Ma
 | Sans Regular | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-conventional.zip) | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-name-title-mark.zip) |
 | Serif Regular | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Serif-Regular-conventional.zip) | [ZIP](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Serif-Regular-name-title-mark.zip) |
 
-[All weights and inventories](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) · [ZIP checksums](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/SHA256SUMS) · [Standalone Compact OTFs](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1)
+[All weights and inventories](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) · [ZIP checksums](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/SHA256SUMS)
 
 ## Archived Unicode base preview
 

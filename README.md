@@ -8,16 +8,13 @@ The [expanded original regional editions](work/noto-regions/README.md) cover JP,
 
 The [component-fit audit](work/qa/README.md) records per-glyph geometry findings in the released regional editions and the checks applied to future builds.
 
-## Download the font previews
+## Download Unicode 0.113
 
-| Preview | What to install | Character coverage per selection |
-| --- | --- | --- |
-| [Compact Sans Regular](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1) | Choose [HK](https://github.com/c933103/cjkfont1/releases/download/v0.111-compact-preview1/CJKFont1-Compact-0.111-Sans-HK-Regular.zip), [MO](https://github.com/c933103/cjkfont1/releases/download/v0.111-compact-preview1/CJKFont1-Compact-0.111-Sans-MO-Regular.zip), [SC](https://github.com/c933103/cjkfont1/releases/download/v0.111-compact-preview1/CJKFont1-Compact-0.111-Sans-SC-Regular.zip) or [another region](https://github.com/c933103/cjkfont1/releases/tag/v0.111-compact-preview1). Install a single OTF. | 45,172 nominal characters from the 0.111 design |
-| [Unicode 0.113](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1) | Choose a family, weight and punctuation default. Install both TTCs from that ZIP and use Parts 1–4 together. | 102,999 Han characters, 29,642 registered IVS and 1,063 standardized pairs |
+Choose a family, weight and punctuation default. Install **both TTCs from the same ZIP** and select Parts 1–4 in order. Sans Regular and Bold include Sans Mono.
 
 **Unicode 0.113 Sans Regular** — [Conventional](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-conventional.zip) · [Name and Title Mark](https://github.com/c933103/cjkfont1/releases/download/v0.113-ntm-preview1/CJKFont1-0.113-Sans-Regular-name-title-mark.zip) · [All 28 ZIPs](https://github.com/c933103/cjkfont1/releases/tag/v0.113-ntm-preview1)
 
-Select MO for Macau and HK for Hong Kong. SC serves simplified Chinese in Singapore and Malaysia. HK, TC and SC support both punctuation defaults. A complete name or title needs one shaping run for font-only rendering. A change in weight, slant, size or fallback can split the run. [Compact](work/marks-v2/COMPACT.md) reduces fallback for covered text. The [optional paragraph layout example](work/marks-v2/README.md#optional-application-experiment) handles changes across runs.
+Select MO for Macau and HK for Hong Kong. SC serves simplified Chinese in Singapore and Malaysia. HK, TC and SC support both punctuation defaults. A complete name or title needs one shaping run for font-only rendering. A change in weight, slant, size or fallback can split the run. The [optional paragraph layout example](work/marks-v2/README.md#optional-application-experiment) handles changes across runs.
 
 Read the [installation guide](CJKFont1/Unicode/README.md), [base verification report](work/unicode/README.md) and [release matrix](work/reports/future/release-matrix.md). The earlier [Unicode 0.111 packages](https://github.com/c933103/cjkfont1/releases/tag/v0.111-unicode) remain available. Part membership changed in 0.113. Replace all four parts together.
 
