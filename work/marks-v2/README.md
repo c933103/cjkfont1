@@ -2,90 +2,19 @@
 
 This is the first implementation of the adopted [eleven private variation sequences](../PUA-and-IVS.md#chinese-name-and-title-marks--adopted-variation-sequence-design). It does not encode the eight retired Marks v1 PUA scalars. Existing ordinary family names retain conventional punctuation and explicit VS support in HK/TC/SC; the new default uses the exact `Name and Title Mark` suffix. Other regional faces retain their original maps and layout.
 
-## Render your own text
+## Installable font prototype
 
-[render_marks.py](render_marks.py) is an offline command-line renderer for
-the [0.111 Name and Title Mark preview](https://github.com/c933103/cjkfont1/releases/tag/v0.111-ntm-preview1).
-It selects Parts 1–4 automatically. It produces standalone SVGs that display
-without the fonts installed. Applications that shape text without this layout
-step still have the single-run limitation.
+[Compact Sans Regular](COMPACT.md) combines all nominal mappings from
+Parts 1 and 2 of the 0.111 Sans Regular build in one OpenType face per
+region and punctuation default. The two extra test characters used in the
+four-part example bring the count to 45,172. Each OTF works independently.
+The [builder](build_compact.py) and [verifier](verify_compact.py) run at
+build time only. Mark drawing happens inside the font.
 
-Run these commands in `work/marks-v2` with Python 3.12. Place
-[CJKFont1-NTM-preview-Sans-Regular-name-title-mark.zip](https://github.com/c933103/cjkfont1/releases/download/v0.111-ntm-preview1/CJKFont1-NTM-preview-Sans-Regular-name-title-mark.zip)
-in a directory called `fonts`. The ZIP may also be extracted there.
-
-```sh
-python -m pip install -r requirements-layout.txt
-python render_marks.py --fonts fonts --region HK --marked --text "＿司馬遷＿《史記》" -o example.svg
-```
-
-- Use `--region HK`, `TC` or `SC` to select one named edition for the document.
-  The `--marked` switch activates bare delimiters. Without it the renderer uses
-  the matching `-conventional.zip` and only explicit selectors activate marks.
-- Use `--input text.txt` for UTF-8 text, or pipe UTF-8 into stdin. For a change
-  of style inside a span, use `--runs mixed-runs.json`. All three inputs retain
-  the original characters. The program makes no network requests.
-- Use `--vertical` for top-to-bottom columns ordered right to left. The inline
-  limit `--width` and inter-cluster `--tracking` are measured in base em.
-  `--em` sets the base size in pixels. Hard breaks reset pairing. Soft wraps
-  preserve it and split the painted line at each wrap.
-- The ZIP reader verifies embedded TTC checksums and uses temporary storage.
-  For repeated work, extract the matching ZIPs once into the same directory.
-  Keep each original TTC filename. Extracted collections are read directly.
-  The renderer also accepts Actions builds unpacked into
-  `fonts/Sans-Regular/{conventional,name-title-mark}` and corresponding style directories.
-
-### Mixed styles
-
-The [sample input](mixed-runs.json) uses Sans and Serif in Regular and Bold.
-Put all four `-name-title-mark.zip` packages in `fonts` for this example. Each
-object supplies `text` plus optional `family`, `weight`, `size` (a ratio to the
-base size) and `slant` (degrees of synthetic slant). Omitted fields take
-Sans, Regular, 1 and 0 independently for each object.
-
-```sh
-python render_marks.py --fonts fonts --region HK --marked --runs mixed-runs.json --em 54 -o horizontal.svg
-python render_marks.py --fonts fonts --region HK --marked --runs mixed-runs.json --em 54 --vertical -o vertical.svg
-```
-
-[Horizontal output](proofs/auto-horizontal.svg) · [Vertical output](proofs/auto-vertical.svg)
-
-The last name in this test deliberately uses the sequence of font parts
-1 → 2 → 3 → 4 → 1. The entire grapheme follows the style of its base, even
-when a selector comes from the next input object. Missing coverage, including
-an unsupported selector pair, raises an error with the source code point offset.
-The CLI stops before opening the destination if layout fails.
-
-The SVG contains paths, a title with the source text and JSON metadata with
-the original style objects and rendering settings. It preserves hidden
-delimiters and selectors, so the source remains recoverable when sharing
-the SVG. It does not provide editable text or a cursor. Each painted glyph
-and mark has a half-open `data-range` in source code points.
-
-### Application entry point
-
-```python
-from font_parts import Preview, Style
-from render_marks import render
-
-preview = Preview("fonts", "HK", marked=True)
-styles = [Style("＿司"), Style("馬", family="Serif", weight="Bold", size=1.5, slant=12),
-          Style("遷＿")]
-svg = render(preview, styles, vertical=True, width=12)
-```
-
-Reuse the preview object for successive documents to share font data.
-Use `preview.runs(styles)` to obtain HarfBuzz runs for the lower-level layout
-API. The host can use the resulting cluster positions and fragments in its
-own renderer.
-
-The [end-to-end suite](test_render_marks.py) takes a directory with both
-default variants of all four builds, eight packages in total. Run
-`python test_render_marks.py fonts`. It covers 144 multipart cases across the
-three regions, both directions, both defaults, two families, two weights
-and three mark types, plus 12 mixed cases and error checks. Verification used
-the checksum-verified collections from run 51344058815, both extracted and
-repacked locally in the release ZIP structure.
+This avoids a font switch for covered text. If an application splits a
+span into separate shaping buffers, each buffer can still see only its
+own delimiters. The optional application experiments below demonstrate
+behaviour outside the font's control.
 
 ## Running the preview build
 
@@ -217,3 +146,88 @@ runs. The preview adapter chooses the font parts for each style. It does not imp
 line-breaking rules, general glyph collision avoidance or editor selection. Use
 `Paragraph.source` for lossless source recovery. The SVG is a visual proof made
 of paths. Desktop and mobile integration and other release instances remain open.
+
+## Optional application experiment
+
+[render_marks.py](render_marks.py) is an offline command-line renderer for
+the [0.111 Name and Title Mark preview](https://github.com/c933103/cjkfont1/releases/tag/v0.111-ntm-preview1).
+It selects Parts 1–4 automatically. It produces standalone SVGs that display
+without the fonts installed. Applications that shape text without this layout
+step still have the single-run limitation.
+
+Run these commands in `work/marks-v2` with Python 3.12. Place
+[CJKFont1-NTM-preview-Sans-Regular-name-title-mark.zip](https://github.com/c933103/cjkfont1/releases/download/v0.111-ntm-preview1/CJKFont1-NTM-preview-Sans-Regular-name-title-mark.zip)
+in a directory called `fonts`. The ZIP may also be extracted there.
+
+```sh
+python -m pip install -r requirements-layout.txt
+python render_marks.py --fonts fonts --region HK --marked --text "＿司馬遷＿《史記》" -o example.svg
+```
+
+- Use `--region HK`, `TC` or `SC` to select one named edition for the document.
+  The `--marked` switch activates bare delimiters. Without it the renderer uses
+  the matching `-conventional.zip` and only explicit selectors activate marks.
+- Use `--input text.txt` for UTF-8 text, or pipe UTF-8 into stdin. For a change
+  of style inside a span, use `--runs mixed-runs.json`. All three inputs retain
+  the original characters. The program makes no network requests.
+- Use `--vertical` for top-to-bottom columns ordered right to left. The inline
+  limit `--width` and inter-cluster `--tracking` are measured in base em.
+  `--em` sets the base size in pixels. Hard breaks reset pairing. Soft wraps
+  preserve it and split the painted line at each wrap.
+- The ZIP reader verifies embedded TTC checksums and uses temporary storage.
+  For repeated work, extract the matching ZIPs once into the same directory.
+  Keep each original TTC filename. Extracted collections are read directly.
+  The renderer also accepts Actions builds unpacked into
+  `fonts/Sans-Regular/{conventional,name-title-mark}` and corresponding style directories.
+
+### Mixed styles
+
+The [sample input](mixed-runs.json) uses Sans and Serif in Regular and Bold.
+Put all four `-name-title-mark.zip` packages in `fonts` for this example. Each
+object supplies `text` plus optional `family`, `weight`, `size` (a ratio to the
+base size) and `slant` (degrees of synthetic slant). Omitted fields take
+Sans, Regular, 1 and 0 independently for each object.
+
+```sh
+python render_marks.py --fonts fonts --region HK --marked --runs mixed-runs.json --em 54 -o horizontal.svg
+python render_marks.py --fonts fonts --region HK --marked --runs mixed-runs.json --em 54 --vertical -o vertical.svg
+```
+
+[Horizontal output](proofs/auto-horizontal.svg) · [Vertical output](proofs/auto-vertical.svg)
+
+The last name in this test deliberately uses the sequence of font parts
+1 → 2 → 3 → 4 → 1. The entire grapheme follows the style of its base, even
+when a selector comes from the next input object. Missing coverage, including
+an unsupported selector pair, raises an error with the source code point offset.
+The CLI stops before opening the destination if layout fails.
+
+The SVG contains paths, a title with the source text and JSON metadata with
+the original style objects and rendering settings. It preserves hidden
+delimiters and selectors, so the source remains recoverable when sharing
+the SVG. It does not provide editable text or a cursor. Each painted glyph
+and mark has a half-open `data-range` in source code points.
+
+### Application entry point
+
+```python
+from font_parts import Preview, Style
+from render_marks import render
+
+preview = Preview("fonts", "HK", marked=True)
+styles = [Style("＿司"), Style("馬", family="Serif", weight="Bold", size=1.5, slant=12),
+          Style("遷＿")]
+svg = render(preview, styles, vertical=True, width=12)
+```
+
+Reuse the preview object for successive documents to share font data.
+Use `preview.runs(styles)` to obtain HarfBuzz runs for the lower-level layout
+API. The host can use the resulting cluster positions and fragments in its
+own renderer.
+
+The [end-to-end suite](test_render_marks.py) takes a directory with both
+default variants of all four builds, eight packages in total. Run
+`python test_render_marks.py fonts`. It covers 144 multipart cases across the
+three regions, both directions, both defaults, two families, two weights
+and three mark types, plus 12 mixed cases and error checks. Verification used
+the checksum-verified collections from run 51344058815, both extracted and
+repacked locally in the release ZIP structure.
