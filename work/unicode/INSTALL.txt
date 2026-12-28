@@ -22,6 +22,11 @@ stays with its base. Update all four parts together. Applications that
 allow only one family can silently use unrelated fallback fonts. Support
 for selectors and languages depends on the shaping engine.
 
+Sans Mono now fits each Hangul block to 1,000 units and keeps ordinary
+spaces at 500. A block takes 80 units more than in 0.113 preview 2.
+Existing Korean text may wrap differently. Ordinary Sans is unchanged.
+Other scripts and halfwidth jamo still need work for a uniform grid.
+
 This is a development build. The added stroke-based forms still need
 individual review. Macao reference drawings use one Hei master across
 weights and styles. KX starts from HK with 31 dictionary-backed selections.
@@ -29,4 +34,4 @@ Previous growth supplements can follow these four names. Private profiles,
 Unicode draft additions and bitmap studies remain separate.
 
 Sources, checks and limitations
-https://github.com/c933103/cjkfont1/tree/unicode/selector-sources-0112/work/unicode
+https://github.com/c933103/cjkfont1/tree/main/work/unicode

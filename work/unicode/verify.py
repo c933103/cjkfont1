@@ -28,6 +28,8 @@ from extension import (
     compile_drawings,
 )
 from artwork import WEIGHTS
+from mono_hangul import HALFWIDTH
+from verify_mono import check_mono
 from repertoire import (
     symbols,
     EXT_H,
@@ -212,8 +214,8 @@ def source_ids():
         assert used.isdisjoint(set(universal) | extra)
 
 
-def mixed_text(old, out, lang, direction, bind):
-    # Check glyph substitution and positioning on unchanged script runs.
+def mixed_text(old, out, lang, direction, bind, mono):
+    # Only the three composed Hangul blocks change in these samples.
     for script, sample in [
         ("latn", "AV office café Ω Ж"),
         ("kana", "「がカナ・ガー。」"),
@@ -235,6 +237,12 @@ def mixed_text(old, out, lang, direction, bind):
 
         prev, a = run(old)
         current, b = run(out)
+        if mono and script == "hang":
+            assert len(a) == 3
+            if direction == "ltr":
+                a = [(x + 80, y, dx, dy) for x, y, dx, dy in a]
+            else:
+                a = [(x, y, dx - 40, dy) for x, y, dx, dy in a]
         assert a == b and len(prev) == len(current), (script, lang, direction)
         for gid, src in zip(current, prev):
             bind(gid, src)
@@ -572,7 +580,7 @@ def check(path):
         sequence = [x for p in pairs for x in p]
         punct_indices = [n for n, p in enumerate(pairs) if p[0] in PUNCT]
         known = {}
-        shared = None
+        shared = mono_shared = None
         han = sorted((codes & target("Han")) - set(forms))
         for i in range(editions):
             idx = i + start
@@ -580,6 +588,7 @@ def check(path):
             reg = REGIONS[i % len(REGIONS)]
             j = min(i % len(REGIONS), 4) + (5 if i >= len(REGIONS) else 0)
             old = original[j]
+            mono = part == 0 and i >= len(REGIONS)
             assert set(out.face.unicodes) == codes
             with TTFont(path, fontNumber=idx, lazy=True) as tt:
                 offsets = tuple(tt.reader.tables[tag].offset for tag in SHARED)
@@ -591,7 +600,15 @@ def check(path):
                     order = tt.getGlyphOrder()
                     assert len(order) == out.face.glyph_count <= 65535
                     gids = [0] + [int(n[3:]) for n in order[1:]]
-                assert shared == offsets
+                if mono:
+                    if mono_shared is None:
+                        mono_shared = offsets
+                    assert mono_shared == offsets
+                    for tag in ("CFF ", "hmtx"):
+                        k = SHARED.index(tag)
+                        assert offsets[k] != shared[k]
+                else:
+                    assert shared == offsets
 
             def bind(gid, src):
                 assert gid and src
@@ -601,6 +618,12 @@ def check(path):
                     known[gid] = src
 
             for c in codes & base:
+                if mono and c in HALFWIDTH:
+                    # These aliases now have separate glyph IDs in Mono only.
+                    equal_ink(
+                        old, old.get_nominal_glyph(c), out, out.get_nominal_glyph(c)
+                    )
+                    continue
                 if reg == "MO" and c in defaults:
                     continue
                 src = historical.get(c) if reg == "KX" else None
@@ -681,7 +704,7 @@ def check(path):
             for lang in LANGUAGES:
                 for direction in DIRECTIONS:
                     if part == 0:
-                        mixed_text(old, out, lang, direction, bind)
+                        mixed_text(old, out, lang, direction, bind, mono)
                     actual = shape(out, sequence, lang, direction)
                     assert len(actual) == len(pairs)
                     if direction == "ttb":
@@ -723,11 +746,13 @@ def check(path):
                         )
                         if gid not in known:
                             bind(gid, src)
-        # Layout, cmap and name tables differ. Outlines and metrics are
-        # physically shared by all faces of a part. Compare each once.
+        # Verify the common source tables, then check the entire Mono fork
+        # against the corresponding Sans tables, including unmapped jamo.
         verify_slots(path, start, faces[start], slots, bank)
         for gid, src in known.items():
             equal_ink(original[0], src, faces[start], gid)
+    if editions == 2 * len(REGIONS):
+        check_mono(path, faces, len(REGIONS))
     raster_checks(path, faces[2], family)
     score = compare_macao(path, faces[REGIONS.index("MO")])
     companion = path.with_name(path.name.replace("Unicode", "Han"))

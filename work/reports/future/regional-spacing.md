@@ -53,7 +53,7 @@ For the measured Sans Regular examples the horizontal total is `920 × Hangul bl
 
 For a sentence meaning “The student goes to school”, Sans Regular gives 8,199 for `학생이 학교에 간다.` and 8,519 for `學生이 學校에 간다.`. The two spaces account for 560 units in both. Chinese `學生去學校。` uses 6,000 and Japanese `学生は学校へ行く。` uses 9,000. These are constructed examples. Translation changes the number of letters, grammatical particles and punctuation as well as the spacing. Equal line length across languages would be an unreliable design objective.
 
-**Prose and code.** Keep 920 in horizontal Sans prose and 966 in horizontal Serif prose. Compare them with a redrawn 1,000-unit block in Hanja-heavy passages and tabular text. For the strict grid, two Hangul blocks must occupy exactly the same columns as two Hanja. Preserve the space as a separate cell. Test within-word rhythm, line count and mixed-script transitions independently.
+**Prose and code.** Keep 920 in horizontal Sans prose and 966 in horizontal Serif prose. In Sans Mono use the [existing drawing with 40 extra units on either side](widths.md#hangul-in-sans-mono). Review Hanja-heavy passages and tabular text. For the strict grid, two Hangul blocks must occupy exactly the same columns as two Hanja. Preserve the space as a separate cell. Test within-word rhythm, line count and mixed-script transitions independently.
 
 ## Korean text, Hanja and Hanmun
 

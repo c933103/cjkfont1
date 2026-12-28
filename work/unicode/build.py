@@ -15,6 +15,7 @@ from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 import uharfbuzz as hb
 
 from extension import compile_drawings, core_pairs, for_codes
+from mono_hangul import METRICS as SHARED, pad_collection
 from repertoire import (
     symbols,
     rows,
@@ -43,7 +44,6 @@ from multipart import names
 
 STAMP = 3880137600
 VERSION = "0.113"
-SHARED = ("CFF ", "hmtx", "vmtx", "VORG", "hhea", "vhea", "maxp")
 
 
 def subset(face, group, require):
@@ -415,6 +415,9 @@ def make_core(path, out):
                 f.close()
                 tmp.seek(0)
                 dest.fonts.append(TTFont(tmp, lazy=True, recalcTimestamp=False))
+    if family == "Sans" and len(fonts) == 10:
+        if pad_collection(dest) != len(REGIONS):
+            raise ValueError("Missing Sans Mono edition")
     target = out / f"CJKFont1Unicode{family}-{weight}.ttc"
     dest.save(target)
     dest.close()
