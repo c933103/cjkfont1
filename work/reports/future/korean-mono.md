@@ -2,7 +2,7 @@
 
 [Release plan](release-matrix.md#width-choices) · [Prose defaults](regional-spacing.md#ordinary-text-defaults) · [Raw measurements](../korean-mono.tsv) · [Probe](../../../tools/korean_mono_probe.py)
 
-**Use one narrow cell for a space and two for every ordinary Hangul block in Sans Mono.** All ten Korean reference files measured here do this. D2Coding and Galmuri Mono also give their mapped Hanja two cells. The CJKFont1 0.113 Sans Mono placeholder gives each block 1.84 cells. The drawings need review as the grid changes. The [ordinary text editions](regional-spacing.md#hangul-and-word-spaces) retain their own rhythm.
+**Use one narrow cell for a space and two for every ordinary Hangul block in Sans Mono.** All ten Korean reference files measured here do this. D2Coding and Galmuri Mono also give their mapped Hanja two cells. The CJKFont1 0.113 Sans Mono placeholder gives each block 1.84 cells. The [development build](widths.md#hangul-in-sans-mono) adds 40 units on each side and keeps the original drawing. The [ordinary text editions](regional-spacing.md#hangul-and-word-spaces) retain their own rhythm.
 
 ## Reference measurements
 
@@ -28,7 +28,7 @@ The advances below are in each file's own units. Each row covers all 95 printabl
 
 All four families measure 5,500 for the first Hangul example after normalization. Equal-length substitutions within Korean text keep the same column when both scripts have a two-cell advance. A translational equivalent with different wording or no space can still have a different length.
 
-**Drawing width is independent of advance.** In Regular, median horizontal Hangul bounding-box widths per 1,000 units are 798 in the current CJKFont1 Mono, 820 in D2Coding and 823 in Nanum Gothic Coding. Padding the current outlines to a full em would leave 202 units of median total blank space. Scaling them all by 1,000/920 would yield about 867 units of ink and alter stroke proportions. Compare both controls with optically refitted blocks across vowel and final-consonant structures. Do not treat any single median as a drawing target.
+**Drawing width is independent of advance.** In Regular, median horizontal Hangul bounding-box widths per 1,000 units are 798 in CJKFont1 Mono 0.113 preview 2, 820 in D2Coding and 823 in Nanum Gothic Coding. The adopted padding leaves 202 units of median total blank space in Regular. Scaling them all by 1,000/920 would yield about 867 units of ink and alter stroke proportions. Review vowel and final-consonant structures in context. Redraw a specific form only if the padded version has a visible defect.
 
 All ten files assign one em to each of `。 ， 、 ．`. Their other scripts vary. D2Coding gives Ω and Ж one cell each. Nanum Gothic Coding gives Ω one and Ж two. Verify the [project's own narrow and ambiguous-width policy](widths.md#strict-sans-mono-release-goal) separately. None of the ten has native `vmtx` metrics. These findings support a horizontal grid. They cannot establish vertical punctuation or word spacing.
 

@@ -4,6 +4,21 @@ This build adds the remaining **1,359 registered IVS** and **45 standardized seq
 
 **Install both collections for one family and weight. Use four matching names in order.** For example, install `CJKFont1UnicodeSans-Regular.ttc` and `CJKFont1HanSans-Regular.ttc` and list `CJKFont1 Unicode Sans HK Part 1` through `CJKFont1 Unicode Sans HK Part 4`. Single-family applications can pick unrelated fallback fonts. See [installation](INSTALL.txt) and [per-weight measurements and SHA-256 digests](coverage.tsv).
 
+## Sans Mono Hangul after 0.113 preview 2
+
+New Regular and Bold builds give Hangul a 1,000-unit advance in every Sans Mono edition. The [release rule](../reports/future/widths.md#hangul-in-sans-mono) keeps the drawings, adds 40 units on each side of the block and changes no spacing in ordinary Sans. Existing documents can reflow. The [coverage table](coverage.tsv) pins the earlier preview inputs. New builds produce their own hashes.
+
+[The builder](mono_hangul.py) adjusts the initial move and stem hints of the Hangul CFF glyphs and preserves vertical placement. Part 1 shares the revised outlines among the seven Mono regions. It adds 52 glyph slots for halfwidth aliases to preserve their old metrics independently of ordinary jamo. Parts 2–4 keep their previous tables. Install all four matching parts.
+
+The main verifier runs [the Mono checks](verify_mono.py) automatically. To repeat them after generating both punctuation editions, pass the Unicode TTCs for Sans Regular and Bold to `python work/unicode/verify_mono.py`. The checks compare drawing commands, horizontal and vertical metrics, shaped syllables in NFC and NFD, historical clusters, tone marks, word spacing and mixed Korean runs. For an isolated comparison with an archived collection, run the following in a separate output directory.
+
+```sh
+python work/unicode/mono_hangul.py original/CJKFont1UnicodeSans-Regular.ttc padded.ttc
+python work/unicode/verify_mono.py padded.ttc
+```
+
+To regenerate the [column proof](../reports/future/mono-hangul.svg), place the conventional 0.113 preview 2 Sans Regular Unicode TTC in `original` and the newly built Regular and Bold Unicode TTCs in `out`. Run `python work/unicode/mono_proof.py original out work/reports/future/mono-hangul.svg`.
+
 ## Measured repertoire
 
 The 14 weight builds produce 112 editions across JP, KR, SC, TC, HK, KX and MO. Sans and Serif each have seven weights. Sans Regular and Bold also include Sans Mono. Each edition maps **117,729 of 143,448 earlier target text scalars** plus U+00AD as a layout control. All 102,999 Han scalars in the [Unicode 18 target](../reports/unicode-targets.md) remain covered. The earlier selection lacks 25,719 text mappings. The expanded target raises that gap to 54,647 in Regular. Draft characters, private profiles and native bitmap designs remain separate.

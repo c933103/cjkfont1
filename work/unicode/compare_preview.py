@@ -10,6 +10,8 @@ import uharfbuzz as hb
 
 from repertoire import corrections, symbols, ROOT, MAP, ivd, rows, uvs
 from verify import equal_ink
+from mono_hangul import HALFWIDTH
+from verify_mono import check_collection
 
 
 def read(folder, family):
@@ -28,6 +30,8 @@ def read(folder, family):
 def check(folder, family, release112=None):
     previous = read(release112 or ROOT / "CJKFont1/Unicode/0.111" / family, family)
     current = read(folder, family)
+    if family == "Sans":
+        check_collection(folder / "CJKFont1UnicodeSans-Regular.ttc")
 
     def owners(collection):
         owner = {}
@@ -57,7 +61,8 @@ def check(folder, family, release112=None):
     else:
         approved |= upgraded
     held -= upgraded
-    # Glyph data are shared per part, but address resolution is per face.
+    # Compare the shared source drawings. check_collection verifies the
+    # complete Mono translations against those drawings in the current file.
     matched = set()
 
     def compare(before, gid, after, to):
@@ -85,7 +90,17 @@ def check(folder, family, release112=None):
     for edition, (before, after) in enumerate(zip(zip(*previous), zip(*current))):
         for c, i in old.items():
             j = new[c]
-            compare(i, before[i].get_nominal_glyph(c), j, after[j].get_nominal_glyph(c))
+            if family == "Sans" and edition >= 7 and c in HALFWIDTH:
+                equal_ink(
+                    before[i],
+                    before[i].get_nominal_glyph(c),
+                    after[j],
+                    after[j].get_nominal_glyph(c),
+                )
+            else:
+                compare(
+                    i, before[i].get_nominal_glyph(c), j, after[j].get_nominal_glyph(c)
+                )
         a, b = all_uvs(before, old), all_uvs(after, new)
         assert len(a) == (29301 if release112 else 17828)
         assert a.keys() <= b.keys() and b.keys() - a.keys() == approved
